@@ -6156,3 +6156,8 @@ void GivePartyMonNationalRibbon(void)
             TryPutSpotTheCutiesOnAir(mon, MON_DATA_NATIONAL_RIBBON);
     }
 }
+// HnS JP: せっていで なみのり・ダイビング・ロッククライムの かくにんを しない
+void ShouldSkipFieldMoveConfirm(void)
+{
+    gSpecialVar_Result = gSaveBlock3Ptr->challengeSettings.fieldMoveNoConfirm ? TRUE : FALSE;
+}

@@ -11867,6 +11867,16 @@ void BS_JumpIfCantLoseItem(void)
         gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// HnS JP: せっていで ニックネームを きかない
+void BS_JumpIfNicknameSkip(void)
+{
+    NATIVE_ARGS(const u8 *jumpInstr);
+    if (gSaveBlock3Ptr->challengeSettings.nicknameSkip && !IsNuzlockeNicknamingActive())
+        gBattlescriptCurrInstr = cmd->jumpInstr;
+    else
+        gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_GetBattlerSide(void)
 {
     NATIVE_ARGS(u8 battler);

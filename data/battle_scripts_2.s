@@ -205,6 +205,8 @@ BattleScript_TryPrintCaughtMonInfo:
 	setbyte gBattleCommunication, 0
 	displaydexinfo
 BattleScript_TryNicknameCaughtMon::
+	callnative BS_JumpIfNicknameSkip
+	.4byte BattleScript_GiveCaughtMonEnd
 	printstring STRINGID_GIVENICKNAMECAPTURED
 	waitstate
 	setbyte gBattleCommunication, 0
