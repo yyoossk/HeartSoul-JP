@@ -379,3 +379,15 @@ EventScript_DaycareEggCall::
 
 Daycare_Text_EggCall:
 	.string "あずかりやの　じいさん『もしもし\nわしじゃ　あずかりやの　じいさんじゃ\pおまえさんの　あずけた\nポケモンが　タマゴを\lもっておったんじゃ！\pよかったら　とりに\nきなさい$"
+
+@ HnS JP: たいりょうはっせいの おしらせ
+EventScript_OutbreakCall::
+	lockall
+	pokenavcall Outbreak_Text_Call
+	waitmessage
+	delay 30
+	releaseall
+	end
+
+Outbreak_Text_Call:
+	.string "ピンポーン！\nポケモン　ニュースの　おしらせです\pきょうは　{STR_VAR_2}で\n{STR_VAR_1}が　たいりょうはっせい\lしている　そうです！$"

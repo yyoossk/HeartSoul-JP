@@ -1,4 +1,5 @@
 #include "global.h"
+#include "hns_outbreak.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "bug_contest.h"
@@ -740,6 +741,8 @@ static bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileB
     if (Mom_TryTriggerGiftCall() == TRUE)
         return TRUE;
     if (Daycare_TryTriggerEggCall() == TRUE)
+        return TRUE;
+    if (HnsOutbreak_TryTriggerCall() == TRUE)
         return TRUE;
 #endif
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE) && !MetatileBehavior_IsForcedMovementTile(metatileBehavior) && UpdateRepelCounter() == TRUE)

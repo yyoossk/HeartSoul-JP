@@ -962,7 +962,7 @@
 #define FLAG_USED_TELEPORTER                    (HNS_EXTENDED_CONTENT_START + 78)
 #define FLAG_UNUSED_EXTENDED_79                   (HNS_EXTENDED_CONTENT_START + 79)
 #define FLAG_DAYCARE_EGG_CALLED                    (HNS_EXTENDED_CONTENT_START + 80) // HnS JP: あずかりやから タマゴの でんわが きた
-#define FLAG_UNUSED_EXTENDED_81                    (HNS_EXTENDED_CONTENT_START + 81)
+#define FLAG_OUTBREAK_ANNOUNCED                    (HNS_EXTENDED_CONTENT_START + 81) // HnS JP: たいりょうはっせいの でんわが きた
 #define FLAG_UNUSED_EXTENDED_82                    (HNS_EXTENDED_CONTENT_START + 82)
 #define FLAG_UNUSED_EXTENDED_83                     (HNS_EXTENDED_CONTENT_START + 83)
 #define FLAG_UNUSED_EXTENDED_84                     (HNS_EXTENDED_CONTENT_START + 84)

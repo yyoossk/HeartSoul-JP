@@ -30,6 +30,7 @@
 #include "constants/weather.h"
 #include "pokemon_icon.h"
 #include "roamer.h"
+#include "hns_outbreak.h"
 
 /*
  *  This file handles region maps generally, and the map used when selecting a fly destination.
@@ -1257,9 +1258,21 @@ static const struct DailyGiftSpot sDailyGiftSpots[] =
     { MAPSEC_INDIGO_PLATEAU, FLAG_DAILY_BEAT_SILVER,                   FLAG_VISITED_INDIGO_PLATEAU, FLAG_HIDE_INDIGO_PLATEAU_SILVER, COMPOUND_STRING("ライバルと　たいせん") },
 };
 
+static EWRAM_DATA u8 sOutbreakLine[40] = {0};
+
 u32 GetDailyGiftsAtMapSec(mapsec_u16_t mapSec, const u8 **names, u32 maxNames)
 {
     u32 i, count = 0;
+    u16 obSpecies, obMapSec;
+
+    if (HnsOutbreak_GetActive(&obSpecies, &obMapSec) && obMapSec == mapSec)
+    {
+        u8 *str = StringCopy(sOutbreakLine, COMPOUND_STRING("たいりょうはっせい　"));
+        StringCopy(str, GetSpeciesName(obSpecies));
+        if (names != NULL && count < maxNames)
+            names[count] = sOutbreakLine;
+        count++;
+    }
     for (i = 0; i < ARRAY_COUNT(sDailyGiftSpots); i++)
     {
         const struct DailyGiftSpot *spot = &sDailyGiftSpots[i];
@@ -1279,7 +1292,7 @@ u32 GetDailyGiftsAtMapSec(mapsec_u16_t mapSec, const u8 **names, u32 maxNames)
 #define TAG_DAILY_GIFT_MARK 0x6A10
 static const u32 sDailyGiftMarkGfx[] = INCBIN_U32("graphics/party_menu/hold_icons.4bpp");
 extern const u16 gHeldItemPalette[];
-static EWRAM_DATA u8 sDailyGiftMarkSpriteIds[ARRAY_COUNT(sDailyGiftSpots)] = {0};
+static EWRAM_DATA u8 sDailyGiftMarkSpriteIds[ARRAY_COUNT(sDailyGiftSpots) + 1] = {0};
 static const struct OamData sOamData_DailyGiftMark =
 {
     .shape = SPRITE_SHAPE(8x8),
@@ -1313,14 +1326,16 @@ static void SpriteCB_DailyGiftMark(struct Sprite *sprite)
 void CreateRegionMapDailyGiftIcons(void)
 {
     u32 i, n = 0;
-    mapsec_u16_t done[ARRAY_COUNT(sDailyGiftSpots)];
+    mapsec_u16_t done[ARRAY_COUNT(sDailyGiftSpots) + 1];
+    u16 obMapSec = MAPSEC_NONE;
 
     for (i = 0; i < ARRAY_COUNT(sDailyGiftMarkSpriteIds); i++)
         sDailyGiftMarkSpriteIds[i] = MAX_SPRITES;
+    HnsOutbreak_GetActive(NULL, &obMapSec);
 
-    for (i = 0; i < ARRAY_COUNT(sDailyGiftSpots); i++)
+    for (i = 0; i <= ARRAY_COUNT(sDailyGiftSpots); i++)
     {
-        mapsec_u16_t mapSec = sDailyGiftSpots[i].mapSec;
+        mapsec_u16_t mapSec = (i < ARRAY_COUNT(sDailyGiftSpots)) ? sDailyGiftSpots[i].mapSec : obMapSec;
         const struct RegionMapLocation *entry;
         u32 j;
         u8 spriteId;
@@ -1330,7 +1345,7 @@ void CreateRegionMapDailyGiftIcons(void)
                 break;
         if (j < n)
             continue;
-        if (GetDailyGiftsAtMapSec(mapSec, NULL, 0) == 0)
+        if (mapSec >= MAPSEC_NONE || GetDailyGiftsAtMapSec(mapSec, NULL, 0) == 0)
             continue;
         entry = &GetActiveRegionMapEntries()[mapSec];
         if (entry->width == 0 || entry->height == 0)
