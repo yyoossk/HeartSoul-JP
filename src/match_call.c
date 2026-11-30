@@ -1170,7 +1170,10 @@ bool32 HnsUpdateRouteStepCounter(void)
 
     steps = VarGet(VAR_ROUTE_STEP_COUNTER_HNS) + 1;
 
-    if (steps >= ROUTE_STEP_COUNTER_MAX)
+    // HnS JP: 「でんわ」 おおい＝はんぶんの ほすう、すくない＝2ばいの ほすう
+    if (steps >= (gSaveBlock3Ptr->challengeSettings.matchCallFreq == 1 ? ROUTE_STEP_COUNTER_MAX / 2
+                : gSaveBlock3Ptr->challengeSettings.matchCallFreq == 2 ? ROUTE_STEP_COUNTER_MAX * 2
+                : ROUTE_STEP_COUNTER_MAX))
     {
         u16 mapGroup = gSaveBlock1Ptr->location.mapGroup;
         u16 mapNum = gSaveBlock1Ptr->location.mapNum;
@@ -1263,10 +1266,17 @@ static bool32 CheckMatchCallChance(void)
     if (!GetMonData(&gPlayerParty[0], MON_DATA_SANITY_IS_EGG) && GetMonAbility(&gPlayerParty[0]) == ABILITY_LIGHTNING_ROD)
         callChance = 2;
 
-    if (Random() % 10 < callChance * 3)
-        return TRUE;
-    else
-        return FALSE;
+    // HnS JP: 「でんわ」 おおい=6 ふつう=3 すくない=1（10回あたり）
+    {
+        u32 base = 3;
+        if (gSaveBlock3Ptr->challengeSettings.matchCallFreq == 1)
+            base = 6;
+        else if (gSaveBlock3Ptr->challengeSettings.matchCallFreq == 2)
+            base = 1;
+        if (Random() % 10 < callChance * base)
+            return TRUE;
+    }
+    return FALSE;
 }
 
 #if IS_HNS

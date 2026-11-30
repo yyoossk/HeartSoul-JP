@@ -1,4 +1,5 @@
 #include "global.h"
+#include "hns_outbreak.h"
 #include "berry.h"
 #include "clock.h"
 #include "dewford_trend.h"
@@ -33,6 +34,7 @@ void DoTimeBasedEvents(void)
     {
         RtcCalcLocalTime();
         UpdatePerDay(&gLocalTime);
+        HnsOutbreak_UpdatePerDay(0); // HnS JP: たいりょうはっせいが なければ はじめる
         UpdatePerMinute(&gLocalTime);
     }
 }

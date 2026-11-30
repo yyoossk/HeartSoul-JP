@@ -22,6 +22,8 @@
 #include "constants/songs.h"
 #include "event_data.h"
 #include "constants/flags.h"
+#include "clock.h"
+#include "wallclock.h"
 
 // =============================================================================
 // Tab definitions
@@ -53,6 +55,9 @@ enum {
     ITEM_MAIN_UNIT_TYPE,
     ITEM_MAIN_MATCHCALL,
     ITEM_MAIN_TIMEOFDAY,
+    ITEM_MAIN_WEEKDAY,
+    ITEM_MAIN_CLOCK,
+    ITEM_MAIN_FIELD_CONFIRM,
     ITEM_MAIN_DEXNAV_UNSEEN,
     ITEM_MAIN_FRAMETYPE,
     ITEM_MAIN_COUNT,
@@ -66,6 +71,8 @@ enum {
     ITEM_BATTLE_BALL_PROMPT,
     ITEM_BATTLE_RUN_TYPE,
     ITEM_BATTLE_LR_RUN,
+    ITEM_BATTLE_LEVEL_CAP,
+    ITEM_BATTLE_NICKNAME,
     ITEM_BATTLE_COUNT,
 };
 
@@ -77,7 +84,7 @@ enum {
     ITEM_SOUND_COUNT,
 };
 
-#define MAX_ITEMS_PER_TAB 16
+#define MAX_ITEMS_PER_TAB 24
 #define ITEMS_VISIBLE 5
 #define Y_DIFF 16
 
@@ -326,9 +333,62 @@ static const u8 *const sDesc_UnitType[] = {
     COMPOUND_STRING("きのみと　ポケモンの　おもさなどを\nkgと　mで　しめす"),
     COMPOUND_STRING("きのみと　ポケモンの　おもさなどを\nポンドと　インチで　しめす"),
 };
+static const u8 *const sChoices_MatchCall[] = {
+    COMPOUND_STRING("おおい"),
+    COMPOUND_STRING("ふつう"),
+    COMPOUND_STRING("すくない"),
+    COMPOUND_STRING("なし"),
+};
 static const u8 *const sDesc_MatchCall[] = {
+    COMPOUND_STRING("トレーナーから　でんわが\nよく　かかって　きます"),
     COMPOUND_STRING("トレーナーから　でんわが\nかかって　きます"),
+    COMPOUND_STRING("トレーナーから　でんわが\nたまに　かかって　きます"),
     COMPOUND_STRING("でんわは　かかって　きません\nイベントは　おこります"),
+};
+static const u8 *const sChoices_Weekday[] = {
+    COMPOUND_STRING("じどう"),
+    COMPOUND_STRING("にちようび"),
+    COMPOUND_STRING("げつようび"),
+    COMPOUND_STRING("かようび"),
+    COMPOUND_STRING("すいようび"),
+    COMPOUND_STRING("もくようび"),
+    COMPOUND_STRING("きんようび"),
+    COMPOUND_STRING("どようび"),
+};
+static const u8 *const sDesc_Weekday[] = {
+    COMPOUND_STRING("とけいの　ひづけに　あわせて\nようびが　かわります"),
+    COMPOUND_STRING("いつも　にちようびに　なります"),
+    COMPOUND_STRING("いつも　げつようびに　なります"),
+    COMPOUND_STRING("いつも　かようびに　なります"),
+    COMPOUND_STRING("いつも　すいようびに　なります"),
+    COMPOUND_STRING("いつも　もくようびに　なります"),
+    COMPOUND_STRING("いつも　きんようびに　なります"),
+    COMPOUND_STRING("いつも　どようびに　なります"),
+};
+static const u8 *const sDesc_Clock[] = {
+    COMPOUND_STRING("Aボタンで　ゲームの　とけいの\nじかんを　あわせます"),
+};
+static const u8 *const sChoices_Confirm[] = {
+    COMPOUND_STRING("する"),
+    COMPOUND_STRING("しない"),
+};
+static const u8 *const sDesc_FieldConfirm[] = {
+    COMPOUND_STRING("なみのりを\nつかう　まえに　きいて　きます"),
+    COMPOUND_STRING("なみのりを\nきかずに　すぐ　つかいます"),
+};
+static const u8 *const sChoices_LevelCap[] = {
+    COMPOUND_STRING("オフ"),
+    COMPOUND_STRING("ふつう"),
+    COMPOUND_STRING("むずかしい"),
+};
+static const u8 *const sDesc_LevelCap[] = {
+    COMPOUND_STRING("レベルの　じょうげん　なし"),
+    COMPOUND_STRING("さいこうレベルは　つぎの　ジムの\nいちばん　たかい　レベル"),
+    COMPOUND_STRING("さいこうレベルは　つぎの　ジムの\nいちばん　ひくい　レベル"),
+};
+static const u8 *const sDesc_Nickname[] = {
+    COMPOUND_STRING("つかまえた　ポケモンに\nニックネームを　つけるか　きく"),
+    COMPOUND_STRING("つかまえた　ポケモンに\nニックネームを　つけるか　きかない"),
 };
 static const u8 *const sChoices_TimeOfDay[] = {
     COMPOUND_STRING("じどう"),
@@ -472,14 +532,32 @@ static const struct OptionMenuItem sTabItems_Main[] = {
     [ITEM_MAIN_MATCHCALL] = {
         .name         = COMPOUND_STRING("でんわ"),
         .descriptions = sDesc_MatchCall,
-        .numChoices   = 2,
-        .choiceNames  = sChoices_OnOff,
+        .numChoices   = 4,
+        .choiceNames  = sChoices_MatchCall,
     },
     [ITEM_MAIN_TIMEOFDAY] = {
         .name         = COMPOUND_STRING("じかんたい"),
         .descriptions = sDesc_TimeOfDay,
         .numChoices   = 4,
         .choiceNames  = sChoices_TimeOfDay,
+    },
+    [ITEM_MAIN_WEEKDAY] = {
+        .name         = COMPOUND_STRING("ようび"),
+        .descriptions = sDesc_Weekday,
+        .numChoices   = 8,
+        .choiceNames  = sChoices_Weekday,
+    },
+    [ITEM_MAIN_CLOCK] = {
+        .name         = COMPOUND_STRING("とけい"),
+        .descriptions = sDesc_Clock,
+        .numChoices   = 0,
+        .choiceNames  = NULL,
+    },
+    [ITEM_MAIN_FIELD_CONFIRM] = {
+        .name         = COMPOUND_STRING("わざの　かくにん"),
+        .descriptions = sDesc_FieldConfirm,
+        .numChoices   = 2,
+        .choiceNames  = sChoices_Confirm,
     },
     [ITEM_MAIN_DEXNAV_UNSEEN] = {
         .name         = COMPOUND_STRING("でるポケモン"),
@@ -538,6 +616,18 @@ static const struct OptionMenuItem sTabItems_Battle[] = {
         .numChoices   = 2,
         .choiceNames  = sChoices_OnOff,
     },
+    [ITEM_BATTLE_LEVEL_CAP] = {
+        .name         = COMPOUND_STRING("レベルキャップ"),
+        .descriptions = sDesc_LevelCap,
+        .numChoices   = 3,
+        .choiceNames  = sChoices_LevelCap,
+    },
+    [ITEM_BATTLE_NICKNAME] = {
+        .name         = COMPOUND_STRING("ニックネーム"),
+        .descriptions = sDesc_Nickname,
+        .numChoices   = 2,
+        .choiceNames  = sChoices_Confirm,
+    },
 };
 
 static const struct OptionMenuItem sTabItems_Sound[] = {
@@ -594,6 +684,8 @@ static void Task_FadeIn(u8 taskId);
 static void Task_ProcessInput(u8 taskId);
 static void Task_Save(u8 taskId);
 static void Task_FadeOut(u8 taskId);
+static void Task_FadeOutToClock(u8 taskId);
+static void SaveOptions(void);
 static void InitListMenu(void);
 static void DestroyCurrentListMenu(void);
 static void DrawTopBar(void);
@@ -800,6 +892,10 @@ static void OptionMenu_ItemPrintFunc(u8 windowId, u32 itemId, u8 y)
         break;
     case 4:
         DrawChoices_Four(items[itemId].choiceNames, sel, y, active);
+        break;
+    default: // HnS JP: many choices — show only the current one, centered
+        DrawRightSideChoiceText(items[itemId].choiceNames[sel],
+            151 - GetStringWidth(FONT_NORMAL, items[itemId].choiceNames[sel], 0) / 2, y + 1, TRUE, active);
         break;
     }
 }
@@ -1102,10 +1198,58 @@ static void Task_ProcessInput(u8 taskId)
         return;
     }
 
+    if (JOY_NEW(A_BUTTON) && sMenu->currentTab == TAB_MAIN)
+    {
+        u16 scrollOffset, selectedRow;
+        ListMenuGetScrollAndRow(sMenu->listTaskId, &scrollOffset, &selectedRow);
+        if (scrollOffset + selectedRow == ITEM_MAIN_CLOCK)
+        {
+            PlaySE(SE_SELECT);
+            SaveOptions();
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            gTasks[taskId].func = Task_FadeOutToClock;
+            return;
+        }
+    }
+
     ListMenu_ProcessInput(sMenu->listTaskId);
 }
 
+static void SaveOptions(void);
 static void Task_Save(u8 taskId)
+{
+    SaveOptions();
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    gTasks[taskId].func = Task_FadeOut;
+}
+
+// HnS JP: "とけい" — open the wall clock, then come back to this menu
+static EWRAM_DATA MainCallback sOptionsSavedCallback = NULL;
+static EWRAM_DATA bool8 sReturnToClockRow = FALSE;
+
+static void CB2_ReturnToOptionsFromClock(void)
+{
+    InitTimeBasedEvents();
+    gMain.savedCallback = sOptionsSavedCallback;
+    sReturnToClockRow = TRUE;
+    SetMainCallback2(CB2_InitOptionMenu);
+}
+
+static void Task_FadeOutToClock(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        DestroyCurrentListMenu();
+        DestroyTask(taskId);
+        FreeAllWindowBuffers();
+        FREE_AND_SET_NULL(sMenu);
+        sOptionsSavedCallback = gMain.savedCallback;
+        gMain.savedCallback = CB2_ReturnToOptionsFromClock;
+        SetMainCallback2(CB2_StartWallClock);
+    }
+}
+
+static void SaveOptions(void)
 {
     // SaveBlock2 — original options
     gSaveBlock2Ptr->optionsTextSpeed        = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_TEXTSPEED);
@@ -1129,7 +1273,15 @@ static void Task_Save(u8 taskId)
         FlagClear(FLAG_EVEN_FASTER_JOY);
     cs->saveWaitOff        = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_SAVE_WAIT);
     cs->unitSystem         = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_UNIT_TYPE);
-    cs->disableMatchCall   = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_MATCHCALL);
+    {
+        u8 mc = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_MATCHCALL);
+        cs->disableMatchCall = (mc == 3);
+        cs->matchCallFreq    = (mc == 0) ? 1 : (mc == 2) ? 2 : 0;
+    }
+    cs->weekdayOverride    = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_WEEKDAY);
+    cs->fieldMoveNoConfirm = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_FIELD_CONFIRM);
+    cs->tx_Challenges_LevelCap = *GetSelectionPtr(TAB_BATTLE, ITEM_BATTLE_LEVEL_CAP);
+    cs->nicknameSkip       = *GetSelectionPtr(TAB_BATTLE, ITEM_BATTLE_NICKNAME);
     cs->timeOfDayMode      = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_TIMEOFDAY);
     cs->dexNavShowUnseen   = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_DEXNAV_UNSEEN);
 
@@ -1144,9 +1296,6 @@ static void Task_Save(u8 taskId)
     cs->musicOnOff         = *GetSelectionPtr(TAB_SOUND, ITEM_SOUND_MUSIC);
     cs->bikeMusic          = *GetSelectionPtr(TAB_SOUND, ITEM_SOUND_BIKE_MUSIC);
     cs->surfMusic          = *GetSelectionPtr(TAB_SOUND, ITEM_SOUND_SURF_MUSIC);
-
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    gTasks[taskId].func = Task_FadeOut;
 }
 
 static void Task_FadeOut(u8 taskId)
@@ -1220,6 +1369,12 @@ void CB2_InitOptionMenu(void)
     {
         sMenu = AllocZeroed(sizeof(struct OptionMenuState));
         sMenu->currentTab = TAB_MAIN;
+        if (sReturnToClockRow)
+        {
+            sReturnToClockRow = FALSE;
+            sMenu->scrollOffset[TAB_MAIN] = ITEM_MAIN_CLOCK - (ITEMS_VISIBLE - 1);
+            sMenu->selectedRow[TAB_MAIN] = ITEMS_VISIBLE - 1;
+        }
         sMenu->arrowTaskId = TASK_NONE;
 
         // Load SaveBlock2 options
@@ -1240,7 +1395,11 @@ void CB2_InitOptionMenu(void)
         *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_FASTER_JOY)     = cs->evenFasterJoy;
         *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_SAVE_WAIT)      = cs->saveWaitOff;
         *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_UNIT_TYPE)      = cs->unitSystem;
-        *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_MATCHCALL)    = cs->disableMatchCall;
+        *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_MATCHCALL)    = cs->disableMatchCall ? 3 : (cs->matchCallFreq == 1) ? 0 : (cs->matchCallFreq == 2) ? 2 : 1;
+        *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_WEEKDAY)      = cs->weekdayOverride;
+        *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_FIELD_CONFIRM) = cs->fieldMoveNoConfirm;
+        *GetSelectionPtr(TAB_BATTLE, ITEM_BATTLE_LEVEL_CAP) = cs->tx_Challenges_LevelCap;
+        *GetSelectionPtr(TAB_BATTLE, ITEM_BATTLE_NICKNAME)  = cs->nicknameSkip;
         *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_TIMEOFDAY)    = cs->timeOfDayMode;
         *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_DEXNAV_UNSEEN) = cs->dexNavShowUnseen;
 

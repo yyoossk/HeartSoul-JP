@@ -37,4 +37,6 @@ bool8 SpeciesCanLearnEggMove(u16 species, enum Move move);
 void StorePokemonInDaycare(struct Pokemon *mon, struct DaycareMon *daycareMon);
 u8 GetEggMoves(struct Pokemon *pokemon, u16 *eggMoves);
 
+bool8 Daycare_TryTriggerEggCall(void);
+
 #endif // GUARD_DAYCARE_H

@@ -711,3 +711,8 @@ gSpecials::
 	def_special GetMaxPartySize
 	def_special IsPartyLimitChallengeActive
 	def_special KJ_StartJohto
+	def_special ShouldSkipFieldMoveConfirm
+	def_special BufferDaycareMonLevel
+	def_special BufferSelectedMonNature
+	def_special SetSelectedMonNature
+	def_special SelectBestBugContestMon

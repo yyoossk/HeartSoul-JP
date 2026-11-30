@@ -457,6 +457,9 @@ enum Weekday GetDayOfWeek(void)
     RtcCalcLocalTime();
     ConvertTimeToDateTime(&dateTime, &gLocalTime);
 
+    // HnS JP: 「せってい」の「ようび」で決めた曜日（1〜7 = にち〜ど）
+    if (gSaveBlock3Ptr->challengeSettings.weekdayOverride != 0)
+        return gSaveBlock3Ptr->challengeSettings.weekdayOverride - 1;
     return dateTime.dayOfWeek;
 }
 

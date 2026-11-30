@@ -28,6 +28,9 @@
 #include "constants/heal_locations.h"
 #include "constants/rgb.h"
 #include "constants/weather.h"
+#include "pokemon_icon.h"
+#include "roamer.h"
+#include "hns_outbreak.h"
 
 /*
  *  This file handles region maps generally, and the map used when selecting a fly destination.
@@ -1149,8 +1152,252 @@ void BlendRegionMap(u16 color, u32 coeff)
     CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(7)], &gPlttBufferUnfaded[BG_PLTT_ID(7)], 3 * PLTT_SIZE_4BPP);
 }
 
+// HnS JP: ポケギアの マップに いどうする ポケモン（ロード）の いばしょを だす
+#define sRoamerGridX data[0]
+#define sRoamerGridY data[1]
+static EWRAM_DATA struct Sprite *sRoamerIconSprites[ROAMER_COUNT] = {0};
+static EWRAM_DATA u16 sRoamerIconSpecies[ROAMER_COUNT] = {0};
+
+static void SpriteCB_RoamerIcon(struct Sprite *sprite)
+{
+    UpdateMonIconFrame(sprite);
+    if (sRegionMap->playerIconSprite != NULL && sRegionMap->playerIconSprite->callback == SpriteCallbackDummy)
+    {
+        sprite->invisible = TRUE; // zooming
+        return;
+    }
+    if (sRegionMap->zoomed)
+    {
+        s16 sx, sy;
+        sprite->x = sprite->sRoamerGridX * 16 - 0x30;
+        sprite->y = sprite->sRoamerGridY * 16 - 0x42;
+        sprite->x2 = -2 * sRegionMap->scrollX;
+        sprite->y2 = -2 * sRegionMap->scrollY;
+        sx = sprite->x + sprite->x2;
+        sy = sprite->y + sprite->y2;
+        sprite->invisible = (sy < -16 || sy > DISPLAY_HEIGHT + 16 || sx < -16 || sx > DISPLAY_WIDTH + 16);
+    }
+    else
+    {
+        sprite->x = sprite->sRoamerGridX * 8 + 4;
+        sprite->y = sprite->sRoamerGridY * 8 + 4;
+        sprite->x2 = 0;
+        sprite->y2 = 0;
+        sprite->invisible = FALSE;
+    }
+}
+
+void CreateRegionMapRoamerIcons(void)
+{
+    u32 i;
+    for (i = 0; i < ROAMER_COUNT; i++)
+    {
+        struct Roamer *roamer = &gSaveBlock1Ptr->roamer[i];
+        u8 mapGroup, mapNum;
+        mapsec_u16_t mapSec;
+        const struct RegionMapLocation *entry;
+        u8 spriteId;
+
+        sRoamerIconSprites[i] = NULL;
+        if (!roamer->active || roamer->species == SPECIES_NONE)
+            continue;
+        GetRoamerLocation(i, &mapGroup, &mapNum);
+        mapSec = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId;
+        if (mapSec >= MAPSEC_NONE)
+            continue;
+        entry = &GetActiveRegionMapEntries()[mapSec];
+        if (entry->width == 0 || entry->height == 0)
+            continue;
+
+        LoadMonIconPalette(roamer->species);
+        spriteId = CreateMonIcon(roamer->species, SpriteCB_RoamerIcon, 0, 0, 2, roamer->personality);
+        if (spriteId == MAX_SPRITES)
+            continue;
+        gSprites[spriteId].oam.priority = 2;
+        gSprites[spriteId].sRoamerGridX = entry->x + entry->width / 2 + MAPCURSOR_X_MIN;
+        gSprites[spriteId].sRoamerGridY = entry->y + entry->height / 2 + MAPCURSOR_Y_MIN;
+        sRoamerIconSprites[i] = &gSprites[spriteId];
+        sRoamerIconSpecies[i] = roamer->species;
+        SpriteCB_RoamerIcon(&gSprites[spriteId]);
+    }
+}
+
+static void FreeRegionMapRoamerIcons(void)
+{
+    u32 i;
+    for (i = 0; i < ROAMER_COUNT; i++)
+    {
+        struct Sprite *sprite = sRoamerIconSprites[i];
+        if (sprite != NULL && sprite->inUse && sprite->callback == SpriteCB_RoamerIcon)
+        {
+            FreeAndDestroyMonIconSprite(sprite);
+            FreeMonIconPalette(sRoamerIconSpecies[i]);
+        }
+        sRoamerIconSprites[i] = NULL;
+    }
+}
+#undef sRoamerGridX
+#undef sRoamerGridY
+
+// HnS JP: ポケギアの マップに きょう まだ できる まいにちの おたのしみを しるしで だす
+struct DailyGiftSpot
+{
+    mapsec_u16_t mapSec;
+    u16 doneFlag;
+    u16 needFlag;    // これが たっていないと でない（0 なら なし）
+    u16 hideFlag;    // これが たっていると でない（0 なら なし）
+    const u8 *name;
+};
+
+static const struct DailyGiftSpot sDailyGiftSpots[] =
+{
+    { MAPSEC_GOLDENROD_CITY, FLAG_DAILY_PICKED_LOTO_TICKET,            FLAG_VISITED_GOLDENROD_CITY, 0, COMPOUND_STRING("ラジオとう　ポケモンくじ") },
+    { MAPSEC_GOLDENROD_CITY, FLAG_DAILY_FLOWER_SHOP_RECEIVED_BERRY_HNS, FLAG_VISITED_GOLDENROD_CITY, 0, COMPOUND_STRING("はなや　きのみの　プレゼント") },
+    { MAPSEC_NATIONAL_PARK,  FLAG_DAILY_BUG_CONTEST_COMPLETED,         FLAG_VISITED_GOLDENROD_CITY, 0, COMPOUND_STRING("むしとりたいかい") },
+    { MAPSEC_PALLET_TOWN,    FLAG_DAILY_DAISY_GROOMED,                 FLAG_VISITED_PALLET_TOWN,    0, COMPOUND_STRING("ナナミの　グルーミング") },
+    { MAPSEC_INDIGO_PLATEAU, FLAG_DAILY_BEAT_SILVER,                   FLAG_VISITED_INDIGO_PLATEAU, FLAG_HIDE_INDIGO_PLATEAU_SILVER, COMPOUND_STRING("ライバルと　たいせん") },
+};
+
+static EWRAM_DATA u8 sOutbreakLine[40] = {0};
+
+u32 GetDailyGiftsAtMapSec(mapsec_u16_t mapSec, const u8 **names, u32 maxNames)
+{
+    u32 i, count = 0;
+    u16 obSpecies, obMapSec;
+
+    if (HnsOutbreak_GetActive(&obSpecies, &obMapSec) && obMapSec == mapSec)
+    {
+        u8 *str = StringCopy(sOutbreakLine, COMPOUND_STRING("たいりょうはっせい　"));
+        StringCopy(str, GetSpeciesName(obSpecies));
+        if (names != NULL && count < maxNames)
+            names[count] = sOutbreakLine;
+        count++;
+    }
+    for (i = 0; i < ARRAY_COUNT(sDailyGiftSpots); i++)
+    {
+        const struct DailyGiftSpot *spot = &sDailyGiftSpots[i];
+        if (spot->mapSec != mapSec || FlagGet(spot->doneFlag))
+            continue;
+        if (spot->needFlag != 0 && !FlagGet(spot->needFlag))
+            continue;
+        if (spot->hideFlag != 0 && FlagGet(spot->hideFlag))
+            continue;
+        if (names != NULL && count < maxNames)
+            names[count] = spot->name;
+        count++;
+    }
+    return count;
+}
+
+#define TAG_DAILY_GIFT_MARK 0x6A10
+static const u32 sDailyGiftMarkGfx[] = INCBIN_U32("graphics/party_menu/hold_icons.4bpp");
+extern const u16 gHeldItemPalette[];
+static EWRAM_DATA u8 sDailyGiftMarkSpriteIds[ARRAY_COUNT(sDailyGiftSpots) + 1] = {0};
+static const struct OamData sOamData_DailyGiftMark =
+{
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .priority = 1,
+};
+static void SpriteCB_DailyGiftMark(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_DailyGiftMark =
+{
+    .tileTag = TAG_DAILY_GIFT_MARK,
+    .paletteTag = TAG_DAILY_GIFT_MARK,
+    .oam = &sOamData_DailyGiftMark,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_DailyGiftMark,
+};
+
+static void SpriteCB_DailyGiftMark(struct Sprite *sprite)
+{
+    if (sRegionMap->playerIconSprite != NULL && sRegionMap->playerIconSprite->callback == SpriteCallbackDummy)
+    {
+        sprite->invisible = TRUE;
+        return;
+    }
+    sprite->x = sprite->data[0] * 8 + 8;
+    sprite->y = sprite->data[1] * 8 + 1;
+    sprite->invisible = sRegionMap->zoomed;
+}
+
+void CreateRegionMapDailyGiftIcons(void)
+{
+    u32 i, n = 0;
+    mapsec_u16_t done[ARRAY_COUNT(sDailyGiftSpots) + 1];
+    u16 obMapSec = MAPSEC_NONE;
+
+    for (i = 0; i < ARRAY_COUNT(sDailyGiftMarkSpriteIds); i++)
+        sDailyGiftMarkSpriteIds[i] = MAX_SPRITES;
+    HnsOutbreak_GetActive(NULL, &obMapSec);
+
+    for (i = 0; i <= ARRAY_COUNT(sDailyGiftSpots); i++)
+    {
+        mapsec_u16_t mapSec = (i < ARRAY_COUNT(sDailyGiftSpots)) ? sDailyGiftSpots[i].mapSec : obMapSec;
+        const struct RegionMapLocation *entry;
+        u32 j;
+        u8 spriteId;
+
+        for (j = 0; j < n; j++)
+            if (done[j] == mapSec)
+                break;
+        if (j < n)
+            continue;
+        if (mapSec >= MAPSEC_NONE || GetDailyGiftsAtMapSec(mapSec, NULL, 0) == 0)
+            continue;
+        entry = &GetActiveRegionMapEntries()[mapSec];
+        if (entry->width == 0 || entry->height == 0)
+            continue;
+        done[n] = mapSec;
+
+        if (IndexOfSpriteTileTag(TAG_DAILY_GIFT_MARK) == 0xFF)
+        {
+            struct SpriteSheet sheet = {(const u8 *)sDailyGiftMarkGfx, 0x20, TAG_DAILY_GIFT_MARK};
+            LoadSpriteSheet(&sheet);
+        }
+        if (IndexOfSpritePaletteTag(TAG_DAILY_GIFT_MARK) == 0xFF)
+        {
+            struct SpritePalette pal = {gHeldItemPalette, TAG_DAILY_GIFT_MARK};
+            LoadSpritePalette(&pal);
+        }
+        spriteId = CreateSprite(&sSpriteTemplate_DailyGiftMark, 0, 0, 0);
+        sDailyGiftMarkSpriteIds[n] = spriteId;
+        n++;
+        if (spriteId == MAX_SPRITES)
+            continue;
+        gSprites[spriteId].data[0] = entry->x + MAPCURSOR_X_MIN;
+        gSprites[spriteId].data[1] = entry->y + MAPCURSOR_Y_MIN;
+        SpriteCB_DailyGiftMark(&gSprites[spriteId]);
+    }
+}
+
+static void FreeRegionMapDailyGiftIcons(void)
+{
+    u32 i;
+    bool32 any = FALSE;
+    for (i = 0; i < ARRAY_COUNT(sDailyGiftMarkSpriteIds); i++)
+    {
+        u8 spriteId = sDailyGiftMarkSpriteIds[i];
+        if (spriteId < MAX_SPRITES && gSprites[spriteId].inUse && gSprites[spriteId].callback == SpriteCB_DailyGiftMark)
+        {
+            DestroySprite(&gSprites[spriteId]);
+            any = TRUE;
+        }
+        sDailyGiftMarkSpriteIds[i] = MAX_SPRITES;
+    }
+    if (any)
+    {
+        FreeSpriteTilesByTag(TAG_DAILY_GIFT_MARK);
+        FreeSpritePaletteByTag(TAG_DAILY_GIFT_MARK);
+    }
+}
+
 void FreeRegionMapIconResources(void)
 {
+    FreeRegionMapDailyGiftIcons();
+    FreeRegionMapRoamerIcons();
     if (sRegionMap->cursorSprite != NULL)
     {
         DestroySprite(sRegionMap->cursorSprite);

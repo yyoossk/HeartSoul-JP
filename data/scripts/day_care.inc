@@ -367,3 +367,27 @@ Text_EggHatchHuh:
 
 Route117_PokemonDayCare_Text_YoullBeLeftWithJustOne:
 	.string "おや？\nまあまあ\pその　ポケモンを　あずけたら\nてもちが　1ぴきに　なっちまうよ\pもっと　ポケモンを　つかまえて\nきた　ほうが　いいと　おもうよ$"
+
+@ HnS JP: タマゴが みつかったら あずかりやの じいさんが でんわを くれる
+EventScript_DaycareEggCall::
+	lockall
+	pokenavcall Daycare_Text_EggCall
+	waitmessage
+	delay 30
+	releaseall
+	end
+
+Daycare_Text_EggCall:
+	.string "あずかりやの　じいさん『もしもし\nわしじゃ　あずかりやの　じいさんじゃ\pおまえさんの　あずけた\nポケモンが　タマゴを\lもっておったんじゃ！\pよかったら　とりに\nきなさい$"
+
+@ HnS JP: たいりょうはっせいの おしらせ
+EventScript_OutbreakCall::
+	lockall
+	pokenavcall Outbreak_Text_Call
+	waitmessage
+	delay 30
+	releaseall
+	end
+
+Outbreak_Text_Call:
+	.string "ピンポーン！\nポケモン　ニュースの　おしらせです\pきょうは　{STR_VAR_2}で\n{STR_VAR_1}が　たいりょうはっせい\lしている　そうです！$"

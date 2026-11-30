@@ -276,7 +276,10 @@ struct ChallengeSettings
     u8 timeOfDayMode:2; // 0=auto 1=morning 2=day 3=night
     u8 autoRun:1;
     u8 dexNavShowUnseen:1; // HnS JP: でるポケモン shows species not yet seen
-    u8 autoRunPadding:6;   // HnS JP: keep the next fields in the next byte (same layout as old saves)
+    u8 fieldMoveNoConfirm:1; // HnS JP: なみのり・ダイビング・ロッククライムを確認なしで使う
+    u8 nicknameSkip:1;       // HnS JP: 捕まえたあとニックネームを聞かない
+    u8 matchCallFreq:2;      // HnS JP: 0=ふつう 1=おおい 2=すくない
+    u8 autoRunPadding:2;     // HnS JP: keep the next fields in the next byte (same layout as old saves)
     // Randomizer
     u8 tx_Random_Chaos:1;
     u8 tx_Random_WildPokemon:1;
@@ -341,6 +344,7 @@ struct ChallengeSettings
     u8 tx_Features_FrontierBans:1;
     u8 tx_Difficulty_EscapeRopeDig:1;
     u8 tx_Features_ShinyChance:4;
+    u8 weekdayOverride:3; // HnS JP: 0=時計のとおり 1〜7=にち〜ど（同じバイトの空きを使う）
 };
 
 struct SaveBlock3

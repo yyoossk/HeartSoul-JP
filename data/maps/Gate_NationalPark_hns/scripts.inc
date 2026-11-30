@@ -210,13 +210,13 @@ Route35NationalParkGate_Text_OfficerAskToParticipate:
 	.string "こんにちは　トレーナーさん！\nきょうは　むしとりたいかい\lです\pルールは　かんたん\pてもちの　ポケモン　1ぴきで\nむしポケモンを　つかまえて\lしんさを　うけます\pさんか　しますか？$"
 
 Route35NationalParkGate_Text_OfficerGiveSportBalls:
-	.string "たいかい　ちゅうに　ポケモンが\nえた　けいけんちは　でる　ときに\lもとに　もどります\pたいかい　ようの\nパークボールです$"
+	.string "たいかい　ちゅうに　ポケモンが\nえた　けいけんちは　でる　ときに\lもとに　もどります\pたいかい　ようの\nコンペボールです$"
 
 Route35NationalParkGate_Text_ReceivedSportBalls:
-	.string "{PLAYER}は\nパークボールを　うけとった$"
+	.string "{PLAYER}は\nコンペボールを　うけとった$"
 
 Route35NationalParkGate_Text_OfficerExplainRules:
-	.string "いちばん　つよい　むしポケモンを\nつかまえた　ひとが\lゆうしょう　です\pパークボールが　なくなったら\nおしまい　です\pポケモンは　5ひきまで\nつかまえられますが　さいごの\l1ぴき　だけが　しんさされます\pいちばん　つよい　むしポケモンを\nつかまえて　きてください！$"
+	.string "いちばん　つよい　むしポケモンを\nつかまえた　ひとが\lゆうしょう　です\pコンペボールが　なくなったら\nおしまい　です\pポケモンは　5ひきまで\nつかまえられます\pつかまえた　ポケモンは　ぜんぶ\nパソコンに　おくられて\lいちばん　りっぱな　ポケモンが\lしんさされます\pいちばん　つよい　むしポケモンを\nつかまえて　きてください！$"
 
 Route35NationalParkGate_Text_OfficerAskToUseFirstMon:
 	.string "てもちが　2ひき　いじょう\nなら　せんとうの　ポケモンで\lさんか　して　もらいます\pよろしい　ですか？$"
@@ -301,4 +301,4 @@ Route35NationalParkGate_Text_YoungsterWonders:
 	.string "つぎの　むしとりたいかいは\nいつかな？$"
 
 Route35NationalParkGate_Text_ContestExplanation:
-	.string "むしとりたいかいは　かようび\nもくようび　どようびに\lひらかれます\pさんか　する　だけで\nしょうひんが　もらえて\pさいごに　もっていた\nむしポケモンも　もらえます$"
+	.string "むしとりたいかいは　まいにち\nひらかれます\pさんか　する　だけで\nしょうひんが　もらえて\pつかまえた　むしポケモンも\nぜんぶ　もらえます$"
