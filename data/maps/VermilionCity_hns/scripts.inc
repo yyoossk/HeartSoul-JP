@@ -180,15 +180,23 @@ VermilionCity_EventScript_Snorlax::
 	lock
 	special CheckRadioStation
 	goto_if_eq VAR_RESULT, TRUE, VermilionCity_EventScript_SnorlaxWakeUp
+	checkitem ITEM_POKE_FLUTE  @ 3ねんまえに　フジろうじんから　もらった　ポケモンのふえ　でも　おこせる
+	goto_if_eq VAR_RESULT, TRUE, VermilionCity_EventScript_SnorlaxFlute
 	@goto_if_set FLAG_KANTO_RADIO_GOT, VermilionCity_EventScript_SnorlaxWakeUp
 	msgbox VermilionCity_Text_SnorlaxSleeping, MSGBOX_DEFAULT
 	closemessage
 	release
 	end
 
+VermilionCity_EventScript_SnorlaxFlute::
+    playbgm MUS_HG_RADIO_POKE_FLUTE, FALSE
+    msgbox VermilionCity_Text_PlayedPokeFlute, MSGBOX_DEFAULT
+    goto VermilionCity_EventScript_SnorlaxWakeUpCry
+
 VermilionCity_EventScript_SnorlaxWakeUp::
     playbgm MUS_HG_RADIO_POKE_FLUTE, FALSE
     msgbox VermilionCity_Text_RadioNearSnorlax, MSGBOX_DEFAULT
+VermilionCity_EventScript_SnorlaxWakeUpCry::
     playmoncry SPECIES_SNORLAX, CRY_MODE_ENCOUNTER
     delay 40
     waitmoncry
@@ -515,3 +523,6 @@ VermilionCity_Movement_SamsonLeave:
 
 VermilionCity_Text_Samson:
 	.string "おっとっと！\pごめんよ　ぼうや　いそいでるんだ！\p13ばんどうろの　ふねが\nもうすぐ　ナナシマへ\lでちまうんだ！\pぜえ‥　ぜえ‥\pおつきみやまから　ずっと\nはしって　きたんだ\pこの　おきもの　みてくれ\pおみやげやで　かった\nふしぎなおきもの　なんだ\pこれが　ナナシマへの\nきっぷ　なのさ\pじゃあな！$"
+
+VermilionCity_Text_PlayedPokeFlute:
+	.string "{PLAYER}は　ポケモンのふえを\nふいて　みた！\pカビゴンが　めを　さました！$"
