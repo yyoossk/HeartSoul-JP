@@ -216,6 +216,79 @@ u32 GetRegionMapCallback(void)
     return state->callback(state);
 }
 
+#if IS_HNS
+// HnS JP: Aボタンで きょうの おたのしみを みる
+#define DAILY_GIFT_WIN_LEFT   2
+#define DAILY_GIFT_WIN_TOP    4
+#define DAILY_GIFT_WIN_WIDTH  26
+#define DAILY_GIFT_WIN_HEIGHT 8
+static EWRAM_DATA u8 sDailyGiftWindowId = 0;
+static EWRAM_DATA u16 sDailyGiftSavedTilemap[(DAILY_GIFT_WIN_WIDTH + 2) * (DAILY_GIFT_WIN_HEIGHT + 2)] = {0};
+
+static const u8 sDailyGiftTextColors[3] = { TEXT_COLOR_RED, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY };
+
+static bool32 ShowDailyGiftWindow(mapsec_u16_t mapSec)
+{
+    const u8 *names[3];
+    u32 count = GetDailyGiftsAtMapSec(mapSec, names, ARRAY_COUNT(names));
+    u16 *tilemap = GetBgTilemapBuffer(0);
+    u32 i, x, y;
+    struct WindowTemplate template =
+    {
+        .bg = 0,
+        .tilemapLeft = DAILY_GIFT_WIN_LEFT,
+        .tilemapTop = DAILY_GIFT_WIN_TOP,
+        .width = DAILY_GIFT_WIN_WIDTH,
+        .height = DAILY_GIFT_WIN_HEIGHT,
+        .paletteNum = 0,
+        .baseBlock = 0x60,
+    };
+
+    if (count == 0 || tilemap == NULL)
+        return FALSE;
+    if (count > ARRAY_COUNT(names))
+        count = ARRAY_COUNT(names);
+
+    for (y = 0; y < DAILY_GIFT_WIN_HEIGHT; y++)
+        for (x = 0; x < DAILY_GIFT_WIN_WIDTH; x++)
+            sDailyGiftSavedTilemap[y * DAILY_GIFT_WIN_WIDTH + x] = tilemap[(DAILY_GIFT_WIN_TOP + y) * 32 + DAILY_GIFT_WIN_LEFT + x];
+
+    sDailyGiftWindowId = AddWindow(&template);
+    if (sDailyGiftWindowId == WINDOW_NONE)
+        return FALSE;
+    FillWindowPixelBuffer(sDailyGiftWindowId, PIXEL_FILL(4));
+    FillWindowPixelRect(sDailyGiftWindowId, PIXEL_FILL(5), 0, 0, DAILY_GIFT_WIN_WIDTH * 8, 1);
+    AddTextPrinterParameterized3(sDailyGiftWindowId, FONT_NORMAL, 4, 1, sDailyGiftTextColors, TEXT_SKIP_DRAW, COMPOUND_STRING("きょう　まだ　できること"));
+    for (i = 0; i < count; i++)
+        AddTextPrinterParameterized3(sDailyGiftWindowId, FONT_NORMAL, 12, 16 + i * 14, sDailyGiftTextColors, TEXT_SKIP_DRAW, names[i]);
+    PutWindowTilemap(sDailyGiftWindowId);
+    CopyWindowToVram(sDailyGiftWindowId, COPYWIN_FULL);
+    return TRUE;
+}
+
+static u32 HandleDailyGiftWindowInput(struct Pokenav_RegionMapMenu *state)
+{
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        u16 *tilemap = GetBgTilemapBuffer(0);
+        u32 x, y;
+        PlaySE(SE_SELECT);
+        if (sDailyGiftWindowId != WINDOW_NONE)
+        {
+            ClearWindowTilemap(sDailyGiftWindowId);
+            RemoveWindow(sDailyGiftWindowId);
+            sDailyGiftWindowId = WINDOW_NONE;
+        }
+        for (y = 0; y < DAILY_GIFT_WIN_HEIGHT; y++)
+            for (x = 0; x < DAILY_GIFT_WIN_WIDTH; x++)
+                tilemap[(DAILY_GIFT_WIN_TOP + y) * 32 + DAILY_GIFT_WIN_LEFT + x] = sDailyGiftSavedTilemap[y * DAILY_GIFT_WIN_WIDTH + x];
+        CopyBgTilemapBufferToVram(0);
+        state->callback = HandleRegionMapInput;
+    }
+    return POKENAV_MAP_FUNC_NONE;
+}
+#endif
+
 static u32 HandleRegionMapInput(struct Pokenav_RegionMapMenu *state)
 {
     struct RegionMap* regionMap = GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP);
@@ -230,6 +303,11 @@ static u32 HandleRegionMapInput(struct Pokenav_RegionMapMenu *state)
             return POKENAV_MAP_FUNC_ZOOM_IN;
         return POKENAV_MAP_FUNC_ZOOM_OUT;
 #else
+        if (ShowDailyGiftWindow(regionMap->mapSecId))
+        {
+            PlaySE(SE_SELECT);
+            state->callback = HandleDailyGiftWindowInput;
+        }
         break;
 #endif
     case MAP_INPUT_B_BUTTON:
@@ -349,6 +427,7 @@ static u32 LoopedTask_OpenRegionMap(s32 taskState)
         {
             CreateRegionMapPlayerIcon(4, 9);
             CreateRegionMapRoamerIcons();
+            CreateRegionMapDailyGiftIcons();
             CreateRegionMapCursor(5, 10);
             TrySetPlayerIconBlink();
         }

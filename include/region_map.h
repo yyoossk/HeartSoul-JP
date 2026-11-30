@@ -125,6 +125,8 @@ void FreeRegionMapIconResources(void);
 mapsec_u16_t GetRegionMapSecIdAt(u16 x, u16 y);
 void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag);
 void CreateRegionMapRoamerIcons(void);
+void CreateRegionMapDailyGiftIcons(void);
+u32 GetDailyGiftsAtMapSec(mapsec_u16_t mapSec, const u8 **names, u32 maxNames);
 void CreateRegionMapCursor(u16 tileTag, u16 paletteTag);
 bool32 IsEventIslandMapSecId(mapsec_u8_t mapSecId);
 u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength);
