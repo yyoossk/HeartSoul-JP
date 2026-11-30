@@ -248,15 +248,15 @@ static const u8 *const sChoices_OldModern[] = {
 };
 
 static const u8 *const sChoices_Gen3Gen4[] = {
-    COMPOUND_STRING("だい3せだい"),
-    COMPOUND_STRING("だい4せだい"),
+    COMPOUND_STRING("3せだい"),
+    COMPOUND_STRING("4せだい"),
 };
 
 static const u8 *const sChoices_RunType[] = {
     COMPOUND_STRING("なし"),
-    COMPOUND_STRING("L+R+A"),
-    COMPOUND_STRING("B{RIGHT_ARROW}A"),
-    COMPOUND_STRING("B"),
+    COMPOUND_STRING("{L_BUTTON}{R_BUTTON}{A_BUTTON}で　にげる"),
+    COMPOUND_STRING("{B_BUTTON}で　カーソル"),
+    COMPOUND_STRING("{B_BUTTON}で　にげる"),
 };
 
 static const u8 sText_TopBar_Left[]  = _("{L_BUTTON}");
@@ -882,7 +882,7 @@ static void OptionMenu_ItemPrintFunc(u8 windowId, u32 itemId, u8 y)
     if (sel >= items[itemId].numChoices)
         sel = 0;
 
-    switch (items[itemId].numChoices)
+    switch ((sMenu->currentTab == TAB_BATTLE && itemId == ITEM_BATTLE_RUN_TYPE) ? 0 : items[itemId].numChoices)
     {
     case 2:
         DrawChoices_Two(items[itemId].choiceNames, sel, y, active);
