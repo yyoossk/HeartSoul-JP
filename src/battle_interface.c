@@ -1951,6 +1951,75 @@ void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
     }
 }
 
+#define HELD_ITEM_MARK_X (-37)
+#define HELD_ITEM_MARK_Y (-4)
+// HnS JP: やせいの ポケモンが どうぐを もっていたら たいりょくゲージの そばに しるしを だす
+#define TAG_HELD_ITEM_MARK 0xD7A0
+static const u32 sHeldItemMarkGfx[] = INCBIN_U32("graphics/party_menu/hold_icons.4bpp");
+extern const u16 gHeldItemPalette[];
+static EWRAM_DATA u8 sHeldItemMarkSpriteIds[MAX_BATTLERS_COUNT] = {0};
+static const struct OamData sOamData_HeldItemMark =
+{
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .priority = 1,
+};
+static void SpriteCB_HeldItemMark(struct Sprite *sprite);
+static const struct SpriteTemplate sSpriteTemplate_HeldItemMark =
+{
+    .tileTag = TAG_HELD_ITEM_MARK,
+    .paletteTag = TAG_HELD_ITEM_MARK,
+    .oam = &sOamData_HeldItemMark,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_HeldItemMark,
+};
+
+static void SpriteCB_HeldItemMark(struct Sprite *sprite)
+{
+    enum BattlerId battler = sprite->data[0];
+    struct Sprite *healthbox = &gSprites[gHealthboxSpriteIds[battler]];
+
+    if (!healthbox->inUse || gBattleMons[battler].item == ITEM_NONE || gBattleMons[battler].hp == 0
+     || (gAbsentBattlerFlags & (1u << battler)))
+    {
+        sprite->invisible = TRUE;
+        if (!healthbox->inUse)
+            DestroySprite(sprite);
+        return;
+    }
+    sprite->x = healthbox->x + HELD_ITEM_MARK_X;
+    sprite->y = healthbox->y + HELD_ITEM_MARK_Y;
+    sprite->x2 = healthbox->x2;
+    sprite->y2 = healthbox->y2;
+    sprite->invisible = healthbox->invisible;
+}
+
+static void TryCreateHeldItemMark(enum BattlerId battler)
+{
+    u8 spriteId = sHeldItemMarkSpriteIds[battler];
+    if (spriteId < MAX_SPRITES && gSprites[spriteId].inUse && gSprites[spriteId].callback == SpriteCB_HeldItemMark
+     && gSprites[spriteId].data[0] == battler)
+        return;
+    if (IndexOfSpriteTileTag(TAG_HELD_ITEM_MARK) == 0xFF)
+    {
+        struct SpriteSheet sheet = {(const u8 *)sHeldItemMarkGfx, 0x20, TAG_HELD_ITEM_MARK};
+        LoadSpriteSheet(&sheet);
+    }
+    if (IndexOfSpritePaletteTag(TAG_HELD_ITEM_MARK) == 0xFF)
+    {
+        struct SpritePalette pal = {gHeldItemPalette, TAG_HELD_ITEM_MARK};
+        LoadSpritePalette(&pal);
+    }
+    spriteId = CreateSprite(&sSpriteTemplate_HeldItemMark, 0, 0, 0);
+    sHeldItemMarkSpriteIds[battler] = spriteId;
+    if (spriteId == MAX_SPRITES)
+        return;
+    gSprites[spriteId].data[0] = battler;
+    SpriteCB_HeldItemMark(&gSprites[spriteId]);
+}
+
 void TryAddPokeballIconToHealthbox(u8 healthboxSpriteId, bool8 noStatus)
 {
     enum BattlerId battler;
@@ -1966,6 +2035,7 @@ void TryAddPokeballIconToHealthbox(u8 healthboxSpriteId, bool8 noStatus)
         return;
     if (GetBattlerSide(battler) == B_SIDE_OPPONENT && IsGhostBattleWithoutScope())
         return;
+    TryCreateHeldItemMark(battler);
     healthBarSpriteId = gSprites[healthboxSpriteId].hMain_HealthBarSpriteId;
 
     if (IsMonShiny(GetBattlerMon(battler)) && noStatus)
