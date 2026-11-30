@@ -714,3 +714,4 @@ gSpecials::
 	def_special BufferDaycareMonLevel
 	def_special BufferSelectedMonNature
 	def_special SetSelectedMonNature
+	def_special SelectBestBugContestMon

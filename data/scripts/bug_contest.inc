@@ -22,21 +22,11 @@ BugContest_EventScript_TimesUp::
 
 	msgbox BugContest_Text_Judging0, MSGBOX_DEFAULT
 	closemessage
-	BugContest_EventScript_TimesUp2::
-	special ChoosePartyMon
-	waitstate
+	special SelectBestBugContestMon
 	copyvar VAR_0x800A, VAR_0x8004
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, BugContest_EventScript_WrongChoiceMon
-	goto_if_eq VAR_0x8004, 0, BugContest_EventScript_WrongChoiceMon
-	fadescreen FADE_TO_BLACK
 	warp MAP_NATIONAL_PARK_BUG_CONTEST_HNS, 5
 	waitstate
 	delay 90
-	end
-
-BugContest_EventScript_WrongChoiceMon::
-	msgbox BugContest_Text_WrongChoiceMon, MSGBOX_DEFAULT
-	goto BugContest_EventScript_TimesUp2
 	end
 
 BugContestEventScript_Judging::
@@ -123,13 +113,10 @@ BugContest_EventScript_SideEnd::
 	end
 
 BugContest_Text_Judging0::
-	.string "たいかいは　しゅうりょう　しました\nしんさを　うけて　のこしたい\lポケモンを　えらんで　ください$"
+	.string "たいかいは　しゅうりょう　しました\pつかまえた　なかで　いちばん\nりっぱな　ポケモンで\lしんさを　します$"
 
 BugContest_Text_Judging1::
 	.string "それでは　つかまえた　ポケモンの\nしんさを　はじめます\p‥‥‥‥‥‥‥‥‥\n‥‥‥‥‥‥‥‥‥\pじゅんいが　きまりました！\nじゅんびは　いいですか？$"
-
-BugContest_Text_WrongChoiceMon:
-	.string "しんさを　うけて　のこしたい\nポケモンを　えらんで　ください$"
 
 BugContest_Text_DidntCatch:
 	.string "あら！　ポケモンを　つかまえて\nいませんね　しっかくです\pあずかった　ポケモンを\nおかえし　します$"
@@ -165,4 +152,4 @@ BugContest_Text_TakePartInFuture:
 	.string "ごさんか　ありがとう　ございました！\nまた　ぜひ　さんか　してくださいね$"
 
 BugContest_Text_TransferAndReturn:
-	.string "えらんだ　むしポケモンは\nパソコンに　おくられます\lあずかった　ポケモンを　おかえしします$"
+	.string "つかまえた　むしポケモンは\nぜんぶ　パソコンに　おくられます\pあずかった　ポケモンを\nおかえしします$"

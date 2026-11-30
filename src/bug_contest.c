@@ -18,6 +18,8 @@
 
 #if IS_HNS
 
+static void GiveBugContestLeftoverMons(void);
+
 static u32 sBugContestStartTime;
 static bool8 sBugContestTimerActive;
 
@@ -80,6 +82,7 @@ void ExitBugContestMode(void)
 {
     CarryContestLeadItemToSavedParty();
     LoadPlayerParty();
+    GiveBugContestLeftoverMons();
     FlagClear(FLAG_SYS_BUG_CONTEST_MODE);
     sBugContestTimerActive = FALSE;
 }
@@ -100,25 +103,72 @@ bool8 BugContestCheckTimeLimit(void)
     return FALSE;
 }
 
+// HnS JP: つかまえた むしポケモンは ぜんぶ パソコンへ。 パソコンが いっぱいの ときは
+// たいかいの あとで てもちに くわえる（ExitBugContestMode）
+static EWRAM_DATA struct Pokemon sBugContestLeftoverMons[PARTY_SIZE - 1] = {0};
+static EWRAM_DATA u8 sBugContestNumLeftoverMons = 0;
+
 bool8 TransferBugContestMon(void)
 {
-    u8 monIndex = VarGet(VAR_0x8004);
-    struct Pokemon *mon = &gPlayerParty[monIndex];
-    struct BoxPokemon *boxMon = &mon->box;
-    u8 boxId, boxPos;
+    u32 i;
+    bool32 anyToPC = FALSE;
 
-    if (StorePokemonInBox(boxMon, &boxId, &boxPos) != -1)
+    sBugContestNumLeftoverMons = 0;
+    for (i = 1; i < PARTY_SIZE; i++)
     {
+        struct Pokemon *mon = &gPlayerParty[i];
+        u8 boxId, boxPos;
+
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        if (StorePokemonInBox(&mon->box, &boxId, &boxPos) != -1)
+            anyToPC = TRUE;
+        else if (sBugContestNumLeftoverMons < ARRAY_COUNT(sBugContestLeftoverMons))
+            sBugContestLeftoverMons[sBugContestNumLeftoverMons++] = *mon;
         ZeroMonData(mon);
-        CompactPartySlots();
-        gSpecialVar_Result = MON_GIVEN_TO_PC;
     }
-    else
-    {
-        gSpecialVar_Result = MON_CANT_GIVE;
-    }
-
+    CompactPartySlots();
+    gSpecialVar_Result = anyToPC ? MON_GIVEN_TO_PC : MON_CANT_GIVE;
     return FALSE;
+}
+
+// HnS JP: しんさは つかまえた なかで いちばん りっぱな ポケモンで
+void SelectBestBugContestMon(void)
+{
+    u32 i, best = 1, bestHP = 0;
+
+    for (i = 1; i < PARTY_SIZE; i++)
+    {
+        u32 hp;
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        hp = GetMonData(&gPlayerParty[i], MON_DATA_MAX_HP);
+        if (hp > bestHP)
+        {
+            bestHP = hp;
+            best = i;
+        }
+    }
+    gSpecialVar_0x8004 = best;
+}
+
+static void GiveBugContestLeftoverMons(void)
+{
+    u32 i;
+    for (i = 0; i < sBugContestNumLeftoverMons; i++)
+    {
+        u32 slot;
+        for (slot = 0; slot < PARTY_SIZE; slot++)
+        {
+            if (GetMonData(&gPlayerParty[slot], MON_DATA_SPECIES) == SPECIES_NONE)
+            {
+                CopyMon(&gPlayerParty[slot], &sBugContestLeftoverMons[i], sizeof(struct Pokemon));
+                break;
+            }
+        }
+    }
+    CalculatePlayerPartyCount();
+    sBugContestNumLeftoverMons = 0;
 }
 
 bool8 JudgeBugContestMon(void)
