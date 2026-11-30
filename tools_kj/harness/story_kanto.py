@@ -125,6 +125,13 @@ def champion(b):
     b.log('AFTER HOF', b.maps.get(b.mapkey(), {}).get('id'), b.player())
     return bool(b.flag('FLAG_KJ_KANTO_CHAMPION'))
 
+def talk_until(b, name, flag):
+    for t in range(3):
+        b.handle_busy()
+        if b.flag(flag): return True
+        b.talk(name)
+    return bool(b.flag(flag))
+
 STEPS = [
     ('oak_intro',),
     ('talk', 'BulbasaurBall'),
@@ -295,7 +302,7 @@ STEPS = [
     ('report',),
     ('mansion',),
     ('talk', 'ItemSecretKey'),
-    ('busy',),
+    ('talk_until', 'ItemSecretKey', 'FLAG_KJ_HIDE_POKEMON_MANSION_B1F_SECRET_KEY'),  # ひろえて　いなければ　もう　いちど
     ('mansion', True),                            # やしきから　でる
     ('heal', 'MAP_CINNABAR_ISLAND_POKEMON_CENTER_1F'),
     ('map', 'MAP_CINNABAR_ISLAND_GYM'),

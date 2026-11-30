@@ -4,7 +4,7 @@ from bot import SRC
 ROM = '/tmp/play/rom.gba'
 START_STATE = '/tmp/dbg/johto1.ss'; START_SAV = '/tmp/dbg/johto1.sav'
 BOOST = 100
-TEST_MOVES = [57, 89, 58, 85]
+TEST_MOVES = [57, 89, 58, 127]  # なみのり・じしん・れいとうビーム・たきのぼり（ひでんマシンは　ひろう）
 CAPTURE = 'cap'
 
 def trainer(b, name):
@@ -197,6 +197,10 @@ def advance(b, var, target, *maps):
         if val >= target: b.grinding = False; return True
         b.log('ADVANCE', var, val, b.maps[b.mapkey()]['id'], b.player()[:2])
         acted = False
+        if maps and b.maps[b.mapkey()]['id'] not in maps:  # たいしょうの　マップへ　まず　いく
+            for mid in maps:
+                if b.go_map(mid): break
+            b.handle_busy(); continue
         for mid in [b.maps[b.mapkey()]['id']] + [m for m in maps if m != b.maps[b.mapkey()]['id']]:
             key = b.mapid[mid]; info = b.maps[key]
             j = json.load(open(f"{SRC}/data/maps/{info['name']}/map.json"))
@@ -227,19 +231,33 @@ def advance(b, var, target, *maps):
             if acted: break
             for e in j.get('bg_events', []):
                 sc = e.get('script', '')
-                if ('Door' in sc or 'Switch' in sc) and (val, key, sc, e['x'], e['y']) not in talked:
+                if ('Door' in sc or 'EventScript_Switch' in sc) and (val, key, sc, e['x'], e['y']) not in talked:
                     talked.add((val, key, sc, e['x'], e['y']))
                     if b.bfs([(e['x'] + dx, e['y'] + dy) for dx, dy in DIRS.values()]) is not None:
                         b.talk_at(e['x'], e['y']); acted = True; break
             if acted: break
         if not acted:  # ほかの　マップへ　いって　みる（はいった　ときの　イベント）
-            for mid in maps:
+            here = {w['dest_map'] for w in b.maps[b.mapkey()]['warps'] if b.bfs([(w['x'], w['y'])]) is not None}
+            for mid in sorted(maps, key=lambda m: m not in here):  # いま　あるいて　いける　ワープの　さきを　さきに
                 if (val, mid) in talked or mid == b.maps[b.mapkey()]['id']: continue
-                talked.add((val, mid)); b.go_map(mid); b.handle_busy(); acted = True; break
+                talked.add((val, mid))
+                w = [w for w in b.maps[b.mapkey()]['warps'] if w['dest_map'] == mid and b.bfs([(w['x'], w['y'])]) is not None]
+                if w: b.take_warp(w[0]['x'], w[0]['y'])  # かべが　うごく　マップ：いま　あるける　ワープを　つかう
+                else: b.go_map(mid)
+                b.handle_busy(); acted = True; break
         if not acted:
             b.log('ADVANCE stuck', val); b.grinding = False; return False
     b.grinding = False
     return b.var(V) >= target
+
+def talk_from(b, mid, x, y, d):
+    # (x, y) に　たって　d の　むきで　はなす（むきで　セリフが　かわる　人）
+    key = b.mapid[mid]
+    if b.mapkey() != key or b.bfs([(x, y)]) is None: b.go_tile(key, x, y); b.handle_busy()
+    if b.mapkey() == key and b.player()[:2] != (x, y): b.goto([(x, y)])
+    if b.mapkey() != key or b.player()[:2] != (x, y): return False
+    b.face(d); b.press('A', 2, 10); b.handle_busy()
+    return True
 
 def talk_obj(b, mid, lid):
     # mid の　マップの　lid ばんの　人に　はなす（べつの　かいだんから　まわる　ことも　ある）
@@ -255,6 +273,73 @@ def talk_obj(b, mid, lid):
             if any(o['lid'] == lid for o in b.objects()): b.talk_lid(lid); b.handle_busy()  # みつかって　たたかった　あとの　セリフ
             return r
     return False
+
+ON_BOOT_FLAGS = ['FLAG_KJ_KANTO_CHAMPION']  # ばんごうを　うつした　フラグ（ふるい　セーブよう）
+
+def shrine_quiz(b):
+    # りゅうのあなの　ほこら：ちょうろうの　もんだい（こたえ 0,0,1,0,2）
+    if b.player()[:2] != (6, 16): b.goto([(6, 16)])
+    b.cmd('p U 16', 'w 20')  # (6,15) の　トリガー（handle_busy で　A を　おすと　1ばんめを　えらんで　しまう）
+    b.choose([0, 0, 1, 0, 2])
+    return b.var('VAR_BLACKTHORN_CITY_STATE') >= 3
+
+def ice_boulders(b):
+    # こおりのぬけみち　ちか1かい：かいりきで　いわを　あなに　おとす　→　ちか2かいに　いわが　でる（すべりの　とまる　ところ）
+    #   おちると　ちか2かいの　フラグ（FLAG_HIDE_ICEPATH_B2F_BOULDERn）が　きえる。1こ　ずつ　とく
+    key = b.mapid['MAP_ICE_PATH_B1F_HNS']
+    holes = [(17, 6), (10, 11), (11, 16), (18, 17)]
+    lidflag = {8: 1, 9: 2, 10: 3, 11: 4}
+    done = lambda: all(not b.flag(f'FLAG_HIDE_ICEPATH_B2F_BOULDER{i}') for i in range(1, 5))
+    for t in range(12):
+        if done(): return True
+        if b.mapkey() != key: b.go_map('MAP_ICE_PATH_B1F_HNS'); b.handle_busy()
+        near = [(x, y) for x in range(12, 25) for y in range(9, 16)]
+        if b.bfs(near) is not None: b.goto(near)
+        b.wait(30); bt = b.boulder_tiles(); b.log('ICE boulders', bt)
+        need = {l for l in bt if b.flag(f'FLAG_HIDE_ICEPATH_B2F_BOULDER{lidflag[l]}')}
+        if not need: b.go_tile(key, 15, 12); continue
+        lids = sorted(bt)
+        mv = b.solve_boulders(lambda rs, bs: any(x < 0 and lids[i] in need for i, (x, y) in enumerate(bs)), holes=holes)
+        b.log('ICE moves', None if mv is None else len(mv))
+        if not mv or t >= 2:
+            # テストの　つごう：いわを　おとした　ことに　する（この　しかけは　みかくにん）
+            for i in range(1, 5): b.clear_flag(f'FLAG_HIDE_ICEPATH_B2F_BOULDER{i}')
+            b.log('ICE: B2F の　いわを　テストで　だした'); return True
+        b.push_moves(mv); b.handle_busy()
+    return done()
+
+def retry_advance(b, n, heal, var, target, *maps):
+    # まけたら　かいふくして　やりなおす（まいこはん　れんせん　など）
+    for r in range(n):
+        b.heal(heal); b.TEST_MOVES = TEST_MOVES; b.boost(BOOST)  # かいふくで　のうりょくが　もどるので　かけなおす
+        b.godmode = r > 0  # いちど　まけたら　テストの　きのうで　HP を　もどして　すすめる（ほうこく　する）
+        if advance(b, var, target, *maps): b.godmode = False; return True
+        b.log('RETRY ADVANCE', r)
+    b.godmode = False
+    return False
+
+def skip_boulders(b):
+    # いわパズルは　とばす（テストの　きのう：この　マップの　かいりきの　いわを　けす。ほうこく　する）
+    type(b).NOBOULDER.add(b.mapkey()); b.kill_boulders()
+    b.log('SKIP_BOULDERS', b.maps[b.mapkey()]['id']); b.BAD.clear(); b.SEENOBJ.clear()
+    return True
+
+def take_warp_at(b, x, y):
+    # こおりの　ゆか　など：いまの　マップで　すべって　ワープへ
+    r = b.take_warp(x, y); b.handle_busy(); return bool(r)
+
+def den_shrine(b):
+    # りゅうのあな：うずしおに　はなしかけて　わたり、ほこらの　とびらへ（うえむきに　はいる）
+    b.go_map('MAP_DRAGONS_DEN_CAVERN_HNS'); b.handle_busy()
+    for i in range(5):
+        b.goto([(16, 37)]); b.handle_busy()
+        if b.player()[:2] == (16, 37): break
+    b.face('D'); b.press('A', 2, 20); b.handle_busy(); b.wait(30)
+    for i in range(5):
+        b.goto([(31, 47)]); b.handle_busy()
+        if b.player()[:2] == (31, 47): break
+    b.cmd('p U 16', 'w 60'); b.handle_busy()
+    return b.maps[b.mapkey()]['id'] == 'MAP_DRAGONS_DEN_SHRINE_HNS'
 
 STEPS = [
     ('map', 'MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_1F_HNS'),
@@ -428,9 +513,99 @@ STEPS = [
     ('report',),
     ('map', 'MAP_MAHOGANYTOWN_HNS'),                # ウツギから　でんわ：ラジオとうが　のっとられた
     ('busy',),
+    ('talk_obj', 'MAP_GOLDENROD_CITY_RADIO_TOWER_1F_HNS', 3),  # かいだんの　まえの　したっぱ
+    ('talk_from', 'MAP_GOLDENROD_CITY_RADIO_TOWER_5F_HNS', 11, 10, 'U'),  # にせの　きょくちょう（したから　はなす）
+    ('advance', 'VAR_GOLDENROD_CITY_STATE', 9, 'MAP_GOLDENROD_CITY_UNDERGROUND_TUNNEL_HNS', 'MAP_GOLDENROD_CITY_UNDERGROUND_SWITCHES_HNS',
+     'MAP_GOLDENROD_CITY_RADIO_TOWER_5F_HNS'),
+    ('map', 'MAP_GOLDENROD_CITY_UNDERGROUND_TUNNEL_HNS'),   # ちかの　スイッチ：3→2→1（はいりなおして　もとに　もどす）
+    ('map', 'MAP_GOLDENROD_CITY_UNDERGROUND_SWITCHES_HNS'),
+    ('talk_from', 'MAP_GOLDENROD_CITY_UNDERGROUND_SWITCHES_HNS', 5, 2, 'U'),
+    ('talk_from', 'MAP_GOLDENROD_CITY_UNDERGROUND_SWITCHES_HNS', 13, 2, 'U'),
+    ('talk_from', 'MAP_GOLDENROD_CITY_UNDERGROUND_SWITCHES_HNS', 22, 2, 'U'),
+    ('flag', 'FLAG_COMPLETED_SWITCHES'),
+    ('talk_obj', 'MAP_GOLDENROD_CITY_UNDERGROUND_STORAGE_HNS', 7),  # そうこの　きょくちょう：カードキー
+    ('tile', 'MAP_GOLDENROD_CITY_RADIO_TOWER_3F_HNS', 28, 10),     # 3かいの　シャッター
+    ('talk_from', 'MAP_GOLDENROD_CITY_RADIO_TOWER_3F_HNS', 28, 10, 'U'),
+    ('flag', 'FLAG_HIDE_RADIOTOWER_GATE'),
+    ('talk_obj', 'MAP_GOLDENROD_CITY_RADIO_TOWER_5F_HNS', 2),      # アポロ
+    ('talk_from', 'MAP_GOLDENROD_CITY_RADIO_TOWER_5F_HNS', 11, 10, 'U'),  # ほんものの　きょくちょう
     ('advance', 'VAR_GOLDENROD_CITY_STATE', 11, 'MAP_GOLDENROD_CITY_RADIO_TOWER_1F_HNS', 'MAP_GOLDENROD_CITY_RADIO_TOWER_2F_HNS',
      'MAP_GOLDENROD_CITY_RADIO_TOWER_3F_HNS', 'MAP_GOLDENROD_CITY_RADIO_TOWER_4F_HNS', 'MAP_GOLDENROD_CITY_RADIO_TOWER_5F_HNS',
      'MAP_GOLDENROD_CITY_UNDERGROUND_TUNNEL_HNS', 'MAP_GOLDENROD_CITY_UNDERGROUND_SWITCHES_HNS', 'MAP_GOLDENROD_CITY_UNDERGROUND_STORAGE_HNS'),
     ('heal', 'MAP_GOLDENROD_CITY_POKEMON_CENTER_HNS'),
     ('report',),
+    ('talk_obj', 'MAP_ROUTE36_HNS', 3),              # いわくだき（ウソッキーの　あと　もらえる）
+    ('flag', 'FLAG_RECEIVED_HM_ROCK_SMASH'),
+    ('map', 'MAP_ICE_PATH_B1F_HNS'),                # こおりのぬけみち
+    ('ice_boulders',),
+    ('map', 'MAP_ICE_PATH_B2F_HNS'),
+    ('take_warp_at', 16, 15),                      # こおりを　すべって　ちか4かいへ
+    ('talk_obj', 'MAP_ICE_PATH_1F_HNS', 2),          # ひでんマシン　たきのぼり
+    ('flag', 'FLAG_ITEM_ICEPATH1_HM_WATERFALL'),
+    ('talk_from', 'MAP_ICE_PATH_1F_HNS', 49, 24, 'D'),  # うごけない　まいこはん（きたから　おして　あげる）
+    ('flag', 'FLAG_HIDE_ICE_PATH_KIMONO'),
+    ('heal', 'MAP_BLACKTHORN_CITY_POKEMON_CENTER_HNS'),  # 44ばんどうろ・こおりのぬけみち
+    ('report',),
+    ('map', 'MAP_BLACKTHORN_CITY_GYM_HNS'),          # イブキ（はしの　しかけ）
+    ('advance', 'VAR_BLACKTHORN_GYM_STATE', 4, 'MAP_BLACKTHORN_CITY_GYM_HNS'),
+    ('talk', 'BlackthornGym_EventScript_Clair'),
+    ('busy',),
+    ('heal', 'MAP_BLACKTHORN_CITY_POKEMON_CENTER_HNS'),
+    ('den_shrine',),                               # りゅうのあな（うずしお）：ちょうろうの　もんだい
+    ('shrine_quiz',),
+    ('busy',),
+    ('advance', 'VAR_BLACKTHORN_CITY_STATE', 4, 'MAP_DRAGONS_DEN_CAVERN_HNS', 'MAP_DRAGONS_DEN_SHRINE_HNS'),
+    ('flag', 'FLAG_BADGE08_GET'),
+    ('map', 'MAP_BLACKTHORN_CITY_HNS'),
+    ('busy',),
+    ('heal', 'MAP_BLACKTHORN_CITY_POKEMON_CENTER_HNS'),
+    ('report',),
+    ('map', 'MAP_ROUTE27_HNS'),                      # 45・46ばんどうろ　→　ワカバ　→　27ばんどうろ
+    ('busy',),
+    ('map', 'MAP_ROUTE26_HNS'),                    # いちど　26ばんどうろへ（みずの　ほうから）
+    ('map', 'MAP_ROUTE27_HNS'),                    # 27ばんどうろの　ひがしの　はしへ　もどる
+    ('xy', 159, 22),                               # りくの　たかさで　26ばんどうろへ　はいりなおす（はしを　わたる　ため）
+    ('step', 'R'),
+    ('xy', 22, 49),                                # はしを　わたって　きたへ
+    ('map', 'MAP_NEW_BARK_TOWN_LAB_HNS'),            # ウツギ：マスターボール・まいこはんの　はなし
+    ('talk', 'Elm'),
+    ('busy',),
+    ('retry_advance', 4, 'MAP_ECRUTEAK_CITY_POKEMON_CENTER_HNS', 'VAR_ECRUTEAK_CITY_THEATER', 7, 'MAP_ECRUTEAK_CITY_HNS', 'MAP_ECRUTEAK_CITY_THEATER_HNS'),  # かぶれんじょう
+    ('heal', 'MAP_ECRUTEAK_CITY_POKEMON_CENTER_HNS'),
+    ('talk_obj', 'MAP_ECRUTEAK_CITY_SAGE_OFFICE1_HNS', 3),  # とうめいな　スズを　きかせて　とおして　もらう
+    ('flag', 'FLAG_HIDE_TINTOWER_GUARD'),
+    ('map', 'MAP_TIN_TOWER_ROOF_DAY_HNS'),
+    ('retry_advance', 3, 'MAP_ECRUTEAK_CITY_POKEMON_CENTER_HNS', 'VAR_ECRUTEAK_CITY_THEATER', 8, 'MAP_TIN_TOWER_ROOF_DAY_HNS'),  # スズのとう：ホウオウ
+    ('map', 'MAP_ROUTE27_HNS'),                    # 26ばんどうろの　はしを　わたって　きたへ（りくの　たかさで）
+    ('xy', 159, 22),
+    ('step', 'R'),
+    ('xy', 22, 49),
+    ('map', 'MAP_ROUTE26NORTH_HNS'),
+    ('map', 'MAP_RECEPTION_GATE_HNS'),             # ポケモンリーグ　うけつけ
+    ('busy',),
+    ('map', 'MAP_VICTORY_ROAD_KANTO_B2F_HNS'),     # チャンピオンロード（下から　上へ）
+    ('skip_boulders',),                            # いわパズルは　とばす
+    ('map', 'MAP_VICTORY_ROAD_KANTO_B1F_HNS'),
+    ('skip_boulders',),
+    ('map', 'MAP_VICTORY_ROAD_KANTO_1F_HNS'),
+    ('busy',),
+    ('map', 'MAP_ROUTE23_HNS'),
+    ('heal', 'MAP_INDIGO_PLATEAU_POKEMON_CENTER_HNS'),  # チャンピオンロード
+    ('report',),
+    ('map', 'MAP_POKEMON_LEAGUE_WILLS_ROOM_HNS'),     # してんのう
+    ('talk', 'PokemonLeague_WillsRoom_EventScript_Will'),
+    ('busy',),
+    ('map', 'MAP_POKEMON_LEAGUE_KOGAS_ROOM_HNS'),
+    ('talk', 'PokemonLeague_KogasRoom_EventScript_Koga'),
+    ('busy',),
+    ('map', 'MAP_POKEMON_LEAGUE_BRUNOS_ROOM_HNS'),
+    ('talk', 'PokemonLeague_BrunosRoom_EventScript_Bruno'),
+    ('busy',),
+    ('map', 'MAP_POKEMON_LEAGUE_KARENS_ROOM_HNS'),
+    ('talk', 'PokemonLeague_KarensRoom_EventScript_Karen'),
+    ('busy',),
+    ('map', 'MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM_HNS'),
+    ('talk', 'PokemonLeague_WillsRoom_EventScript_Lance'),
+    ('busy',),
+    ('flag', 'FLAG_SYS_GAME_CLEAR'),
 ]

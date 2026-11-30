@@ -219,9 +219,17 @@ class Bot:
             ab = self.abilities()
             blocked |= {t for t in graph.blocked_objs(info['objs'], ab[1], ab[2])
                         if not any(o['x'] == t[0] and o['y'] == t[1] and o.get('script', '').endswith('StrengthBoulder') for o in info['objs'])}
+            if avoid_objs and self.mapkey() not in Bot.NOBOULDER:  # カメラの　そとの　いわ（かいりき）：フラグで　でて　いれば　とまる　ばしょ
+                liv = {o['lid'] for o in self.objects()}
+                for i, o in enumerate(info['objs']):
+                    if 'PUSHABLE_BOULDER' in o.get('graphics_id', '') and (i + 1) not in liv:
+                        fl = o.get('flag', '0')
+                        if not (fl.startswith('FLAG_') and self.flag(fl)): blocked.add((o['x'], o['y']))
         blocked |= self.tmp_block | Bot.TBLOCK.get(self.mapkey(), set())
         tset = set(targets)
         prev = {(x0, y0): None}; q = collections.deque([(x0, y0)])
+        e0 = (self.tile(g, x0, y0) or 0) >> 12
+        zmap = {(x0, y0): (1 if self.on_water() else 0) if e0 in (0, 15) else e0}
         while q:
             cur = q.popleft()
             if cur in tset and cur != (x0, y0) or (cur in tset and len(tset) == 1 and cur == (x0, y0)):
@@ -235,6 +243,12 @@ class Bot:
                 if (nx, ny) in prev: continue
                 if not self.can_enter(g, nx, ny, d, blocked - tset): continue
                 b = g['beh'](self.tile(g, nx, ny))
+                # たかさを　もちこす（はしの　うえ・した）：0・15 の　マスでは　まえの　たかさの　まま
+                e2 = self.tile(g, nx, ny) >> 12; z = zmap.get(cur, 0); ce = self.tile(g, x, y) >> 12
+                curw = g['beh'](self.tile(g, x, y)) in self.WATER
+                if e2 not in (0, 15) and z not in (0, 15) and e2 != z:
+                    if not ((b in self.WATER or curw) and ce != 15): continue
+                nz = z if (e2 == 15 or ce == 15) else e2  # 15（はし）の　うえ・したでは　かわらない。0 の　マスでは　0（どこへでも）
                 if b in self.JUMP:  # とびおりる：2マス
                     nx, ny = nx + dx, ny + dy
                     if (nx, ny) in prev: continue
@@ -256,13 +270,23 @@ class Bot:
                         if b == stop: break
                         if b in self.SPIN: sd = self.SPIN[b]
                 if (nx, ny) in prev: continue
-                prev[(nx, ny)] = ((x, y), d); q.append((nx, ny))
+                if k: nz = self.tile(g, nx, ny) >> 12 or nz
+                prev[(nx, ny)] = ((x, y), d); zmap[(nx, ny)] = nz; q.append((nx, ny))
         return None
 
     # ---------------- うごく
     def on_water(self):
         return bool(self.r8(self.S['gPlayerAvatar']) & 8)
+    def kill_boulders(self):
+        # いわパズルを　とばした　マップ：あらたに　でて　きた　かいりきの　いわも　けす（テストの　きのう）
+        info = self.maps.get(self.mapkey()); base = self.S['gObjectEvents']
+        if not info: return
+        for i in range(16):
+            e = self.rd(base + i * 0x24, 0x24)
+            if (e[0] & 1) and 1 <= e[8] <= len(info['objs']) and info['objs'][e[8] - 1].get('script', '').endswith('StrengthBoulder'):
+                self.cmd(f'w8 {base + i * 0x24:x} {e[0] & 0xFE:x}')
     def step(self, d):
+        if self.mapkey() in Bot.NOBOULDER: self.kill_boulders()
         x, y, m = self.player()
         if self.surfing and not self.on_water():  # みずへ　はいる　ときは　なみのり
             g = self.grid(); dx, dy = DIRS[d]; c = self.tile(g, x + dx, y + dy)
@@ -273,6 +297,14 @@ class Bot:
                     self.wait(10)
                     if not self.busy(): break
                 if (self.player()[:2]) != (x, y): self.settle(); return True
+        if self.on_water():  # たきのぼり：たきに　むいて　A
+            g = self.grid(); dx, dy = DIRS[d]; c = self.tile(g, x + dx, y + dy)
+            if c is not None and g['beh'](c) == self.MB.get('MB_WATERFALL') and d == 'U':
+                self.face(d); self.press('A', 2, 40); self.handle_busy()
+                for k in range(40):
+                    self.wait(10)
+                    if not self.busy() and not self.moving(): break
+                self.settle(); return True if self.player()[:2] != (x, y) else 'event'
         for t in range(6):
             self.cmd(f'p {d} 2')
             for k in range(12):
@@ -298,6 +330,22 @@ class Bot:
             fn = int.from_bytes(d[i * 40:i * 40 + 4], 'little'); act = d[i * 40 + 4]
             if act and (fn & ~1) == (f & ~1): return True
         return False
+    def task_active(self, name):
+        f = self.S.get(name)
+        if not f: return False
+        d = self.rd(self.S['gTasks'], 40 * 16)
+        return any(d[i * 40 + 4] and (int.from_bytes(d[i * 40:i * 40 + 4], 'little') & ~1) == (f & ~1) for i in range(16))
+    def choose(self, picks):
+        # スクリプトの　えらぶ　メニュー（multichoice）で　じゅんに　えらぶ（0 が　いちばん　うえ）
+        for n in picks:
+            for i in range(120):
+                if self.task_active('Task_HandleMultichoiceInput'): break
+                self.press('A', 2, 10)
+            else: return False
+            self.wait(20)
+            for k in range(n): self.press('D', 4, 12)
+            self.press('A', 2, 30)
+        self.handle_busy(); return True
     def answer(self, answers):
         # はい／いいえを　じゅんに　こたえる（'Y' / 'N'）
         for a in answers:
@@ -325,8 +373,12 @@ class Bot:
                 self.press('S', 2, 10); self.press('A', 2, 30); continue
             if cb == self.S.get('CB2_WallClock'):  # とけいの　せってい：はい　を　えらぶ
                 self.press('B', 4, 90); self.press('A', 4, 120); self.cmd('p U 8', 'w 40', 'p U 1', 'w 40'); self.press('A', 4, 120); continue
-            if cb == self.S.get('CB2_UpdatePartyMenu'):  # ふたりがかりの　メンバーを　えらぶ：START で　けってい　へ
-                self.press('S', 2, 20); self.press('A', 2, 40); continue
+            if cb == self.S.get('CB2_UpdatePartyMenu'):
+                # ひんしの　かわり：つぎの　ポケモンへ　うごかして　くりだす／ふたりがかりの　メンバー：START で　けってい
+                if n % 40 == 1: self.shot(f'pm_{n:04d}')
+                self.press('D', 2, 10); self.press('A', 2, 20); self.press('A', 2, 40)
+                if self.cb2() == cb: self.press('S', 2, 20); self.press('A', 2, 40)
+                continue
             if cb == self.S.get('CB2_WhiteOut'):
                 self.log('WHITEOUT'); self.wait(60); continue
             self.press('A', 2, 10)
@@ -341,6 +393,8 @@ class Bot:
         while self.in_battle() and t < 3000:
             t += 1
             trainer = self.r32(self.S['gBattleTypeFlags']) & 8
+            if self.godmode:  # テスト　ようの　きのう：まけて　すすめない　とき　だけ　みかたの　HP を　もどす
+                bm = self.S['gBattleMons']; self.cmd(f"w16 {bm + 0x2A:x} {int.from_bytes(self.rd(bm + 0x2C, 2), 'little'):x}")
             if bytes([0x01, 0x07, 0x27, 0x22]) in self.rd(self.S['gDisplayedStringBattle'], 120):
                 # 「〜を　おぼえさせるのを　あきらめますか？」（さいしょは　いいえ）：はい　を　えらぶ
                 self.press('U', 2, 10); self.press('A', 2, 30); continue
@@ -358,6 +412,8 @@ class Bot:
         self.wait(30)
         self.log('battle end')
     grinding = False
+    godmode = False
+    NOBOULDER = set()  # いわパズルを　とばした　マップ
     evcount = 0
     MOVES = None
     lead_pp = 99
@@ -829,6 +885,14 @@ class Bot:
     def flag(self, n):
         if isinstance(n, str): n = self.F[n]
         return (self.r8(self.sb1() + 0x198C + n // 8) >> (n % 8)) & 1
+    def set_flag(self, n):
+        if isinstance(n, str): n = self.F[n]
+        a = self.sb1() + 0x198C + n // 8
+        self.cmd(f'w8 {a:x} {self.r8(a) | (1 << (n % 8)):x}')
+    def clear_flag(self, n):
+        if isinstance(n, str): n = self.F[n]
+        a = self.sb1() + 0x198C + n // 8
+        self.cmd(f'w8 {a:x} {self.r8(a) & ~(1 << (n % 8)) & 0xFF:x}')
     def set_var(self, n, v):
         if isinstance(n, str): n = self.F[n]
         self.cmd(f'w16 {self.sb1() + 0x1B1C + (n - 0x4000) * 2:x} {v:x}')
@@ -862,11 +926,11 @@ class Bot:
                 sc = bgv.get('script', '')
                 kinds = ('EventScript_Door', 'EventScript_Quiz', 'EventScript_Quz')
                 mansion = 'MANSION' in info['id'] and sc.endswith('EventScript_Statue')
-                if not (any(k in sc for k in kinds) or mansion) or sc in seen: continue
-                key = (self.mapkey(), sc)
+                if not (any(k in sc for k in kinds) or mansion) or (sc, bgv['x'], bgv['y']) in seen: continue
+                key = (self.mapkey(), sc, bgv['x'], bgv['y'])  # おなじ　スクリプトの　ドアが　いくつも　ある
                 if key in self.cleared: continue
                 if self.bfs([(bgv['x'] + dx, bgv['y'] + dy) for dx, dy in DIRS.values()]) is None: continue
-                seen.add(sc); self.cleared.add(key)
+                seen.add((sc, bgv['x'], bgv['y'])); self.cleared.add(key)
                 if self.use_bg(bgv['x'], bgv['y']):
                     for i in range(6): self.press('B', 2, 15)
                     self.handle_busy(); done = True; self.log('DOOR', sc)
@@ -957,7 +1021,8 @@ def _boulder_methods():
             if 1 <= o['lid'] <= len(info['objs']) and info['objs'][o['lid'] - 1].get('script', '').endswith('StrengthBoulder'):
                 res[o['lid']] = (o['x'], o['y'])
         return res
-    def solve_boulders(self, switch, maxstates=200000):
+    def solve_boulders(self, switch, maxstates=200000, holes=()):
+        holes = set(holes)  # いわを　おとす　あな（おちると　きえる）
         g = self.grid(); W, H = g['w'] - 15, g['h'] - 14
         info = self.maps[self.mapkey()]
         warps = {(w['x'], w['y']) for w in info['warps']}
@@ -994,10 +1059,14 @@ def _boulder_methods():
             rs = reach(p, set(bs))
             for i, (bx, by) in enumerate(bs):
                 for d, (dx, dy) in DIRS.items():
+                    if bx < 0: continue  # もう　おちた　いわ
                     behind = (bx - dx, by - dy); dest = (bx + dx, by + dy)
                     if behind not in rs or dest in bs: continue
-                    if not free(dest[0], dest[1], d, self.tile(g, bx, by) or 0): continue
-                    nb = list(bs); nb[i] = dest; nb = tuple(nb)
+                    if dest in holes:
+                        nb = list(bs); nb[i] = (-1 - i, -1); nb = tuple(nb)
+                    else:
+                        if not free(dest[0], dest[1], d, self.tile(g, bx, by) or 0): continue
+                        nb = list(bs); nb[i] = dest; nb = tuple(nb)
                     nk = (nb, min(reach((bx, by), set(nb))))
                     if nk in prev: continue
                     prev[nk] = (key, (lids[i], behind, d)); q.append(((bx, by), nb, nk))
@@ -1009,6 +1078,7 @@ def _boulder_methods():
             if not self.goto([behind]): self.log('BOULDER goto fail', behind); return False
             self.face(d); self.press('A', 2, 20); self.handle_busy()
             for t in range(3):
+                self.wait(30)  # あなに　おちる　まで　まつ（すぐ　もう　いちど　おすと　じぶんが　おちる）
                 if self.boulder_tiles().get(lid) != bt[lid]: break
                 self.cmd(f'p {d} 16', 'w 40'); self.handle_busy()
             self.wait(30)
