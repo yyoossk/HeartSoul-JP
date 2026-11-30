@@ -1731,3 +1731,29 @@ u16 TakePokemonFromRoute5Daycare(void)
     return SPECIES_NONE;
 #endif
 }
+
+// HnS JP: タマゴが みつかったら あずかりやの じいさんが でんわを くれる
+extern const u8 EventScript_DaycareEggCall[];
+bool8 Daycare_TryTriggerEggCall(void)
+{
+    u8 mapType = gMapHeader.mapType;
+
+    if (!FlagGet(FLAG_PENDING_DAYCARE_EGG))
+    {
+        FlagClear(FLAG_DAYCARE_EGG_CALLED);
+        return FALSE;
+    }
+    if (FlagGet(FLAG_DAYCARE_EGG_CALLED))
+        return FALSE;
+    if (!FlagGet(FLAG_HAS_MATCH_CALL))
+        return FALSE;
+    if (gSaveBlock3Ptr->challengeSettings.disableMatchCall)
+        return FALSE;
+    if (mapType != MAP_TYPE_ROUTE && mapType != MAP_TYPE_OCEAN_ROUTE
+     && mapType != MAP_TYPE_CITY && mapType != MAP_TYPE_TOWN)
+        return FALSE;
+
+    FlagSet(FLAG_DAYCARE_EGG_CALLED);
+    ScriptContext_SetupScript(EventScript_DaycareEggCall);
+    return TRUE;
+}
