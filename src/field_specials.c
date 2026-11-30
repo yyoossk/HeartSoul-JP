@@ -6161,3 +6161,31 @@ void ShouldSkipFieldMoveConfirm(void)
 {
     gSpecialVar_Result = gSaveBlock3Ptr->challengeSettings.fieldMoveNoConfirm ? TRUE : FALSE;
 }
+
+// HnS JP: せいかくを かえて くれる ひと
+void BufferSelectedMonNature(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    GetMonNickname(mon, gStringVar1);
+    StringCopy(gStringVar2, gNaturesInfo[GetMonData(mon, MON_DATA_HIDDEN_NATURE)].name);
+}
+
+void SetSelectedMonNature(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    u32 nature = gSpecialVar_0x8005 % NUM_NATURES;
+    u32 personality = GetMonData(mon, MON_DATA_PERSONALITY);
+    u32 low = personality & 0xFF;  // せいべつは そのまま
+    u32 k = personality >> 8;
+    // (k * 256 + low) % 25 == nature  →  k * 6 ≡ nature - low (mod 25)、 6 の ぎゃくすうは 21
+    u32 k0 = (21 * ((nature + 25 * 11 - low) % NUM_NATURES)) % NUM_NATURES;
+    k = k - (k % NUM_NATURES) + k0;
+    if (k > 0xFFFFFF)
+        k -= NUM_NATURES;
+    personality = (k << 8) | low;
+
+    UpdateMonPersonality(&mon->box, personality);
+    SetMonData(mon, MON_DATA_HIDDEN_NATURE, &nature);
+    CalculateMonStats(mon);
+    BufferSelectedMonNature();
+}

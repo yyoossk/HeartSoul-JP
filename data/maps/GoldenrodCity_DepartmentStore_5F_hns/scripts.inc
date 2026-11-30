@@ -242,3 +242,137 @@ GoldenrodDeptStore5_Text_AllMovesTutorEgg:
 
 GoldenrodDeptStore5_Text_AllMovesTutorNone:
 	.string "その　ポケモンに　おしえられる\nわざは　もう　ないのう$"
+
+@ HnS JP: せいかくを かえて くれる ひと（いつでも ただ）
+GoldenrodDeptStore5_EventScript_NatureChanger::
+	lock
+	faceplayer
+	msgbox GoldenrodDeptStore5_Text_NatureIntro, MSGBOX_DEFAULT
+GoldenrodDeptStore5_EventScript_NatureChoose::
+	msgbox GoldenrodDeptStore5_Text_NatureWhichMon, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	waitstate
+	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, GoldenrodDeptStore5_EventScript_NatureBye
+	special IsSelectedMonEgg
+	goto_if_eq VAR_RESULT, TRUE, GoldenrodDeptStore5_EventScript_NatureEgg
+	special BufferSelectedMonNature
+	msgbox GoldenrodDeptStore5_Text_NatureWhich, MSGBOX_DEFAULT
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, GoldenrodDeptStore5_Text_Nature0, GoldenrodDeptStore5_Text_Nature1, GoldenrodDeptStore5_Text_Nature2, GoldenrodDeptStore5_Text_Nature3, GoldenrodDeptStore5_Text_Nature4, GoldenrodDeptStore5_Text_Nature5, GoldenrodDeptStore5_Text_Nature6, GoldenrodDeptStore5_Text_Nature7, GoldenrodDeptStore5_Text_Nature8, GoldenrodDeptStore5_Text_Nature9, GoldenrodDeptStore5_Text_Nature10, GoldenrodDeptStore5_Text_Nature11, GoldenrodDeptStore5_Text_Nature12, GoldenrodDeptStore5_Text_Nature13, GoldenrodDeptStore5_Text_Nature14, GoldenrodDeptStore5_Text_Nature15, GoldenrodDeptStore5_Text_Nature16, GoldenrodDeptStore5_Text_Nature17, GoldenrodDeptStore5_Text_Nature18, GoldenrodDeptStore5_Text_Nature19, GoldenrodDeptStore5_Text_Nature20, GoldenrodDeptStore5_Text_Nature21, GoldenrodDeptStore5_Text_Nature22, GoldenrodDeptStore5_Text_Nature23, GoldenrodDeptStore5_Text_Nature24, GoldenrodDeptStore5_Text_NatureCancel
+	goto_if_ge VAR_RESULT, 25, GoldenrodDeptStore5_EventScript_NatureAgain
+	copyvar VAR_0x8005, VAR_RESULT
+	special SetSelectedMonNature
+	playse SE_EXP_MAX
+	waitse
+	msgbox GoldenrodDeptStore5_Text_NatureDone, MSGBOX_DEFAULT
+GoldenrodDeptStore5_EventScript_NatureAgain::
+	msgbox GoldenrodDeptStore5_Text_NatureAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, GoldenrodDeptStore5_EventScript_NatureChoose
+GoldenrodDeptStore5_EventScript_NatureBye::
+	msgbox GoldenrodDeptStore5_Text_NatureBye, MSGBOX_DEFAULT
+	release
+	end
+
+GoldenrodDeptStore5_EventScript_NatureEgg::
+	msgbox GoldenrodDeptStore5_Text_NatureEgg, MSGBOX_DEFAULT
+	goto GoldenrodDeptStore5_EventScript_NatureAgain
+	end
+
+GoldenrodDeptStore5_Text_NatureIntro:
+	.string "わたしは　ポケモンの　せいかくを\nかえることが　できるの\pなんどでも　ただで\nかえて　あげるわ$"
+
+GoldenrodDeptStore5_Text_NatureWhichMon:
+	.string "どの　ポケモンの\nせいかくを　かえる？$"
+
+GoldenrodDeptStore5_Text_NatureWhich:
+	.string "{STR_VAR_1}は　いま\n{STR_VAR_2}な　せいかくね\lどの　せいかくに　する？$"
+
+GoldenrodDeptStore5_Text_NatureDone:
+	.string "はい！\n{STR_VAR_1}は　{STR_VAR_2}な\lせいかくに　なったわ！$"
+
+GoldenrodDeptStore5_Text_NatureAgain:
+	.string "ほかの　ポケモンも\nかえる？$"
+
+GoldenrodDeptStore5_Text_NatureBye:
+	.string "また　いつでも　きてね$"
+
+GoldenrodDeptStore5_Text_NatureEgg:
+	.string "タマゴの　せいかくは\nかえられないわ$"
+
+GoldenrodDeptStore5_Text_NatureCancel:
+	.string "やめる$"
+
+GoldenrodDeptStore5_Text_Nature0:
+	.string "がんばりや$"
+
+GoldenrodDeptStore5_Text_Nature1:
+	.string "さみしがり　こう{UP_ARROW_2}ぼう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature2:
+	.string "ゆうかん　こう{UP_ARROW_2}すば{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature3:
+	.string "いじっぱり　こう{UP_ARROW_2}とくこう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature4:
+	.string "やんちゃ　こう{UP_ARROW_2}とくぼう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature5:
+	.string "ずぶとい　ぼう{UP_ARROW_2}こう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature6:
+	.string "すなお$"
+
+GoldenrodDeptStore5_Text_Nature7:
+	.string "のんき　ぼう{UP_ARROW_2}すば{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature8:
+	.string "わんぱく　ぼう{UP_ARROW_2}とくこう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature9:
+	.string "のうてんき　ぼう{UP_ARROW_2}とくぼう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature10:
+	.string "おくびょう　すば{UP_ARROW_2}こう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature11:
+	.string "せっかち　すば{UP_ARROW_2}ぼう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature12:
+	.string "まじめ$"
+
+GoldenrodDeptStore5_Text_Nature13:
+	.string "ようき　すば{UP_ARROW_2}とくこう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature14:
+	.string "むじゃき　すば{UP_ARROW_2}とくぼう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature15:
+	.string "ひかえめ　とくこう{UP_ARROW_2}こう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature16:
+	.string "おっとり　とくこう{UP_ARROW_2}ぼう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature17:
+	.string "れいせい　とくこう{UP_ARROW_2}すば{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature18:
+	.string "てれや$"
+
+GoldenrodDeptStore5_Text_Nature19:
+	.string "うっかりや　とくこう{UP_ARROW_2}とくぼう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature20:
+	.string "おだやか　とくぼう{UP_ARROW_2}こう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature21:
+	.string "おとなしい　とくぼう{UP_ARROW_2}ぼう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature22:
+	.string "なまいき　とくぼう{UP_ARROW_2}すば{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature23:
+	.string "しんちょう　とくぼう{UP_ARROW_2}とくこう{DOWN_ARROW_2}$"
+
+GoldenrodDeptStore5_Text_Nature24:
+	.string "きまぐれ$"
+

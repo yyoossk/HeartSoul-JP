@@ -712,3 +712,5 @@ gSpecials::
 	def_special IsPartyLimitChallengeActive
 	def_special ShouldSkipFieldMoveConfirm
 	def_special BufferDaycareMonLevel
+	def_special BufferSelectedMonNature
+	def_special SetSelectedMonNature
