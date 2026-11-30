@@ -239,7 +239,9 @@ EcruteakCity_Theater_EventScript_SurfGuy_GiveSurf::
 	msgbox EcruteakCity_Theater_Text_SurfGuyGaveSurf
 	closemessage
 	setflag FLAG_RECEIVED_HM_SURF
+	goto_if_ge VAR_ECRUTEAK_CITY_THEATER, 3, EcruteakCity_Theater_EventScript_SurfGuyKeepState @ あとから　はなしても　まいこはんの　すすみを　もどさない
 	setvar VAR_ECRUTEAK_CITY_THEATER, 3
+EcruteakCity_Theater_EventScript_SurfGuyKeepState::
 	release
 	end
 
