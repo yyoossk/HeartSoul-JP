@@ -134,7 +134,9 @@ EcruteakCity_Theater_EventScript_Rocket::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
 	msgbox EcruteakCity_Theater_Text_KimonoRocket3, MSGBOX_DEFAULT
 	closemessage	
+	goto_if_ge VAR_ECRUTEAK_CITY_THEATER, 2, EcruteakCity_Theater_EventScript_RocketKeepState @ すすみを　もどさない
 	setvar VAR_ECRUTEAK_CITY_THEATER, 2
+EcruteakCity_Theater_EventScript_RocketKeepState::
 	release
 	end
 	

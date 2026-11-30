@@ -455,6 +455,7 @@ NewBarkTown_Lab_EventScript_ElmMasterBall::
 	closemessage
 	setvar VAR_NEWBARKTOWN_LABSTATE, 8
 	setvar VAR_ECRUTEAK_CITY_THEATER, 4
+	setflag FLAG_HIDE_ECRUTEAK_ROCKET @ げきじょうの　ロケットだんが　のこって　すすみが　もどるのを　ふせぐ
 	setflag FLAG_HIDE_ECRUTEAK_SILVER
 	setflag FLAG_HIDE_ECRUTEAK_CITY_THEATER_NPCS
 	clearflag FLAG_HIDE_ECRUTEAK_CITY_THEATER_KIMONOS
