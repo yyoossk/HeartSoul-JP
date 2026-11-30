@@ -11,6 +11,7 @@ PalletTown_Lab_EventScript_Oak::
 	msgbox PalletTown_Lab_Text_OakLabGoodbye, MSGBOX_DEFAULT
 	setvar VAR_PALLETTOWN_LABSTATE, 1
 	goto_if_ge VAR_NUM_BADGES, 16, PalletTown_Lab_EventScript_OakBadgeCheck
+	goto_if_set FLAG_KJ_KANTO_CHAMPION, PalletTown_Lab_EventScript_OakBadgeCheck @ 3ねんまえの　カントーの　バッジも　かぞえる
 	closemessage
 	release
 	end
@@ -21,6 +22,7 @@ PalletTown_Lab_EventScript_OakGiveNatDex_ForPlaytesters::
 	return
 
 PalletTown_Lab_EventScript_OakBadgeCheck::
+	goto_if_set FLAG_KJ_KANTO_CHAMPION, PalletTown_Lab_EventScript_Oak16Badges @ カントーの　バッジは　3ねんまえに　そろえて　いる
 	goto_if_ge VAR_NUM_BADGES, 16, PalletTown_Lab_EventScript_Oak16Badges
 	goto_if_ge VAR_NUM_BADGES, 9, PalletTown_Lab_EventScript_Oak9Badges
 	msgbox PalletTown_Lab_Text_OakNoKantoBadges, MSGBOX_DEFAULT
