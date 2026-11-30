@@ -373,8 +373,8 @@ static const u8 *const sChoices_Confirm[] = {
     COMPOUND_STRING("しない"),
 };
 static const u8 *const sDesc_FieldConfirm[] = {
-    COMPOUND_STRING("なみのりや　ダイビングなどを\nつかう　まえに　きいて　きます"),
-    COMPOUND_STRING("なみのりや　ダイビングなどを\nきかずに　すぐ　つかいます"),
+    COMPOUND_STRING("なみのりを\nつかう　まえに　きいて　きます"),
+    COMPOUND_STRING("なみのりを\nきかずに　すぐ　つかいます"),
 };
 static const u8 *const sChoices_LevelCap[] = {
     COMPOUND_STRING("オフ"),

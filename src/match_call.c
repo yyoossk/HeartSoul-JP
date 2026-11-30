@@ -1170,7 +1170,10 @@ bool32 HnsUpdateRouteStepCounter(void)
 
     steps = VarGet(VAR_ROUTE_STEP_COUNTER_HNS) + 1;
 
-    if (steps >= ROUTE_STEP_COUNTER_MAX)
+    // HnS JP: 「でんわ」 おおい＝はんぶんの ほすう、すくない＝2ばいの ほすう
+    if (steps >= (gSaveBlock3Ptr->challengeSettings.matchCallFreq == 1 ? ROUTE_STEP_COUNTER_MAX / 2
+                : gSaveBlock3Ptr->challengeSettings.matchCallFreq == 2 ? ROUTE_STEP_COUNTER_MAX * 2
+                : ROUTE_STEP_COUNTER_MAX))
     {
         u16 mapGroup = gSaveBlock1Ptr->location.mapGroup;
         u16 mapNum = gSaveBlock1Ptr->location.mapNum;
