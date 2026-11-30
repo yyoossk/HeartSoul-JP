@@ -28,6 +28,8 @@
 #include "constants/heal_locations.h"
 #include "constants/rgb.h"
 #include "constants/weather.h"
+#include "pokemon_icon.h"
+#include "roamer.h"
 
 /*
  *  This file handles region maps generally, and the map used when selecting a fly destination.
@@ -1149,8 +1151,96 @@ void BlendRegionMap(u16 color, u32 coeff)
     CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(7)], &gPlttBufferUnfaded[BG_PLTT_ID(7)], 3 * PLTT_SIZE_4BPP);
 }
 
+// HnS JP: ポケギアの マップに いどうする ポケモン（ロード）の いばしょを だす
+#define sRoamerGridX data[0]
+#define sRoamerGridY data[1]
+static EWRAM_DATA struct Sprite *sRoamerIconSprites[ROAMER_COUNT] = {0};
+static EWRAM_DATA u16 sRoamerIconSpecies[ROAMER_COUNT] = {0};
+
+static void SpriteCB_RoamerIcon(struct Sprite *sprite)
+{
+    UpdateMonIconFrame(sprite);
+    if (sRegionMap->playerIconSprite != NULL && sRegionMap->playerIconSprite->callback == SpriteCallbackDummy)
+    {
+        sprite->invisible = TRUE; // zooming
+        return;
+    }
+    if (sRegionMap->zoomed)
+    {
+        s16 sx, sy;
+        sprite->x = sprite->sRoamerGridX * 16 - 0x30;
+        sprite->y = sprite->sRoamerGridY * 16 - 0x42;
+        sprite->x2 = -2 * sRegionMap->scrollX;
+        sprite->y2 = -2 * sRegionMap->scrollY;
+        sx = sprite->x + sprite->x2;
+        sy = sprite->y + sprite->y2;
+        sprite->invisible = (sy < -16 || sy > DISPLAY_HEIGHT + 16 || sx < -16 || sx > DISPLAY_WIDTH + 16);
+    }
+    else
+    {
+        sprite->x = sprite->sRoamerGridX * 8 + 4;
+        sprite->y = sprite->sRoamerGridY * 8 + 4;
+        sprite->x2 = 0;
+        sprite->y2 = 0;
+        sprite->invisible = FALSE;
+    }
+}
+
+void CreateRegionMapRoamerIcons(void)
+{
+    u32 i;
+    for (i = 0; i < ROAMER_COUNT; i++)
+    {
+        struct Roamer *roamer = &gSaveBlock1Ptr->roamer[i];
+        u8 mapGroup, mapNum;
+        mapsec_u16_t mapSec;
+        const struct RegionMapLocation *entry;
+        u8 spriteId;
+
+        sRoamerIconSprites[i] = NULL;
+        if (!roamer->active || roamer->species == SPECIES_NONE)
+            continue;
+        GetRoamerLocation(i, &mapGroup, &mapNum);
+        mapSec = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId;
+        if (mapSec >= MAPSEC_NONE)
+            continue;
+        entry = &GetActiveRegionMapEntries()[mapSec];
+        if (entry->width == 0 || entry->height == 0)
+            continue;
+
+        LoadMonIconPalette(roamer->species);
+        spriteId = CreateMonIcon(roamer->species, SpriteCB_RoamerIcon, 0, 0, 2, roamer->personality);
+        if (spriteId == MAX_SPRITES)
+            continue;
+        gSprites[spriteId].oam.priority = 1;
+        gSprites[spriteId].sRoamerGridX = entry->x + entry->width / 2 + MAPCURSOR_X_MIN;
+        gSprites[spriteId].sRoamerGridY = entry->y + entry->height / 2 + MAPCURSOR_Y_MIN;
+        sRoamerIconSprites[i] = &gSprites[spriteId];
+        sRoamerIconSpecies[i] = roamer->species;
+        SpriteCB_RoamerIcon(&gSprites[spriteId]);
+    }
+}
+
+static void FreeRegionMapRoamerIcons(void)
+{
+    u32 i;
+    for (i = 0; i < ROAMER_COUNT; i++)
+    {
+        struct Sprite *sprite = sRoamerIconSprites[i];
+        if (sprite != NULL && sprite->inUse && sprite->callback == SpriteCB_RoamerIcon)
+        {
+            FreeAndDestroyMonIconSprite(sprite);
+            FreeMonIconPalette(sRoamerIconSpecies[i]);
+        }
+        sRoamerIconSprites[i] = NULL;
+    }
+}
+#undef sRoamerGridX
+#undef sRoamerGridY
+
 void FreeRegionMapIconResources(void)
 {
+    FreeRegionMapRoamerIcons();
     if (sRegionMap->cursorSprite != NULL)
     {
         DestroySprite(sRegionMap->cursorSprite);

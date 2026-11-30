@@ -4622,6 +4622,14 @@ static void DisplayCantUseSurfMessage(void)
         DisplayPartyMenuStdMessage(PARTY_MSG_CANT_SURF_HERE);
 }
 
+// HnS JP: タウンマップ・ポケギアの マップから Rボタンで そらをとぶ
+bool32 CanFlyFromRegionMap(void)
+{
+    return FlagGet(FLAG_SYS_POKEMON_GET)
+        && IsFieldMoveUnlocked(FIELD_MOVE_FLY)
+        && SetUpFieldMove_Fly();
+}
+
 bool32 SetUpFieldMove_Fly(void)
 {
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE))

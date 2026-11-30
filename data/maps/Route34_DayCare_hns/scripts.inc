@@ -238,6 +238,7 @@ Route34_EventScript_CheckOnOneMon::
 	special GetDaycareMonNicknames
 	msgbox Route34_Text_YourMonIsDoingFine, MSGBOX_DEFAULT
 	setvar VAR_0x8004, 0
+	call Route34_EventScript_TellDaycareMonLevel
 	call Route34_EventScript_CheckMonReceivedMail
 	release
 	end
@@ -249,6 +250,10 @@ Route34_EventScript_CheckOnTwoMons::
 	special ShowFieldMessageStringVar4
 	waitmessage
 	waitbuttonpress
+	setvar VAR_0x8004, 0
+	call Route34_EventScript_TellDaycareMonLevel
+	setvar VAR_0x8004, 1
+	call Route34_EventScript_TellDaycareMonLevel
 	setvar VAR_0x8004, 0
 	call Route34_EventScript_CheckMonReceivedMail
 	setvar VAR_0x8004, 1
@@ -342,7 +347,17 @@ Route34_DayCare_EventScript_YourMonHasGrownXLevels::
 Route34_DayCare_EventScript_DisplayLevelsGained::
 	specialvar VAR_RESULT, GetNumLevelsGainedFromDaycare
 	call_if_ne VAR_RESULT, 0, Route34_DayCare_EventScript_YourMonHasGrownXLevels
+	call Route34_EventScript_TellDaycareMonLevel
 	return
+
+@ HnS JP: あずけた ポケモンの いまの レベルを おしえる
+Route34_EventScript_TellDaycareMonLevel::
+	special BufferDaycareMonLevel
+	msgbox Route34_Text_DaycareMonIsLevelX, MSGBOX_DEFAULT
+	return
+
+Route34_Text_DaycareMonIsLevelX:
+	.string "{STR_VAR_1}は　いま\nレベル{STR_VAR_3}　だよ$"
 
 Route34_DayCare_EventScript_OneMonInDaycare::
 	msgbox Route34_DayCare_Text_GoodToSeeYou, MSGBOX_DEFAULT

@@ -484,6 +484,14 @@ static void UNUSED Debug_AddDaycareSteps(u16 numSteps)
     gSaveBlock1Ptr->daycare.mons[1].steps += numSteps;
 }
 
+// HnS JP: あずけた ポケモンの いまの レベルを STR_VAR_1（なまえ）・STR_VAR_3（レベル）に
+void BufferDaycareMonLevel(void)
+{
+    struct DaycareMon *daycareMon = &gSaveBlock1Ptr->daycare.mons[gSpecialVar_0x8004];
+    GetBoxMonNickname(&daycareMon->mon, gStringVar1);
+    ConvertIntToDecimalStringN(gStringVar3, GetDaycareMonLevel(daycareMon), STR_CONV_MODE_LEFT_ALIGN, 3);
+}
+
 u8 GetNumLevelsGainedFromDaycare(void)
 {
     if (GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[gSpecialVar_0x8004].mon, MON_DATA_SPECIES) != 0)

@@ -80,9 +80,9 @@ RuinsOfAlph_Lab_EventScript_GiveRootFossil::
 	bufferitemname STR_VAR_1, ITEM_ROOT_FOSSIL
 	msgbox RuinsOfAlph_Lab_Text_HandedFossilToResearcher, MSGBOX_DEFAULT
 	removeitem ITEM_ROOT_FOSSIL
-	setvar VAR_FOSSIL_RESURRECTION_STATE, 1
+	setvar VAR_FOSSIL_RESURRECTION_STATE, 2
 	setvar VAR_WHICH_FOSSIL_REVIVED, 1
-	release
+	goto RuinsOfAlph_Lab_EventScript_ReviveNow
 	end
 
 RuinsOfAlph_Lab_EventScript_NoticeClawFossil::
@@ -110,9 +110,9 @@ RuinsOfAlph_Lab_EventScript_GiveClawFossil::
 	bufferitemname STR_VAR_1, ITEM_CLAW_FOSSIL
 	msgbox RuinsOfAlph_Lab_Text_HandedFossilToResearcher, MSGBOX_DEFAULT
 	removeitem ITEM_CLAW_FOSSIL
-	setvar VAR_FOSSIL_RESURRECTION_STATE, 1
+	setvar VAR_FOSSIL_RESURRECTION_STATE, 2
 	setvar VAR_WHICH_FOSSIL_REVIVED, 2
-	release
+	goto RuinsOfAlph_Lab_EventScript_ReviveNow
 	end
 
 RuinsOfAlph_Lab_EventScript_NoticeHelixFossil::
@@ -140,9 +140,9 @@ RuinsOfAlph_Lab_EventScript_GiveHelixFossil::
 	bufferitemname STR_VAR_1, ITEM_HELIX_FOSSIL
 	msgbox RuinsOfAlph_Lab_Text_HandedFossilToResearcher, MSGBOX_DEFAULT
 	removeitem ITEM_HELIX_FOSSIL
-	setvar VAR_FOSSIL_RESURRECTION_STATE, 1
+	setvar VAR_FOSSIL_RESURRECTION_STATE, 2
 	setvar VAR_WHICH_FOSSIL_REVIVED, 3
-	release
+	goto RuinsOfAlph_Lab_EventScript_ReviveNow
 	end
 
 RuinsOfAlph_Lab_EventScript_NoticeDomeFossil::
@@ -170,9 +170,9 @@ RuinsOfAlph_Lab_EventScript_GiveDomeFossil::
 	bufferitemname STR_VAR_1, ITEM_DOME_FOSSIL
 	msgbox RuinsOfAlph_Lab_Text_HandedFossilToResearcher, MSGBOX_DEFAULT
 	removeitem ITEM_DOME_FOSSIL
-	setvar VAR_FOSSIL_RESURRECTION_STATE, 1
+	setvar VAR_FOSSIL_RESURRECTION_STATE, 2
 	setvar VAR_WHICH_FOSSIL_REVIVED, 4
-	release
+	goto RuinsOfAlph_Lab_EventScript_ReviveNow
 	end
 
 RuinsOfAlph_Lab_EventScript_NoticeOldAmber::
@@ -200,9 +200,9 @@ RuinsOfAlph_Lab_EventScript_GiveOldAmber::
 	bufferitemname STR_VAR_1, ITEM_OLD_AMBER
 	msgbox RuinsOfAlph_Lab_Text_HandedFossilToResearcher, MSGBOX_DEFAULT
 	removeitem ITEM_OLD_AMBER
-	setvar VAR_FOSSIL_RESURRECTION_STATE, 1
+	setvar VAR_FOSSIL_RESURRECTION_STATE, 2
 	setvar VAR_WHICH_FOSSIL_REVIVED, 5
-	release
+	goto RuinsOfAlph_Lab_EventScript_ReviveNow
 	end
 
 RuinsOfAlph_Lab_EventScript_DeclineGiveFossil::
@@ -218,6 +218,17 @@ RuinsOfAlph_Lab_EventScript_DeclineGiveFossil2::
 RuinsOfAlph_Lab_EventScript_StillRegenerating::
 	msgbox RuinsOfAlph_Lab_Text_FossilRegeneratorTakesTime, MSGBOX_DEFAULT
 	release
+	end
+
+@ HnS JP: かせきは その場で すぐ ふっかつ する
+RuinsOfAlph_Lab_EventScript_ReviveNow::
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playse SE_EXP_MAX
+	waitse
+	delay 30
+	fadescreen FADE_FROM_BLACK
+	goto RuinsOfAlph_Lab_EventScript_FossilMonReady
 	end
 
 RuinsOfAlph_Lab_EventScript_FossilMonReady::
@@ -646,7 +657,7 @@ RuinsOfAlph_Lab_Text_FossilRegeneratorTakesTime:
 	.string "ぼくの　かせきさいせいきは\nすばらしい\pでも　ひとつ　けってんが\nあって　じかんが\lかかるんだ\pだから‥　しばらく　そのへんを\nさんぽ　して　きたら\lどうかな？$"
 
 RuinsOfAlph_Lab_Text_FossilizedMonBroughtBackToLife:
-	.string "おまたせ！\pかせきの　ポケモンが\nふっかつ　したよ！\pかせきは　こだいの　ポケモン\n{STR_VAR_2}　だった！$"
+	.string "かせきの　ポケモンが\nふっかつ　したよ！\pかせきは　こだいの　ポケモン\n{STR_VAR_2}　だった！$"
 
 RuinsOfAlph_Lab_Text_ReceivedMonFromResearcher:
 	.string "{PLAYER}は　けんきゅういんから\n{STR_VAR_2}を　うけとった$"
