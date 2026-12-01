@@ -33,7 +33,7 @@ MauvilleCity_GameCorner_EventScript_CoinsClerk::
 	goto MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault50
 
 MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault50::
-	multichoicedefault 15, 0, MULTI_GAME_CORNER_COINS, 0, FALSE
+	multichoicedefault 13, 0, MULTI_GAME_CORNER_COINS, 0, FALSE
 	switch VAR_RESULT
 	case 0, MauvilleCity_GameCorner_EventScript_Buy50Coins
 	case 1, MauvilleCity_GameCorner_EventScript_Buy500Coins
@@ -44,7 +44,7 @@ MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault50::
 	end
 
 MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault500::
-	multichoicedefault 15, 0, MULTI_GAME_CORNER_COINS, 1, FALSE
+	multichoicedefault 13, 0, MULTI_GAME_CORNER_COINS, 1, FALSE
 	switch VAR_RESULT
 	case 0, MauvilleCity_GameCorner_EventScript_Buy50Coins
 	case 1, MauvilleCity_GameCorner_EventScript_Buy500Coins
@@ -55,7 +55,7 @@ MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault500::
 	end
 
 MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault1000::
-	multichoicedefault 15, 0, MULTI_GAME_CORNER_COINS, 2, FALSE
+	multichoicedefault 13, 0, MULTI_GAME_CORNER_COINS, 2, FALSE
 	switch VAR_RESULT
 	case 0, MauvilleCity_GameCorner_EventScript_Buy50Coins
 	case 1, MauvilleCity_GameCorner_EventScript_Buy500Coins
@@ -66,7 +66,7 @@ MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault1000::
 	end
 
 MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault2500::
-	multichoicedefault 15, 0, MULTI_GAME_CORNER_COINS, 3, FALSE
+	multichoicedefault 13, 0, MULTI_GAME_CORNER_COINS, 3, FALSE
 	switch VAR_RESULT
 	case 0, MauvilleCity_GameCorner_EventScript_Buy50Coins
 	case 1, MauvilleCity_GameCorner_EventScript_Buy500Coins
@@ -77,7 +77,7 @@ MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault2500::
 	end
 
 MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault5000::
-	multichoicedefault 15, 0, MULTI_GAME_CORNER_COINS, 4, FALSE
+	multichoicedefault 13, 0, MULTI_GAME_CORNER_COINS, 4, FALSE
 	switch VAR_RESULT
 	case 0, MauvilleCity_GameCorner_EventScript_Buy50Coins
 	case 1, MauvilleCity_GameCorner_EventScript_Buy500Coins
