@@ -5,11 +5,13 @@ PalletTown_PlayersHouse_1F_Frlg_MapScripts::
 @ カントー＆ジョウト: カントーの殿堂入りのあと　それから3ねん……　オーキドはかせに　よばれる
 PalletTown_PlayersHouse_1F_OnFrame_KJ:
 	map_script_2 VAR_TEMP_9, 0, KJ_EventScript_ThreeYearsLater
+	map_script_2 VAR_TEMP_9, 1, PalletTown_PlayersHouse_1F_EventScript_MomCallsKj
 	.2byte 0
 
 PalletTown_PlayersHouse_1F_EventScript_Mom::
 	lock
 	faceplayer
+PalletTown_PlayersHouse_1F_EventScript_MomTalkKj::
 	goto_if_set FLAG_KJ_BEAT_RIVAL_IN_OAKS_LAB, PalletTown_PlayersHouse_1F_EventScript_MomHeal
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouMale
@@ -162,3 +164,37 @@ PalletTown_PlayersHouse_1F_Text_ExplainShoesKj::
 	.string "おかあさん“これを　はいて\n"
 	.string "Bボタンを　おすと\l"
 	.string "はやく　はしれるわよ！$"
+
+@ カントー＆ジョウト: 2かいから　おりてくると　おかあさんに　よばれて　じぶんから　ちかづく（ポケギアを　もらう　まえ）
+PalletTown_PlayersHouse_1F_EventScript_MomCallsKj::
+	setvar VAR_TEMP_9, 2
+	goto_if_set FLAG_SYS_POKENAV_GET, PalletTown_PlayersHouse_1F_EventScript_MomCallsEndKj
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8004, 10, PalletTown_PlayersHouse_1F_EventScript_MomCallsEndKj
+	goto_if_ne VAR_0x8005, 2, PalletTown_PlayersHouse_1F_EventScript_MomCallsEndKj
+	lockall
+	playse SE_PIN
+	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox PalletTown_PlayersHouse_1F_Text_MomCallsKj
+	closemessage
+	applymovement LOCALID_PLAYER, PalletTown_PlayersHouse_1F_Movement_ToMomKj
+	waitmovement 0
+	goto PalletTown_PlayersHouse_1F_EventScript_MomTalkKj
+	end
+
+PalletTown_PlayersHouse_1F_EventScript_MomCallsEndKj::
+	end
+
+PalletTown_PlayersHouse_1F_Movement_ToMomKj:
+	walk_down
+	walk_down
+	walk_left
+	face_left
+	step_end
+
+PalletTown_PlayersHouse_1F_Text_MomCallsKj::
+	.string "おかあさん“あら　{PLAYER}！\n"
+	.string "ちょっと　こっちに　いらっしゃい！$"
