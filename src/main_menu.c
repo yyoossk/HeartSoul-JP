@@ -1098,7 +1098,7 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
                     sCurrItemAndOptionMenuCheck = 0;
                 else
                     sCurrItemAndOptionMenuCheck |= OPTION_MENU_FLAG;
-                StartNewGameSceneHns();
+                StartNewGameSceneKj(); // カントー＆ジョウト: オーキドはかせは　ファイアレッドと　おなじ
                 return;
             }
 

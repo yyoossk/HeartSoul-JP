@@ -1878,7 +1878,7 @@ enum TrainerPicID LinkPlayerGetTrainerPicId(u32 multiplayerId)
     u8 gender = gLinkPlayers[multiplayerId].gender;
 
 #if IS_HNS
-    trainerPicId = gender + TRAINER_PIC_BACK_GOLD_HNS;
+    trainerPicId = gender + TRAINER_PIC_BACK_RED; // カントー＆ジョウト: レッドとリーフ
 #else
     enum GameVersion version = gLinkPlayers[multiplayerId].version & 0xFF;
 

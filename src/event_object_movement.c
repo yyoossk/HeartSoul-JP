@@ -3614,9 +3614,7 @@ u8 LoadPlayerObjectEventPalette(enum Gender gender)
 #endif
         break;
     case FEMALE:
-#if IS_HNS
-        paletteTag = OBJ_EVENT_PAL_TAG_KRIS_HNS;
-#elif IS_FRLG
+#if IS_HNS || IS_FRLG // カントー＆ジョウト: おんなのこは　リーフの絵
         paletteTag = OBJ_EVENT_PAL_TAG_PLAYER_GREEN;
 #else
         paletteTag = OBJ_EVENT_PAL_TAG_MAY;

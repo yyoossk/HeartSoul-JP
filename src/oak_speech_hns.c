@@ -17,6 +17,7 @@
 #include "list_menu.h"
 #include "naming_screen.h"
 #include "oak_speech_hns.h"
+#include "oak_speech.h"
 #include "challenge_menu.h"
 #include "new_game.h"
 #include "overworld.h"
@@ -1417,5 +1418,46 @@ static void DrawMainMenuWindowBorder(const struct WindowTemplate *template, u16 
 }
 
 #undef tTimer
+
+// カントー＆ジョウト: さいしょから　→　ちょうせんの　せってい　→　ファイアレッドと　おなじ　オーキドはかせの　はなし
+static void CB2_Kj_StartFrlgSpeech(void)
+{
+    ResetTasks();
+    StartNewGameSceneFrlg();
+}
+
+void StartNewGameSceneKj(void)
+{
+    struct ChallengeSettings savedOptions;
+
+    FlagClear(FLAG_SYS_GBS_ENABLED);
+    RestorePSGMasterVolume();
+    savedOptions = gSaveBlock3Ptr->challengeSettings;
+    memset(&gSaveBlock3Ptr->challengeSettings, 0, sizeof(struct ChallengeSettings));
+    SetDefaultChallengeSettings();
+    gSaveBlock3Ptr->challengeSettings.followerEnable     = savedOptions.followerEnable;
+    gSaveBlock3Ptr->challengeSettings.followerLargeEnable= savedOptions.followerLargeEnable;
+    gSaveBlock3Ptr->challengeSettings.autoRun            = savedOptions.autoRun;
+    gSaveBlock3Ptr->challengeSettings.autorunSurf        = savedOptions.autorunSurf;
+    gSaveBlock3Ptr->challengeSettings.fishing            = savedOptions.fishing;
+    gSaveBlock3Ptr->challengeSettings.evenFasterJoy      = savedOptions.evenFasterJoy;
+    gSaveBlock3Ptr->challengeSettings.saveWaitOff        = savedOptions.saveWaitOff;
+    gSaveBlock3Ptr->challengeSettings.dexNavShowUnseen   = savedOptions.dexNavShowUnseen;
+    gSaveBlock3Ptr->challengeSettings.unitSystem         = savedOptions.unitSystem;
+    gSaveBlock3Ptr->challengeSettings.disableMatchCall   = savedOptions.disableMatchCall;
+    gSaveBlock3Ptr->challengeSettings.fastIntro          = savedOptions.fastIntro;
+    gSaveBlock3Ptr->challengeSettings.fastBattle         = savedOptions.fastBattle;
+    gSaveBlock3Ptr->challengeSettings.newBackgrounds     = savedOptions.newBackgrounds;
+    gSaveBlock3Ptr->challengeSettings.newBattleUI        = savedOptions.newBattleUI;
+    gSaveBlock3Ptr->challengeSettings.ballPrompt         = savedOptions.ballPrompt;
+    gSaveBlock3Ptr->challengeSettings.lrToRun            = savedOptions.lrToRun;
+    gSaveBlock3Ptr->challengeSettings.runType            = savedOptions.runType;
+    gSaveBlock3Ptr->challengeSettings.musicOnOff         = savedOptions.musicOnOff;
+    gSaveBlock3Ptr->challengeSettings.bikeMusic          = savedOptions.bikeMusic;
+    gSaveBlock3Ptr->challengeSettings.surfMusic          = savedOptions.surfMusic;
+    ChallengeMenu_SetInitialSetup(TRUE);
+    gMain.savedCallback = CB2_Kj_StartFrlgSpeech;
+    SetMainCallback2(CB2_InitChallengeMenu);
+}
 
 #endif // IS_HNS

@@ -8662,7 +8662,7 @@ enum TrainerPicID FacilityClassToPicIndex(u16 facilityClass)
 enum TrainerPicID PlayerGenderToFrontTrainerPicId(enum Gender playerGender)
 {
     if (playerGender != MALE)
-        return FacilityClassToPicIndex(IS_HNS ? FACILITY_CLASS_KRIS_HNS : IS_FRLG ? FACILITY_CLASS_LEAF : FACILITY_CLASS_MAY);
+        return FacilityClassToPicIndex((IS_HNS || IS_FRLG) ? FACILITY_CLASS_LEAF : FACILITY_CLASS_MAY);
     else
         return FacilityClassToPicIndex((IS_HNS || IS_FRLG) ? FACILITY_CLASS_RED : FACILITY_CLASS_BRENDAN);
 }

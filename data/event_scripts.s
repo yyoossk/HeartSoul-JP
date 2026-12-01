@@ -1052,6 +1052,7 @@ gStdScripts_End::
 .endif
 
 .if IS_HNS
+	.include "data/text/new_game_intro_frlg.inc" @ カントー＆ジョウト: オーキドはかせは　ファイアレッドと　おなじ
 	.include "data/kj_frlg_scripts.inc"
 .endif
 

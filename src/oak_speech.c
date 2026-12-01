@@ -22,7 +22,16 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
-#if IS_FRLG
+#if IS_FRLG || IS_HNS
+
+#if IS_HNS // カントー＆ジョウト: オーキドはかせの　はなしは　ファイアレッドと　おなじ
+#ifndef FIRERED
+#define FIRERED
+#endif
+#define KJ_RIVAL_NAME gSaveBlock1Ptr->kjKantoRivalName
+#else
+#define KJ_RIVAL_NAME gSaveBlock1Ptr->rivalName
+#endif
 
 #define INTRO_SPECIES SPECIES_NIDORAN_F
 
@@ -1455,7 +1464,7 @@ static void Task_OakSpeech_DoNamingScreen(u8 taskId)
         {
             ClearStdWindowAndFrameToTransparent(gTasks[taskId].tMenuWindowId, TRUE);
             RemoveWindow(gTasks[taskId].tMenuWindowId);
-            DoNamingScreen(NAMING_SCREEN_RIVAL, gSaveBlock1Ptr->rivalName, 0, 0, 0, 0, CB2_ReturnFromNamingScreen);
+            DoNamingScreen(NAMING_SCREEN_RIVAL, KJ_RIVAL_NAME, 0, 0, 0, 0, CB2_ReturnFromNamingScreen);
         }
         DestroyPikachuOrPlatformSprites(taskId, SPRITE_TYPE_PLATFORM);
         FreeAllWindowBuffers();
@@ -2156,7 +2165,7 @@ static void GetDefaultName(u8 hasPlayerBeenNamed, u8 nameChoice)
     else
     {
         src = sRivalNameChoices[nameChoice];
-        dest = gSaveBlock1Ptr->rivalName;
+        dest = KJ_RIVAL_NAME;
     }
     for (i = 0; i < PLAYER_NAME_LENGTH && src[i] != EOS; i++)
         dest[i] = src[i];
