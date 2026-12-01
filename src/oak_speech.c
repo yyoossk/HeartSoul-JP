@@ -135,6 +135,8 @@ static const u16 sKjFrTextWindowPal2[16] = {
 #define gText_Next sKjText_Next
 #define gText_NextBack sKjText_NextBack
 #define KJ_TEXT_WINDOW_PAL2 sKjFrTextWindowPal2
+static const u16 sKjNidoranF_Gfx[] = INCBIN_U16("graphics/oak_speech/kj_nidoran_f.4bpp");
+static const u16 sKjNidoranF_Pal[] = INCBIN_U16("graphics/oak_speech/kj_nidoran_f.gbapal");
 #else
 extern const u8 gText_Controls[];
 extern const u8 gText_Next[];
@@ -1275,6 +1277,9 @@ static void Task_OakSpeech_TellMeALittleAboutYourself(u8 taskId)
         if (tTimer == 48)
         {
             DestroySprite(&gSprites[tNidoranFSpriteId]);
+#if IS_HNS
+            FreeSpriteTilesByTag(INTRO_SPECIES);
+#endif
             DestroySprite(&gSprites[tPokeBallSpriteId]);
         }
         if (tTimer != 0)
@@ -1928,11 +1933,25 @@ static void CB2_ReturnFromNamingScreen(void)
 static void CreateNidoranFSprite(u8 taskId)
 {
     u8 spriteId;
+#if IS_HNS
+    // KJ: ファイアレッドと　おなじ　ニドラン♀の　え（ファイアレッドから　とった　え）
+    struct SpriteSheet sheet = {(const void *)sKjNidoranF_Gfx, sizeof(sKjNidoranF_Gfx), INTRO_SPECIES};
+    struct SpriteTemplate tmpl;
 
+    LoadSpriteSheet(&sheet);
+    LoadSpritePaletteWithTag(sKjNidoranF_Pal, INTRO_SPECIES);
+    SetMultiuseSpriteTemplateToPokemon(INTRO_SPECIES, 0);
+    tmpl = gMultiuseSpriteTemplate;
+    tmpl.tileTag = INTRO_SPECIES;
+    tmpl.images = NULL;
+    tmpl.anims = gDummySpriteAnimTable;
+    spriteId = CreateSprite(&tmpl, 96, 96, 1);
+#else
     LoadSpecialPokePic(MonSpritesGfxManager_GetSpritePtr(MON_SPR_GFX_MANAGER_A, 0), INTRO_SPECIES, 0, TRUE);
     LoadSpritePaletteWithTag(GetMonSpritePalFromSpeciesAndPersonality(INTRO_SPECIES, 0, 0), INTRO_SPECIES);
     SetMultiuseSpriteTemplateToPokemon(INTRO_SPECIES, 0);
     spriteId = CreateSprite(&gMultiuseSpriteTemplate, 96, 96, 1);
+#endif
     gSprites[spriteId].callback = SpriteCallbackDummy;
     gSprites[spriteId].oam.priority = 1;
     gSprites[spriteId].invisible = TRUE;
