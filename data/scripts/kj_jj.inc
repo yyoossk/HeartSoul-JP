@@ -24,13 +24,13 @@ KJ_EventScript_JJ_MTMOON_After::
 	end
 
 KJ_Text_JJ_MTMOON_Intro::
-	.string "ムサシ“ちょっと　まったー！\pコジロウ“この　やまの　カセキは\nロケットだんが　いただくぜ！\pムサシ“じゃまする　こは\nおしおき　よ！$"
+	.string "おまち！！\pかせきは　あたしたち\nロケットだんの　ものよ！$"
 
 KJ_Text_JJ_MTMOON_Defeat::
-	.string "ムサシ“うそ！\nまけちゃった……$"
+	.string "やなかんじィー！$"
 
 KJ_Text_JJ_MTMOON_Post::
-	.string "コジロウ“おぼえてろよー！\pムサシ・コジロウ“やなかんじー！$"
+	.string "まさか\nこんな　こどもに　まけるなんて$"
 
 KJ_EventScript_JJ_HIDEOUT::
 	trainerbattle_single TRAINER_KJ_JJ_2, KJ_Text_JJ_HIDEOUT_Intro, KJ_Text_JJ_HIDEOUT_Defeat, KJ_EventScript_JJ_HIDEOUT_After
@@ -56,13 +56,13 @@ KJ_EventScript_JJ_HIDEOUT_After::
 	end
 
 KJ_Text_JJ_HIDEOUT_Intro::
-	.string "ムサシ“また　あんたね！\pコジロウ“サカキさまの　ところへは\nいかせないぜ！$"
+	.string "ちょっと　まったー！！\pよくも　オツキミヤマでは\nじゃまを　してくれたな！\pこのまえの　かりを　かえすぜ！$"
 
 KJ_Text_JJ_HIDEOUT_Defeat::
-	.string "コジロウ“くっ……\nなんて　つよさだ……$"
+	.string "やなかんじィー！$"
 
 KJ_Text_JJ_HIDEOUT_Post::
-	.string "ムサシ“リフトキーなら\nそのへんに　おとしちゃったわ！\pムサシ・コジロウ“やなかんじー！$"
+	.string "ほんとに\nにくたらしい　ぢゃりボーイね$"
 
 KJ_EventScript_JJ_TOWER::
 	trainerbattle_single TRAINER_KJ_JJ_3, KJ_Text_JJ_TOWER_Intro, KJ_Text_JJ_TOWER_Defeat, KJ_EventScript_JJ_TOWER_After
@@ -88,13 +88,13 @@ KJ_EventScript_JJ_TOWER_After::
 	end
 
 KJ_Text_JJ_TOWER_Intro::
-	.string "ムサシ“あーら　また　あったわね\pコジロウ“この　タワーは\nロケットだんが　いただいたぜ！$"
+	.string "おまち！！\pこの　じいさん　うるさくて\nこうして　はなしあってたの\pあたしたちを　たおさなきゃ\nじいさんは　たすけられないわよ！$"
 
 KJ_Text_JJ_TOWER_Defeat::
-	.string "ムサシ“もう！\nなんで　かてないのよ！$"
+	.string "おぼえてろよー$"
 
 KJ_Text_JJ_TOWER_Post::
-	.string "コジロウ“フジろうじんは\nかえして　やるよ……\pムサシ・コジロウ“やなかんじー！$"
+	.string "やなかんじィー！$"
 
 KJ_EventScript_JJ_SILPH::
 	trainerbattle_single TRAINER_KJ_JJ_4, KJ_Text_JJ_SILPH_Intro, KJ_Text_JJ_SILPH_Defeat, KJ_EventScript_JJ_SILPH_After
@@ -120,16 +120,16 @@ KJ_EventScript_JJ_SILPH_After::
 	end
 
 KJ_Text_JJ_SILPH_Intro::
-	.string "ムサシ“こんな　ところまで\nきたのね！\pコジロウ“しゃちょうしつへは\nいかせないぜ！$"
+	.string "ちょっと　まったー！！\pボスは　だいじな　はなしちゅうだ！\nじゃまは　させないからな！$"
 
 KJ_Text_JJ_SILPH_Defeat::
-	.string "コジロウ“また　まけた……$"
+	.string "それでは　いつもの\nまいりましょうか……\pやなかんじィー！$"
 
 KJ_Text_JJ_SILPH_Post::
-	.string "ムサシ“サカキさまに\nおこられちゃう……\pムサシ・コジロウ“やなかんじー！$"
+	.string "やっぱり\nいつもどおり……なのね$"
 
 KJ_EventScript_JJ_Sync_WELL::
-	goto_if_set FLAG_KJ_HIDE_AZALEA_TOWN_ROCKETS, KJ_EventScript_JJ_Hide_WELL
+	goto_if_set FLAG_HIDE_AZALEA_TOWN_ROCKETS, KJ_EventScript_JJ_Hide_WELL
 	goto_if_defeated TRAINER_KJ_JJ_5, KJ_EventScript_JJ_Hide_WELL
 	clearflag FLAG_KJ_HIDE_JJ_WELL
 	end
@@ -171,7 +171,7 @@ KJ_Text_JJ_WELL_Post::
 	.string "ムサシ“きょうの　ところは\nひいて　あげるわ！\pムサシ・コジロウ“やなかんじー！$"
 
 KJ_EventScript_JJ_Sync_MAHOGANY::
-	goto_if_set FLAG_KJ_HIDE_MAHOGANY_ROCKETS, KJ_EventScript_JJ_Hide_MAHOGANY
+	goto_if_set FLAG_HIDE_MAHOGANY_ROCKETS, KJ_EventScript_JJ_Hide_MAHOGANY
 	goto_if_defeated TRAINER_KJ_JJ_6, KJ_EventScript_JJ_Hide_MAHOGANY
 	clearflag FLAG_KJ_HIDE_JJ_MAHOGANY
 	end
@@ -213,7 +213,7 @@ KJ_Text_JJ_MAHOGANY_Post::
 	.string "コジロウ“いかりのみずうみの\nけいかくも　だいなしだ……\pムサシ・コジロウ“やなかんじー！$"
 
 KJ_EventScript_JJ_Sync_RADIO::
-	goto_if_set FLAG_KJ_HIDE_GOLDENROD_ROCKETS, KJ_EventScript_JJ_Hide_RADIO
+	goto_if_set FLAG_HIDE_GOLDENROD_ROCKETS, KJ_EventScript_JJ_Hide_RADIO
 	goto_if_defeated TRAINER_KJ_JJ_7, KJ_EventScript_JJ_Hide_RADIO
 	clearflag FLAG_KJ_HIDE_JJ_RADIO
 	end
