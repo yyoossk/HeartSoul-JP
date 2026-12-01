@@ -62,6 +62,7 @@ SSAqua_1F_EventScript_LeaveBoat::
 	setflag FLAG_HIDE_VERMILION_CITY_SAMSON
 	setflag FLAG_HIDE_ROUTE28_SCIENTIST
 
+	goto_if_set FLAG_KJ_KANTO_CHAMPION, SSAqua_1F_EventScript_KJKeepKantoBadges @ 3ねんまえに　あつめた　カントーの　バッジは　けさない
 	clearflag FLAG_BADGE09_GET
 	clearflag FLAG_BADGE10_GET
 	clearflag FLAG_BADGE11_GET
@@ -70,6 +71,7 @@ SSAqua_1F_EventScript_LeaveBoat::
 	clearflag FLAG_BADGE14_GET
 	clearflag FLAG_BADGE15_GET
 	clearflag FLAG_BADGE16_GET
+SSAqua_1F_EventScript_KJKeepKantoBadges::
 	clearflag FLAG_GOT_VERMILION_HP_UP
 	clearflag FLAG_KANTO_RADIO_GOT
 	clearflag FLAG_HIDE_VERMILION_SNORLAX
