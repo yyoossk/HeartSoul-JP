@@ -870,6 +870,13 @@ static const union AnimCmd sSpriteAnim_NationalText[] =
     ANIMCMD_END
 };
 
+// カントー＆ジョウト: 1しゅうめの　カントーずかんの　「カントー」
+static const union AnimCmd sSpriteAnim_KantoText[] =
+{
+    ANIMCMD_FRAME(240, 30),
+    ANIMCMD_END
+};
+
 static const union AnimCmd sSpriteAnim_HoennSeenOwnDigit0[] =
 {
     ANIMCMD_FRAME(128, 30),
@@ -1028,7 +1035,8 @@ static const union AnimCmd *const sSpriteAnimTable_SeenOwnText[] =
 static const union AnimCmd *const sSpriteAnimTable_HoennNationalText[] =
 {
     sSpriteAnim_HoennText,
-    sSpriteAnim_NationalText
+    sSpriteAnim_NationalText,
+    sSpriteAnim_KantoText,
 };
 
 static const union AnimCmd *const sSpriteAnimTable_HoennSeenOwnNumber[] =
@@ -3140,7 +3148,9 @@ static void CreateInterfaceSprites(u8 page)
         // HnS JP: the Japanese labels are too wide for the numbers to sit beside
         // them, so each number goes on the line under its label.
         // Hoenn text
-        CreateSprite(&sHoennNationalTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 40 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET - 6, 1);
+        spriteId = CreateSprite(&sHoennNationalTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 40 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET - 6, 1);
+        if (KJ_UseKantoDex())
+            StartSpriteAnim(&gSprites[spriteId], 2);
         // Hoenn seen
         CreateSprite(&sSeenOwnTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 45 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET + 6, 1);
         // Hoenn own
@@ -3203,7 +3213,9 @@ static void CreateInterfaceSprites(u8 page)
         u8 counterX1000s = counterX100s - counterXDist;
 
         // Hoenn text
-        CreateSprite(&sHoennNationalTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 40 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET - 6, 1);
+        spriteId = CreateSprite(&sHoennNationalTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 40 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET - 6, 1);
+        if (KJ_UseKantoDex())
+            StartSpriteAnim(&gSprites[spriteId], 2);
         // Hoenn seen
         CreateSprite(&sSeenOwnTextSpriteTemplate, LIST_RIGHT_SIDE_TEXT_X, 45 - LIST_RIGHT_SIDE_TEXT_Y_OFFSET + 6, 1);
         // Hoenn own

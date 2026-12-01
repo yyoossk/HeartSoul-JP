@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "malloc.h"
 #include "decompress.h"
 #include "bg.h"
@@ -336,6 +337,7 @@ static const struct WindowTemplate sOptionDescWindowTemplate =
 #if IS_HNS
 static const u8 *const sHnSMapPageDescriptionJohto = COMPOUND_STRING("ジョウトちほうの　マップを　みる");
 static const u8 *const sHnSMapPageDescriptionJohtoKanto = COMPOUND_STRING("ぜんたいの　マップを　みる");
+static const u8 *const sHnSMapPageDescriptionKantoKj = COMPOUND_STRING("カントーちほうの　マップを　みる");
 #endif
 
 static const u8 *const sPageDescriptions[] =
@@ -1305,7 +1307,7 @@ static void PrintCurrentOptionDescription(void)
     const u8 *desc;
 #if IS_HNS
     if (menuItem == POKENAV_MENUITEM_MAP)
-        desc = FlagGet(FLAG_VISITED_KANTO) ? sHnSMapPageDescriptionJohtoKanto : sHnSMapPageDescriptionJohto;
+        desc = KJ_IsFirstKanto() ? sHnSMapPageDescriptionKantoKj : FlagGet(FLAG_VISITED_KANTO) ? sHnSMapPageDescriptionJohtoKanto : sHnSMapPageDescriptionJohto;
     else
 #endif
         desc = sPageDescriptions[menuItem];

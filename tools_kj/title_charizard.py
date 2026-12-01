@@ -1,4 +1,5 @@
 # title_charizard.py : タイトルの　リザードンの　いろを　ユーザーが　くれた　ファイアレッドと　おなじに　する
+# （そのあと　パレットだけ　ユーザーの　みほん（くろい　リザードン）の　いろに　かえた。tools_kj/title_charizard_black.txt）
 # その ROM の　タイトル画面で　とった　VRAM・パレット・IO（16しんの JSON）から　BG1（リザードン）の　え・ならび・パレット13 を　つくる
 #   つかいかた: python3 tools_kj/title_charizard.py vram.json
 import sys, json, struct
