@@ -173,7 +173,10 @@ Route27_Text_FisherHey:
 	.string "おーい！$"
 
 Route27_Text_FisherMessage:
-	.string "いま　なにを　したか\nわかってるかい？\pきみは　カントーへの\nだいいっぽを　ふみだしたんだ\pポケギアの　マップで\nたしかめて　ごらん$"
+	.string "いま　なにを　したか\nわかってるかい？\p"
+	.string "きみは　ジョウトと\nカントーの　さかいを\lこえたんだ\p"
+	.string "きみの　ふるさと　カントーは\nもう　すぐ　そこだよ\p"
+	.string "ポケギアの　マップで\nたしかめて　ごらん$"
 
 Route27_Text_CooltrainermBlakeSeen:
 	.string "つよそうだな\nしょうぶ　させて　くれ！$"

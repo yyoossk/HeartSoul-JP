@@ -239,7 +239,12 @@ BlackthornGym_Text_ClairWinText:
 	.string "まけた？\pしんじられない‥　なにかの\nまちがいよ‥$"
 
 BlackthornGym_Text_ClairText_GoToDragonsDen:
-	.string "みとめないわ\pまけたけど　あなたは　まだ\nポケモンリーグに　いく\lじゅんびが　できてない\pそうだ　ドラゴンつかいの\nしれんを　うけなさい\pこの　ジムの　うらに\nりゅうのあなと　いう\lばしょが　あるわ\pその　まんなかに　ちいさな\nほこらが　あるから\lそこへ　いきなさい\pあまい　かんがえを　すてたと\nしめせたら　バッジに　ふさわしい\lトレーナーと　みとめて\lあげるわ！$"
+	.string "みとめないわ\p"
+	.string "まけたけど‥　たとえ\nカントーの　チャンピオン\lでも　わたしは　まだ\lあなたを　みとめない\p"
+	.string "そうだ　ドラゴンつかいの\nしれんを　うけなさい\p"
+	.string "この　ジムの　うらに\nりゅうのあなと　いう\lばしょが　あるわ\p"
+	.string "その　まんなかに　ちいさな\nほこらが　あるから\lそこへ　いきなさい\p"
+	.string "あまい　かんがえを　すてたと\nしめせたら　バッジに　ふさわしい\lトレーナーと　みとめて\lあげるわ！$"
 
 BlackthornGym_Text_ClairText_TooMuchToExpect:
 	.string "どうしたの？\pあなたには\nむりな　ちゅうもん　かしら？$"
@@ -287,7 +292,8 @@ BlackthornGym_Text_CooltrainermPaulBeatenText:
 	.string "おれの　ドラゴンが\nまけた？$"
 
 BlackthornGym_Text_CooltrainermPaulAfterBattleText:
-	.string "ワタルさまが　きみに\nまた　あいたいと　いった？\pまさか！$"
+	.string "きみが　カントーの\nチャンピオン！？\p"
+	.string "どうりで　つよい\nわけだ！$"
 
 BlackthornGym_Text_CooltrainermMikeSeenText:
 	.string "おれが　まける　かくりつ？\n1パーセントも　ないね！$"

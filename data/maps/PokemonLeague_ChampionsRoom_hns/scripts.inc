@@ -321,7 +321,14 @@ PokemonLeague_ChampionsRoom_Movement_MaryLeft:
 	step_end
 
 PokemonLeague_ChampionsRoom_Text_RematchBattleIntro:
-	.string "ワタル『よく　もどった！\pきみは　ジョウトで\nじつりょくを　しめした\pバッジを　8こ　あつめ\nわたしにも　いちど\lかった\pだが　ここからは\nおおぶたい\pカントーリーグだ！\pカントーには　カントーの\nしれんと　チャンピオンが　いる\pここでは　わたしが\nさいごの　しれん\lかつて　ない　つよい　チーム\lで　あいてを　しよう\pこれこそ　しんの　しれん\pカントーの　チャンピオンを\nきめる　たたかいだ\pあらたな　しれんに\nたちむかう　かくごは\lできているか？\pもういちど　しめして　みよ\pジョウトを　せいした\nちからを　みせて　くれ\lチャンピオン！$"
+	.string "ワタル『よく　もどった！\p"
+	.string "きみは　ジョウトでも\nじつりょくを　しめした\p"
+	.string "だが　ここからは\nカントーリーグだ！\p"
+	.string "3ねんまえ　きみが\nかちとった　カントーの\lチャンピオンの　ざ‥\p"
+	.string "いまは　わたしが\nまもって　いる\p"
+	.string "かつて　ない　つよい\nチームで　あいてを　しよう\p"
+	.string "カントーの　チャンピオンに\nかえりざく　かくごは\lできて　いるか？\p"
+	.string "ジョウトを　せいした\nちからを　みせて　くれ\lチャンピオン！$"
 
 PokemonLeague_ChampionsRoom_Text_BattleIntro:
 	.string "ワタル『まって　いたよ\p"
@@ -344,13 +351,21 @@ PokemonLeague_ChampionsRoom_Text_OakCongratulations:
 	.string "オーキド『おお　{PLAYER}！\pひさしぶり　じゃのう\pずいぶん　たくましく\nなったな\pジョウトリーグ　せいは\nみごとじゃ！\pポケモンへの　ねつい\nしんらい　あいじょうが\lこれを　なしとげたのじゃ\pポケモンたちも\nすばらしかった\pきみを　トレーナーと　して\nしんじて　がんばったのじゃ\pおめでとう　{PLAYER}！$"
 
 PokemonLeague_ChampionsRoom_Text_RematchOakCongratulations:
-	.string "オーキド『おお　{PLAYER}！\pウツギくんが　きみを　たびに\nおくりだして　から\lずっと　みまもって　きたぞ\pずいぶん　たくましく\nなったのう\pジョウトに　つづき　カントー\nリーグまで　せいするとは\lたいした　ものじゃ\pじぶんを　こえたな！\pポケモンが　きみを　ふかく\nしんじて　いるのは\lあきらかじゃ\pその　しんらいこそ\nせいこうの　どだいじゃった\pじゃが　わすれるな\nトレーナーの　たびに\lおわりは　ない\pしょうり　おめでとう\n{PLAYER}！$"
+	.string "オーキド『おお　{PLAYER}！\p"
+	.string "3ねんまえ　マサラから\nたびだって　から\lずっと　みまもって　きたぞ\p"
+	.string "ずいぶん　たくましく\nなったのう\p"
+	.string "ジョウトに　つづき\nカントーの　チャンピオンにも\lかえりざくとは\lたいした　ものじゃ\p"
+	.string "じぶんを　こえたな！\p"
+	.string "ポケモンが　きみを　ふかく\nしんじて　いるのは\lあきらかじゃ\p"
+	.string "その　しんらいこそ\nせいこうの　どだいじゃった\p"
+	.string "じゃが　わすれるな\nトレーナーの　たびに\lおわりは　ない\p"
+	.string "しょうり　おめでとう\n{PLAYER}！$"
 
 PokemonLeague_ChampionsRoom_Text_MaryInterview:
 	.string "クルミ『あたらしい　ジョウトの\nチャンピオンに\lインタビュー　しましょう！$"
 
 PokemonLeague_ChampionsRoom_Text_RematchMaryInterview:
-	.string "クルミ『あたらしい　カントーの\nチャンピオンに\lインタビュー　しましょう！$"
+	.string "クルミ『カントーの\nチャンピオンに　かえりざいた\l{PLAYER}くんに\lインタビュー　しましょう！$"
 
 PokemonLeague_ChampionsRoom_Text_Noisy:
 	.string "ワタル『すこし　さわがしく\nなって　きたな‥\p{PLAYER}くん\nいっしょに　きて　くれ$"

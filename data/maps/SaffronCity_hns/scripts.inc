@@ -96,10 +96,12 @@ SaffronCity_Text_Lass1_ReturnedPart:
 	.string "ものまねむすめが　さびしそうに\nしてたの\pだいじな　ピッピにんぎょうを\nなくしたんだって$"
 
 SaffronCity_Text_PokefanM:
-	.string "ジョウトから　きたのかい？\pリニアが　うごいて　いれば\nすぐ　かえれるんだけどね$"
+	.string "ジョウトから　かえって\nきたのかい？\p"
+	.string "リニアが　うごいて　いれば\nすぐ　いききできるんだけどね$"
 
 SaffronCity_Text_PokefanM_ReturnedPart:
-	.string "ジョウトから　きたのかい？\pリニアに　のれば\nすぐ　かえれるよ$"
+	.string "ジョウトから　かえって\nきたのかい？\p"
+	.string "リニアに　のれば\nすぐ　いききできるよ$"
 
 SaffronCity_Text_CooltrainerM:
 	.string "トレーナーと　たたかう　き　まんまんで\nジムに　いったら‥\pとなりの　つかわれていない\nジムに　はいっちゃった\pいやあ　はずかしかったよ$"

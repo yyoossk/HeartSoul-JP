@@ -48,7 +48,7 @@ Route8_Text_BikerHarrisBeaten:
 	.string "ゆ‥　ゆるして　くれ！$"
 
 Route8_Text_BikerHarrisAfter:
-	.string "ジョウトの　ガキに\nやられるなんて‥$"
+	.string "チャンピオン　だろうと\nまけは　まけか‥$"
 
 Route8_Text_BikerZekeSeen:
 	.string "おれたちは　カントー\nポケモンれんごう！\nイエーイ！$"

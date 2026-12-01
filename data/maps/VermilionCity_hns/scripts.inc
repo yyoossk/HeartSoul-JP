@@ -226,6 +226,7 @@ VermilionCity_EventScript_BadgeGuy::
 	lock
 	faceplayer
 	goto_if_set FLAG_GOT_VERMILION_HP_UP, VermilionCity_EventScript_BadgeGuyAfter
+	goto_if_set FLAG_KJ_KANTO_CHAMPION, VermilionCity_EventScript_BadgeGuyAll @ カントーの　バッジは　3ねんまえに　そろって　いる
 	goto_if_ge VAR_NUM_BADGES, 16, VermilionCity_EventScript_BadgeGuyAll
 	goto_if_ge VAR_NUM_BADGES, 12, VermilionCity_EventScript_BadgeGuyMost
 	goto_if_ge VAR_NUM_BADGES, 9, VermilionCity_EventScript_BadgeGuySome
@@ -353,7 +354,9 @@ VermilionCity_Text_BadgeGuy_MostBadges:
 	.string "カントーの　ジム　せいはも\nもうすぐ　だな\p8つ　そろったら\nおしえて　くれよ$"
 
 VermilionCity_Text_BadgeGuy_AllBadges:
-	.string "おめでとう！\pカントーの　ジムバッジを\nぜんぶ　あつめたんだな\pがんばった　ごほうびを\nやろう$"
+	.string "おお！\p"
+	.string "カントーの　ジムバッジを\nぜんぶ　もってるじゃないか！\p"
+	.string "さすが　チャンピオン\nごほうびを　やろう$"
 
 VermilionCity_Text_BadgeGuy_BattleEdge:
 	.string "いろんな　タイプの　ポケモンが\nいると　しょうぶで　ゆうりだ\pカントーの　ジムバッジも\nきっと　やくに　たつぞ$"

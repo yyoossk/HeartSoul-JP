@@ -404,7 +404,9 @@ MatchCall_HNS_Riley_General1::
 	.string "よう　{PLAYER}！\nリュウジだ\pサイクリングロードは　さいこうだぜ\nかおに　かぜを　うける\lかんじが　たまらない\p{STR_VAR_3}も\nスピードが　だいすきさ！$"
 
 MatchCall_HNS_Riley_General2::
-	.string "よう　{PLAYER}！\pジョウトの　やつらも\nわるくないな\lみなおしたぜ\pでも　ちょうしに\nのるなよ！$"
+	.string "よう　{PLAYER}！\p"
+	.string "チャンピオンって　やつも\nわるくないな\lみなおしたぜ\p"
+	.string "でも　ちょうしに\nのるなよ！$"
 
 MatchCall_HNS_Riley_Battle::
 	.string "よう　{PLAYER}！\nリュウジだ\pサイクリングロードに\nこいよ！　さいせんだ！$"

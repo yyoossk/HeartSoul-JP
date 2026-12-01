@@ -26,10 +26,16 @@ EventScript_MomGiftCall_Decoration::
 	end
 
 Mom_Text_GiftCall_Item:
-	.string "ママ『もしもし　げんき？\pあなたの　ちょきんで\nいいもの　かっちゃった！\pパソコンに　おくっておいたわ\nがんばってね！$"
+	.string "ヒビキのママ『もしもし\n{PLAYER}くん　げんき？\p"
+	.string "{PLAYER}くんの　ちょきんで\nいいもの　かっちゃった！\p"
+	.string "パソコンに　おくっておいたわ\nがんばってね！$"
 
 Mom_Text_GiftCall_Berry:
-	.string "ママ『もしもし　げんき？\pおみせで　いい　きのみを\nみつけたの！\pパソコンに　おくっておいたわ\nがんばってね！$"
+	.string "ヒビキのママ『もしもし\n{PLAYER}くん　げんき？\p"
+	.string "おみせで　いい　きのみを\nみつけたの！\p"
+	.string "パソコンに　おくっておいたわ\nがんばってね！$"
 
 Mom_Text_GiftCall_Decoration:
-	.string "ママ『もしもし　げんき？\pあなたの　へやに　かわいい\nにんぎょうを　かったわよ！\pかえったら　もようがえを\nみてね　がんばってね！$"
+	.string "ヒビキのママ『もしもし\n{PLAYER}くん　げんき？\p"
+	.string "{PLAYER}くんが　つかってる\nへやに　かわいい\lにんぎょうを　かったわよ！\p"
+	.string "かえったら　もようがえを\nみてね　がんばってね！$"

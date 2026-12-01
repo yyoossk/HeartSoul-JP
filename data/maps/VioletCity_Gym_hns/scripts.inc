@@ -94,7 +94,7 @@ VioletGym_Text_BirdKeeperAbe_Beaten:
 	.string "そんな　ばかな！$"
 
 VioletGym_Text_BirdKeeperAbe_After:
-	.string "しんまい　トレーナーに\nまけるなんて　なさけない‥$"
+	.string "カントーの　チャンピオンに\nかなう　わけが　ないか‥$"
 
 VioletGym_Text_GymGuide_Intro:
 	.string "よう！　げんきか？　おれは\nトレーナーじゃ　ないけど\lアドバイスは　できるぜ！\pしんじろ！　しんじれば\nチャンピオンの　ゆめも　かなう\pしんじたか？　じゃあ　きけ\pハヤトの　エースは　きのみが\nだいすきな　タフな　フクロウだ\pつよくは　ないが\nなかなか　たおれない\pでんきや　いわタイプの　わざが\nきくが　どろかけには\lきを　つけろ！\pもっと　しりたかったら\nポケモンじゅくに　いきな\pあそこの　せいとは\nほんとうに　くわしいぜ！$"

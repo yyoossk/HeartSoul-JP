@@ -1320,7 +1320,7 @@ gFameCheckerFlavorTextOriginObjectName_Lance5::
 	.string "せいねん$"
 
 gFameCheckerFlavorTextOriginObjectName_Bill0::
-	.string "{RIVAL}$"
+	.string "{KANTO_RIVAL}$"
 
 gFameCheckerFlavorTextOriginObjectName_Bill1::
 	.string "おとこのこ$"
@@ -1467,7 +1467,7 @@ PokemonJournal_Text_SpecialFeatureProfOak::
 	.string "オーキドはかせ　とくしゅう！\p"
 	.string "オーキドはかせは\n"
 	.string "おまごさんの　ナナミさん\l"
-	.string "{RIVAL}さんと\l"
+	.string "{KANTO_RIVAL}さんと\l"
 	.string "さんにんで　くらして　いるらしい！$"
 
 PokemonJournal_Text_SpecialFeatureDaisyOak::

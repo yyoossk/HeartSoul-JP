@@ -6,4 +6,5 @@ VermilionCity_PortOutside_EventScript_Fisher::
 	end
 
 VermilionCity_PortOutside_Text_Fisher::
-	.string "ジョウトから　きたのか？\nあっちの　つりは\lどうだい‥\pジョウトには　あかい\nギャラドスが　いるのか！？$"
+	.string "ジョウトから　かえって\nきたのか？\lあっちの　つりは\lどうだい‥\p"
+	.string "ジョウトには　あかい\nギャラドスが　いるのか！？$"

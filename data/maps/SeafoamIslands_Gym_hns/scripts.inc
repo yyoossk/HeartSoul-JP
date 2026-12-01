@@ -88,7 +88,12 @@ SeafoamIslands_Gym_Text_BlaineFightDone:
 	.string "カツラ『わしの　ほのおポケモンは\nもっと　つよく　なるぞ\pみて　おれ！$"
 
 SeafoamIslands_Gym_Text_BlaineRematch:
-	.string "カツラ『おおっ！\pカントーの　チャンピオンに\nなったのか！\pもえるのう！\pうでは　ちょういっきゅうじゃ\pわしは　いつでも\nしょうぶ　だいかんげいじゃ\pもう　いちど\nしょうぶ　するか？$"
+	.string "カツラ『おおっ！\p"
+	.string "カントーの　チャンピオンが\nジョウトでも　チャンピオンに\lなったのか！\p"
+	.string "もえるのう！\p"
+	.string "うでは　ちょういっきゅうじゃ\p"
+	.string "わしは　いつでも\nしょうぶ　だいかんげいじゃ\p"
+	.string "もう　いちど\nしょうぶ　するか？$"
 
 SeafoamIslands_Gym_Text_BlaineRematchDefeat:
 	.string "カツラ『きみの　うでは\nまさに　ほのおじゃ！\pわしの　まもりを\nもやしつくした$"

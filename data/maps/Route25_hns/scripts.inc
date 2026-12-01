@@ -362,7 +362,13 @@ Route25_Movement_MistyWalkToPlayerLeft:
 	step_end
 
 Route25_Text_MistyDate:
-	.string "カスミ『もう！　なんで　いま\nでてきて　じゃまするのよ？\pあなたみたいな　ひと\nなんて　いうか　しってる？\pおじゃまむし！\nそうよ　おじゃまむし！\p‥\p‥あら？　その　バッジ‥\nジョウトの　ジムバッジ？\p8つも　あるなら\nそうとう　つよいのね\pいいわ　ハナダジムに\nきなさい\pよろこんで　あいてを\nしてあげる\pわたしは　カスミ\nハナダの　ジムリーダーよ$"
+	.string "カスミ『もう！　なんで　いま\nでてきて　じゃまするのよ？\p"
+	.string "あなたみたいな　ひとなんて\nいうか　しってる？\p"
+	.string "おじゃまむし！\nそうよ　おじゃまむし！\p‥\p"
+	.string "‥あら？　あなた\n{PLAYER}じゃない！\p"
+	.string "ジョウトの　バッジも\n8つ　あるのね\lさすがだわ\p"
+	.string "いいわ　ハナダジムに\nきなさい\p"
+	.string "3ねんぶりに　あいてを\nしてあげる！$"
 
 Route25_Text_SchoolboyDudleySeen:
 	.string "トレーナー　6にんに　かったら\nすてきな　しょうひんが\lもらえるぞ！\pじしん　あるかい？$"

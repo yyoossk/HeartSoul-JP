@@ -317,7 +317,9 @@ VermilionGym_Text_LtSurgePostBattle:
 	.string "マチス『ヘイ　ボーイ！\nまだ　がんばってるか？\pミーと　ポケモンも\nまだまだ　やってるぜ！$"
 
 VermilionGym_Text_SurgeRematch:
-	.string "マチス『ユー　いまは　カントーの\nチャンピオンか！\pたいした　もんだ　ボーイ！\nだが　ミーも　まだまだだ！\pもう　いっちょ\nやるか？$"
+	.string "マチス『ユー　ジョウトでも\nチャンピオンか！\p"
+	.string "たいした　もんだ　ボーイ！\nだが　ミーも　まだまだだ！\p"
+	.string "もう　いっちょ\nやるか？$"
 
 VermilionGym_Text_SurgeRematchDefeat:
 	.string "マチス『アーウチ！\nあいかわらず　つよいな！$"

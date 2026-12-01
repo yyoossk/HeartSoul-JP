@@ -757,19 +757,28 @@ SaffronCity_FightingDojoVIP_Text_Clair_RematchDefeat:
 	.string "まけた？\pまた？\pしんじられない‥　なにかの\nまちがいよ‥$"
 
 SaffronCity_FightingDojoVIP_Text_Brock_Rematch:
-	.string "タケシ『やあ　{PLAYER}！\pカントーの　チャンピオンに\nなったって　きいたよ\pすごいな！\pもっと　つよく　なったんだろうな\pもう　いちど\nしょうぶ　しないか？$"
+	.string "タケシ『やあ　{PLAYER}！\p"
+	.string "ジョウトでも　チャンピオンに\nなったって　きいたよ\p"
+	.string "すごいな！\p"
+	.string "もっと　つよく　なったんだろうな\p"
+	.string "もう　いちど\nしょうぶ　しないか？$"
 
 SaffronCity_FightingDojoVIP_Text_Brock_RematchDefeat:
 	.string "タケシ『きみの　ポケモンが　また\nおれの　かたい　まもりを\lうちやぶった‥$"
 
 SaffronCity_FightingDojoVIP_Text_Misty_Rematch:
-	.string "カスミ『すごい　いまは\nカントーの　チャンピオンね！\pたいした　ものだわ　{PLAYER}\nここまで　きたのね\pでも　ひかないわよ\pもう　いちど\nしょうぶ　する？$"
+	.string "カスミ『さすが　カントーの\nチャンピオンね！\p"
+	.string "ジョウトでも　チャンピオンに\nなるなんて　たいした\lものだわ　{PLAYER}\p"
+	.string "でも　ひかないわよ\p"
+	.string "もう　いちど\nしょうぶ　する？$"
 
 SaffronCity_FightingDojoVIP_Text_Misty_RematchDefeat:
 	.string "カスミ『ほんとうに\nつよいのね‥$"
 
 SaffronCity_FightingDojoVIP_Text_Surge_Rematch:
-	.string "マチス『ユー　いまは　カントーの\nチャンピオンか！\pたいした　もんだ　ボーイ！\nだが　ミーも　まだまだだ！\pもう　いっちょ\nやるか？$"
+	.string "マチス『ユー　ジョウトでも\nチャンピオンか！\p"
+	.string "たいした　もんだ　ボーイ！\nだが　ミーも　まだまだだ！\p"
+	.string "もう　いっちょ\nやるか？$"
 
 SaffronCity_FightingDojoVIP_Text_Surge_RematchDefeat:
 	.string "マチス『アーウチ！\nあいかわらず　つよいな！$"
@@ -793,7 +802,12 @@ SaffronCity_FightingDojoVIP_Text_Janine_RematchDefeat:
 	.string "アンズ『あいかわらず\nつよいのね！\pあなたの　かちよ‥$"
 
 SaffronCity_FightingDojoVIP_Text_Blaine_Rematch:
-	.string "カツラ『おおっ！\pカントーの　チャンピオンに\nなったのか！\pもえるのう！\pうでは　ちょういっきゅうじゃ\pわしは　いつでも\nしょうぶ　だいかんげいじゃ\pもう　いちど\nしょうぶ　するか？$"
+	.string "カツラ『おおっ！\p"
+	.string "カントーの　チャンピオンが\nジョウトでも　チャンピオンに\lなったのか！\p"
+	.string "もえるのう！\p"
+	.string "うでは　ちょういっきゅうじゃ\p"
+	.string "わしは　いつでも\nしょうぶ　だいかんげいじゃ\p"
+	.string "もう　いちど\nしょうぶ　するか？$"
 
 SaffronCity_FightingDojoVIP_Text_Blaine_RematchDefeat:
 	.string "カツラ『きみの　うでは\nまさに　ほのおじゃ！\pわしの　まもりを\nもやしつくした$"

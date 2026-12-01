@@ -36,7 +36,10 @@ NewSinjoh_House1_EventScript_GiveWooperPaldea::
     end
 
 NewSinjoh_House1_Text_Looking4Celebi:
-	.string "やあ　トレーナー！\pワカバタウンから\nはるばる　きたのかい？\pあちこち　たびを　して　きた\nきみに　たのみが　あるんだ\lぼくの　せかいで　いちばん\lすきな　ポケモンは\lまぼろしの　セレビィ　なんだ\pもし　もって　いたら\nみせて　くれないか？$"
+	.string "やあ　トレーナー！\p"
+	.string "カントーから\nはるばる　きたのかい？\p"
+	.string "あちこち　たびを　して　きた\nきみに　たのみが　あるんだ\lぼくの　せかいで　いちばん\lすきな　ポケモンは\lまぼろしの　セレビィ　なんだ\p"
+	.string "もし　もって　いたら\nみせて　くれないか？$"
 
 NewSinjoh_House1_Text_NicePokemonButNotCelebi:
 	.string "すてきな　ポケモン\nだけど　ぼくが\lさがしてるのとは\lちがうんだ‥$"

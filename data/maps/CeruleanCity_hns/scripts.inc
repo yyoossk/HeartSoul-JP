@@ -24,7 +24,10 @@ CeruleanCity_EventScript_Guard::
 	end
 
 CeruleanCity_Text_ThisIsCeruleanCave::
-	.string "ここは　ハナダのどうくつ\pなかには　おそろしく　つよい\nポケモンが　すんでいる\pとくべつな　トレーナーしか\nなかには　はいれないんだ\pまず　カントーの　ポケモンリーグで\nチャンピオンに　なれるくらい\lつよくなくては　いけない\pそれに　なにか　おおきな\nことを　なしとげて\lいなければ　ならないんだ$"
+	.string "ここは　ハナダのどうくつ\p"
+	.string "なかには　おそろしく\nつよい　ポケモンが\lすんで　いるの\p"
+	.string "‥あら？　あなた　3ねんまえの\nカントーの　チャンピオン！？\p"
+	.string "ごめんなさい　いまは\nいまの　カントーの　チャンピオンに\lかった　トレーナーしか\lとおせない　きまりなの$"
 
 CeruleanCity_Text_CooltrainerM1:
 	.string "カントーの　はつでんしょ？\pここから　ひがしへ　いく\n9ばんどうろの　はずれだよ\pなにか　じこが　あったらしい$"

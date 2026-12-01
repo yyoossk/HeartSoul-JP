@@ -10,4 +10,7 @@ Route38_EventScript_Officer::
 	end
 
 Route38_Text_EcruteakGateOfficer:
-	.string "どこから　きたって？\pワカバタウン？\pウツギはかせが\nすんでる　ところだね？\pとおくから　よく\nきたね$"
+	.string "どこから　きたって？\p"
+	.string "カントーの　マサラタウン？\p"
+	.string "オーキドはかせが\nすんでる　ところだね？\p"
+	.string "とおくから　よく\nきたね$"

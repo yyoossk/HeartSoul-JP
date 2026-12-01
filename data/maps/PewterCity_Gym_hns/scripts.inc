@@ -72,13 +72,17 @@ PewterCity_Gym_Text_CamperJerry_Beaten:
 	.string "かたなきゃ　いけないのに‥$"
 
 PewterCity_Gym_Text_CamperJerry_AfterBattle:
-	.string "おい　ジョウトの　トレーナー！\nタケシさんは　つよいぞ\lあまく　みると　いたい\lめに　あうぞ$"
+	.string "おい　{PLAYER}！\nタケシさんは　つよいぞ\l3ねんまえと　おなじだと\lおもったら　いたい\lめに　あうぞ$"
 
 PewterCity_Gym_Text_Guide:
-	.string "よう！　みらいの　チャンピオン！\nいわの　ように　かたい\lかつやくだな\pカントーの　ジムリーダーにも\nちょうせん　してるのか？\pジョウトの　ジムリーダー　と\nおなじく　つよくて　ねっしんな\lひとたちだぞ$"
+	.string "よう！　チャンピオン！\p"
+	.string "ひさしぶりだな　3ねんぶりの\nカントーの　ジムめぐりか？\p"
+	.string "ジョウトの　ジムリーダー　と\nおなじく　カントーの　リーダーも\lつよく　なってるぞ$"
 
 PewterCity_Gym_Text_Guide_Win:
-	.string "よう！　みらいの　チャンピオン！\nこの　ジムは　らくしょう\lだったな\pきみの　たたかいぶりには\nほんとうに　しげき　されたよ$"
+	.string "よう！　チャンピオン！\p"
+	.string "この　ジムは　らくしょう\nだったな\p"
+	.string "きみの　たたかいぶりには\nほんとうに　しげき　されたよ$"
 
 PewterCity_Gym_EventScript_GymGuy::
 	goto_if_set FLAG_DEFEATED_PEWTER_GYM, PewterCity_Gym_EventScript_GymGuyAfter

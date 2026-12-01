@@ -6,4 +6,4 @@ CeruleanCity_House1_EventScript_BadgeMan::
 	end
 
 CeruleanHouse1_Text_PokefanM:
-	.string "カントーの　ジムバッジを\nあつめてるのかい？$"
+	.string "カントーの　ジムリーダーと\nまた　たたかって　いるのかい？$"

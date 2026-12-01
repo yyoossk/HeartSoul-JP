@@ -365,7 +365,7 @@ PlayersHouse_1F_EventScript_MomHealsParty_PokecenterChallenge::
 	end
 
 PlayersHouse_1F_Text_YouShouldRestABit_PokecenterChallenge:
-	.string "ママ『ごめんね　いまは\nポケセン　ちょうせんちゅう　でしょ！$"
+	.string "ヒビキのママ『ごめんね　いまは\nポケセン　ちょうせんちゅう　でしょ！$"
 
 PlayersHouse_1F_EventScript_SeeYouHoney::
 	msgbox PlayersHouse_1F_Text_SeeYouHoney, MSGBOX_DEFAULT

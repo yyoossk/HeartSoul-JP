@@ -12,7 +12,8 @@ VermilionPortPassage_Text_Teacher:
 	.string "こうそくせんは　まいにち\nでて　いるのよ！$"
 
 VermilionPort_Text_SuperNerd:
-	.string "ジョウトから　きたの？\pあっちには　めずらしい\nポケモンが　たくさん\lいるんだって$"
+	.string "ジョウトから　かえって\nきたの？\p"
+	.string "あっちには　めずらしい\nポケモンが　たくさん\lいるんだって？$"
 
 VermilionPort_EventScript_Sailor::
 	lock

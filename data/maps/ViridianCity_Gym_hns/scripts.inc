@@ -96,7 +96,10 @@ ViridianCity_Gym_EventScript_GymGuyAfter::
 	end
 
 ViridianCity_Gym_Text_Guide:
-	.string "よう！　みらいの　チャンピオン！\pちょうしは　どうだ？\nのってる　みたいだな\pここの　ジムリーダーは\n3ねんまえに　チャンピオンと\lたたかった　おとこだ\pあまく　ないぞ\pぜんりょくで　いけ！$"
+	.string "よう！　チャンピオン！\p"
+	.string "ちょうしは　どうだ？\nのってる　みたいだな\p"
+	.string "ここの　ジムリーダーは\n3ねんまえ　きみと\lチャンピオンの　ざを\lかけて　たたかった　おとこだ\p"
+	.string "あまく　ないぞ\nぜんりょくで　いけ！$"
 
 ViridianCity_Gym_Text_Guide_Win:
 	.string "いやあ　ほんとうに\nつよいな‥\pかんどうの　しょうぶ\nだった　なみだが\lでて　きたよ$"

@@ -127,7 +127,13 @@ VictoryRoadKanto_1F_Movement_SilverLeave:
 	step_end
 
 VictoryRoad_Text_RivalBefore:
-	.string "まて\p‥ポケモンリーグに\nちょうせん　するのか？\p‥わらわせるな\pおまえは　おれより\nずっと　よわい\pおれは　まえとは　ちがう\pさいこうで　さいきょうの\nポケモンが　いっしょだ\pおれは　むてきだ！\p{PLAYER}！\nしょうぶだ！$"
+	.string "まて\p"
+	.string "‥チャンピオンさまが\nまた　ポケモンリーグに\lもどって　くる　だと？\p"
+	.string "‥わらわせるな\p"
+	.string "いい　きに　なるなよ\nおれは　まえとは　ちがう\p"
+	.string "さいこうで　さいきょうの\nポケモンが　いっしょだ\p"
+	.string "おれは　むてきだ！\p"
+	.string "{PLAYER}！\nしょうぶだ！$"
 
 VictoryRoad_Text_RivalDefeat:
 	.string "‥かてなかった‥\pもてる　ちからを\nぜんぶ　だしたのに‥\pおまえに　あって\nおれに　ない　もの‥\pあの　ドラゴンつかいの　いった\nことが　わかって　きた‥$"

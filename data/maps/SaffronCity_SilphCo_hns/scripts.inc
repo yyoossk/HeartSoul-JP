@@ -130,7 +130,9 @@ SilphCo_Text_Receptionist:
 	.string "いらっしゃいませ　こちらは\nシルフカンパニー　ほんしゃビル\lです$"
 
 SilphCo_Text_Officer:
-	.string "うえの　かいは　しゃいん　いがい\nはいれません\pでも　とおくから　きて\nくれたので\pちょっとした　おみやげを\nどうぞ$"
+	.string "うえの　かいは　しゃいん　いがい\nはいれません\p"
+	.string "‥あっ！　きみは　3ねんまえ\nシルフを　ロケットだんから\lすくって　くれた‥！\p"
+	.string "ほんの　おれいです\nちょっとした　おみやげを\lどうぞ$"
 
 SilphCo_Text_Officer_GotUpGrade:
 	.string "シルフカンパニーの\nさいしん　せいひん　です\pまだ　どこにも\nうって　いませんよ$"

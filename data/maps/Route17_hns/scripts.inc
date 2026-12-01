@@ -97,13 +97,13 @@ Route17_EventScript_RematchCharlesTryGiveItem::
 	end
 
 Route17_Text_BikerRileySeen:
-	.string "おい　おまえ！\nジョウトから　きたんだってな？$"
+	.string "おい　おまえ！\nカントーの　チャンピオン\lだってな？$"
 
 Route17_Text_BikerRileyBeaten:
 	.string "うおっ　やるじゃねえか！$"
 
 Route17_Text_BikerRileyAfterBattle:
-	.string "ちょうしに　のるなよ\nジョウトの　ガキ！$"
+	.string "ちょうしに　のるなよ\nチャンピオン！$"
 
 Route17_Text_BikerJoelSeen:
 	.string "うわ　かっこいい\nじてんしゃ　だな！$"
@@ -133,10 +133,10 @@ Route17_Text_BikerCharlesAfterBattle:
 	.string "むちゃな　うんてんは\nじこの　もとだ！　ほどほどにな！$"
 
 Route17_Text_RileyRegister:
-	.string "ジョウトの　ガキに　しちゃ\nわるくないな！$"
+	.string "さすが　チャンピオンだ\nわるくないな！$"
 
 Route17_Text_RileyRematchIntro:
-	.string "ジョウトの　ガキが　かてるのは\nいちどだけだ！$"
+	.string "チャンピオンが　かてるのは\nいちどだけだ！$"
 
 Route17_Text_RileyRematchDefeat:
 	.string "やられた‥$"

@@ -231,7 +231,10 @@ CeruleanGym_Text_MistyFightDone:
 	.string "カスミ『ジョウトには　つよい\nトレーナーが　たくさん\lいるの？　あなた　みたいな\pわたしも　いつか　たびに　でて\nつよい　トレーナーと\lたたかう　つもりよ$"
 
 CeruleanGym_Text_MistyRematch:
-	.string "カスミ『すごい　いまは\nカントーの　チャンピオンね！\pたいした　ものだわ　{PLAYER}\nここまで　きたのね\pでも　ひかないわよ\pもう　いちど\nしょうぶ　する？$"
+	.string "カスミ『さすが　カントーの\nチャンピオンね！\p"
+	.string "ジョウトでも　チャンピオンに\nなるなんて　たいした\lものだわ　{PLAYER}\p"
+	.string "でも　ひかないわよ\p"
+	.string "もう　いちど\nしょうぶ　する？$"
 
 CeruleanGym_Text_MistyRematchDefeat:
 	.string "カスミ『ほんとうに\nつよいのね‥$"

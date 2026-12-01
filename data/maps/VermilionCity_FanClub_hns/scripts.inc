@@ -72,7 +72,7 @@ VermilionCity_FanClub_EventScript_Bayleef::
 	lock
 	faceplayer
 	waitse
-	playmoncry SPECIES_BAYLEEF, CRY_MODE_NORMAL
+	playmoncry SPECIES_ODDISH, CRY_MODE_NORMAL
 	msgbox PokemonFanClub_Text_Bayleef, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -80,7 +80,10 @@ VermilionCity_FanClub_EventScript_Bayleef::
 
 
 PokemonFanClub_Text_Chairman_Intro:
-	.string "わしは　ポケモンだいすき\nクラブの　かいちょうじゃ\pそだてた　ポケモンは\n150ぴき　いじょう！\pポケモンには　うるさいぞ\pわしの　ポケモンの　はなしを\nききに　きたのかね？$"
+	.string "おお　{PLAYER}！\nひさしぶりじゃな！\p"
+	.string "3ねんまえ　わしの　ポケモンの\nはなしを　きいて　くれた\lことは　わすれんぞ\p"
+	.string "そだてた　ポケモンは\nあれから　さらに　ふえた！\p"
+	.string "わしの　ポケモンの　はなしを\nまた　ききに　きたのかね？$"
 
 PokemonFanClub_Text_Chairman_Rapidash:
 	.string "よし！　では　きくがよい！\pわしの　だいすきな　ギャロップ‥\pこいつが‥　かわいくて‥\nかしこくて‥　たまらんのじゃ\lそれに‥　すごくて‥　そう\lおもうじゃろ？‥\lたまらん‥　ワイルドで‥\lうつくしくて‥　やさしくて‥\lだいすきじゃ！\pねている　ときに‥　だきしめると\nあったかくて‥\lそれに‥　すばらしく‥\lうっとり‥　まさに　かみ‥\pおっと！　もう　こんな　じかん！\nひきとめて　しまったな！$"
@@ -116,13 +119,14 @@ PokemonFanClub_Text_ClefairyGuy_GoingToGetOne:
 @============================================================================================================================
 
 PokemonFanClub_Text_Teacher:
-	.string "わたしの　かわいい\nベイリーフを　みて！\pあたまの　はっぱが\nかわいいでしょ！$"
+	.string "わたしの　かわいい\nナゾノクサを　みて！\p"
+	.string "あたまの　はっぱが\nかわいいでしょ！$"
 
 PokemonFanClub_Text_ClefairyDoll:
 	.string "ピッピだ！　あれ？\pなんだ　ピッピにんぎょうか$"
 
 PokemonFanClub_Text_Bayleef:
-	.string "ベイリーフ『リー　リーフ！$"
+	.string "ナゾノクサ『ナゾー！$"
 
 PokemonFanClub_Text_Listen:
 	.string "ほかの　トレーナーの　はなしは\nしずかに　ききましょう$"

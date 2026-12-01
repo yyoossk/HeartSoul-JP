@@ -75,7 +75,11 @@ IndigoPlateau_Silver_Battle_Chikorita::
 	return
 
 IndigoPlateau_Text_RivalEntrance1:
-	.string "まて\pいまから　ポケモンリーグに\nちょうせん　する　だと？\pそうは　させない\pきたえ　ぬいた　おれの\nポケモンで　たたきのめす\p{PLAYER}！\nしょうぶだ！$"
+	.string "まて\p"
+	.string "カントーの　チャンピオンが\nジョウトの　ポケモンリーグに\lちょうせん　する　だと？\p"
+	.string "‥ちょうしに　のるな\p"
+	.string "きたえ　ぬいた　おれの\nポケモンで　たたきのめす\p"
+	.string "{PLAYER}！\nしょうぶだ！$"
 
 IndigoPlateau_Text_RivalWin:
 	.string "‥\pわかった‥　まけたよ‥$"

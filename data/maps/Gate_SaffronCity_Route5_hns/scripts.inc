@@ -6,4 +6,5 @@ Gate_SaffronCity_Route5_EventScript_Guard::
 	end
 
 Route5_Text_SaffronGateOfficer:
-	.string "ジョウトから　きたんだろ？\pカントーは　どうだい？\nいい　ところ　だろう？$"
+	.string "ジョウトから　かえって\nきたんだろ？\p"
+	.string "3ねんぶりの　カントーは\nどうだい？\lすこし　かわっただろう？$"

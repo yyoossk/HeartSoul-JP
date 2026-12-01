@@ -278,7 +278,9 @@ CherryGroveCity_Silver_AfterBattle::
 	end
 
 CherrygroveCity_Text_GuideGentIntro:
-	.string "きみ　しんまいの　トレーナー\nじゃろ？　みれば　わかるぞ！\pなあに　だれだって\nさいしょは　しんまいじゃ！\pよかったら　すこし\nおしえて　あげよう$"
+	.string "おや　みない　かおじゃな\nジョウトは　はじめてかい？\p"
+	.string "なあに　どれほど　つよくても\nはじめての　まちは\lわからんことだらけじゃ\p"
+	.string "よかったら　すこし\nあんない　して　あげよう$"
 
 CherrygroveCity_Text_GuideGentTourStart:
 	.string "よし　それじゃ！\nついて　きなさい！$"

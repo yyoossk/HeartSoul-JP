@@ -97,7 +97,9 @@ EcruteakCity_PokemonCenter_Movement_BillBot:
 
 
 EcruteakCity_PokemonCenter1F_Text_Bill1:
-	.string "わい　マサキや\nあんたは　だれや？\pふーん　{PLAYER}か\nええ　ときに　きたな$"
+	.string "わい　マサキや\p"
+	.string "‥あれ？　あんた\n{PLAYER}やないか！\lひさしぶりやなあ！\p"
+	.string "ジョウトに　きとったんか\nええ　ときに　きたな$"
 
 EcruteakCity_PokemonCenter1F_Text_Bill2:
 	.string "いま　ポケモンあずかり\nシステムの　ちょうせいが\lおわった　とこや\pポケモンを　あずける\nパソコン　あるやろ？\pあれ　わいが\nつくったんやで！\pこれで　ジョウトと　カントーの\nポケモンセンター　ぜんぶで\lわいの　システムが　うごくで\pコガネに　かえって\nおやに　かお　みせな\lあかん　いつでも\lあそびに　きてや！\pほな　さいなら！$"

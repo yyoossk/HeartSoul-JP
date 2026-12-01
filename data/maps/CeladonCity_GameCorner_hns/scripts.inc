@@ -101,7 +101,10 @@ CeladonGameCorner_Text_Fisher2:
 	.string "がはははは！\pひとに　いい　ことを　すると\nきもちが　いいな！$"
 
 CeladonGameCorner_Text_GymGuide:
-	.string "よう！　みらいの　チャンピオン！\pきみも　スロットかい？\pけいひんの　ポケモンが\nほしくて　コインを\lためてるんだ\pでも　まだ　たりなくて‥$"
+	.string "よう！　チャンピオン！\p"
+	.string "きみも　スロットかい？\p"
+	.string "けいひんの　ポケモンが\nほしくて　コインを\lためてるんだ\p"
+	.string "でも　まだ　たりなくて‥$"
 
 CeladonGameCorner_Text_PokefanF:
 	.string "ルーレット‥\pスロットより　かくりつが\nよみやすいから　すきなの\pでも　はいとうが\nずっと　すくないのよね$"
