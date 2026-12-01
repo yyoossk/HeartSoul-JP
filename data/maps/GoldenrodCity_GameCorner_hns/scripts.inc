@@ -490,22 +490,22 @@ GoldenrodCity_GameCorner_PrizeRoom_EventScript_CancelTMSelect::
 	end
 
 GoldenrodCity_GameCorner_PrizeRoom_Text_TM44:
-	.string "ねむる{CLEAR_TO 0x58}2000まい$"
+	.string "ねむる{CLEAR_TO 0x48}2000まい$"
 
 GoldenrodCity_GameCorner_PrizeRoom_Text_TM90:
-	.string "みがわり{CLEAR_TO 0x58}2000まい$"
+	.string "みがわり{CLEAR_TO 0x48}2000まい$"
 
 GoldenrodCity_GameCorner_PrizeRoom_Text_TM75:
-	.string "つるぎのまい{CLEAR_TO 0x58}3000まい$"
+	.string "つるぎのまい{CLEAR_TO 0x48}3000まい$"
 
 GoldenrodCity_GameCorner_PrizeRoom_Text_TM13:
-	.string "れいとうビーム{CLEAR_TO 0x58}4000まい$"
+	.string "れいとうビーム{CLEAR_TO 0x48}4000まい$"
 
 GoldenrodCity_GameCorner_PrizeRoom_Text_TM24:
-	.string "10まんボルト{CLEAR_TO 0x58}4000まい$"
+	.string "10まんボルト{CLEAR_TO 0x48}4000まい$"
 
 GoldenrodCity_GameCorner_PrizeRoom_Text_TM35:
-	.string "かえんほうしゃ{CLEAR_TO 0x58}4000まい$"
+	.string "かえんほうしゃ{CLEAR_TO 0x48}4000まい$"
 
 GoldenrodCity_GameCorner_PrizeRoom_Text_Cancel:
 	.string "やめる$"

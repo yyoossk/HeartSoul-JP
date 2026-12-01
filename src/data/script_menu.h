@@ -210,9 +210,9 @@ static const struct MenuAction MultichoiceList_Mechadoll5_Q3[] =
 
 static const struct MenuAction MultichoiceList_VendingMachine[] =
 {
-    {COMPOUND_STRING("おいしいみず{CLEAR_TO 0x48}200えん")},
-    {COMPOUND_STRING("サイコソーダ{CLEAR_TO 0x48}300えん")},
-    {COMPOUND_STRING("ミックスオレ{CLEAR_TO 0x48}350えん")},
+    {COMPOUND_STRING("おいしいみず{CLEAR_TO 0x40}200えん")},
+    {COMPOUND_STRING("サイコソーダ{CLEAR_TO 0x40}300えん")},
+    {COMPOUND_STRING("ミックスオレ{CLEAR_TO 0x40}350えん")},
     {gText_Exit},
 };
 
@@ -295,11 +295,11 @@ static const struct MenuAction MultichoiceList_GameCornerTMs[] =
 
 static const struct MenuAction MultichoiceList_GameCornerCoins[] =
 {
-    {COMPOUND_STRING("50コイン{CLEAR_TO 0x48}500えん")},
-    {COMPOUND_STRING("500コイン{CLEAR_TO 0x48}5000えん")},
-    {COMPOUND_STRING("1000コイン{CLEAR_TO 0x48}10000えん")},
-    {COMPOUND_STRING("2500コイン{CLEAR_TO 0x48}25000えん")},
-    {COMPOUND_STRING("5000コイン{CLEAR_TO 0x48}50000えん")},
+    {COMPOUND_STRING("50コイン{CLEAR_TO 0x40}500えん")},
+    {COMPOUND_STRING("500コイン{CLEAR_TO 0x40}5000えん")},
+    {COMPOUND_STRING("1000コイン{CLEAR_TO 0x40}10000えん")},
+    {COMPOUND_STRING("2500コイン{CLEAR_TO 0x40}25000えん")},
+    {COMPOUND_STRING("5000コイン{CLEAR_TO 0x40}50000えん")},
     {gText_Exit},
 };
 
