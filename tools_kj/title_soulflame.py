@@ -1,6 +1,6 @@
 # title_soulflame.py : タイトルを「ソウルフレイム」に（案C：紺の空・青い帯・青と銀のロゴ）
 # 日本版ファイアレッドの　ロゴを　もとの　いち（ひだりより）の　まま　つかい、
-# 「ファイアレッド」の　もじを「ソウルフレイム」に　かきかえ、たましいの　マークを　つける。
+# 「ファイアレッド」の　もじを「ソウルフレイム」に　かきかえる。
 # いろ（ロゴ・はいけい・ほのお）は　案C の　いろに　する。
 #   つかいかた: python3 tools_kj/title_soulflame.py [日本版ファイアレッドのROM]
 import sys, os, colorsys
@@ -73,7 +73,7 @@ def main2():
     for y in range(140, 147):
         for x in range(229, 256): idx[y][x] = 0
     draw_text(idx, 'ソウルフレイム', 150, 129, 74, 13)
-    draw_emblem(idx, 220, 108, 13)
+    # （たましいの　マークは　つけない）
     tiles, mp = retile(idx)
     lp = pal(LOGO_PAL, 48)
     lp = [LOGO(c) if 18 <= i <= 36 else c for i, c in enumerate(lp)]
