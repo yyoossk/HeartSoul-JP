@@ -24,7 +24,13 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
-#if IS_FRLG
+// カントー＆ジョウト: タイトルは　ファイアレッド（日本版の　え。ロゴは　ポケットモンスター　だけ。tools_kj/frlg_title_jp.py）
+#if IS_HNS
+#define KJ_FRLG_TITLE
+#define FIRERED
+#endif
+
+#if IS_FRLG || IS_HNS
 
 enum TitleScreenScene
 {
@@ -83,9 +89,15 @@ static void DeactivateSlashSprite(u8 spriteId);
 static bool32 IsSlashSpriteDeactivated(u8 spriteId);
 static void SpriteCallback_Slash(struct Sprite *sprite);
 
+#ifdef KJ_FRLG_TITLE
+static const u8 sBorderBgTiles[] = INCBIN_U8("graphics/title_screen_frlg/firered_jp/border_bg.4bpp.smol");
+static const u8 sBorderBgMap[] = INCBIN_U8("graphics/title_screen_frlg/firered_jp/border_bg.bin.smolTM");
+#else
 static const u8 sBorderBgTiles[] = INCBIN_U8("graphics/title_screen_frlg/border_bg.4bpp.smol");
+#endif
 
-#if defined(FIRERED)
+#if defined(KJ_FRLG_TITLE)
+#elif defined(FIRERED)
 static const u8 sBorderBgMap[] = INCBIN_U8("graphics/title_screen_frlg/firered/border_bg.bin.smolTM");
 #elif defined(LEAFGREEN)
 static const u8 sBorderBgMap[] = INCBIN_U8("graphics/title_screen_frlg/leafgreen/border_bg.bin.smolTM");
@@ -103,7 +115,18 @@ static const u32 sLeaves_Gfx[] = INCBIN_U32("graphics/title_screen_frlg/leafgree
 static const u32 sStreak_Gfx[] = INCBIN_U32("graphics/title_screen_frlg/leafgreen/streak.4bpp.smol");
 #endif
 
-#ifdef FIRERED
+#ifdef KJ_FRLG_TITLE
+const u16 gGraphics_TitleScreen_GameTitleLogoPals[] = INCBIN_U16("graphics/title_screen_frlg/firered_jp/game_title_logo.gbapal");
+const u8 gGraphics_TitleScreen_GameTitleLogoTiles[] = INCBIN_U8("graphics/title_screen_frlg/firered_jp/game_title_logo.8bpp.smol");
+const u8 gGraphics_TitleScreen_GameTitleLogoMap[] = INCBIN_U8("graphics/title_screen_frlg/firered_jp/game_title_logo.bin.smolTM");
+const u16 gGraphics_TitleScreen_BoxArtMonPals[] = INCBIN_U16("graphics/title_screen_frlg/firered_jp/box_art_mon.gbapal");
+const u8 gGraphics_TitleScreen_BoxArtMonTiles[] = INCBIN_U8("graphics/title_screen_frlg/firered_jp/box_art_mon.4bpp.smol");
+const u8 gGraphics_TitleScreen_BoxArtMonMap[] = INCBIN_U8("graphics/title_screen_frlg/firered_jp/box_art_mon.bin.smolTM");
+const u16 gGraphics_TitleScreen_BackgroundPals[] = INCBIN_U16("graphics/title_screen_frlg/firered_jp/background.gbapal");
+const u8 gGraphics_TitleScreen_CopyrightPressStartTiles[] = INCBIN_U8("graphics/title_screen_frlg/firered_jp/copyright_press_start.4bpp.smol");
+const u8 gGraphics_TitleScreen_CopyrightPressStartMap[] = INCBIN_U8("graphics/title_screen_frlg/firered_jp/copyright_press_start.bin.smolTM");
+const u16 gTitleScreen_Slash_Pal[] = INCBIN_U16("graphics/title_screen_frlg/firered/slash.gbapal");
+#elif defined(FIRERED)
 const u16 gGraphics_TitleScreen_GameTitleLogoPals[] = INCBIN_U16("graphics/title_screen_frlg/firered/game_title_logo.gbapal");
 const u8 gGraphics_TitleScreen_GameTitleLogoTiles[] = INCBIN_U8("graphics/title_screen_frlg/firered/game_title_logo.8bpp.smol");
 const u8 gGraphics_TitleScreen_GameTitleLogoMap[] = INCBIN_U8("graphics/title_screen_frlg/firered/game_title_logo.bin.smolTM");
@@ -1282,7 +1305,11 @@ static void SetPalOnOrCreateBlankSprite(bool32 hasCreatedBlankSprite)
 
 static u8 CreateSlashSprite(void)
 {
+#ifdef KJ_FRLG_TITLE
+    u8 spriteId = CreateSprite(&sSlashSpriteTemplate, -32, 110, 1); // にほんばんの　ロゴは　したに　ある
+#else
     u8 spriteId = CreateSprite(&sSlashSpriteTemplate, -32, 27, 1);
+#endif
     if (spriteId != MAX_SPRITES)
     {
         gSprites[spriteId].callback = SpriteCallback_Slash;

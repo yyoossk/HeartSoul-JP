@@ -278,9 +278,9 @@ void Task_HandleExpansionIntro(u8 taskId)
             ResetSpriteData();
             FreeAllSpritePalettes();
             DestroyTask(taskId);
-        #if IS_HNS
-            SetMainCallback2(CB2_SetUpIntroHns);
-        #elif IS_FRLG
+        #if IS_FRLG || IS_HNS
+            SetMainCallback2(CB2_SetUpIntroFrlg);
+        #elif 0
             SetMainCallback2(CB2_SetUpIntroFrlg);
         #else
             CreateTask(Task_Scene1_Load, 0);

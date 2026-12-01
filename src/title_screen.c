@@ -588,7 +588,7 @@ static void VBlankCB(void)
 
 void CB2_InitTitleScreen(void)
 {
-    if (IS_FRLG)
+    if (IS_FRLG || IS_HNS) // カントー＆ジョウト: タイトルは　ファイアレッド
     {
         CB2_InitTitleScreenFrlg();
         return;

@@ -903,7 +903,7 @@ static void CB2_WaitFadeBeforeSetUpIntro(void)
 {
     if (!UpdatePaletteFade())
     {
-#if EXPANSION_INTRO == TRUE
+#if EXPANSION_INTRO == TRUE && !IS_HNS // カントー＆ジョウト: ファイアレッドと同じく　RHHのロゴは出さない
         SetMainCallback2(CB2_ExpansionIntro);
         CreateTask(Task_HandleExpansionIntro, 0);
 #else

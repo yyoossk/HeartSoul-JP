@@ -1052,7 +1052,7 @@ static void SerialCB_CopyrightScreen(void)
 
 static u8 SetUpCopyrightScreen(void)
 {
-#if IS_FRLG
+#if IS_FRLG || IS_HNS // カントー＆ジョウト: オープニングは　ファイアレッド
     return SetUpCopyrightScreenFrlg();
 #elif IS_HNS
     return SetUpCopyrightScreenHns();
