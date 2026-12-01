@@ -922,6 +922,12 @@ void HandleInputChooseMove(enum BattlerId battler)
             ChangeGimmickTriggerSprite(gBattleStruct->gimmick.triggerSpriteId, gBattleStruct->gimmick.playerSelect);
             PlaySE(SE_SELECT);
         }
+#if IS_HNS
+        else
+        {
+            SwapHpBarsWithHpText();   // KJ: わざを　えらぶ　ときも　START で　あいての　HP を　かずで　みる
+        }
+#endif
     }
 }
 

@@ -117,6 +117,6 @@ Text_WeHopeToSeeYouAgain_Frlg::
 	.string "ごりようを　おまちしてます！$"
 
 Text_RestoredPkmnToFullHealth_Frlg::
-	.string "Thank you for waiting.\n"
-	.string "We've restored your POKéMON to\l"
-	.string "full health.$"
+	.string "おまちどおさまでした！\n"
+	.string "おあずかりした　ポケモンは\l"
+	.string "みんな　げんきに　なりましたよ！$"

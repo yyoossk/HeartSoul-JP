@@ -189,9 +189,8 @@ PalletTown_RivalsHouse_Text_ErrandForGrandpaThisWillHelp::
 	.string "して　あげる！$"
 
 PalletTown_RivalsHouse_Text_ReceivedTownMapFromDaisy::
-	.string "{PLAYER}の　ポケギアで\n"
-	.string "タウンマップが　みられる\l"
-	.string "ように　なった！$"
+	.string "{PLAYER}の　ポケギアで　タウンマップが\n"
+	.string "みられるように　なった！$"
 
 PalletTown_RivalsHouse_Text_DontHaveSpaceForThis::
 	.string "にもつ　いっぱいよ$"

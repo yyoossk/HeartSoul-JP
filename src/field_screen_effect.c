@@ -63,6 +63,8 @@ static void ForceStairsMovement(u32, s16*, s16*);
 static const u8 sText_PlayerScurriedToCenter[] = _("{PLAYER}は　つかれきった　ポケモンを\nまもりながら　いそいで\lポケモンセンターに　もどった…\p");
 static const u8 sText_PlayerScurriedBackHome[] = _("{PLAYER}は　つかれきった　ポケモンを\nまもりながら　いそいで\lいえに　もどった…\p");
 static const u8 sText_PlayerRegroupCenter[] = _("{PLAYER}は　たてなおして　さくせんを\nかんがえなおす　ため\lポケモンセンターに　もどった…\p");
+static const u8 sText_PlayerScurriedToCenterFrlg[] = _("{PLAYER}は\nつかれて　うごけなくなった　ひんしの\lポケモンたちを　かばいながら\pいそいで　ポケモンセンターに\nもどるのであった！\p");
+static const u8 sText_PlayerScurriedBackHomeFrlg[] = _("{PLAYER}は\nつかれて　うごけなくなった　ひんしの\lポケモンたちを　かばいながら\pいそいで　じたくに\nもどるのであった！\p");
 static const u8 sText_PlayerRegroupHome[] = _("{PLAYER}は　たてなおして　さくせんを\nかんがえなおす　ため\lいえに　もどった…\p");
 
 // data[0] is used universally by tasks in this file as a state for switches
@@ -1423,6 +1425,11 @@ static const u8 *GenerateRecoveryMessage(u8 taskId)
         return sText_PlayerRegroupHome;
     else if (forfeitTrainer && !destinationIsPlayersHouse)
         return sText_PlayerRegroupCenter;
+#if IS_HNS
+    // KJ: さいしょの　カントーは　ファイアレッドと　おなじ　ぶん
+    if (!forfeitTrainer && !FlagGet(FLAG_KJ_JOHTO_STARTED))
+        return destinationIsPlayersHouse ? sText_PlayerScurriedBackHomeFrlg : sText_PlayerScurriedToCenterFrlg;
+#endif
     else if (!forfeitTrainer && destinationIsPlayersHouse)
         return sText_PlayerScurriedBackHome;
     else
@@ -1475,6 +1482,12 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
                     StringCopy(gStringVar1, COMPOUND_STRING("オーキドはかせ"));
                 else
                     StringCopy(gStringVar1, COMPOUND_STRING("オダマキはかせ"));
+#if IS_HNS
+                if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_1F)
+                 && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_1F))
+                    ScriptContext_SetupScript(EventScript_AfterWhiteOutMomHealKj);  // KJ: ファイアレッドの　おかあさん
+                else
+#endif
                 ScriptContext_SetupScript(EventScript_AfterWhiteOutMomHeal);
             }
             else if (IS_FRLG)

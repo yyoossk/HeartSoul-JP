@@ -639,6 +639,7 @@ extern const u8 EventScript_SelectWithoutRegisteredHoldItem[];
 // overworld
 extern const u8 EventScript_WhiteOut[];
 extern const u8 EventScript_AfterWhiteOutMomHeal[];
+extern const u8 EventScript_AfterWhiteOutMomHealKj[];
 extern const u8 EventScript_AfterWhiteOutHeal[];
 extern const u8 EventScript_AfterWhiteOutHeal_Frlg[];
 extern const u8 EventScript_AfterWhiteOutHealMsgPreFirstBoss[];

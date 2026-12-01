@@ -55,7 +55,7 @@ def draw_board(idx, xl, x0, y0, w, h, pad=3, shear=0.22):
             edge = y in (top - 1, bot + 1) or x >= xr
             idx[y][x] = 43 if edge else 41
 
-def join_plate(idx, x0=146, top=129, bot=137):
+def join_plate(idx, x0=146, top=129, bot=143):
     # 「Pokémon」の　いたと　「ソウルフレイム」の　しろい　ふちを　かさねずに　くっつける
     for y in range(142, 148):
         for x in range(x0 - 2, x0 + 3): idx[y][x] = 0
@@ -68,16 +68,32 @@ def join_plate(idx, x0=146, top=129, bot=137):
     for y in range(118, 148):     # 「Pokémon」の　いたの　みぎはしに　くろい　ふちを　つける
         if idx[y][x0 - 1] not in (0, 43) and idx[y][x0] == 0: idx[y][x0] = 43
 
-def draw_plate(idx, text, x0, y0, w, h, rin=2, rout=3):
+def draw_plate(idx, text, x0, y0, w, h, rin=3, rout=1, down=1, solid_from=4):
+    # ファイアレッドの　ように　もじを　ぎんいろの　ふとい　ふちで　つつむ。
+    # もじの　あいだも　うめて　ひとつの　かたまりに　する（うえの　ふちは　もじの　でこぼこの　まま）
     m = text_mask(text, w, h)
     on = lambda x, y: 0 <= y < h and 0 <= x < w and m[y][x]
-    def near(x, y, r):
-        return any(on(x + dx, y + dy) for dx in range(-r, r + 1) for dy in range(-r, r + 1) if dx * dx + dy * dy <= r * r + 1)
-    for y in range(-rout - 1, h + rout + 2):
-        for x in range(-rout - 1, w + rout + 2):
-            X, Y = x0 + x, y0 + y
-            if near(x, y, rin): idx[Y][X] = 41          # しろい　ふち
-            elif near(x, y, rout): idx[Y][X] = 43       # そとがわの　くろい　ふち
+    H, W = h + 2 * (rin + rout) + down + 2, w + 2 * (rin + rout) + 2
+    ox, oy = rin + rout + 1, rin + rout + 1
+    sil = [[False] * W for _ in range(H)]
+    for y in range(H):
+        for x in range(W):
+            tx, ty = x - ox, y - oy
+            for dy in range(-rin, rin + 1 + down):
+                for dx in range(-rin, rin + 1):
+                    if dx * dx + min(abs(dy), rin) ** 2 <= rin * rin + 1 and on(tx + dx, ty - dy):
+                        sil[y][x] = True; break
+                if sil[y][x]: break
+    for y in range(oy + solid_from, H):          # したの　ほうは　よこに　うめる
+        xs = [x for x in range(W) if sil[y][x]]
+        if xs:
+            for x in range(xs[0], xs[-1] + 1): sil[y][x] = True
+    for y in range(H):
+        for x in range(W):
+            X, Y = x0 - ox + x, y0 - oy + y
+            if sil[y][x]: idx[Y][X] = 41
+            elif any(0 <= y + dy < H and 0 <= x + dx < W and sil[y + dy][x + dx] for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                idx[Y][X] = 43
 
 def draw_emblem(idx, cx, cy, r):
     for y in range(cy - r - 2, cy + r + 3):
@@ -94,18 +110,60 @@ def draw_emblem(idx, cx, cy, r):
             elif any(0 <= y + dy < n and 0 <= x + dx < n and m[y + dy][x + dx] for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
                 idx[cy - r + 3 + y][cx - r + 3 + x] = 43
 
+# 「ソウルフレイム」の　しろい　いた：ファイアレッドと　おなじ　つくり（うえは　もじの　かたちに　そい、
+# もじから　3ドット　あけ、したは　ぎんいろの　かげ、みぎは　ななめ）
+XT, YT, TW, TH = 149, 128, 76, 15
+GRADROW=[9,4,4,4,10,10,7,7,7,9,9,6,6,8,8,8,5,5,5,11,11,11,12,12,2,2]
+BOT=146
+NB=1
+def right_edge(y):           # ファイアレッドの いたの みぎはしの かたむき
+    return 231 - (y - 128) * 2 // 5
+def fr_plate(idx, x0=150):
+    m = text_mask('ソウルフレイム', TW, TH)
+    tops = {}
+    for x in range(TW):
+        ys = [y for y in range(TH) if m[y][x]]
+        if ys: tops[XT + x] = YT + ys[0]
+    # もじの うえの はしから 3ドット うえを いたの うえに（となり 3ドットも みる）
+    T = {}
+    for x in range(x0, 240):
+        c = [tops[x + d] for d in range(-NB, NB + 1) if x + d in tops]
+        T[x] = (min(c) - 3) if c else None
+    for x in range(x0, 240):
+        if T[x] is None and x < 200: T[x] = 125
+    for x in range(x0 + 1, 239):                 # 1ドットだけの でこぼこは ならす
+        if T[x - 1] is not None and T[x - 1] == T[x + 1] != T[x]: T[x] = T[x - 1]
+    for y in range(125, 160):
+        for x in range(x0, 256): idx[y][x] = 0
+    S = set()
+    for x in range(x0, 240):
+        if T[x] is None: continue
+        for y in range(max(125, T[x]), BOT + 1):
+            if x <= right_edge(y): S.add((x, y))
+    for (x, y) in S:
+        dt = 0
+        while (x, y - dt - 1) in S: dt += 1
+        if y == BOT: c = 12 if x % 9 else 11
+        elif y == BOT - 1: c = GRADROW[min(len(GRADROW)-1,(x - x0) * len(GRADROW) // 80)]
+        elif y == BOT - 2: c = 3
+        elif dt == 0: c = 2
+        elif dt == 1: c = GRADROW[min(len(GRADROW)-1,(x - x0) * len(GRADROW) // 80)]
+        else: c = 41
+        if (x + 1, y) not in S and y < BOT: c = 2 if dt == 0 else 5
+        idx[y][x] = c
+    for y in range(118, 152):
+        for x in range(x0, 256):
+            if (x, y) in S: continue
+            if any((x + dx, y + dy) in S for dx in (-1, 0, 1) for dy in (-1, 0, 1)) and idx[y][x] == 0:
+                idx[y][x] = 43
 def main2():
     os.makedirs(OUT, exist_ok=True)
     idx = logo_pixels()
-    # ふるい　もじ（ファイアレッド）と　その　しろい　ふち、™を　ぜんぶ　けす
-    for y in range(118, 160):
-        for x in range(146 if y >= 125 else 178, 256): idx[y][x] = 0
-    for y in range(147, 160):
-        for x in range(137, 256): idx[y][x] = 0
-    # 「ソウルフレイム」の　もじの　かたちに　そった　しろい　ふち（ファイアレッドと　おなじ　つくり）
-    draw_plate(idx, 'ソウルフレイム', 150, 129, 74, 13)
-    join_plate(idx)
-    draw_text(idx, 'ソウルフレイム', 150, 129, 74, 13)
+    # ふるい　もじ（ファイアレッド）と　その　いた、™を　けす（「Pokémon」との　つなぎめは　ファイアレッドの　まま）
+    for y in range(118, 125):
+        for x in range(184, 256): idx[y][x] = 0
+    fr_plate(idx)
+    draw_text(idx, 'ソウルフレイム', XT, YT, TW, TH)
     # （たましいの　マークは　つけない）
     tiles, mp = retile(idx)
     lp = pal(LOGO_PAL, 48)

@@ -153,6 +153,14 @@ static const u8 sRegionMapPlayerIcon_KrisGfx[] = INCBIN_U8("graphics/pokenav/reg
 #include "data/region_map/region_map_layout_jk.h"
 #endif
 #include "data/region_map/region_map_entries.h"
+#if IS_HNS
+#include "data/region_map/kj_kanto_entries.h"
+// KJ: 1しゅうめの　カントー（ジョウトへ　いく　まえ）は　ファイアレッドの　カントーの　ちず
+static bool32 Kj_FirstKanto(void)
+{
+    return !FlagGet(FLAG_KJ_JOHTO_STARTED);
+}
+#endif
 
 #if IS_HNS
 // Johto-only map coordinates (before FLAG_VISITED_KANTO is set).
@@ -284,6 +292,8 @@ const struct RegionMapLocation *GetActiveRegionMapEntries(void)
 {
 #if IS_HNS
     const struct RegionMapLocation *entries;
+    if (Kj_FirstKanto())
+        return sKjKantoEntries;
     if (FlagGet(FLAG_VISITED_KANTO))
         entries = sRegionMapEntries_Johto;
     else
@@ -1737,6 +1747,8 @@ void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y)
 enum RegionMapType GetRegionMapType(u32 mapSecId)
 {
 #if IS_HNS
+    if (Kj_FirstKanto())
+        return REGION_MAP_KANTO;
     if (FlagGet(FLAG_VISITED_KANTO))
         return REGION_MAP_JK;
     return REGION_MAP_JOHTO;
@@ -1773,6 +1785,8 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     x -= MAPCURSOR_X_MIN;
 
 #if IS_HNS
+    if (Kj_FirstKanto())
+        return sRegionMapSections_Kanto[y][x];
     if (FlagGet(FLAG_VISITED_KANTO))
         return sRegionMapSections_JK[y][x];
     return sRegionMapSections_Johto[y][x];
@@ -2092,6 +2106,10 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
         return FlagGet(FLAG_VISITED_CINNABAR_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_INDIGO_PLATEAU:
         return FlagGet(FLAG_VISITED_INDIGO_PLATEAU) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_ROUTE_4_POKECENTER:   // KJ: ファイアレッドの　カントーの　4ばん・10ばんどうろの　ポケモンセンター
+        return FlagGet(FLAG_VISITED_ROUTE4) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_ROUTE_10_POKECENTER:
+        return FlagGet(FLAG_VISITED_ROUTE10) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_SAFFRON_CITY:
         return FlagGet(FLAG_VISITED_SAFFRON_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
 #else
@@ -3275,6 +3293,27 @@ static void CB_ExitFlyMap(void)
 
 u32 FilterFlyDestination(struct RegionMap* regionMap)
 {
+#if IS_HNS
+    if (Kj_FirstKanto())    // KJ: 1しゅうめの　カントーは　ファイアレッドの　まちへ
+    {
+        switch (regionMap->mapSecId)
+        {
+        case MAPSEC_PALLET_TOWN:        return HEAL_LOCATION_PALLET_TOWN;
+        case MAPSEC_VIRIDIAN_CITY:      return HEAL_LOCATION_VIRIDIAN_CITY;
+        case MAPSEC_PEWTER_CITY:        return HEAL_LOCATION_PEWTER_CITY;
+        case MAPSEC_CERULEAN_CITY:      return HEAL_LOCATION_CERULEAN_CITY;
+        case MAPSEC_LAVENDER_TOWN:      return HEAL_LOCATION_LAVENDER_TOWN;
+        case MAPSEC_VERMILION_CITY:     return HEAL_LOCATION_VERMILION_CITY;
+        case MAPSEC_CELADON_CITY:       return HEAL_LOCATION_CELADON_CITY;
+        case MAPSEC_FUCHSIA_CITY:       return HEAL_LOCATION_FUCHSIA_CITY;
+        case MAPSEC_CINNABAR_ISLAND:    return HEAL_LOCATION_CINNABAR_ISLAND;
+        case MAPSEC_INDIGO_PLATEAU:     return HEAL_LOCATION_INDIGO_PLATEAU;
+        case MAPSEC_SAFFRON_CITY:       return HEAL_LOCATION_SAFFRON_CITY;
+        case MAPSEC_ROUTE_4_POKECENTER: return HEAL_LOCATION_ROUTE4;
+        case MAPSEC_ROUTE_10_POKECENTER:return HEAL_LOCATION_ROUTE10;
+        }
+    }
+#endif
     switch (regionMap->mapSecId)
     {
     case MAPSEC_SOUTHERN_ISLAND:

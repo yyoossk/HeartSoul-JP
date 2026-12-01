@@ -1255,17 +1255,11 @@ CableClub_Text_WelcomeWhichCableClubService_Frlg::
 	.string "どちらを　ごりよう　ですか？$"
 
 CableClub_Text_WhichService_Frlg::
-	.string "Which of our services do you wish\n"
-	.string "to use?$"
-
+	.string "どちらを　ごりよう　ですか？$"
 CableClub_Text_TradeMonsUsingLinkCable_Frlg::
-	.string "Trade POKéMON with another player\n"
-	.string "using a GBA Game Link cable.$"
-
+	.string "ケーブルで　つないだ　おともだちと\nポケモン　こうかんが　できます$"
 CableClub_Text_BattleUsingLinkCable_Frlg::
-	.string "You may battle another TRAINER\n"
-	.string "using a GBA Game Link cable.$"
-
+	.string "ケーブルで　つないだ　おともだちと\nポケモン　たいせんが　できます$"
 @ Unused, translated in Emerald
 CableClub_Text_CloseThisMenu_Frlg::
 	.string "おわります$"
@@ -1287,19 +1281,11 @@ CableClub_Text_PleaseWaitBCancel_Frlg::
 	.string "……Bボタンで　キャンセル$"
 
 CableClub_Text_WhenAllPlayersReadyAConfirmBCancel_Frlg::
-	.string "When all players are ready…\n"
-	.string "A Button: Confirm\l"
-	.string "B Button: Cancel$"
-
+	.string "そろったら　Aボタンで　すすむ\n……Bボタンで　キャンセル$"
 CableClub_Text_StartLinkWithXPlayersAConfirmBCancel_Frlg::
-	.string "Start link with {STR_VAR_1} players.\n"
-	.string "A Button: Confirm\l"
-	.string "B Button: Cancel$"
-
+	.string "{STR_VAR_1}にんで　つうしんを　はじめます\nAボタン…けってい　Bボタン…もどる$"
 CableClub_Text_AwaitingLinkupBCancel_Frlg::
-	.string "Awaiting linkup…\n"
-	.string "… … B Button: Cancel$"
-
+	.string "つうしんかいしを　まっています\n……Bボタンで　キャンセル$"
 @ Unused, translated in Emerald
 CableClub_Text_OkayToSaveProgress_Frlg::
 	.string "はじめる　まえに　レポートを\n"
@@ -1349,27 +1335,15 @@ CableClub_Text_PleaseConfirmNumberAndRestart_Frlg::
 	.string "はじめから　やりなおして　ください$"
 
 Text_TerminateLinkIfYouLeaveRoom_Frlg::
-	.string "The link will be terminated if you\n"
-	.string "leave the room. Is that okay?$"
-
+	.string "へやからでると　つうしんが\nおわりますが　よろしいですか？$"
 Text_TerminateLinkConfirmation_Frlg::
-	.string "Terminating link…\n"
-	.string "You will be escorted out of\l"
-	.string "the room. Please wait.$"
-
+	.string "つうしんを　しゅうりょう　します\nしばらく　おまちください$"
 Text_TrainerTooBusyToNotice_Frlg::
-	.string "This TRAINER is too busy to\n"
-	.string "notice…$"
-
+	.string "とりこみちゅうの　ようだ…$"
 Text_LookedAtPlayersTrainerCard_Frlg::
-	.string "Score! Got to look at {STR_VAR_1}'s\n"
-	.string "TRAINER CARD!$"
-
+	.string "{STR_VAR_1}の　トレーナーカードを\nみせてもらった！$"
 Text_LookedAtPlayersTrainerCardColored_Frlg::
-	.string "Score! Got to look at {STR_VAR_1}'s\n"
-	.string "TRAINER CARD!\p"
-	.string "It's a {STR_VAR_2} card!$"
-
+	.string "{STR_VAR_1}の　トレーナーカードを\nみせてもらった！\p…{STR_VAR_2}カードだ！$"
 Text_TakeSeatStartBattle_Frlg::
 	.string "しょていの　いちに　ついて\n"
 	.string "たいせんを　はじめて　ください$"
@@ -1383,12 +1357,9 @@ RecordCorner_Text_ThanksForComing_Frlg::
 	.string "ごりよう　ありがとう　ございました$"
 
 CableClub_Text_TrainerCardDataOverwritten_Frlg::
-	.string "The TRAINER CARD data will\n"
-	.string "be overwritten.$"
-
+	.string "トレーナーカードの\nきろくを　かきかえます！$"
 CableClub_Text_HopeToSeeYouAgain_Frlg::
-	.string "I hope to see you again!$"
-
+	.string "では　また　どうぞ！$"
 CableClub_Text_NotSetUpForFarAwayRegion_Frlg::
 	.string "おきゃくさま\n"
 	.string "もうしわけ　ありません\p"
@@ -1405,13 +1376,9 @@ CableClub_Text_YouHaveAMonThatCantBeTaken_Frlg::
 	.string "ポケモンが　います$"
 
 CableClub_Text_AdapterNotConnected_Frlg::
-	.string "The Wireless Adapter is not\n"
-	.string "connected properly.$"
-
+	.string "ワイヤレスアダプタが\nつながって　いません$"
 CableClub_Text_ParticipantsStepUpToCounter_Frlg::
-	.string "Participants are asked to step up\n"
-	.string "to the reception counter.$"
-
+	.string "さんか　したい　ひとは\nカウンターに　おこしください$"
 @ Unused, translated in Emerald
 CableClub_Text_Hello_Frlg::
 	.string "こんにちは！$"
@@ -1421,25 +1388,18 @@ CableClub_Text_PleaseWait_Frlg::
 	.string "しょうしょう　おまちください$"
 
 CableClub_Text_YouMayTradeHere_Frlg::
-	.string "You may trade your POKéMON here\n"
-	.string "with another TRAINER.$"
-
+	.string "ともだちと　ポケモンの\nこうかんが　たのしめます$"
 CableClub_Text_YouMayBattleHere_Frlg::
-	.string "You may battle with your friends\n"
-	.string "here.$"
-
+	.string "ともだちと　ポケモンの\nたいせんが　たのしめます$"
 CableClub_Text_CanMakeBerryPowder_Frlg::
-	.string "Two to five TRAINERS can make\n"
-	.string "BERRY POWDER together.$"
-
+	.string "2にんから　5にんの　ともだちと\nきのみで　こなを　つくります$"
 @ Unused, Record Mix nopped
 CableClub_Text_CanMixRecords_Frlg::
 	.string "ワイヤレス　クラブでの\n"
 	.string "あそびかたを　せつめいします$"
 
 CableClub_Text_CancelSelectedItem_Frlg::
-	.string "Cancels the selected MENU item.$"
-
+	.string "ひとつ　まえに　もどります$"
 @ Unused, translated in Emerald
 CableClub_Text_WhichBattleMode_Frlg::
 	.string "どちらの　しょうぶに　しますか？$"
@@ -1467,10 +1427,7 @@ CableClub_Text_UnionRoomAdapterNotConnected_Frlg::
 	.string "また　おこしください$"
 
 Text_PlayerIsPlayingRightNowGoForIt_Frlg::
-	.string "It appears as if {STR_VAR_1} is playing\n"
-	.string "right now.\l"
-	.string "Go for it!$"
-
+	.string "あら！　いま　{STR_VAR_1}さんも\nプレイちゅう　みたいですね\lがんばって　くださいね！$"
 Text_DescribeWhichGame_Frlg::
 	.string "ぼくは　ゲームの　せつめいを\n"
 	.string "しますよ！\l"
@@ -1529,9 +1486,7 @@ Text_EnterWhichPokemon_Frlg::
 	.string "さんか　させるんだい？$"
 
 Text_AllGoodToGo_Frlg::
-	.string "Okay, you're all good to go.\n"
-	.string "Don't let the others beat you!$"
-
+	.string "おまたせ　しました！\nがんばって　くださいね！$"
 @ Unused, translated in Emerald
 Text_LeavingDoComeAgain_Frlg::
 	.string "きょうは　けえるのか？\n"
@@ -1636,38 +1591,9 @@ CableClub_Text_EnjoyUnionRoom_Frlg::
 	.string "ユニオンルームを\nおたのしみ　ください$"
 
 CableClub_Text_FirstTimeRightThisWay_Frlg::
-	.string "Hello!\n"
-	.string "My name is TEALA.\p"
-	.string "This must be your first time\n"
-	.string "up here.\p"
-	.string "I'll show you how the Wireless\n"
-	.string "Communication System works.\p"
-	.string "First, I need to show you this\n"
-	.string "floor of our POKéMON CENTER.\p"
-	.string "Right this way, please.$"
-
+	.string "こんにちは！\pワイヤレス　つうしんが\nはじめての　かたですね？\pわたくし　あんないやくの\nアオナと　もうします\pポケモンセンター　2かいの\nごあんないを　いたしますので\lこちらへ　どうぞ！$"
 CableClub_Text_ExplainWirelessClubFirstTime_Frlg::
-	.string "On the top floor, there are two\n"
-	.string "rooms.\p"
-	.string "First, the room on the left.\n"
-	.string "It's the UNION ROOM.\p"
-	.string "You may link up with TRAINERS\n"
-	.string "around you who have also entered\l"
-	.string "the UNION ROOM.\p"
-	.string "With them, you may do things like\n"
-	.string "chat, battle, and trade.\p"
-	.string "Second, the room on the right is\n"
-	.string "the DIRECT CORNER.\p"
-	.string "You may trade or battle POKéMON\n"
-	.string "with your friends in this room.\p"
-	.string "If the Wireless Adapter isn't\n"
-	.string "connected, you may still link up\l"
-	.string "using a GBA Game Link cable.\p"
-	.string "If that is the case, you must go\n"
-	.string "to the DIRECT CORNER.\p"
-	.string "I hope you enjoy the Wireless \n"
-	.string "Communication System.$"
-
+	.string "こちら　2かいには\nふたつの　おへやが　ございます\pひとつめは　ひだりがわの　おへや\nユニオン　ルーム！\pあなたの　ちかくで\nユニオン　ルームに　はいっている\lみしらぬ　おともだちと\lいろいろな　コミュニケーションが\lたのしめます！\pふたつめは　みぎがわの　おへや\nダイレクト　コーナー！\pあなたの　しっている　おともだちと\nポケモンの　こうかんや\lたいせん　などを\lたのしむ　ことが　できます！\pもし　ワイヤレスアダプタが\nつながって　いない　ばあいでも\pみぎがわの　おへやで\nケーブル　つうしんが　たのしめます\pそれでは\pワイヤレス　つうしんを\nたのしんで　くださいね！$"
 CableClub_Text_AskAboutLinking_Frlg::
 	.string "こんにちは！　{PLAYER}さん！\p"
 	.string "ポケモンセンター　２かいの\n"

@@ -2347,17 +2347,17 @@
 #define FLAG_DAILY_SOOTOPOLIS_RECEIVED_BERRY        0
 
 // FRLG world map flags
-#define FLAG_WORLD_MAP_PALLET_TOWN                              0
-#define FLAG_WORLD_MAP_VIRIDIAN_CITY                            0
-#define FLAG_WORLD_MAP_PEWTER_CITY                              0
-#define FLAG_WORLD_MAP_CERULEAN_CITY                            0
-#define FLAG_WORLD_MAP_LAVENDER_TOWN                            0
-#define FLAG_WORLD_MAP_VERMILION_CITY                           0
-#define FLAG_WORLD_MAP_CELADON_CITY                             0
-#define FLAG_WORLD_MAP_FUCHSIA_CITY                             0
-#define FLAG_WORLD_MAP_CINNABAR_ISLAND                          0
-#define FLAG_WORLD_MAP_INDIGO_PLATEAU_EXTERIOR                  0
-#define FLAG_WORLD_MAP_SAFFRON_CITY                             0
+#define FLAG_WORLD_MAP_PALLET_TOWN FLAG_VISITED_PALLET_TOWN  // KJ: ファイアレッドの　カントーで　きた　まち
+#define FLAG_WORLD_MAP_VIRIDIAN_CITY FLAG_VISITED_VIRIDIAN_CITY  // KJ: ファイアレッドの　カントーで　きた　まち
+#define FLAG_WORLD_MAP_PEWTER_CITY FLAG_VISITED_PEWTER_CITY  // KJ: ファイアレッドの　カントーで　きた　まち
+#define FLAG_WORLD_MAP_CERULEAN_CITY FLAG_VISITED_CERULEAN_CITY  // KJ: ファイアレッドの　カントーで　きた　まち
+#define FLAG_WORLD_MAP_LAVENDER_TOWN FLAG_VISITED_LAVENDER_TOWN  // KJ: ファイアレッドの　カントーで　きた　まち
+#define FLAG_WORLD_MAP_VERMILION_CITY FLAG_VISITED_VERMILION_CITY  // KJ: ファイアレッドの　カントーで　きた　まち
+#define FLAG_WORLD_MAP_CELADON_CITY FLAG_VISITED_CELADON_CITY  // KJ: ファイアレッドの　カントーで　きた　まち
+#define FLAG_WORLD_MAP_FUCHSIA_CITY FLAG_VISITED_FUCHSIA_CITY  // KJ: ファイアレッドの　カントーで　きた　まち
+#define FLAG_WORLD_MAP_CINNABAR_ISLAND FLAG_VISITED_CINNABAR_ISLAND  // KJ: ファイアレッドの　カントーで　きた　まち
+#define FLAG_WORLD_MAP_INDIGO_PLATEAU_EXTERIOR FLAG_VISITED_INDIGO_PLATEAU  // KJ: ファイアレッドの　カントーで　きた　まち
+#define FLAG_WORLD_MAP_SAFFRON_CITY FLAG_VISITED_SAFFRON_CITY  // KJ: ファイアレッドの　カントーで　きた　まち
 #define FLAG_WORLD_MAP_ONE_ISLAND                               0
 #define FLAG_WORLD_MAP_TWO_ISLAND                               0
 #define FLAG_WORLD_MAP_THREE_ISLAND                             0
@@ -2365,8 +2365,8 @@
 #define FLAG_WORLD_MAP_FIVE_ISLAND                              0
 #define FLAG_WORLD_MAP_SEVEN_ISLAND                             0
 #define FLAG_WORLD_MAP_SIX_ISLAND                               0
-#define FLAG_WORLD_MAP_ROUTE4_POKEMON_CENTER_1F                 0
-#define FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F                0
+#define FLAG_WORLD_MAP_ROUTE4_POKEMON_CENTER_1F FLAG_VISITED_ROUTE4  // KJ: ファイアレッドの　カントーで　きた　まち
+#define FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F FLAG_VISITED_ROUTE10  // KJ: ファイアレッドの　カントーで　きた　まち
 #define FLAG_WORLD_MAP_VIRIDIAN_FOREST                          0
 #define FLAG_WORLD_MAP_MT_MOON_1F                               0
 #define FLAG_WORLD_MAP_SSANNE_EXTERIOR                          0

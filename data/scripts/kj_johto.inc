@@ -180,3 +180,42 @@ MatchCall_Text_KjMom3::
 KJ_EventScript_JohtoClockAlreadySet::
 	setvar VAR_NEWBARK_TOWN_STATE, 1
 	return
+
+@ カントー＆ジョウト: マサラタウンの　いえで　めが　さめたときの　おかあさん（ファイアレッドと　おなじ）
+EventScript_AfterWhiteOutMomHealKj::
+	lockall
+	textcolor NPC_TEXT_COLOR_FEMALE
+	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox KJ_Text_MomWhiteOut1
+	call Common_EventScript_OutOfCenterPartyHeal
+	msgbox KJ_Text_MomWhiteOut2
+	fadedefaultbgm
+	releaseall
+	end
+
+KJ_Text_MomWhiteOut1:
+	.string "おかあさん“{PLAYER}！\n"
+	.string "おかえりなさい\p"
+	.string "たいへん　だったわね\p"
+	.string "すこし　やすんで　いったら\n"
+	.string "どうかしら…？\l"
+	.string "…　…　…$"
+
+KJ_Text_MomWhiteOut2:
+	.string "おかあさん“あらあら！\n"
+	.string "あなたも　ポケモンも\l"
+	.string "げんき　いっぱいね！\p"
+	.string "さっき　オーキドはかせから\n"
+	.string "きいたんだけど…\p"
+	.string "ポケモンの　たいりょく　HPが\n"
+	.string "なくなってきたら\p"
+	.string "こまめに　ポケモンセンターで\n"
+	.string "かいふく　させるか\p"
+	.string "とおくに　ぼうけんするときは\n"
+	.string "フレンドリィショップで\l"
+	.string "キズぐすりを　かっておくのが\l"
+	.string "きほん　らしいわよ\p"
+	.string "それじゃ　おうえん　しているわ！\p"
+	.string "きを　つけて！\n"
+	.string "いってらっしゃい！$"
