@@ -106,7 +106,11 @@ static const u8 sBorderBgMap[] = INCBIN_U8("graphics/title_screen_frlg/leafgreen
 static const u32 sSlash_Gfx[] = INCBIN_U32("graphics/title_screen_frlg/slash.4bpp.smol");
 
 #if defined(FIRERED)
+#ifdef KJ_FRLG_TITLE
+static const u16 sFlames_Pal[] = INCBIN_U16("graphics/title_screen_frlg/firered_jp/flames.gbapal"); // ソウルフレイム: しろい　ほのお
+#else
 static const u16 sFlames_Pal[] = INCBIN_U16("graphics/title_screen_frlg/firered/flames.gbapal");
+#endif
 static const u32 sFlames_Gfx[] = INCBIN_U32("graphics/title_screen_frlg/firered/flames.4bpp.smol");
 static const u32 sBlankFlames_Gfx[] = INCBIN_U32("graphics/title_screen_frlg/firered/blank_flames.4bpp.smol");
 #elif defined(LEAFGREEN)

@@ -660,7 +660,12 @@ static const u8 *const sFemaleNameChoices[] =
 
 static const u8 *const sRivalNameChoices[] =
 {
-#if defined(FIRERED)
+#if IS_HNS // カントー＆ジョウト: ライバルは　シゲルが　さいしょ
+    gNameChoice_Gary,
+    gNameChoice_Green,
+    gNameChoice_Kaz,
+    gNameChoice_Toru
+#elif defined(FIRERED)
     gNameChoice_Green,
     gNameChoice_Gary,
     gNameChoice_Kaz,
@@ -1292,8 +1297,15 @@ static void Task_OakSpeech_AskPlayerGender(u8 taskId)
         {
             tTrainerPicPosX = -60;
             ClearTrainerPic();
+#if IS_HNS // カントー＆ジョウト: おとこのこ（サトシ）だけ。おんなのこは　えらべない
+            gSaveBlock2Ptr->playerGender = MALE;
+            FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 30, 20);
+            CopyBgTilemapBufferToVram(0);
+            gTasks[taskId].func = Task_OakSpeech_LoadPlayerPic;
+#else
             OakSpeechPrintMessage(gOakSpeech_Text_AskPlayerGender, sOakSpeechResources->textSpeed, FALSE);
             gTasks[taskId].func = Task_OakSpeech_ShowGenderOptions;
+#endif
         }
     }
 }
@@ -2156,8 +2168,13 @@ static void GetDefaultName(u8 hasPlayerBeenNamed, u8 nameChoice)
     u8 i;
     if (hasPlayerBeenNamed == FALSE)
     {
+#if IS_HNS // カントー＆ジョウト: しゅじんこうの　なまえの　こうほは　サトシ
+        if (TRUE)
+            src = gNameChoice_Ash;
+#else
         if (gSaveBlock2Ptr->playerGender == MALE)
             src = sMaleNameChoices[Random() % ARRAY_COUNT(sMaleNameChoices)];
+#endif
         else
             src = sFemaleNameChoices[Random() % ARRAY_COUNT(sFemaleNameChoices)];
         dest = gSaveBlock2Ptr->playerName;
