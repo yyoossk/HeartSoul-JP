@@ -61,23 +61,69 @@ KJ_EventScript_SailToJohto::
 	delay 30
 	setflag FLAG_KJ_JOHTO_STARTED
 	special KJ_StartJohto
-	message KJ_Text_ThreeYearsLater
-	waitmessage
-	waitbuttonpress
 	setrespawn HEAL_LOCATION_NEW_BARK_TOWN_HNS
 	warp MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F_HNS, 1
 	waitstate
 	releaseall
 	end
 
+KJ_EventScript_ThreeYearsGoHome::
+	setvar VAR_TEMP_9, 1
+	goto_if_unset FLAG_KJ_KANTO_CHAMPION, KJ_EventScript_ThreeYearsEnd
+	goto_if_set FLAG_KJ_THREE_YEARS_PASSED, KJ_EventScript_ThreeYearsEnd
+	goto_if_set FLAG_KJ_JOHTO_STARTED, KJ_EventScript_ThreeYearsEnd
+	lockall
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_PALLET_TOWN_PLAYERS_HOUSE_1F, 0
+	waitstate
+	releaseall
+	end
+
+KJ_EventScript_ThreeYearsLater::
+	setvar VAR_TEMP_9, 1
+	goto_if_unset FLAG_KJ_KANTO_CHAMPION, KJ_EventScript_ThreeYearsEnd
+	goto_if_set FLAG_KJ_THREE_YEARS_PASSED, KJ_EventScript_ThreeYearsEnd
+	goto_if_set FLAG_KJ_JOHTO_STARTED, KJ_EventScript_ThreeYearsEnd
+	lockall
+	fadescreen FADE_TO_BLACK
+	message KJ_Text_ThreeYearsLater
+	waitmessage
+	waitbuttonpress
+	closemessage
+	setflag FLAG_KJ_THREE_YEARS_PASSED
+	setvar VAR_MAP_SCENE_PALLET_TOWN_OAK, 3  @ ファイアレッドの　ずかんの　ひょうかの　ばめんは　ださない（オーキドに　よばれて　いるので）
+	fadescreen FADE_FROM_BLACK
+	delay 20
+	playse SE_PIN
+	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox KJ_Text_MomOakCalled
+	closemessage
+	releaseall
+KJ_EventScript_ThreeYearsEnd::
+	end
+
+KJ_Text_MomOakCalled::
+	.string "おかあさん“{PLAYER}！\n"
+	.string "いま　オーキドはかせから\l"
+	.string "でんわが　あったわよ\p"
+	.string "だいじな　はなしが　あるから\n"
+	.string "けんきゅうじょに　きてほしいって！$"
+
 KJ_Text_OakChampion::
 	.string "オーキド“おお　{PLAYER}！\n"
-	.string "ついに　チャンピオンに　なったか！\p"
+	.string "よく　きてくれた！\p"
+	.string "きみが　チャンピオンに　なって\n"
+	.string "もう　3ねんか‥\l"
+	.string "はやい　ものじゃのう\p"
 	.string "じつはな　わしの　しりあいが\n"
 	.string "ジョウトちほうで　ポケモンの\l"
 	.string "けんきゅうを　しておる\p"
 	.string "ジョウトにも　カントーには　いない\n"
 	.string "ポケモンが　たくさん　おるのじゃ\p"
+	.string "{PLAYER}！　こんどは\n"
+	.string "ジョウトを　たびして　みては\l"
+	.string "どうじゃ？\p"
 	.string "これを　もって　いきなさい！$"
 
 KJ_Text_OakExplainTicket::

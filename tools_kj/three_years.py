@@ -160,7 +160,7 @@ T = {
  (M('PalletTown_hns'), 'PalletTown_Text_RedsHouseSign'): ['{PLAYER}の　いえ$'],
  (M('PalletTown_Lab_hns'), 'PalletTown_Lab_Text_OakWelcomeKanto'): [
   'オーキド『おお　{PLAYER}！\\nジョウトから　かえって\\lきたのか！\\p',
-  '3ねんぶりの　カントーは\\nどうじゃ？\\p',
+  'ジョウトの　たびは\\nどうじゃった？\\p',
   'ジムリーダーたちも\\nきみに　あいたがって　おったぞ$'],
  (M('PalletTown_Lab_hns'), 'PalletTown_Lab_Text_OakOpenMtSilver'): [
   'オーキド『なんと！　すばらしい！\\p',
@@ -177,7 +177,7 @@ CINNABAR_OLD = ('だれだ　おまえ？\\pまあ　みれば　トレーナー
                 'いちどは　チャンピオンに\\nなった　おとこさ　ほんの\\lわずかな　あいだ　だったけど‥\\p'
                 'あの　レッドの　やつに\\nやられちまったからな‥\\pで　なんの　ようだ？\\nおれに　ちょうせん　でも\\lしにきたのか？\\p')
 CINNABAR_NEW = ('{PLAYER}！？\\nひさしぶり　じゃねえか！\\p'
-                'ジョウトに　いってたんだってな\\n3ねんぶり　か‥\\p'
+                'ジョウトに　いってたんだってな\\p'
                 'おれは　いま　トキワの\\nジムリーダー　やってるぜ\\p'
                 'で　なんの　ようだ？\\nおれに　ちょうせん　でも\\lしにきたのか？\\p')
 

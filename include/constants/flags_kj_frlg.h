@@ -2,7 +2,7 @@
 #define GUARD_CONSTANTS_FLAGS_KJ_FRLG_H
 // カントー＆ジョウト: FRLG のカントーのフラグ（tools_kj/gen_flags.py で作成）
 #define KJ_FRLG_FLAGS_START 0xA78
-#define KJ_FRLG_FLAGS_COUNT 513
+#define KJ_FRLG_FLAGS_COUNT 514
 #define FLAG_KJ_BEAT_RIVAL_IN_OAKS_LAB                                       0xA78
 #define FLAG_KJ_BOUGHT_MAGIKARP                                              0xA79
 #define FLAG_KJ_CAN_USE_ROCKET_HIDEOUT_LIFT                                  0xA7A
@@ -516,4 +516,5 @@
 #define FLAG_KJ_HIDE_AZALEA_TOWN_ROCKETS                                     0xC76
 #define FLAG_KJ_HIDE_GOLDENROD_ROCKETS                                       0xC77
 #define FLAG_KJ_HIDE_MAHOGANY_ROCKETS                                        0xC78
+#define FLAG_KJ_THREE_YEARS_PASSED                                           0xC79
 #endif

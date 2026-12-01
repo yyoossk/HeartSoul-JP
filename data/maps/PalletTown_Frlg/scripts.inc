@@ -35,6 +35,7 @@ PalletTown_EventScript_MoveSignLadyToRouteEntrance::
 	return
 
 PalletTown_OnFrame::
+	map_script_2 VAR_TEMP_9, 0, KJ_EventScript_ThreeYearsGoHome  @ カントー＆ジョウト: 殿堂入りのあと　いえに　もどって「それから3ねん」
 	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_OAK, 2, PalletTown_EventScript_OakRatingScene
 	.2byte 0
 

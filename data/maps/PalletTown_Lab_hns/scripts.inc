@@ -78,7 +78,7 @@ PalletTown_Lab_Text_OakLabDexCheck:
 
 PalletTown_Lab_Text_OakWelcomeKanto:
 	.string "オーキド『おお　{PLAYER}！\nジョウトから　かえって\lきたのか！\p"
-	.string "3ねんぶりの　カントーは\nどうじゃ？\p"
+	.string "ジョウトの　たびは\nどうじゃった？\p"
 	.string "ジムリーダーたちも\nきみに　あいたがって　おったぞ$"
 
 PalletTown_Lab_Text_OakLabGoodbye:

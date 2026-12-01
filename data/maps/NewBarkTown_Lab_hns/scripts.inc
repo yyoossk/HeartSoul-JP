@@ -824,7 +824,7 @@ NewBarkTown_Lab_Text_ElmGiveTicket1:
 
 NewBarkTown_Lab_Text_ElmGiveTicket2:
 	.string "ふねは　アサギシティから\nでているよ\p"
-	.string "3ねんぶりの　カントーは\nきっと　すこし　かわって　いるよ\p"
+	.string "カントーの　みんなも\nきっと　まって　いるよ\p"
 	.string "マサラタウンの　おかあさんと\nオーキドはかせに\lよろしく　つたえてね！$"
 
 NewBarkTown_Lab_Text_LabMonEgg:

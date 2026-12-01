@@ -97,7 +97,7 @@ T = {
  # ================= 3ねんごの　カントー
  (M('Gate_SaffronCity_Route5_hns'), 'Route5_Text_SaffronGateOfficer'): [
   'ジョウトから　かえって\\nきたんだろ？\\p',
-  '3ねんぶりの　カントーは\\nどうだい？\\lすこし　かわっただろう？$'],
+  'ジョウトの　たびは\\nどうだった？\\lまた　カントーで　がんばれよ！$'],
  (M('SaffronCity_hns'), 'SaffronCity_Text_PokefanM'): [
   'ジョウトから　かえって\\nきたのかい？\\p',
   'リニアが　うごいて　いれば\\nすぐ　いききできるんだけどね$'],
@@ -128,7 +128,7 @@ T = {
   'おい　{PLAYER}！\\nタケシさんは　つよいぞ\\l3ねんまえと　おなじだと\\lおもったら　いたい\\lめに　あうぞ$'],
  (M('PewterCity_Gym_hns'), 'PewterCity_Gym_Text_Guide'): [
   GUIDE,
-  'ひさしぶりだな　3ねんぶりの\\nカントーの　ジムめぐりか？\\p',
+  'ひさしぶりだな　3ねんぶりの\\nジムめぐりか？\\p',
   'ジョウトの　ジムリーダー　と\\nおなじく　カントーの　リーダーも\\lつよく　なってるぞ$'],
  (M('PewterCity_Gym_hns'), 'PewterCity_Gym_Text_Guide_Win'): [
   GUIDE,

@@ -76,7 +76,7 @@ PewterCity_Gym_Text_CamperJerry_AfterBattle:
 
 PewterCity_Gym_Text_Guide:
 	.string "よう！　チャンピオン！\p"
-	.string "ひさしぶりだな　3ねんぶりの\nカントーの　ジムめぐりか？\p"
+	.string "ひさしぶりだな　3ねんぶりの\nジムめぐりか？\p"
 	.string "ジョウトの　ジムリーダー　と\nおなじく　カントーの　リーダーも\lつよく　なってるぞ$"
 
 PewterCity_Gym_Text_Guide_Win:

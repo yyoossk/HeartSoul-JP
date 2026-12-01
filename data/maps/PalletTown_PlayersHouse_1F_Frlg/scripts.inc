@@ -1,5 +1,11 @@
 PalletTown_PlayersHouse_1F_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PalletTown_PlayersHouse_1F_OnFrame_KJ
 	.byte 0
+
+@ カントー＆ジョウト: カントーの殿堂入りのあと　それから3ねん……　オーキドはかせに　よばれる
+PalletTown_PlayersHouse_1F_OnFrame_KJ:
+	map_script_2 VAR_TEMP_9, 0, KJ_EventScript_ThreeYearsLater
+	.2byte 0
 
 PalletTown_PlayersHouse_1F_EventScript_Mom::
 	lock
