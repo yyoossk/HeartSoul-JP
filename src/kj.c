@@ -19,12 +19,34 @@ bool32 KJ_IsFirstKanto(void)
     return !FlagGet(FLAG_KJ_JOHTO_STARTED);
 }
 
+// セキエイこうげんの　そと（ファイアレッドの　でんどういりの　あと）で　エンディング：1しゅうめは　日本版ファイアレッドの　もの
+void CB2_StartCreditsSequenceFrlg(void);
+void CB2_StartCreditsSequence(void);
+void KJ_StartCredits(void)
+{
+    if (KJ_IsFirstKanto())
+        CB2_StartCreditsSequenceFrlg();
+    else
+        CB2_StartCreditsSequence();
+}
+
 bool32 KJ_UseKantoDex(void)
 {
     return !FlagGet(FLAG_KJ_JOHTO_STARTED) || !FlagGet(FLAG_DELIVERED_EGG);
 }
 #else
 void KJ_StartJohto(void) {}
+// セキエイこうげんの　そと（ファイアレッドの　でんどういりの　あと）で　エンディング：1しゅうめは　日本版ファイアレッドの　もの
+void CB2_StartCreditsSequenceFrlg(void);
+void CB2_StartCreditsSequence(void);
+void KJ_StartCredits(void)
+{
+    if (KJ_IsFirstKanto())
+        CB2_StartCreditsSequenceFrlg();
+    else
+        CB2_StartCreditsSequence();
+}
+
 bool32 KJ_UseKantoDex(void) { return FALSE; }
 bool32 KJ_IsFirstKanto(void) { return FALSE; }
 #endif

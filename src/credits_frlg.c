@@ -1,4 +1,8 @@
 #include "global.h"
+#if IS_HNS
+// カントー＆ジョウト: 1しゅうめの　カントーの　でんどういりの　あとは　日本版ファイアレッドの　エンディング
+#define CB2_StartCreditsSequence CB2_StartCreditsSequenceFrlg
+#endif
 #include "bg.h"
 #include "credits_frlg.h"
 #include "decompress.h"
@@ -20,9 +24,11 @@
 #include "constants/rgb.h"
 #include "constants/sound.h"
 
-#if IS_FRLG
+#if IS_FRLG || IS_HNS
 
-#if defined(FIRERED)
+#if IS_HNS
+#define TITLE_TEXT sKjCreditsTitle
+#elif defined(FIRERED)
 #define TITLE_TEXT gString_PokemonFireRed_Staff
 #else
 #define TITLE_TEXT gString_PokemonLeafGreen_Staff
@@ -194,7 +200,9 @@ struct CreditsTaskData
     u16 groundPalTag;
 };
 
+#if !IS_HNS
 EWRAM_DATA bool8 gHasHallOfFameRecords = 0;
+#endif
 static EWRAM_DATA struct CreditsResources * sCreditsMgr = NULL;
 
 static void CB2_Credits(void);
@@ -818,6 +826,13 @@ static const struct CreditsTextHeader sCreditsTexts[] = {
     { gText_EmptyString2, gText_EmptyString2, FALSE }
 };
 
+#if IS_HNS
+#include "data/kj_credits_jp.h"
+#define sCreditsTexts sKjCreditsTexts
+#define sCreditsScript sKjCreditsScript
+#endif
+
+
 void CB2_StartCreditsSequence(void)
 {
     sCreditsMgr = AllocZeroed(sizeof(*sCreditsMgr));
@@ -1032,12 +1047,12 @@ static s32 RollCredits(void)
         if (gPaletteFade.active)
             return sCreditsMgr->canSpeedThrough;
         win0v[0] = sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].unused;
-        AddTextPrinterParameterized4(sCreditsMgr->windowId, FONT_NORMAL, 2, 6, 0, 0, sTextColor_Header, -1, sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].title);
+        AddTextPrinterParameterized4(sCreditsMgr->windowId, (IS_HNS ? FONT_SHORT : FONT_NORMAL), 2, 6, 0, 0, sTextColor_Header, -1, sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].title);
         sCreditsMgr->mainseqno = CREDITSSCENE_PRINT_ADDPRINTER2;
         return sCreditsMgr->canSpeedThrough;
     case CREDITSSCENE_PRINT_ADDPRINTER2:
         win0v[0] = sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].unused;
-        AddTextPrinterParameterized4(sCreditsMgr->windowId, FONT_NORMAL, 8, 6, 0, 0, sTextColor_Regular, -1, sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].names);
+        AddTextPrinterParameterized4(sCreditsMgr->windowId, (IS_HNS ? FONT_SHORT : FONT_NORMAL), 8, 6, 0, 0, sTextColor_Regular, -1, sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].names);
         sCreditsMgr->mainseqno = CREDITSSCENE_PRINT_DELAY;
         return sCreditsMgr->canSpeedThrough;
     case CREDITSSCENE_PRINT_DELAY:
@@ -1555,4 +1570,4 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
     }
 }
 
-#endif // IS_FRLG
+#endif // IS_FRLG || IS_HNS

@@ -716,3 +716,4 @@ gSpecials::
 	def_special BufferSelectedMonNature
 	def_special SetSelectedMonNature
 	def_special SelectBestBugContestMon
+	def_special KJ_StartCredits

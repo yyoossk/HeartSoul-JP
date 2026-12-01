@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "hall_of_fame.h"
 #include "task.h"
 #include "palette.h"
@@ -778,8 +779,17 @@ static void Task_Hof_HandleExit(u8 taskId)
     }
 }
 
+void CB2_StartCreditsSequenceFrlg(void);
 static void StartCredits(void)
 {
+#if IS_HNS
+    // カントー＆ジョウト: 1しゅうめの　カントーは　日本版ファイアレッドの　エンディング
+    if (KJ_IsFirstKanto())
+    {
+        SetMainCallback2(CB2_StartCreditsSequenceFrlg);
+        return;
+    }
+#endif
     SetMainCallback2(CB2_StartCreditsSequence);
 }
 
