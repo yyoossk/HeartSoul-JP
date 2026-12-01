@@ -55,6 +55,19 @@ def draw_board(idx, xl, x0, y0, w, h, pad=3, shear=0.22):
             edge = y in (top - 1, bot + 1) or x >= xr
             idx[y][x] = 43 if edge else 41
 
+def join_plate(idx, x0=146, top=129, bot=137):
+    # 「Pokémon」の　いたと　「ソウルフレイム」の　しろい　ふちを　かさねずに　くっつける
+    for y in range(142, 148):
+        for x in range(x0 - 2, x0 + 3): idx[y][x] = 0
+    for y in range(top, bot + 1):
+        x = x0
+        while x < x0 + 14 and idx[y][x] in (0, 43): idx[y][x] = 41; x += 1
+    for y in (top - 1, bot + 1):
+        x = x0
+        while x < x0 + 14 and idx[y][x] == 0: idx[y][x] = 43; x += 1
+    for y in range(118, 148):     # 「Pokémon」の　いたの　みぎはしに　くろい　ふちを　つける
+        if idx[y][x0 - 1] not in (0, 43) and idx[y][x0] == 0: idx[y][x0] = 43
+
 def draw_plate(idx, text, x0, y0, w, h, rin=2, rout=3):
     m = text_mask(text, w, h)
     on = lambda x, y: 0 <= y < h and 0 <= x < w and m[y][x]
@@ -85,10 +98,13 @@ def main2():
     os.makedirs(OUT, exist_ok=True)
     idx = logo_pixels()
     # ふるい　もじ（ファイアレッド）と　その　しろい　ふち、™を　ぜんぶ　けす
-    for y in range(124, 160):
+    for y in range(118, 160):
+        for x in range(146 if y >= 125 else 178, 256): idx[y][x] = 0
+    for y in range(147, 160):
         for x in range(137, 256): idx[y][x] = 0
-    # 「ソウルフレイム」の　もじに　あわせた　しろい　ふち（ファイアレッドと　おなじ　つくり）
-    draw_board(idx, 137, 150, 129, 74, 13)
+    # 「ソウルフレイム」の　もじの　かたちに　そった　しろい　ふち（ファイアレッドと　おなじ　つくり）
+    draw_plate(idx, 'ソウルフレイム', 150, 129, 74, 13)
+    join_plate(idx)
     draw_text(idx, 'ソウルフレイム', 150, 129, 74, 13)
     # （たましいの　マークは　つけない）
     tiles, mp = retile(idx)
