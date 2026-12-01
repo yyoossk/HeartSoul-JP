@@ -46,6 +46,26 @@ def draw_text(idx, text, x0, y0, w, h):
             elif on(x - 2, y - 2) or on(x - 1, y - 2) or on(x - 2, y - 1):
                 idx[y0 + y][x0 + x] = 16          # かげ
 
+def draw_board(idx, xl, x0, y0, w, h, pad=3, shear=0.22):
+    # もじの　うしろの　しろい　いた（もじの　はばに　あわせ、みぎはしは　もじと　おなじ　かたむき）
+    top, bot = y0 - pad, y0 + h + pad - 1
+    for y in range(top - 1, bot + 2):
+        xr = x0 + w + pad + int(round((bot - y) * shear))
+        for x in range(xl, xr + 2):
+            edge = y in (top - 1, bot + 1) or x >= xr
+            idx[y][x] = 43 if edge else 41
+
+def draw_plate(idx, text, x0, y0, w, h, rin=2, rout=3):
+    m = text_mask(text, w, h)
+    on = lambda x, y: 0 <= y < h and 0 <= x < w and m[y][x]
+    def near(x, y, r):
+        return any(on(x + dx, y + dy) for dx in range(-r, r + 1) for dy in range(-r, r + 1) if dx * dx + dy * dy <= r * r + 1)
+    for y in range(-rout - 1, h + rout + 2):
+        for x in range(-rout - 1, w + rout + 2):
+            X, Y = x0 + x, y0 + y
+            if near(x, y, rin): idx[Y][X] = 41          # しろい　ふち
+            elif near(x, y, rout): idx[Y][X] = 43       # そとがわの　くろい　ふち
+
 def draw_emblem(idx, cx, cy, r):
     for y in range(cy - r - 2, cy + r + 3):
         for x in range(cx - r - 2, cx + r + 3):
@@ -64,14 +84,11 @@ def draw_emblem(idx, cx, cy, r):
 def main2():
     os.makedirs(OUT, exist_ok=True)
     idx = logo_pixels()
-    # ふるい　もじ（ファイアレッド）と　™を　けす
-    for y in range(127, 145):
-        for x in range(146, 229):
-            if 13 <= idx[y][x] <= 38 or idx[y][x] in (42,): idx[y][x] = 41
-    for y in range(147, 160):
-        for x in range(212, 256): idx[y][x] = 0
-    for y in range(140, 147):
-        for x in range(229, 256): idx[y][x] = 0
+    # ふるい　もじ（ファイアレッド）と　その　しろい　ふち、™を　ぜんぶ　けす
+    for y in range(124, 160):
+        for x in range(137, 256): idx[y][x] = 0
+    # 「ソウルフレイム」の　もじに　あわせた　しろい　ふち（ファイアレッドと　おなじ　つくり）
+    draw_board(idx, 137, 150, 129, 74, 13)
     draw_text(idx, 'ソウルフレイム', 150, 129, 74, 13)
     # （たましいの　マークは　つけない）
     tiles, mp = retile(idx)

@@ -14,6 +14,8 @@ PalletTown_PlayersHouse_1F_EventScript_Mom::
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouMale
 	call_if_eq VAR_RESULT, FEMALE, PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouFemale
+	call_if_unset FLAG_SYS_POKENAV_GET, PalletTown_PlayersHouse_1F_EventScript_MomGivePokeGearKj
+	call_if_unset FLAG_SYS_B_DASH, PalletTown_PlayersHouse_1F_EventScript_MomGiveShoesKj
 	closemessage
 	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_FaceOriginalDirection
 	waitmovement 0
@@ -104,3 +106,59 @@ PalletTown_PlayersHouse_1F_Text_MovieOnTVGirlOnBrickRoad::
 
 PalletTown_PlayersHouse_1F_Text_OopsWrongSide::
 	.string "みえない……$"
+
+@ カントー＆ジョウト: さいしょに　おかあさんから　ポケギアと　ランニングシューズを　もらう
+PalletTown_PlayersHouse_1F_EventScript_MomGivePokeGearKj::
+	msgbox PalletTown_PlayersHouse_1F_Text_MomTakeThisKj
+	playfanfare MUS_REGISTER_MATCH_CALL
+	message PalletTown_PlayersHouse_1F_Text_ObtainedPokeGearKj
+	waitmessage
+	waitfanfare
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_HAS_MATCH_CALL
+	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
+	msgbox PalletTown_PlayersHouse_1F_Text_ExplainPokeGearKj
+	return
+
+PalletTown_PlayersHouse_1F_EventScript_MomGiveShoesKj::
+	msgbox PalletTown_PlayersHouse_1F_Text_WearShoesKj
+	playfanfare MUS_OBTAIN_ITEM
+	message PalletTown_PlayersHouse_1F_Text_SwitchShoesKj
+	waitmessage
+	waitfanfare
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	msgbox PalletTown_PlayersHouse_1F_Text_ExplainShoesKj
+	return
+
+PalletTown_PlayersHouse_1F_Text_MomTakeThisKj::
+	.string "おかあさん“そうそう！\n"
+	.string "たびに　でるなら\l"
+	.string "これを　もって　いきなさい！$"
+
+PalletTown_PlayersHouse_1F_Text_ObtainedPokeGearKj::
+	.string "{PLAYER}は\n"
+	.string "ポケギアを　てにいれた！$"
+
+PalletTown_PlayersHouse_1F_Text_ExplainPokeGearKj::
+	.string "おかあさん“でんわばんごうは\n"
+	.string "メモリーに　はいってるの\p"
+	.string "わたしの　ばんごうも\n"
+	.string "いれて　おいたわよ\p"
+	.string "こまった　ときは\n"
+	.string "いつでも　でんわしてね！$"
+
+PalletTown_PlayersHouse_1F_Text_WearShoesKj::
+	.string "おかあさん“それと\n"
+	.string "ランニングシューズも\l"
+	.string "わすれないでね！$"
+
+PalletTown_PlayersHouse_1F_Text_SwitchShoesKj::
+	.string "{PLAYER}は　ランニングシューズに\n"
+	.string "はきかえた！$"
+
+PalletTown_PlayersHouse_1F_Text_ExplainShoesKj::
+	.string "おかあさん“これを　はいて\n"
+	.string "Bボタンを　おすと\l"
+	.string "はやく　はしれるわよ！$"

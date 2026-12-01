@@ -281,6 +281,17 @@ const struct Tileset gTileset_Lab_Frlg =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Lab_FrlgSinjoh =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Lab_Frlg,
+    .palettes = gTilesetPalettes_Lab_Frlg,
+    .metatiles = gMetatiles_Lab_Frlg,
+    .metatileAttributes = gMetatileAttributes_Lab_FrlgSinjoh,
+    .callback = NULL,
+};
+
 #if !IS_FRLG && !IS_HNS
 
 const struct Tileset gTileset_Petalburg =

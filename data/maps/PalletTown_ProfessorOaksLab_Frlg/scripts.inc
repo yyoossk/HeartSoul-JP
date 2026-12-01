@@ -1367,9 +1367,9 @@ PalletTown_ProfessorOaksLab_Text_RivalTellSisNotToGiveYouMap::
 	.string "{PLAYER}！\n"
 	.string "ざんねんだが　おまえの　でばんは\l"
 	.string "まったく　ねーぜ！\p"
-	.string "そうだ！　うちの　ねえちゃん　から\n"
-	.string "タウンマップを　かりて　いこう！\p"
-	.string "{PLAYER}　には　かさない　ように\n"
+	.string "そうだ！　うちの　ねえちゃんに\n"
+	.string "ポケギアに　マップを　いれて　もらおう！\p"
+	.string "{PLAYER}　には　いれない　ように\n"
 	.string "ねえちゃんに　いって　おくから\l"
 	.string "おれんちへ　きても　むだ　だからな！$"
 

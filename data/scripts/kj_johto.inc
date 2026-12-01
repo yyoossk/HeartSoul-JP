@@ -61,6 +61,7 @@ KJ_EventScript_SailToJohto::
 	delay 30
 	setflag FLAG_KJ_JOHTO_STARTED
 	special KJ_StartJohto
+	call_if_set FLAG_SET_WALL_CLOCK, KJ_EventScript_JohtoClockAlreadySet
 	setrespawn HEAL_LOCATION_NEW_BARK_TOWN_HNS
 	warp MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F_HNS, 1
 	waitstate
@@ -174,3 +175,8 @@ MatchCall_Text_KjMom3::
 	.string "きっと　くやしがるわね\p"
 	.string "あのこ　いまごろ\n"
 	.string "どこに　いるのかしら‥$"
+
+@ カントーで　とけいを　あわせて　いるので　ワカバの　へやでは　あわせない
+KJ_EventScript_JohtoClockAlreadySet::
+	setvar VAR_NEWBARK_TOWN_STATE, 1
+	return

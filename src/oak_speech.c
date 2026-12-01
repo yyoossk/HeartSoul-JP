@@ -122,9 +122,25 @@ static void CreateFadeOutTask(u8, u8);
 static void PrintNameChoiceOptions(u8, u8);
 static void GetDefaultName(u8, u8);
 
+#if IS_HNS
+// KJ: そうさせつめい・ピカチュウの がめんを ファイアレッドと おなじ もじと いろに する
+static const u8 sKjText_Controls[] = _("そうさ　せつめい");
+static const u8 sKjText_Next[] = _("{A_BUTTON}つぎ");
+static const u8 sKjText_NextBack[] = _("{A_BUTTON}つぎ　{B_BUTTON}もどる");
+static const u16 sKjFrTextWindowPal2[16] = {
+    0x532e, 0x7fff, 0x318c, 0x675a, 0x043c, 0x3aff, 0x0664, 0x4bd2,
+    0x6546, 0x7b14, 0x7fff, 0x7729, 0x6ea2, 0x3940, 0x45c0, 0x61e0,
+};
+#define gText_Controls sKjText_Controls
+#define gText_Next sKjText_Next
+#define gText_NextBack sKjText_NextBack
+#define KJ_TEXT_WINDOW_PAL2 sKjFrTextWindowPal2
+#else
 extern const u8 gText_Controls[];
 extern const u8 gText_Next[];
 extern const u8 gText_NextBack[];
+#define KJ_TEXT_WINDOW_PAL2 GetTextWindowPalette(2)
+#endif
 extern const struct OamData gOamData_AffineOff_ObjBlend_32x32;
 extern const struct OamData gOamData_AffineOff_ObjNormal_32x32;
 extern const struct OamData gOamData_AffineOff_ObjNormal_32x16;
@@ -773,7 +789,7 @@ static void Task_NewGameScene(u8 taskId)
         InitTextBoxGfxAndPrinters();
         Menu_LoadStdPalAt(BG_PLTT_ID(13));
         LoadPalette(sOakSpeech_Background_Pals, BG_PLTT_ID(0), sizeof(sOakSpeech_Background_Pals));
-        LoadPalette(GetTextWindowPalette(2) + 15, BG_PLTT_ID(0), PLTT_SIZEOF(1));
+        LoadPalette(KJ_TEXT_WINDOW_PAL2 + 15, BG_PLTT_ID(0), PLTT_SIZEOF(1));
         break;
     case 5:
         sOakSpeechResources->textSpeed = GetPlayerTextSpeedDelay();
@@ -789,6 +805,9 @@ static void Task_NewGameScene(u8 taskId)
         break;
     case 7:
         HofPCTopBar_AddWindow(0, 30, 0, 13, 0x1C4);
+#if IS_HNS
+        LoadPalette(sKjFrTextWindowPal2, BG_PLTT_ID(13), PLTT_SIZE_4BPP);
+#endif
         FillBgTilemapBufferRect_Palette0(1, 0xD00F, 0,  0, 30, 2);
         FillBgTilemapBufferRect_Palette0(1, 0xD002, 0,  2, 30, 1);
         FillBgTilemapBufferRect_Palette0(1, 0xD00E, 0, 19, 30, 1);
@@ -850,7 +869,7 @@ static void Task_ControlsGuide_LoadPage(u8 taskId)
             CopyToBgTilemapBufferRect(1, sControlsGuide_Tilemap_Page3, 1, 3, 5, 16);
         CopyBgTilemapBufferToVram(1);
     }
-    BeginNormalPaletteFade(PALETTES_OBJECTS | 0xDFFF, -1, 16, 0, GetTextWindowPalette(2)[15]);
+    BeginNormalPaletteFade(PALETTES_OBJECTS | 0xDFFF, -1, 16, 0, KJ_TEXT_WINDOW_PAL2[15]);
     gTasks[taskId].func = Task_ControlsGuide_HandleInput;
 }
 
@@ -865,7 +884,7 @@ static void Task_ControlsGuide_HandleInput(u8 taskId)
                 gTasks[taskId].tDelta = 1;
 
                 if (sOakSpeechResources->currentPage < CONTROLS_GUIDE_PAGE_3)
-                    BeginNormalPaletteFade(PALETTES_OBJECTS | 0xDFFF, -1, 0, 16, GetTextWindowPalette(2)[15]);
+                    BeginNormalPaletteFade(PALETTES_OBJECTS | 0xDFFF, -1, 0, 16, KJ_TEXT_WINDOW_PAL2[15]);
             }
             else // B_BUTTON
             {
@@ -873,7 +892,7 @@ static void Task_ControlsGuide_HandleInput(u8 taskId)
                     return;
 
                 gTasks[taskId].tDelta = -1;
-                BeginNormalPaletteFade(PALETTES_OBJECTS | 0xDFFF, -1, 0, 16, GetTextWindowPalette(2)[15]);
+                BeginNormalPaletteFade(PALETTES_OBJECTS | 0xDFFF, -1, 0, 16, KJ_TEXT_WINDOW_PAL2[15]);
             }
 
             PlaySE(SE_SELECT);

@@ -61,6 +61,9 @@ static void Task_Kj_StartRivalNaming(u8);
 static void Task_Kj_RivalNameSaid(u8);
 static void Task_Kj_WaitRivalNameSaid(u8);
 static EWRAM_DATA bool8 sKjNamingRival = FALSE;
+static EWRAM_DATA bool8 sKjChallengeFirst = FALSE;
+static void Task_Kj_ShowDisclaimer(u8);
+static void CB2_Kj_StartFrlgSpeech(void);
 static const u8 sText_Kj_DefaultRival[] = _("シゲル");
 static const u8 sText_Kj_RivalIntro[] = _("ところで　わしの　まごも\nきみと　おなじ　としでな\pきみとは　ちいさい　ころからの\nライバル　なのじゃが……\pえーと……　なまえは\nなんと　いったかのう？$");
 static const u8 sText_Kj_RivalNameSaid[] = _("そうじゃ　そうじゃ！\nおもいだしたぞ！\p{RIVAL}と　いう　なまえじゃった！$");
@@ -305,6 +308,10 @@ static void Task_NewGameHnsSpeech_Init(u8 taskId)
     AddHnsSpeechObjects(taskId);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     gTasks[taskId].func = Task_NewGameHnsSpeech_WaitToShowProfessor;
+#if IS_HNS
+    if (sKjChallengeFirst)
+        gTasks[taskId].func = Task_Kj_ShowDisclaimer;
+#endif
     PlayBGM(MUS_HG_NEW_GAME);
     ShowBg(0);
     ShowBg(1);
@@ -648,6 +655,13 @@ static void Task_NewGameHnsSpeech_FadeOutToChallengeMenu(u8 taskId)
         gSaveBlock3Ptr->challengeSettings.surfMusic          = savedOptions.surfMusic;
         ChallengeMenu_SetInitialSetup(TRUE);
         gMain.savedCallback = CB2_NewGameHnsSpeech_ReturnFromChallengeMenu;
+#if IS_HNS
+        if (sKjChallengeFirst)
+        {
+            sKjChallengeFirst = FALSE;
+            gMain.savedCallback = CB2_Kj_StartFrlgSpeech;
+        }
+#endif
         SetMainCallback2(CB2_InitChallengeMenu);
     }
 }
@@ -1428,36 +1442,24 @@ static void CB2_Kj_StartFrlgSpeech(void)
 
 void StartNewGameSceneKj(void)
 {
-    struct ChallengeSettings savedOptions;
 
-    FlagClear(FLAG_SYS_GBS_ENABLED);
-    RestorePSGMasterVolume();
-    savedOptions = gSaveBlock3Ptr->challengeSettings;
-    memset(&gSaveBlock3Ptr->challengeSettings, 0, sizeof(struct ChallengeSettings));
-    SetDefaultChallengeSettings();
-    gSaveBlock3Ptr->challengeSettings.followerEnable     = savedOptions.followerEnable;
-    gSaveBlock3Ptr->challengeSettings.followerLargeEnable= savedOptions.followerLargeEnable;
-    gSaveBlock3Ptr->challengeSettings.autoRun            = savedOptions.autoRun;
-    gSaveBlock3Ptr->challengeSettings.autorunSurf        = savedOptions.autorunSurf;
-    gSaveBlock3Ptr->challengeSettings.fishing            = savedOptions.fishing;
-    gSaveBlock3Ptr->challengeSettings.evenFasterJoy      = savedOptions.evenFasterJoy;
-    gSaveBlock3Ptr->challengeSettings.saveWaitOff        = savedOptions.saveWaitOff;
-    gSaveBlock3Ptr->challengeSettings.dexNavShowUnseen   = savedOptions.dexNavShowUnseen;
-    gSaveBlock3Ptr->challengeSettings.unitSystem         = savedOptions.unitSystem;
-    gSaveBlock3Ptr->challengeSettings.disableMatchCall   = savedOptions.disableMatchCall;
-    gSaveBlock3Ptr->challengeSettings.fastIntro          = savedOptions.fastIntro;
-    gSaveBlock3Ptr->challengeSettings.fastBattle         = savedOptions.fastBattle;
-    gSaveBlock3Ptr->challengeSettings.newBackgrounds     = savedOptions.newBackgrounds;
-    gSaveBlock3Ptr->challengeSettings.newBattleUI        = savedOptions.newBattleUI;
-    gSaveBlock3Ptr->challengeSettings.ballPrompt         = savedOptions.ballPrompt;
-    gSaveBlock3Ptr->challengeSettings.lrToRun            = savedOptions.lrToRun;
-    gSaveBlock3Ptr->challengeSettings.runType            = savedOptions.runType;
-    gSaveBlock3Ptr->challengeSettings.musicOnOff         = savedOptions.musicOnOff;
-    gSaveBlock3Ptr->challengeSettings.bikeMusic          = savedOptions.bikeMusic;
-    gSaveBlock3Ptr->challengeSettings.surfMusic          = savedOptions.surfMusic;
-    ChallengeMenu_SetInitialSetup(TRUE);
-    gMain.savedCallback = CB2_Kj_StartFrlgSpeech;
-    SetMainCallback2(CB2_InitChallengeMenu);
+    // カントー＆ジョウト: ハート＆ソウルと おなじ 「どんな ちょうせんを する？」から
+    // ちょうせんの せっていへ。おわったら ファイアレッドの オーキドはかせの はなし
+    sKjChallengeFirst = TRUE;
+    StartNewGameSceneHns();
+}
+
+static void Task_Kj_ShowDisclaimer(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+    InitWindows(sNewGameHnsSpeechTextWindows);
+    LoadMainMenuWindowFrameTiles(0, 0xF3);
+    LoadMessageBoxGfx(0, HNS_DLG_BASE_TILE_NUM, BG_PLTT_ID(15));
+    DrawDialogFrameWithCustomTile(0, TRUE, HNS_DLG_BASE_TILE_NUM);
+    PutWindowTilemap(0);
+    CopyWindowToVram(0, COPYWIN_GFX);
+    gTasks[taskId].func = Task_NewGameHnsSpeech_ChallengeDisclaimer;
 }
 
 #endif // IS_HNS

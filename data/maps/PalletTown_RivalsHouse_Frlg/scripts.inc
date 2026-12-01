@@ -129,8 +129,6 @@ PalletTown_RivalsHouse_EventScript_PleaseGiveMonsRest::
 PalletTown_RivalsHouse_EventScript_GiveTownMap::
 	msgbox PalletTown_RivalsHouse_Text_ErrandForGrandpaThisWillHelp
 	closemessage
-	checkitemspace ITEM_TOWN_MAP
-	goto_if_eq VAR_RESULT, FALSE, PalletTown_RivalsHouse_EventScript_NoRoomForTownMap
 	applymovement LOCALID_DAISY, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	removeobject LOCALID_TOWN_MAP
@@ -139,7 +137,12 @@ PalletTown_RivalsHouse_EventScript_GiveTownMap::
 	applymovement LOCALID_DAISY, Common_Movement_FacePlayer
 	waitmovement 0
 	delay 12
-	giveitem_msg PalletTown_RivalsHouse_Text_ReceivedTownMapFromDaisy, ITEM_TOWN_MAP, 1, MUS_RG_OBTAIN_KEY_ITEM
+	@ カントー＆ジョウト: タウンマップは　ポケギアに　いれて　もらう
+	playfanfare MUS_RG_OBTAIN_KEY_ITEM
+	message PalletTown_RivalsHouse_Text_ReceivedTownMapFromDaisy
+	waitmessage
+	waitfanfare
+	msgbox PalletTown_RivalsHouse_Text_ExplainTownMap
 	release
 	end
 
@@ -180,12 +183,15 @@ PalletTown_RivalsHouse_Text_HeardYouBattledRival::
 PalletTown_RivalsHouse_Text_ErrandForGrandpaThisWillHelp::
 	.string "オーキドの　おじいちゃん\n"
 	.string "おしごと　たのんだんだって？\l"
-	.string "たいへんねー\l"
-	.string "これ　あげるから　つかって！$"
+	.string "たいへんねー\p"
+	.string "ポケギア　かして！\n"
+	.string "タウンマップが　みられるように\l"
+	.string "して　あげる！$"
 
 PalletTown_RivalsHouse_Text_ReceivedTownMapFromDaisy::
-	.string "{PLAYER}は　ナナミから\n"
-	.string "タウンマップを　もらった！$"
+	.string "{PLAYER}の　ポケギアで\n"
+	.string "タウンマップが　みられる\l"
+	.string "ように　なった！$"
 
 PalletTown_RivalsHouse_Text_DontHaveSpaceForThis::
 	.string "にもつ　いっぱいよ$"
@@ -193,7 +199,8 @@ PalletTown_RivalsHouse_Text_DontHaveSpaceForThis::
 PalletTown_RivalsHouse_Text_ExplainTownMap::
 	.string "じぶんの　いる　ばしょや\n"
 	.string "まちの　なまえが　しりたいとき\l"
-	.string "タウンマップ　つかうと　いいわよ$"
+	.string "ポケギアの　タウンマップを\l"
+	.string "みると　いいわよ$"
 
 PalletTown_RivalsHouse_Text_PleaseGiveMonsRest::
 	.string "ナナミ“にんげんと　おなじように\n"

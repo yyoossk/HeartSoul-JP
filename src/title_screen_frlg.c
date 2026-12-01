@@ -877,6 +877,12 @@ static void Task_TitleScreen_SlideWin0(u8 taskId)
     }
 }
 
+// KJ: ソウルフレイムの タイトルは うえの おびが あおいので、きえるときは おびの いろ（ばんごう15）にする
+#ifdef KJ_FRLG_TITLE
+#define PRESS_START_OFF_COLOR 15
+#else
+#define PRESS_START_OFF_COLOR 6
+#endif
 static void Task_TitleScreen_BlinkPressStart(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -901,8 +907,8 @@ static void Task_TitleScreen_BlinkPressStart(u8 taskId)
             {
                 for (i = 0; i < 5; i++)
                 {
-                    gPlttBufferUnfaded[BG_PLTT_ID(15) + 1 + i] = gGraphics_TitleScreen_BackgroundPals[6];
-                    gPlttBufferFaded[BG_PLTT_ID(15) + 1 + i] = gGraphics_TitleScreen_BackgroundPals[6];
+                    gPlttBufferUnfaded[BG_PLTT_ID(15) + 1 + i] = gGraphics_TitleScreen_BackgroundPals[PRESS_START_OFF_COLOR];
+                    gPlttBufferFaded[BG_PLTT_ID(15) + 1 + i] = gGraphics_TitleScreen_BackgroundPals[PRESS_START_OFF_COLOR];
                 }
             }
             else

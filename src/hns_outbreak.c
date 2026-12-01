@@ -102,6 +102,11 @@ bool8 HnsOutbreak_TryTriggerCall(void)
 
     if (FlagGet(FLAG_OUTBREAK_ANNOUNCED))
         return FALSE;
+#ifdef FLAG_KJ_JOHTO_STARTED
+    // カントー＆ジョウト: ジョウトの たいりょうはっせいの でんわは ジョウト編から
+    if (!FlagGet(FLAG_KJ_JOHTO_STARTED))
+        return FALSE;
+#endif
     if (!HnsOutbreak_GetActive(&species, &mapSec))
         return FALSE;
     if (!FlagGet(FLAG_HAS_MATCH_CALL))

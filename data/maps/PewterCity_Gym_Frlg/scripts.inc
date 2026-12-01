@@ -16,6 +16,7 @@ PewterCity_Gym_EventScript_DefeatedBrock::
 	setvar VAR_MAP_SCENE_PEWTER_CITY, 1
 	setflag FLAG_KJ_HIDE_PEWTER_CITY_GYM_GUIDE
 	clearflag FLAG_KJ_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY
+	call_if_set FLAG_SYS_B_DASH, PewterCity_Gym_EventScript_KjNoShoesAide
 	set_gym_trainers_frlg 1
 	goto PewterCity_Gym_EventScript_GiveTM39
 	end
@@ -205,3 +206,9 @@ PewterCity_Gym_Text_GymStatuePlayerWon_Kj::
 	.string "タケシ　にんてい　トレーナー！\l"
 	.string "{RIVAL}　{PLAYER}$"
 
+
+@ カントー＆ジョウト: ランニングシューズは　おかあさんから　もらって　いるので　ニビの　じょしゅは　でない
+PewterCity_Gym_EventScript_KjNoShoesAide::
+	setflag FLAG_KJ_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY
+	setvar VAR_MAP_SCENE_PEWTER_CITY, 2
+	return

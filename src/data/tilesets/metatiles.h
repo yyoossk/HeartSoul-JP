@@ -61,6 +61,8 @@ const u16 gMetatileAttributes_CableClub[] = INCBIN_U16("data/tilesets/secondary/
 
 const u16 gMetatiles_Lab_Frlg[] = INCBIN_U16("data/tilesets/secondary/lab_frlg/metatiles.bin");
 const u16 gMetatileAttributes_Lab_Frlg[] = INCBIN_U16("data/tilesets/secondary/lab_frlg/metatile_attributes.bin");
+// KJ: ファイアレッドの けんきゅうじょは もとの ぞくせい（つくえに めりこまない）。シンオウのいせきの いえは HnS の ぞくせい
+const u16 gMetatileAttributes_Lab_FrlgSinjoh[] = INCBIN_U16("data/tilesets/secondary/lab_frlg/metatile_attributes_sinjoh.bin");
 
 #if !IS_FRLG && !IS_HNS
 

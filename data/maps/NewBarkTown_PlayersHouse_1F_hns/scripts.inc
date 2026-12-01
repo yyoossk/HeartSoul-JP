@@ -231,6 +231,7 @@ NewBarkTown_PlayersHouse_1F_EventScript_MomsIntro::
 
 
 NewBarkTown_PlayersHouse_1F_EventScript_GivePokeGear::
+	goto_if_set FLAG_SYS_POKENAV_GET, NewBarkTown_PlayersHouse_1F_EventScript_KjReturn
 	playfanfare MUS_REGISTER_MATCH_CALL
 	message NewBarkTown_PlayersHouse_1F_Text_ObtainedPokeGear
 	waitfanfare
