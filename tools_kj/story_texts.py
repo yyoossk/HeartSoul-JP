@@ -22,6 +22,71 @@ def set_text(path, label, text):
 
 GUIDE = 'よう！　チャンピオン！\\p'
 T = {
+ # ================= 2かいめの　リーグ・3ねんごの　カントーの　ジム（チャンピオン　サトシを　しっている）
+ (M('PokemonLeague_WillsRoom_hns'), 'PokemonLeague_WillsRoom_Text_Before'): ['ポケモンリーグへ　ようこそ\\n{PLAYER}くん\\pきみが　3ねんまえの\\nカントーの　チャンピオンか\\pじこしょうかい　させて\\nもらおう　わたしは　イツキ\\pせかいじゅうで　しゅぎょうを　して\\nエスパーポケモンを\\lきたえて　きた\\pそして　ついに\\nしてんのうに　えらばれた\\pわたしは　まだまだ\\nつよく　なる！\\pまける　わけには\\nいかない！$'],
+ (M('PokemonLeague_KarensRoom_hns'), 'PokemonLeague_KarensRoom_Text_Before'): ['わたしは　してんのうの　カリン\\pあなたが　3ねんまえの\\nカントーの　チャンピオン？\\pおもしろい　わね\\pわたしは　あくタイプの\\nポケモンが　すき\\pワイルドで　タフな　ところに\\nひかれるの　それに\\lとても　つよい\\pあなたに　かてる　かしら？\\nせいぜい　たのしませて\\pさあ　はじめましょう$'],
+ (M('VermilionCity_Gym_hns'), 'VermilionCity_Gym_Text_GymGuyAdvice'): ['よう！　チャンピオン！\\n3ねんぶりだな！\\pマチスには　あだなが\\nあるんだ\\pイナズマアメリカン\\nって　よばれてる！\\pでんきポケモンの\\nエキスパートだ\\pひこうや　みずタイプの\\nポケモンは　でんきタイプに\\lよわいぞ\\pまひにも　きをつけろ\\pマチスは　とても\\nようじんぶかい\\pかぎを　かけて　とじこもって\\nいるから　たどりつくのは\\lかんたんじゃ　ないぞ$'],
+ (M('PewterCity_Gym_hns'), 'PewterCity_Gym_Text_CamperJerry_Seen'): [
+  'おまえが　3ねんまえの\\nカントーの　チャンピオンか！\\p',
+  'この　ジムの　いわタイプは\\nあの　ころより　かたいぞ\\p',
+  'しょうぶは　ながびくかもな\\nかくごは　いいか？$'],
+ (M('CeruleanCity_Gym_hns'), 'CeruleanGym_Text_SwimmerfBrianaSeen'): [
+  'あなたが　うわさの\\nチャンピオンね\\p',
+  'わたしの　ゆうがな　およぎに\\nみとれないでね$'],
+ (M('CeruleanCity_Gym_hns'), 'CeruleanGym_Text_SwimmerfDianaSeen'): [
+  'るすに　してて　ごめんね\\p',
+  'チャンピオンが　くるなんて\\nきいて　ないわよ！\\p',
+  'さあ　はじめましょう！$'],
+ (M('CeruleanCity_Gym_hns'), 'CeruleanGym_Text_SwimmermParkerSeen'): [
+  'ぶくぶく‥\\p',
+  'チャンピオン！　おれが\\nさいしょの　あいてだ！\\lかかって　こい！$'],
+ (M('VermilionCity_Gym_hns'), 'VermilionGym_Text_GentlemanGregorySeen'): [
+  'カントーの　チャンピオンが\\nマチスさんに　さいせん　か？\\p',
+  'そうは　させんぞ！$'],
+ (M('VermilionCity_Gym_hns'), 'VermilionGym_Text_GuitaristVincentSeen'): [
+  'マチスさんは　でんきポケモンの\\nおれの　さいのうを\\lみとめて　くれた\\p',
+  'チャンピオンでも\\nおれに　かてると　おもうか？$'],
+ (M('VermilionCity_Gym_hns'), 'VermilionGym_Text_JugglerHortonSeen'): [
+  '3ねんまえの　チャンピオン　だな！\\p',
+  'きみを　たおして　やる！\\nしびれる　かくごを　しろ！$'],
+ (M('CeladonCity_Gym_hns'), 'CeladonCity_Gym_Text_LassMichelleSeen'): [
+  'あなたが　エリカさんの\\nはなしに　でてくる\\lチャンピオン？\\p',
+  'おんなのこ　だけの　ジムって\\nめずらしい　でしょ？$'],
+ (M('CeladonCity_Gym_hns'), 'CeladonCity_Gym_Text_PicnickerTanyaSeen'): [
+  'チャンピオンと　しょうぶ？\\nちょっと　こわいけど　いいわ！$'],
+ (M('CeladonCity_Gym_hns'), 'CeladonCity_Gym_Text_BeautyJuliaSeen'): [
+  'あら　チャンピオンさん\\p',
+  'みていたのは　おはな？\\nそれとも　わたし？$'],
+ (M('CeladonCity_Gym_hns'), 'CeladonCity_Gym_Text_TwinsJoAndZoe1Seen'): [
+  'チャンピオンさんにも\\nエリカさんに　おそわった\\lわざを　みせて　あげる！$'],
+ (M('CeladonCity_Gym_hns'), 'CeladonCity_Gym_Text_TwinsJoAndZoe2Seen'): [
+  'チャンピオンさんでも\\nエリカさんは　わたしたちが\\lまもるの！$'],
+ (M('FuchsiaCity_Gym_hns'), 'FuchsiaCity_Gym_Text_CamperBarry_Before'): [
+  'わははは！\\p',
+  'そうとも！\\nおれが　アンズだ！\\p',
+  'チャンピオンも　だまされたな！$'],
+ (M('FuchsiaCity_Gym_hns'), 'FuchsiaCity_Gym_Text_LassAlice_Before'): [
+  'ふふふ！\\p',
+  'わたしが　ジムリーダーの\\nアンズ！\\p',
+  'なーんてね！　チャンピオンでも\\nひっかかった！$'],
+ (M('FuchsiaCity_Gym_hns'), 'FuchsiaCity_Gym_Text_LassLinda_Before'): [
+  'だまされたわね！\\nチャンピオンさん！　あはは！$'],
+ (M('FuchsiaCity_Gym_hns'), 'FuchsiaCity_Gym_Text_PicnickerCindy_Before'): [
+  'わたしが　アンズ！\\p',
+  'どうして　ほんものだと\\nわかったの？\\p',
+  'さすが　チャンピオン‥\\nしょうぶよ！$'],
+ (M('FuchsiaCity_Gym_hns'), 'FuchsiaCity_Gym_Text_Janine_DisappointYou'): ['ふふふふ‥\\pがっかり　させて\\nごめんね‥\\pなーんて　うそ！\\pわたしが　ほんもの！\\pセキチクジムの　アンズとは\\nわたしの　こと！\\pちちうえを　たおした\\nカントーの　チャンピオン‥\\pあなたの　ことは\\nずっと　きいてたわ！$'],
+ (M('SaffronCity_Gym_hns'), 'SaffronCity_Gym_Text_MediumDorisSeen'): [
+  'ふふふふ‥　はっきり\\nみえるわ\\p',
+  'チャンピオンの　あなたの\\nこころが　みえる！$'],
+ (M('SaffronCity_Gym_hns'), 'SaffronCity_Gym_Text_MediumRebeccaSeen'): [
+  'あなたが　3ねんまえに\\nたおした　ものたちの\\lちからが　わたしに　あつまる！$'],
+ (M('SaffronCity_Gym_hns'), 'SaffronCity_Gym_Text_PsychicFranklinSeen'): [
+  '3ねんまえ　ナツメさんを\\nたおした　チャンピオンか‥\\p',
+  'ちょうのうりょくとは\\nこころの　ちからだ$'],
+ (M('SaffronCity_Gym_hns'), 'SaffronCity_Gym_Text_PsychicJaredSeen'): [
+  'やあ　チャンピオン\\p',
+  'となりの　かくとうどうじょうは\\nむかし　この　まちの\\lジム　だったんだ$'],
  # ================= ジョウト
  (M('CherrygroveCity_hns'), 'CherrygroveCity_Text_GuideGentIntro'): [
   'おや　みない　かおじゃな\\nジョウトは　はじめてかい？\\p',

@@ -325,7 +325,8 @@ VermilionGym_Text_SurgeRematchDefeat:
 	.string "マチス『アーウチ！\nあいかわらず　つよいな！$"
 
 VermilionGym_Text_GentlemanGregorySeen:
-	.string "マチスさんを　たおしに\nきたのか？\pそうは　させんぞ！$"
+	.string "カントーの　チャンピオンが\nマチスさんに　さいせん　か？\p"
+	.string "そうは　させんぞ！$"
 
 VermilionGym_Text_GentlemanGregoryBeaten:
 	.string "もうしわけ　ありません\nマチスさん！$"
@@ -334,7 +335,8 @@ VermilionGym_Text_GentlemanGregoryAfter:
 	.string "ぐんたいに　いた　ころ\nマチスさんに　いのちを\lすくわれたのだ$"
 
 VermilionGym_Text_GuitaristVincentSeen:
-	.string "マチスさんは　でんきポケモンの\nおれの　さいのうを\lみとめて　くれた\pおれに　かてると\nおもうか？$"
+	.string "マチスさんは　でんきポケモンの\nおれの　さいのうを\lみとめて　くれた\p"
+	.string "チャンピオンでも\nおれに　かてると　おもうか？$"
 
 VermilionGym_Text_GuitaristVincentBeaten:
 	.string "うわ　しびれた！$"
@@ -343,6 +345,7 @@ VermilionGym_Text_GuitaristVincentAfter:
 	.string "ははおやには　しごとを　やめるな\nって　いわれたけど\lそっちでも　うまく　いかない\lときは　どうすれば　いいんだ？$"
 
 VermilionGym_Text_JugglerHortonSeen:
+	.string "3ねんまえの　チャンピオン　だな！\p"
 	.string "きみを　たおして　やる！\nしびれる　かくごを　しろ！$"
 
 VermilionGym_Text_JugglerHortonBeaten:
@@ -352,7 +355,7 @@ VermilionGym_Text_JugglerHortonAfter:
 	.string "ぼくに　かったからって\nあんしん　するなよ‥\pマチスさんは　つよいぞ$"
 
 VermilionCity_Gym_Text_GymGuyAdvice::
-	.string "よう！\nみらいの　チャンピオン！\pマチスには　あだなが\nあるんだ\pイナズマアメリカン\nって　よばれてる！\pでんきポケモンの\nエキスパートだ\pひこうや　みずタイプの\nポケモンは　でんきタイプに\lよわいぞ\pまひにも　きをつけろ\pマチスは　とても\nようじんぶかい\pかぎを　かけて　とじこもって\nいるから　たどりつくのは\lかんたんじゃ　ないぞ$"
+	.string "よう！　チャンピオン！\n3ねんぶりだな！\pマチスには　あだなが\nあるんだ\pイナズマアメリカン\nって　よばれてる！\pでんきポケモンの\nエキスパートだ\pひこうや　みずタイプの\nポケモンは　でんきタイプに\lよわいぞ\pまひにも　きをつけろ\pマチスは　とても\nようじんぶかい\pかぎを　かけて　とじこもって\nいるから　たどりつくのは\lかんたんじゃ　ないぞ$"
 
 VermilionCity_Gym_Text_GymGuyPostVictory::
 	.string "ふう！　しびれる\nしょうぶ　だったな！\pおれも　どきどき\nしたよ$"

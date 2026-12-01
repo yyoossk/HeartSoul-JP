@@ -90,7 +90,7 @@ SaffronCity_Gym_Text_SabrinaRematchDefeat:
 	.string "ナツメ『ポケモンへの　あいじょうが\nまた　わたしの　ちょうのうりょくを\lうわまわった‥$"
 
 SaffronCity_Gym_Text_MediumRebeccaSeen:
-	.string "あなたが　たおした　ものたちの\nちからが　わたしに　あつまる！$"
+	.string "あなたが　3ねんまえに\nたおした　ものたちの\lちからが　わたしに　あつまる！$"
 
 SaffronCity_Gym_Text_MediumRebeccaBeaten:
 	.string "つよい‥　つよすぎる‥$"
@@ -99,6 +99,7 @@ SaffronCity_Gym_Text_MediumRebeccaAfter:
 	.string "あなたの　ちからの\nみなもとは　なに？$"
 
 SaffronCity_Gym_Text_PsychicFranklinSeen:
+	.string "3ねんまえ　ナツメさんを\nたおした　チャンピオンか‥\p"
 	.string "ちょうのうりょくとは\nこころの　ちからだ$"
 
 SaffronCity_Gym_Text_PsychicFranklinBeaten:
@@ -108,7 +109,8 @@ SaffronCity_Gym_Text_PsychicFranklinAfter:
 	.string "きみは　うでだけで　なく\nこころも　きたえたんだね$"
 
 SaffronCity_Gym_Text_MediumDorisSeen:
-	.string "ふふふふ‥　はっきり\nみえるわ\pあなたの　こころが\nみえる！$"
+	.string "ふふふふ‥　はっきり\nみえるわ\p"
+	.string "チャンピオンの　あなたの\nこころが　みえる！$"
 
 SaffronCity_Gym_Text_MediumDorisBeaten:
 	.string "こころを　よんだのに\nまけた‥$"
@@ -117,6 +119,7 @@ SaffronCity_Gym_Text_MediumDorisAfter:
 	.string "しまった！　あなたに　まけると\nよちしたのを　わすれてた$"
 
 SaffronCity_Gym_Text_PsychicJaredSeen:
+	.string "やあ　チャンピオン\p"
 	.string "となりの　かくとうどうじょうは\nむかし　この　まちの\lジム　だったんだ$"
 
 SaffronCity_Gym_Text_PsychicJaredBeaten:

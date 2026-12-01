@@ -105,7 +105,7 @@ PokemonLeague_WillsRoom_EventScript_WillDefeated::
 	end
 
 PokemonLeague_WillsRoom_Text_Before:
-	.string "ポケモンリーグへ　ようこそ\n{PLAYER}くん\pじこしょうかい　させて\nもらおう　わたしは　イツキ\pせかいじゅうで　しゅぎょうを　して\nエスパーポケモンを\lきたえて　きた\pそして　ついに\nしてんのうに　えらばれた\pわたしは　まだまだ\nつよく　なる！\pまける　わけには\nいかない！$"
+	.string "ポケモンリーグへ　ようこそ\n{PLAYER}くん\pきみが　3ねんまえの\nカントーの　チャンピオンか\pじこしょうかい　させて\nもらおう　わたしは　イツキ\pせかいじゅうで　しゅぎょうを　して\nエスパーポケモンを\lきたえて　きた\pそして　ついに\nしてんのうに　えらばれた\pわたしは　まだまだ\nつよく　なる！\pまける　わけには\nいかない！$"
 
 PokemonLeague_WillsRoom_Text_Beaten:
 	.string "そ‥　そんな‥\nしんじられない‥$"

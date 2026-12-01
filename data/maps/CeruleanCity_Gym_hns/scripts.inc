@@ -240,7 +240,9 @@ CeruleanGym_Text_MistyRematchDefeat:
 	.string "カスミ『ほんとうに\nつよいのね‥$"
 
 CeruleanGym_Text_SwimmerfDianaSeen:
-	.string "るすに　してて　ごめんね\nさあ　はじめましょう！$"
+	.string "るすに　してて　ごめんね\p"
+	.string "チャンピオンが　くるなんて\nきいて　ないわよ！\p"
+	.string "さあ　はじめましょう！$"
 
 CeruleanGym_Text_SwimmerfDianaBeaten:
 	.string "まいった！\nあなたの　かちよ！$"
@@ -249,6 +251,7 @@ CeruleanGym_Text_SwimmerfDianaAfter:
 	.string "しずかに　およいで\nいるわね$"
 
 CeruleanGym_Text_SwimmerfBrianaSeen:
+	.string "あなたが　うわさの\nチャンピオンね\p"
 	.string "わたしの　ゆうがな　およぎに\nみとれないでね$"
 
 CeruleanGym_Text_SwimmerfBrianaBeaten:
@@ -258,7 +261,8 @@ CeruleanGym_Text_SwimmerfBrianaAfter:
 	.string "わたしに　かったからって\nいい　きに　ならないで\pゆだん　したら　カスミさんに\nやられちゃうわよ$"
 
 CeruleanGym_Text_SwimmermParkerSeen:
-	.string "ぶくぶく‥\pおれが　さいしょだ！\nかかって　こい！$"
+	.string "ぶくぶく‥\p"
+	.string "チャンピオン！　おれが\nさいしょの　あいてだ！\lかかって　こい！$"
 
 CeruleanGym_Text_SwimmermParkerBeaten:
 	.string "そんな‥$"

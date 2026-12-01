@@ -66,7 +66,9 @@ PewterCity_Gym_Text_Brock_FightDone:
 	.string "タケシ『せかいは　ひろい\nきみの　ような　つよい\lトレーナーは　まだ　いる\pみてろよ　おれも\nもっと　つよく　なる$"
 
 PewterCity_Gym_Text_CamperJerry_Seen:
-	.string "この　ジムの　トレーナーは\nいわタイプを　つかう\pいわタイプは\nぼうぎょが　たかい\pしょうぶは　ながびくかもな\nかくごは　いいか？$"
+	.string "おまえが　3ねんまえの\nカントーの　チャンピオンか！\p"
+	.string "この　ジムの　いわタイプは\nあの　ころより　かたいぞ\p"
+	.string "しょうぶは　ながびくかもな\nかくごは　いいか？$"
 
 PewterCity_Gym_Text_CamperJerry_Beaten:
 	.string "かたなきゃ　いけないのに‥$"

@@ -65,6 +65,7 @@ CeladonCity_Gym_EventScript_Michelle::
 	end
 
 CeladonCity_Gym_Text_LassMichelleSeen:
+	.string "あなたが　エリカさんの\nはなしに　でてくる\lチャンピオン？\p"
 	.string "おんなのこ　だけの　ジムって\nめずらしい　でしょ？$"
 
 CeladonCity_Gym_Text_LassMichelleBeaten:
@@ -80,7 +81,7 @@ CeladonCity_Gym_EventScript_Tanya::
 	end
 
 CeladonCity_Gym_Text_PicnickerTanyaSeen:
-	.string "しょうぶ？　ちょっと\nこわいけど　いいわ！$"
+	.string "チャンピオンと　しょうぶ？\nちょっと　こわいけど　いいわ！$"
 
 CeladonCity_Gym_Text_PicnickerTanyaBeaten:
 	.string "え　もう　おわり？$"
@@ -94,6 +95,7 @@ CeladonCity_Gym_EventScript_Julia::
 	end
 
 CeladonCity_Gym_Text_BeautyJuliaSeen:
+	.string "あら　チャンピオンさん\p"
 	.string "みていたのは　おはな？\nそれとも　わたし？$"
 
 CeladonCity_Gym_Text_BeautyJuliaBeaten:
@@ -114,7 +116,7 @@ CeladonCity_Gym_EventScript_Zoe::
 	end
 
 CeladonCity_Gym_Text_TwinsJoAndZoe1Seen:
-	.string "エリカさんに　おそわった\nわざを　みせて　あげる！$"
+	.string "チャンピオンさんにも\nエリカさんに　おそわった\lわざを　みせて　あげる！$"
 
 CeladonCity_Gym_Text_TwinsJoAndZoe1Beaten:
 	.string "ああ‥　まけちゃった‥$"
@@ -123,7 +125,7 @@ CeladonCity_Gym_Text_TwinsJoAndZoe1After:
 	.string "エリカさんが　かたきを\nうって　くれるもん！$"
 
 CeladonCity_Gym_Text_TwinsJoAndZoe2Seen:
-	.string "エリカさんは　わたしたちが\nまもるの！$"
+	.string "チャンピオンさんでも\nエリカさんは　わたしたちが\lまもるの！$"
 
 CeladonCity_Gym_Text_TwinsJoAndZoe2Beaten:
 	.string "かてなかった‥$"

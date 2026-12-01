@@ -86,7 +86,7 @@ FuchsiaCity_Gym_EventScript_Janine_Defeated::
 	end
 
 FuchsiaCity_Gym_Text_Janine_DisappointYou:
-	.string "ふふふふ‥\pがっかり　させて\nごめんね‥\pなーんて　うそ！\pわたしが　ほんもの！\pセキチクジムの　アンズとは\nわたしの　こと！$"
+	.string "ふふふふ‥\pがっかり　させて\nごめんね‥\pなーんて　うそ！\pわたしが　ほんもの！\pセキチクジムの　アンズとは\nわたしの　こと！\pちちうえを　たおした\nカントーの　チャンピオン‥\pあなたの　ことは\nずっと　きいてたわ！$"
 
 FuchsiaCity_Gym_Text_Janine_ToughOne:
 	.string "アンズ『つよいのね　あなたの\nかち　だわ‥\pはい　ピンクバッジ\nうけとって$"
@@ -201,7 +201,9 @@ FuchsiaCity_Gym_EventScript_Barry::
 	end
 
 FuchsiaCity_Gym_Text_LassAlice_Before:
-	.string "ふふふ！\pわたしが　ジムリーダーの\nアンズ！\pなーんてね！\nひっかかった！$"
+	.string "ふふふ！\p"
+	.string "わたしが　ジムリーダーの\nアンズ！\p"
+	.string "なーんてね！　チャンピオンでも\nひっかかった！$"
 
 FuchsiaCity_Gym_Text_LassAlice_Beaten:
 	.string "だまされた　でしょ‥$"
@@ -210,7 +212,7 @@ FuchsiaCity_Gym_Text_LassAlice_After:
 	.string "ほんものの　リーダーを\nどうやって　みわけるの？$"
 
 FuchsiaCity_Gym_Text_LassLinda_Before:
-	.string "だまされたわね！\nあはは！$"
+	.string "だまされたわね！\nチャンピオンさん！　あはは！$"
 
 FuchsiaCity_Gym_Text_LassLinda_Beaten:
 	.string "うう‥　まけた‥\nよわく　ないのね‥$"
@@ -219,7 +221,9 @@ FuchsiaCity_Gym_Text_LassLinda_After:
 	.string "どう？　わたしの　へんそう\nかんぺき　だった　でしょ？$"
 
 FuchsiaCity_Gym_Text_PicnickerCindy_Before:
-	.string "わたしが　アンズ！\pどうして　ほんものだと\nわかったの？\pしょうぶよ！$"
+	.string "わたしが　アンズ！\p"
+	.string "どうして　ほんものだと\nわかったの？\p"
+	.string "さすが　チャンピオン‥\nしょうぶよ！$"
 
 FuchsiaCity_Gym_Text_PicnickerCindy_Beaten:
 	.string "くやしい！\nかちたかったのに！$"
@@ -228,7 +232,9 @@ FuchsiaCity_Gym_Text_PicnickerCindy_After:
 	.string "つかれて　きた\nでしょ$"
 
 FuchsiaCity_Gym_Text_CamperBarry_Before:
-	.string "わははは！\pそうとも！\nおれが　アンズだ！$"
+	.string "わははは！\p"
+	.string "そうとも！\nおれが　アンズだ！\p"
+	.string "チャンピオンも　だまされたな！$"
 
 FuchsiaCity_Gym_Text_CamperBarry_Beaten:
 	.string "へんそうは　ばっちり\nだったのに！　くそっ！$"
