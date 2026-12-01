@@ -186,6 +186,19 @@ def strength_talk(b, script):
         if mv: b.push_moves(mv)
     return b.talk(script)
 
+def _traders():
+    # ゲームの　なかの　こうかんの　ひと（はなしを　すすめる　ときは　はなしかけない）
+    import glob, re
+    out = set()
+    for f in glob.glob('/home/claude/src/HeartSoul-JP/data/maps/*/scripts.inc'):
+        lab = None
+        for line in open(f, errors='ignore'):
+            m = re.match(r'^(\w+)::', line)
+            if m: lab = m.group(1)
+            elif 'ingame_trade' in line and lab: out.add(lab)
+    return out
+TRADERS = _traders()
+
 def advance(b, var, target, *maps):
     # var が　target に　なるまで：いまの　あたいで　うごく　トリガーを　ふむ　→　まだ　はなして　いない　人・とびらに　はなす
     #   → ほかの　マップへ（maps の　じゅんに）
@@ -215,7 +228,7 @@ def advance(b, var, target, *maps):
             px, py, _ = b.player(); cands = []
             for i, t in enumerate(info['objs']):
                 lid = i + 1; sc = t.get('script', 'NULL')
-                if sc in ('NULL', '0') or 'Item' in sc or (val, key, lid) in talked: continue
+                if sc in ('NULL', '0') or 'Item' in sc or sc in TRADERS or (val, key, lid) in talked: continue
                 fl = t.get('flag', '0')
                 if fl not in ('0', None) and fl.startswith('FLAG_') and b.flag(fl): continue
                 cands.append((abs(t['x'] - px) + abs(t['y'] - py), lid, t))

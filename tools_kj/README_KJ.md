@@ -44,8 +44,10 @@
 - [x] ひでんわざをカントーのバッジでも使えるように（src/field_move.c・field_move_scripts_hns.inc。ひでんマシンをもらうと hns のフラグも立てる）
 - [x] 殿堂入り → オーキドから ふねのチケット → クチバの港の船員 → 3年後 ワカバの自分の部屋（data/scripts/kj_johto.inc、src/kj.c）
       カントーの殿堂入りは FLAG_KJ_KANTO_CHAMPION（FLAG_SYS_GAME_CLEAR はジョウトの殿堂入り用に残す）
-- [ ] ジョウト後のカントーのジムリーダーなどを「3年後」に合わせる
-- [ ] 通しの確認
+- [x] ジョウト後のカントーのジムリーダーなどを「3年後」に合わせる（tools_kj/three_years.py）
+- [x] 通しの確認（ボット：カントー殿堂入り → ジョウト殿堂入り → 3年後のカントーのジム8つ・発電所 → シロガネやま）
+      いわ・スイッチのパズル（こおりのぬけみちB1F・カントーとジョウトのチャンピオンロード）はテスト機能でとばした（未確認）
+- [x] 野生ポケモン：カントーは第一世代だけ（tools_kj/kanto_wild.py。第二世代以降をおきかえ、昼と夜でかえる）
 
 ## テスト
 - tools_kj/harness（mGBA のライブラリと組む run.c、g.py・walk.py・intro.sh・m.py）。defs.txt の設定で libmgba.a と組む

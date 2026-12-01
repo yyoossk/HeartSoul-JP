@@ -394,7 +394,7 @@ class Bot:
             t += 1
             trainer = self.r32(self.S['gBattleTypeFlags']) & 8
             if self.godmode:  # テスト　ようの　きのう：まけて　すすめない　とき　だけ　みかたの　HP を　もどす
-                bm = self.S['gBattleMons']; self.cmd(f"w16 {bm + 0x2A:x} {int.from_bytes(self.rd(bm + 0x2C, 2), 'little'):x}")
+                bm = self.S['gBattleMons']; self.cmd(f"w16 {bm + 0x2A:x} {int.from_bytes(self.rd(bm + 0x2E, 2), 'little'):x}")
             if bytes([0x01, 0x07, 0x27, 0x22]) in self.rd(self.S['gDisplayedStringBattle'], 120):
                 # 「〜を　おぼえさせるのを　あきらめますか？」（さいしょは　いいえ）：はい　を　えらぶ
                 self.press('U', 2, 10); self.press('A', 2, 30); continue
