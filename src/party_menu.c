@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "malloc.h"
 #include "battle.h"
 #include "challenge_menu.h"
@@ -4647,6 +4648,8 @@ bool32 SetUpFieldMove_Fly(void)
      && gMapHeader.regionMapSectionId != MAPSEC_DYNAMIC
      && gMapHeader.regionMapSectionId != MAPSEC_SS_AQUA
      && gMapHeader.regionMapSectionId != MAPSEC_INDIGO_PLATEAU
+     && gMapHeader.regionMapSectionId != MAPSEC_POKEMON_LEAGUE   // カントー＆ジョウト: ファイアレッドの　してんのうの　へや
+     && gMapHeader.regionMapSectionId != MAPSEC_S_S_ANNE         // サントアンヌごう
      && !GetSafariZoneFlag()
      && !GetBugContestFlag())
         return TRUE;
@@ -8005,7 +8008,7 @@ static u8 GetPartyLayoutFromBattleType(void)
 
 void OpenPartyMenuInBattle(u8 partyAction)
 {
-    if (IS_FRLG && !BtlCtrl_OakOldMan_TestState2Flag(FIRST_BATTLE_MSG_FLAG_PARTY_MENU) && (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE))
+    if (IS_FRLG_KJ && !BtlCtrl_OakOldMan_TestState2Flag(FIRST_BATTLE_MSG_FLAG_PARTY_MENU) && (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE))
     {
         InitPartyMenu(PARTY_MENU_TYPE_IN_BATTLE, GetPartyLayoutFromBattleType(), partyAction, FALSE, PARTY_MSG_NONE, Task_FirstBattleEnterParty_WaitFadeIn, CB2_SetUpReshowBattleScreenAfterMenu);
         BtlCtrl_OakOldMan_SetState2Flag(FIRST_BATTLE_MSG_FLAG_PARTY_MENU);

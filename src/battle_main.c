@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "challenge_menu.h"
@@ -4538,7 +4539,7 @@ static void HandleTurnActionSelectionState(void)
                     }
                     break;
                 case B_ACTION_SAFARI_POKEBLOCK:
-                    if (!IS_FRLG)
+                    if (!IS_FRLG_KJ)
                     {
                         BtlController_EmitChooseItem(battler, B_COMM_TO_CONTROLLER, gBattleStruct->battlerPartyOrders[battler]);
                         MarkBattlerForControllerExec(battler);
@@ -4747,7 +4748,7 @@ static void HandleTurnActionSelectionState(void)
                     gBattleCommunication[battler]++;
                     break;
                 case B_ACTION_SAFARI_POKEBLOCK:
-                    if (IS_FRLG)
+                    if (IS_FRLG_KJ)
                     {
                         gBattleCommunication[battler]++;
                     }
@@ -5636,6 +5637,21 @@ static void HandleEndTurn_BattleWon(void)
         BattleStopLowHpSound();
         gBattlescriptCurrInstr = BattleScript_LocalTrainerBattleWon;
 
+        if (KJ_IsFirstKanto())   // カントー＆ジョウト: 1しゅうめの　カントーは　ファイアレッドの　きょく
+        {
+            switch (GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA))
+            {
+            case TRAINER_CLASS_LEADER_FRLG:
+            case TRAINER_CLASS_ELITE_FOUR_FRLG:
+            case TRAINER_CLASS_CHAMPION_FRLG:
+                PlayBGM(MUS_RG_VICTORY_GYM_LEADER);
+                break;
+            default:
+                PlayBGM(MUS_RG_VICTORY_TRAINER);
+                break;
+            }
+        }
+        else
         switch (GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA))
         {
         case TRAINER_CLASS_ELITE_FOUR:

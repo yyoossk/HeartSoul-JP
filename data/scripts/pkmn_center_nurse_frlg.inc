@@ -13,6 +13,9 @@ EventScript_AfterWhiteOutHeal_Frlg::
 
 EventScript_PkmnCenterNurse_Frlg::
 .if IS_HNS
+	@ KJ: ポケモンセンターの　チャレンジ（かいふく　できない）も　ジョウトと　おなじ
+	specialvar VAR_RESULT, IsPokecenterChallengeActivated
+	goto_if_eq VAR_RESULT, TRUE, EventScript_PkmnCenterNurse_PkmnCenterChallenge_NoVisits
 	@ KJ: follow the はやいかいふく option (same check as the Johto nurse)
 	specialvar VAR_RESULT, IsFasterJoyOn
 	goto_if_eq VAR_RESULT, TRUE, EventScript_PkmnCenterNurse_HealPkmnFast_Frlg

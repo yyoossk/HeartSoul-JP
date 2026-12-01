@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "party_menu.h"
 #include "bg.h"
 #include "event_data.h"
@@ -237,9 +238,9 @@ static void PrintTitleWindowText(void)
 {
     static const u8 FlyPromptText[] = _("{R_BUTTON} FLY");
     const u8 *region;
-    if (IS_HNS)
+    if (IS_HNS_KJ)
         region = gText_Johto;
-    else if (IS_FRLG)
+    else if (IS_FRLG_KJ)
         region = gText_Kanto;
     else
         region = gText_Hoenn;

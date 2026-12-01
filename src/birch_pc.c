@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "event_data.h"
 #include "field_message_box.h"
 #include "pokedex.h"

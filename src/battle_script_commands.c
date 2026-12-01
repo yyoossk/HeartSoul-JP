@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_message.h"
@@ -1111,7 +1112,7 @@ static bool32 ShouldSkipAccuracyCalcPastFirstHit(enum BattlerId battlerAtk, enum
 
 static bool32 ShouldSkipFRLGAccuracyCheck(void)
 {
-    if (!IS_FRLG)
+    if (!IS_FRLG_KJ)
         return FALSE;
 
     if ((gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE
@@ -4275,7 +4276,10 @@ static void Cmd_getexp(void)
                 {
                     BattleStopLowHpSound();
                 #if IS_HNS
-                    PlayBGM(MUS_HG_VICTORY_WILD);
+                    if (KJ_IsFirstKanto())
+                        PlayBGM(MUS_RG_VICTORY_WILD);
+                    else
+                        PlayBGM(MUS_HG_VICTORY_WILD);
                 #else
                     PlayBGM(MUS_VICTORY_WILD);
                 #endif
@@ -14068,7 +14072,7 @@ void BS_PlayTrainerDefeatedMusic(void)
 {
     NATIVE_ARGS();
 #if IS_HNS
-    BtlController_EmitPlayFanfareOrBGM(gBattlerAttacker, B_COMM_TO_CONTROLLER, MUS_HG_VICTORY_TRAINER, TRUE);
+    BtlController_EmitPlayFanfareOrBGM(gBattlerAttacker, B_COMM_TO_CONTROLLER, KJ_IsFirstKanto() ? MUS_RG_VICTORY_TRAINER : MUS_HG_VICTORY_TRAINER, TRUE);
 #else
     BtlController_EmitPlayFanfareOrBGM(gBattlerAttacker, B_COMM_TO_CONTROLLER, MUS_VICTORY_TRAINER, TRUE);
 #endif

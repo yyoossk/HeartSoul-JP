@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "battle_main.h"
 #include "battle_script_commands.h"
 #include "bg.h"
@@ -4563,9 +4564,9 @@ u16 GetNationalPokedexCount(u8 caseID)
 
 u32 GetRegionalPokedexCount(u8 caseID)
 {
-    if (IS_HNS)
+    if (IS_HNS_DEX)
         return GetJohtoPokedexCount(caseID);
-    if (IS_FRLG)
+    if (IS_FRLG_DEX)
         return GetKantoPokedexCount(caseID);
     return GetHoennPokedexCount(caseID);
 }
@@ -4638,9 +4639,9 @@ u16 GetJohtoPokedexCount(u8 caseID)
 
 bool16 HasAllRegionalMons(void)
 {
-    if (IS_HNS)
+    if (IS_HNS_DEX)
         return HasAllJohotoMons();
-    if (IS_FRLG)
+    if (IS_FRLG_DEX)
         return HasAllKantoMons();
     return HasAllHoennMons();
 }

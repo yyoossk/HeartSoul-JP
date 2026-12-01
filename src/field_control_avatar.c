@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "hns_outbreak.h"
 #include "battle_setup.h"
 #include "bike.h"
@@ -522,7 +523,7 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
 
     if (MetatileBehavior_IsPlayerFacingTVScreen(metatileBehavior, direction) == TRUE)
     {
-        if (IS_FRLG)
+        if (IS_FRLG_KJ)
             return EventScript_PlayerFacingTVScreen;
         else
             return EventScript_TV;
@@ -567,7 +568,7 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
         return EventScript_Questionnaire;
     if (MetatileBehavior_IsTrainerHillTimer(metatileBehavior) == TRUE)
         return EventScript_TrainerHillTimer;
-    if (IS_FRLG)
+    if (IS_FRLG_KJ)
     {
         if (MetatileBehavior_IsFood(metatileBehavior) == TRUE)
             return EventScript_Food;
@@ -579,8 +580,10 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
             return EventScript_VideoGame;
         if (MetatileBehavior_IsBurglary(metatileBehavior) == TRUE)
             return EventScript_Burglary;
+#if !IS_HNS
         if (MetatileBehavior_IsTrainerTowerMonitor(metatileBehavior) == TRUE)
             return TrainerTower_EventScript_ShowTime;
+#endif
         if (MetatileBehavior_IsComputer(metatileBehavior) == TRUE)
             return EventScript_Computer;
         if (MetatileBehavior_IsCabinet(metatileBehavior) == TRUE)

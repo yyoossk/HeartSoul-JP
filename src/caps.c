@@ -3,12 +3,18 @@
 #include "event_data.h"
 #include "caps.h"
 #include "pokemon.h"
+#include "kj.h"
 
 static u8 GetCurrentBadgeCount(void)
 {
     u16 i;
     u8 badgeCount = 0;
-    for (i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
+    u16 first = FLAG_BADGE01_GET;
+#if IS_HNS
+    if (KJ_IsFirstKanto())   // カントー＆ジョウト: 1しゅうめの　カントーは　カントーの　バッジ（BADGE09〜16）
+        first = FLAG_BADGE09_GET;
+#endif
+    for (i = first; i < first + 8; i++)
     {
         if (FlagGet(i))
             badgeCount++;
@@ -28,6 +34,10 @@ static const u8 sLevelCapTable_Normal[] =
     [7] = 45,  // badge 7
     [8] = 56,  // badge 8
 };
+
+// カントー＆ジョウト: 1しゅうめの　カントー（ファイアレッドの　ジムリーダーの　いちばん　つよい　ポケモン）
+static const u8 sLevelCapTable_KantoNormal[] = {14, 21, 24, 29, 43, 43, 47, 50, 63};
+static const u8 sLevelCapTable_KantoHard[]   = {12, 19, 22, 27, 40, 41, 45, 48, 60};
 
 static const u8 sLevelCapTable_Hard[] =
 {
@@ -70,6 +80,12 @@ u32 GetCurrentLevelCap(void)
             badgeCount = 8;
 
 #if IS_HNS
+        if (KJ_IsFirstKanto())
+        {
+            if (FlagGet(FLAG_KJ_KANTO_CHAMPION))
+                return MAX_LEVEL;
+            return (challengeLevelCap == 1) ? sLevelCapTable_KantoNormal[badgeCount] : sLevelCapTable_KantoHard[badgeCount];
+        }
         if (FlagGet(FLAG_IS_KANTO_CHAMPION))
             return MAX_LEVEL;
 

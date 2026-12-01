@@ -177,21 +177,21 @@ MrPokemonHouse_Text_AlwaysNewDiscoveries:
 	.string "じんせいは　たのしい！\nいつも　あたらしい\lはっけんが　あるからね$"
 
 MrPokemonHouse_Text_OakIntro:
-	.string "オーキド『おお！　{PLAYER}！\nぶじに　ジョウトに\lついて　おったか！\p"
-	.string "わしも　ふるい　ともだちの\nポケモンじいさんを\lたずねて　きたのじゃ\p"
-	.string "ウツギくんの　つかいと　いうのは\nきみの　ことじゃったか\p"
-	.string "おや！　これは\nめずらしい　ポケモン！\p"
-	.string "どれどれ‥\nふむ　なるほど！\p"
-	.string "ウツギくんが　きみに\nこの　ポケモンを　たくした\lわけが　わかったぞ\p"
-	.string "‥そうじゃ！\p"
-	.string "きみの　ポケモンずかんを\nジョウトの　ポケモンも\lきろく　できる　ように\lして　あげよう\p"
-	.string "ほれ　かしてみなさい$"
+	.string "オーキド『おお　{PLAYER}！\nちゃんと　ジョウトに　ついたな！\p"
+	.string "わしも　ふるい　ともだちの\nポケモンじいさんを　たずねて\lきておったのじゃ\p"
+	.string "ほほうっ！\nめずらしい　ポケモンを　もってるな！\p"
+	.string "ウツギくんの　おつかいか！\p"
+	.string "そうじゃ！\n{PLAYER}の　ずかんに\lジョウトの　ポケモンも\lきろく　できるように　してやろう！$"
 
 MrPokemonHouse_Text_GetDex:
-	.string "{PLAYER}の　ポケモンずかんが\nジョウトに　たいおう　した！$"
+	.string "{PLAYER}の　ずかんが\nジョウトの　ずかんに　なった！$"
 
 MrPokemonHouse_Text_OakParting:
-	.string "いろんな　ポケモンに　あって\nずかんを　かんせい\lさせて　おくれ！\pおっと　ながいを\nしてしまった\pいつもの　ラジオばんぐみで\nコガネへ　いかねば\p{PLAYER}くん\nたのんだぞ！$"
+	.string "ジョウトには　カントーでは\nみられない　ポケモンが\lたくさん　いるのじゃ！\p"
+	.string "ずかんを　どんどん\nうめていって　くれ！\p"
+	.string "おっと！\nながいを　した　ようじゃ！\p"
+	.string "これから　コガネシティへ　いって\nいつもの　ラジオばんぐみの\lしゅうろくを　せねば　ならんのだ！\p"
+	.string "それじゃ　{PLAYER}！\nよろしく　たのんだぞ！$"
 
 MrPokemonHouse_Text_GimmeTheScale:
 	.string "む？　その　ウロコ！\nそれは　なんだい？\lあかい　ギャラドス？\pめずらしい！\nほ　ほしい‥\p{PLAYER}くん\nこうかん　して　くれないか？\pオーキドはかせに　もらった\nがくしゅうそうちを\lあげるよ$"

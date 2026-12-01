@@ -750,13 +750,13 @@ NewBarkTown_Lab_Text_ElmAfterTheft3:
 NewBarkTown_Lab_Text_ElmAfterTheft4:
 	.string "でも‥　これって　ポケモンの\nタマゴかな？\p"
 	.string "もし　そうなら\nだいはっけんだ！\p"
-	.string "ウツギ『なに！？\p"
-	.string "オーキドはかせが　きみの\nポケモンずかんを　ジョウトでも\lつかえる　ように　してくれた！？\p"
-	.string "さすが　オーキドはかせだ！\p"
-	.string "カントーの　チャンピオンの\nきみなら　ジョウトの　ジムも\lきっと　のりこえられるよ\p"
-	.string "いちばん　ちかい　ジムは\nキキョウシティだよ\p"
-	.string "‥{PLAYER}くん　ジョウトの\nたびも　ながいよ\p"
-	.string "マサラタウンの　おかあさんにも\nちゃんと　れんらく　しておいてね$"
+	.string "ウツギ『え？\nオーキドはかせが　ポケモンずかんを\lジョウトでも　つかえるように\lしてくれた！？\p"
+	.string "さすが　オーキドはかせ　だね！\p"
+	.string "カントーの　チャンピオンの\n{PLAYER}くん　なら\lジョウトの　ずかんも\lきっと　すぐに　うまるよ！\p"
+	.string "ポケモンも　なついてるようだし\nジョウトの　ポケモンジムにも\lちょうせん　してみたら　どうかな？\p"
+	.string "ここからだと　キキョウシティの\nポケモンジムが　いちばん　ちかいよ\p"
+	.string "‥{PLAYER}くん\nジョウトの　たびも\lながく　なると　おもう\p"
+	.string "マサラの　おかあさんにも\nれんらく　しておくんだよ$"
 
 NewBarkTown_Lab_Text_ElmStudyingEgg:
 	.string "ウツギ『あきらめないで！\nタマゴの　ことが　わかったら\lでんわ　するよ！$"

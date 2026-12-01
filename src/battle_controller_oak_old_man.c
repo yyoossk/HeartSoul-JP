@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -48,16 +49,16 @@ static void PrintOakText_ForPetesSake(enum BattlerId battler);
 static void PrintOakTextWithMainBgDarkened(enum BattlerId battler, const u8 *text, u8 delay);
 static void HandleInputChooseAction(enum BattlerId battler);
 
-static const u8 sText_ForPetesSake[] = _("オーキド「やれやれ…\nあいかわらず　せっかちな　やつじゃ\p{B_PLAYER_NAME}\pおまえは　ポケモンしょうぶを\nした　ことが　ないじゃろう？\pポケモンしょうぶとは　トレーナー\nどうしが　ポケモンを　たたかわせる\lことじゃ\p");
-static const u8 sText_HowDissapointing[] = _("オーキド「うーむ…\nざんねんじゃったな…\pかてば　しょうきんが　もらえて\nポケモンも　そだつ\pだが　まけると　{B_PLAYER_NAME}が\nしょうきんを　はらう　ことに　なる…\pただ　こんかいは　いきなり\nじゃったから　わしが　はらって　おこう\pだが　この　とびらの　そとでは\nそうは　いかんぞ\pだから　やせいの　ポケモンと　たたかって\nポケモンを　きたえるんじゃ\p");
-static const u8 sText_InflictingDamageIsKey[] = _("オーキド「あいてに　ダメージを　あたえるのが\nしょうぶの　きほんじゃ\p");
-static const u8 sText_KeepAnEyeOnHP[] = _("オーキド「ポケモンの　HPに\nきを　つけるんじゃ\pHPが　0に　なると\nひんしに　なって　しまうぞ\p");
-static const u8 sText_LoweringStats[] = _("オーキド「あいての　のうりょくを\nさげると　ゆうりに　なるぞ\p");
-static const u8 sText_OakNoRunningFromATrainer[] = _("オーキド「だめじゃ！　トレーナーとの\nしょうぶから　にげる　ことは　できん！\p");
-static const u8 sText_TheTrainerThat[] = _("あいての　ポケモンの　HPを\n0に　して　ひんしに\lした　トレーナーの　かちじゃ\p");
-static const u8 sText_TryBattling[] = _("だが　はなしを　きくより\nけいけん　する　ほうが　はやい\pじっさいに　たたかって　みるんじゃ\p");
-static const u8 sText_WinEarnsPrizeMoney[] = _("オーキド「うむ！　みごとじゃ！\pかてば　しょうきんが　もらえて\nポケモンも　そだつ！\pほかの　トレーナーと　たたかって\nポケモンを　つよく　するんじゃ！\p");
-static const u8 gText_WhatWillOldManDo[] = _("ろうじんは　どうする？");
+static const u8 sText_ForPetesSake[] = _("オーキド“やれやれ…\nまったく　しょうがない　ヤツじゃのう\p{B_PLAYER_NAME}！\pポケモンしょうぶは\nはじめて　じゃろう？\pポケモンしょうぶとは\nポケモントレーナーが　ポケモンたちを\lたたかわせることを　いう…\p");
+static const u8 sText_HowDissapointing[] = _("オーキド“ふむ…　ざんねんじゃ…\pかつと　しょうきんが　もらえ\nポケモンも　つよく　なるのじゃが…\pまけて　しまうと　{B_PLAYER_NAME}が\nしょうきんを　わたす　ことになる…\pまぁ　いきなり　だったからのう…\nこんかいは　わしが　だしておこう\pそとに　でたら　こうは　いかんから\nやせいの　ポケモンと　たたかって\lポケモンを　きたえて　いくのじゃぞ…\p");
+static const u8 sText_InflictingDamageIsKey[] = _("オーキド“あいてに　ダメージを\nあたえるのは　しょうぶの　きほんじゃ！\p");
+static const u8 sText_KeepAnEyeOnHP[] = _("オーキド“HPは　つねに　チェック！\n0になれば　まけて　しまうからのう…\p");
+static const u8 sText_LoweringStats[] = _("オーキド“のうりょくを　さげさせれば\nしょうぶも　ゆうりに　なるじゃろう\p");
+static const u8 sText_OakNoRunningFromATrainer[] = _("オーキド“こら！　ポケモンしょうぶで\nにげだそうと　するとは　なにごとじゃ！\p");
+static const u8 sText_TheTrainerThat[] = _("あいて　ポケモンの　HPを\n0にした　トレーナーが　かちとなる\p");
+static const u8 sText_TryBattling[] = _("まぁ　はなしを　きくよりは\nたいけん　しながら　まなんだ　ほうが\lおぼえるのも　はやいじゃろう…\pさぁ　たたかって　みなさい\p");
+static const u8 sText_WinEarnsPrizeMoney[] = _("オーキド“うむ！　みごとじゃ！\pかつと　しょうきんが　もらえ\nポケモンも　つよく　なっていく！\pおおくの　トレーナーと　しょうぶして\nポケモンを　きたえて　いくことじゃ！\p");
+static const u8 gText_WhatWillOldManDo[] = _("おじいさんは　どうする？");
 
 static void (*const sOakOldManBufferCommands[CONTROLLER_CMDS_COUNT])(enum BattlerId battler) =
 {
@@ -336,7 +337,7 @@ static void CompleteWhenChoseItem(enum BattlerId battler)
 {
     if (gMain.callback2 == BattleMainCB2 && !gPaletteFade.active)
     {
-        if (IS_FRLG && !BtlCtrl_OakOldMan_TestState2Flag(FIRST_BATTLE_MSG_FLAG_HP_RESTORE)
+        if (IS_FRLG_KJ && !BtlCtrl_OakOldMan_TestState2Flag(FIRST_BATTLE_MSG_FLAG_HP_RESTORE)
          && gSpecialVar_ItemId == ITEM_POTION
          && gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
         {
@@ -710,7 +711,7 @@ static void OakOldManHandlePrintString(enum BattlerId battler)
             switch (*stringId)
             {
             case STRINGID_DEFENDERSSTATFELL:
-                if (IS_FRLG && !BtlCtrl_OakOldMan_TestState2Flag(FIRST_BATTLE_MSG_FLAG_STAT_CHG))
+                if (IS_FRLG_KJ && !BtlCtrl_OakOldMan_TestState2Flag(FIRST_BATTLE_MSG_FLAG_STAT_CHG))
                 {
                     BtlCtrl_OakOldMan_SetState2Flag(FIRST_BATTLE_MSG_FLAG_STAT_CHG);
                     gBattlerControllerFuncs[battler] = PrintOakText_LoweringStats;

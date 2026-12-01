@@ -2470,7 +2470,8 @@ enum ObtainableDexOrder {
 
 #endif
 
-#define REGIONAL_DEX_COUNT (IS_HNS ? JOHTO_DEX_COUNT : IS_FRLG ? KANTO_DEX_COUNT : HOENN_DEX_COUNT)
+// カントー＆ジョウト: 1しゅうめの　カントーは　カントーずかん（151ぴき）。つかう　ファイルは　kj.h を　いれる
+#define REGIONAL_DEX_COUNT (IS_HNS ? (KJ_UseKantoDex() ? KANTO_DEX_COUNT : JOHTO_DEX_COUNT) : IS_FRLG ? KANTO_DEX_COUNT : HOENN_DEX_COUNT)
 
 #define DECAGRAMS_IN_POUND             4536
 #define CM_PER_INCH                    2.54

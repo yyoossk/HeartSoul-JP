@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "battle_main.h"
 #include "battle_util.h"
 #include "bg.h"
@@ -1825,6 +1826,16 @@ static const struct SearchOptionText sDexModeOptions[] =
     [DEX_MODE_NATIONAL] = {gText_DexNatDescription,   gText_DexNatTitle},
     {},
 };
+
+// カントー＆ジョウト: 1しゅうめの　カントーは　カントーずかん
+static const struct SearchOptionText sDexModeOptionsKanto[] =
+{
+    [DEX_MODE_HOENN]    = {COMPOUND_STRING("カントーちほうの　ずかん"), COMPOUND_STRING("カントーずかん")},
+    [DEX_MODE_NATIONAL] = {gText_DexNatDescription,   gText_DexNatTitle},
+    {},
+};
+
+static const struct SearchOptionText *GetSearchTexts(u32 menuItem);
 
 static const struct SearchOptionText sDexOrderOptions[] =
 {
@@ -8512,7 +8523,7 @@ static void Task_HandleSearchParameterInput(u8 taskId)
     bool8 moved;
 
     menuItem = gTasks[taskId].tMenuItem;
-    texts = sSearchOptions[menuItem].texts;
+    texts = GetSearchTexts(menuItem);
     cursorPos = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataCursorPos];
     scrollOffset = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataScrollOffset];
     maxOption = sSearchOptions[menuItem].numOptions - 1;
@@ -8783,7 +8794,7 @@ static void PrintSelectedSearchParameters(u8 taskId)
     if (IsNationalPokedexEnabled())
     {
         searchParamId = gTasks[taskId].tCursorPos_Mode + gTasks[taskId].tScrollOffset_Mode;
-        PrintSearchText(sDexModeOptions[searchParamId].title, 0x2D, 0x51);
+        PrintSearchText(GetSearchTexts(SEARCH_MODE)[searchParamId].title, 0x2D, 0x51);
     }
 }
 
@@ -8824,7 +8835,7 @@ static void DrawOrEraseSearchParameterBox(bool8 erase)
 // and the currently selected search parameter description in the bottom text box
 static void PrintSearchParameterText(u8 taskId)
 {
-    const struct SearchOptionText *texts = sSearchOptions[gTasks[taskId].tMenuItem].texts;
+    const struct SearchOptionText *texts = GetSearchTexts(gTasks[taskId].tMenuItem);
     const s16 *cursorPos = &gTasks[taskId].data[sSearchOptions[gTasks[taskId].tMenuItem].taskDataCursorPos];
     const s16 *scrollOffset = &gTasks[taskId].data[sSearchOptions[gTasks[taskId].tMenuItem].taskDataScrollOffset];
     u16 i;
@@ -9038,4 +9049,11 @@ static void FillCryMeterWindowTilemapWithBg(void)
         windowLocal.window.width,
         windowLocal.window.height,
         windowLocal.window.paletteNum);
+}
+
+static const struct SearchOptionText *GetSearchTexts(u32 menuItem)
+{
+    if (menuItem == SEARCH_MODE && KJ_UseKantoDex())
+        return sDexModeOptionsKanto;
+    return sSearchOptions[menuItem].texts;
 }

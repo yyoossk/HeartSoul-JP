@@ -1283,7 +1283,7 @@ u32 GetDailyGiftsAtMapSec(mapsec_u16_t mapSec, const u8 **names, u32 maxNames)
             names[count] = sOutbreakLine;
         count++;
     }
-    for (i = 0; i < ARRAY_COUNT(sDailyGiftSpots); i++)
+    for (i = 0; i < ARRAY_COUNT(sDailyGiftSpots) && !Kj_FirstKanto(); i++)
     {
         const struct DailyGiftSpot *spot = &sDailyGiftSpots[i];
         if (spot->mapSec != mapSec || FlagGet(spot->doneFlag))
@@ -1341,6 +1341,8 @@ void CreateRegionMapDailyGiftIcons(void)
 
     for (i = 0; i < ARRAY_COUNT(sDailyGiftMarkSpriteIds); i++)
         sDailyGiftMarkSpriteIds[i] = MAX_SPRITES;
+    if (Kj_FirstKanto())   // カントー＆ジョウト: 1しゅうめの　カントーには　ない
+        return;
     HnsOutbreak_GetActive(NULL, &obMapSec);
 
     for (i = 0; i <= ARRAY_COUNT(sDailyGiftSpots); i++)

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "battle.h"
 #include "battle_setup.h"
 #include "berry.h"

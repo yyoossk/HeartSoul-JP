@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "battle.h"
 #include "event_data.h"
 #include "field_player_avatar.h"
@@ -76,7 +77,7 @@ void EnterSafariMode(void)
 #if IS_HNS
     AddBagItem(ITEM_SAFARI_BALL, 30);
 #endif
-    if (IS_FRLG)
+    if (IS_FRLG_KJ)
         gSafariZoneStepCounter = SAFARI_ZONE_STEPS_FRLG;
     else if (IS_HNS)
         gSafariZoneStepCounter = SAFARI_ZONE_STEPS_HNS;

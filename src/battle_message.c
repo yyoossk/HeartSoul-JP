@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_util.h"
@@ -421,8 +422,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_FAINTINTHREE]                         = COMPOUND_STRING("ほろびのうたを　きいた　ポケモンは　3ターンごに　ほろびてしまう！"),
     [STRINGID_NOPPLEFT]                             = COMPOUND_STRING("わざの　のこり　ポイントが　ない！\p"), //not in gen 5+
     [STRINGID_BUTNOPPLEFT]                          = COMPOUND_STRING("しかし　わざの　のこり　ポイントが　なかった！"),
-    [STRINGID_PLAYERUSEDITEM]                       = COMPOUND_STRING("{B_LAST_ITEM}を　つかった！"),
-    [STRINGID_WALLYUSEDITEM]                        = COMPOUND_STRING("ミツルは　{B_LAST_ITEM}を　つかった！"), //no decapitalize until it is everywhere
+    [STRINGID_PLAYERUSEDITEM]                       = COMPOUND_STRING("{B_PLAYER_NAME}は　\n{B_LAST_ITEM}を　つかった！"),
+    [STRINGID_WALLYUSEDITEM]                        = COMPOUND_STRING("おじいさんは　\n{B_LAST_ITEM}を　つかった！"), //no decapitalize until it is everywhere
     [STRINGID_TRAINERBLOCKEDBALL]                   = COMPOUND_STRING("トレーナーが　ボールを　はじいた！"),
     [STRINGID_DONTBEATHIEF]                         = COMPOUND_STRING("ひとの　ものを　とったら　どろぼう！"),
     [STRINGID_ITDODGEDBALL]                         = COMPOUND_STRING("ボールを　よけられた！　この　ポケモンは　つかまえられない！"),
@@ -2360,6 +2361,12 @@ static const struct BattleWindowText *const sBattleTextOnWindowsInfo[] =
 
 static const u8 sRecordedBattleTextSpeeds[] = {8, 4, 1, 0};
 
+#if IS_HNS
+// カントー＆ジョウト: 1しゅうめの　カントーは　ファイアレッドの　つかまえた　きょく（MUS_RG_CAUGHT）
+static const u8 sText_GotchaKantoKj[] = _("やったー！\n{B_DEF_NAME}を　つかまえたぞ！{WAIT_SE}{PLAY_BGM 534}\p");
+static const u8 sText_GotchaKantoTutorialKj[] = _("やったー！\n{B_DEF_NAME}を　つかまえたぞ！{WAIT_SE}{PLAY_BGM 534}{PAUSE 127}");
+#endif
+
 void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
 {
     s32 i;
@@ -2856,6 +2863,16 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         else
         {
             stringPtr = gBattleStringsTable[stringID];
+        #if IS_HNS
+            // カントー＆ジョウト: 1しゅうめの　カントーは　ファイアレッドの　つかまえた　きょく
+            if (KJ_IsFirstKanto())
+            {
+                if (stringID == STRINGID_GOTCHAPKMNCAUGHTPLAYER)
+                    stringPtr = sText_GotchaKantoKj;
+                else if (stringID == STRINGID_GOTCHAPKMNCAUGHTWALLY)
+                    stringPtr = sText_GotchaKantoTutorialKj;
+            }
+        #endif
         }
         break;
     }

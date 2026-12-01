@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "malloc.h"
 #include "apprentice.h"
 #include "battle.h"
@@ -7352,9 +7353,9 @@ u16 NationalPokedexNumToSpecies(enum NationalDexOrder nationalNum)
 
 u32 NationalToRegionalOrder(enum NationalDexOrder nationalNum)
 {
-    if (IS_HNS)
+    if (IS_HNS_DEX)
         return NationalToJohtoOrder(nationalNum);
-    if (IS_FRLG)
+    if (IS_FRLG_DEX)
         return NationalToKantoOrder(nationalNum);
     return NationalToHoennOrder(nationalNum);
 }
@@ -7406,9 +7407,9 @@ enum NationalDexOrder SpeciesToNationalPokedexNum(u16 species)
 
 u32 SpeciesToRegionalPokedexNum(u16 species)
 {
-    if (IS_HNS)
+    if (IS_HNS_DEX)
         return SpeciesToJohtoPokedexNum(species);
-    if (IS_FRLG)
+    if (IS_FRLG_DEX)
         return SpeciesToKantoPokedexNum(species);
     return SpeciesToHoennPokedexNum(species);
 }
@@ -7429,9 +7430,9 @@ enum HoennDexOrder SpeciesToHoennPokedexNum(u16 species)
 
 enum NationalDexOrder RegionalToNationalOrder(u32 regionalNum)
 {
-    if (IS_HNS)
+    if (IS_HNS_DEX)
         return JohtoToNationalOrder(regionalNum);
-    if (IS_FRLG)
+    if (IS_FRLG_DEX)
         return KantoToNationalOrder(regionalNum);
     return HoennToNationalOrder(regionalNum);
 }
@@ -7995,7 +7996,7 @@ u16 SpeciesToPokedexNum(u16 species)
 
 bool32 IsSpeciesInRegionalDex(u16 species)
 {
-    if (IS_FRLG)
+    if (IS_FRLG_DEX)
         return IsSpeciesInKantoDex(species);
     return IsSpeciesInHoennDex(species);
 }
@@ -8018,6 +8019,26 @@ bool32 IsSpeciesInHoennDex(u16 species)
 
 u16 GetBattleBGM(void)
 {
+    // カントー＆ジョウト: 1しゅうめの　カントーは　ファイアレッドの　せんとうの　きょく
+    if (KJ_IsFirstKanto() && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL)))
+    {
+        if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
+            return MUS_RG_VS_LEGEND;
+        if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        {
+            switch (GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA))
+            {
+            case TRAINER_CLASS_CHAMPION_FRLG:
+                return MUS_RG_VS_CHAMPION;
+            case TRAINER_CLASS_LEADER_FRLG:
+            case TRAINER_CLASS_ELITE_FOUR_FRLG:
+                return MUS_RG_VS_GYM_LEADER;
+            default:
+                return MUS_RG_VS_TRAINER;
+            }
+        }
+        return MUS_RG_VS_WILD;
+    }
     if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
     {
         switch (GetMonData(&gEnemyParty[0], MON_DATA_SPECIES))

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "overworld.h"
 #include "constants/heal_locations.h"
 #include "battle_pyramid.h"
@@ -1358,7 +1359,7 @@ void Overworld_PlaySpecialMapMusic(void)
         else if (GetCurrentMapType() == MAP_TYPE_UNDERWATER)
             music = MUS_UNDERWATER;
         else if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && !gSaveblock3.challengeSettings.surfMusic)
-            music = (IS_HNS ? MUS_HG_SURF : IS_FRLG ? MUS_RG_SURF : MUS_SURF);
+            music = (IS_HNS_KJ ? MUS_HG_SURF : IS_FRLG_KJ ? MUS_RG_SURF : MUS_SURF);
     }
 
     if (music != GetCurrentMapMusic())
@@ -1392,10 +1393,10 @@ static void TransitionMapMusic(void)
         if (newMusic != MUS_ABNORMAL_WEATHER && newMusic != MUS_NONE)
         {
             if (currentMusic == MUS_UNDERWATER
-             || (!gSaveblock3.challengeSettings.surfMusic && currentMusic == (IS_HNS ? MUS_HG_SURF : IS_FRLG ? MUS_RG_SURF : MUS_SURF)))
+             || (!gSaveblock3.challengeSettings.surfMusic && currentMusic == (IS_HNS_KJ ? MUS_HG_SURF : IS_FRLG_KJ ? MUS_RG_SURF : MUS_SURF)))
                 return;
             if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && !gSaveblock3.challengeSettings.surfMusic)
-                newMusic = (IS_HNS ? MUS_HG_SURF : IS_FRLG ? MUS_RG_SURF : MUS_SURF);
+                newMusic = (IS_HNS_KJ ? MUS_HG_SURF : IS_FRLG_KJ ? MUS_RG_SURF : MUS_SURF);
         }
         if (newMusic != currentMusic)
         {

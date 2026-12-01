@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "cable_club.h"
 #include "event_data.h"
 #include "fieldmap.h"
@@ -1478,7 +1479,7 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
             DestroyTask(taskId);
             if (gTasks[taskId].tIsPlayerHouse)
             {
-                if (IS_FRLG)
+                if (IS_FRLG_KJ)
                     StringCopy(gStringVar1, COMPOUND_STRING("オーキドはかせ"));
                 else
                     StringCopy(gStringVar1, COMPOUND_STRING("オダマキはかせ"));
@@ -1490,7 +1491,7 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
 #endif
                 ScriptContext_SetupScript(EventScript_AfterWhiteOutMomHeal);
             }
-            else if (IS_FRLG)
+            else if (IS_FRLG_KJ)
             {
                 ScriptContext_SetupScript(EventScript_AfterWhiteOutHeal_Frlg);
             }

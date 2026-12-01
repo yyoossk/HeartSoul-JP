@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "data.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -3396,7 +3397,7 @@ u8 FldEff_UseSurf(void)
     if (!gSaveblock3.challengeSettings.surfMusic)
     {
         Overworld_ClearSavedMusic();
-        Overworld_ChangeMusicTo(IS_HNS ? MUS_HG_SURF : IS_FRLG ? MUS_RG_SURF : MUS_SURF);
+        Overworld_ChangeMusicTo(IS_HNS_KJ ? MUS_HG_SURF : IS_FRLG_KJ ? MUS_RG_SURF : MUS_SURF);
     }
     return FALSE;
 }
