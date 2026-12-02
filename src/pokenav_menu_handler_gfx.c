@@ -119,6 +119,7 @@ static const u16 sPokenavDeviceBgPal[] = INCBIN_U16("graphics/pokenav/device_out
 static const u32 sPokenavDeviceBgTiles[] = INCBIN_U32("graphics/pokenav/device_outline.4bpp.smol");
 static const u32 sPokenavDeviceBgTilemap[] = INCBIN_U32("graphics/pokenav/device_outline_map.bin.smolTM");
 #endif
+static EWRAM_DATA u16 sSkinBgDotsPal[16] = {0}; // HnS JP: ポケギアの いろを つけた もの
 static const u16 sMatchCallBlueLightPal[] = INCBIN_U16("graphics/pokenav/blue_light.gbapal");
 static const u32 sMatchCallBlueLightTiles[] = INCBIN_U32("graphics/pokenav/blue_light.4bpp.smol");
 
@@ -170,7 +171,7 @@ static const struct CompressedSpriteSheet sPokenavOptionsSpriteSheets[] =
     {
         .data = gPokenavOptions_Gfx,
 #if IS_HNS
-        .size = 0x3800,
+        .size = 0x3C00,
 #else
         .size = 0x3400,
 #endif
@@ -210,6 +211,7 @@ static const u16 sOptionsLabelGfx_Tough[]     = {0x160, PALTAG_OPTIONS_DEFAULT -
 static const u16 sOptionsLabelGfx_Cancel[]    = {0x180, PALTAG_OPTIONS_BEIGE - PALTAG_OPTIONS_START};
 #if IS_HNS
 static const u16 sOptionsLabelGfx_Radio[]     = {0x1A0, PALTAG_OPTIONS_DEFAULT - PALTAG_OPTIONS_START};
+static const u16 sOptionsLabelGfx_TypeChart[] = {0x1C0, PALTAG_OPTIONS_DEFAULT - PALTAG_OPTIONS_START};
 #endif
 
 struct
@@ -219,6 +221,92 @@ struct
     const u16 *gfx[MAX_POKENAV_MENUITEMS];
 } static const sPokenavMenuOptionLabelGfx[POKENAV_MENU_TYPE_COUNT] =
 {
+#if IS_HNS
+    [POKENAV_MENU_TYPE_DEFAULT] =
+    {
+        .yStart = 42,
+        .deltaY = 20,
+        .gfx = {
+            sOptionsLabelGfx_RegionMap,
+            sOptionsLabelGfx_Condition,
+            sOptionsLabelGfx_TypeChart,
+            sOptionsLabelGfx_SwitchOff
+        }
+    },
+    [POKENAV_MENU_TYPE_UNLOCK_MC] =
+    {
+        .yStart = 42,
+        .deltaY = 20,
+        .gfx = {
+            sOptionsLabelGfx_RegionMap,
+            sOptionsLabelGfx_Condition,
+            sOptionsLabelGfx_MatchCall,
+            sOptionsLabelGfx_TypeChart,
+            sOptionsLabelGfx_SwitchOff
+        }
+    },
+    [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS] =
+    {
+        .yStart = 40,
+        .deltaY = 16,
+        .gfx = {
+            sOptionsLabelGfx_RegionMap,
+            sOptionsLabelGfx_Condition,
+            sOptionsLabelGfx_MatchCall,
+            sOptionsLabelGfx_Ribbons,
+            sOptionsLabelGfx_TypeChart,
+            sOptionsLabelGfx_SwitchOff
+        }
+    },
+    [POKENAV_MENU_TYPE_UNLOCK_MC_RADIO] =
+    {
+        .yStart = 40,
+        .deltaY = 16,
+        .gfx = {
+            sOptionsLabelGfx_RegionMap,
+            sOptionsLabelGfx_Condition,
+            sOptionsLabelGfx_MatchCall,
+            sOptionsLabelGfx_Radio,
+            sOptionsLabelGfx_TypeChart,
+            sOptionsLabelGfx_SwitchOff
+        }
+    },
+    [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS_RADIO] =
+    {
+        .yStart = 38,
+        .deltaY = 14,
+        .gfx = {
+            sOptionsLabelGfx_RegionMap,
+            sOptionsLabelGfx_Condition,
+            sOptionsLabelGfx_MatchCall,
+            sOptionsLabelGfx_Radio,
+            sOptionsLabelGfx_Ribbons,
+            sOptionsLabelGfx_TypeChart,
+            sOptionsLabelGfx_SwitchOff
+        }
+    },
+    [POKENAV_MENU_TYPE_DEFAULT_NO_COND] =
+    {
+        .yStart = 49,
+        .deltaY = 20,
+        .gfx = {
+            sOptionsLabelGfx_RegionMap,
+            sOptionsLabelGfx_TypeChart,
+            sOptionsLabelGfx_SwitchOff
+        }
+    },
+    [POKENAV_MENU_TYPE_UNLOCK_MC_NO_COND] =
+    {
+        .yStart = 42,
+        .deltaY = 20,
+        .gfx = {
+            sOptionsLabelGfx_RegionMap,
+            sOptionsLabelGfx_MatchCall,
+            sOptionsLabelGfx_TypeChart,
+            sOptionsLabelGfx_SwitchOff
+        }
+    },
+#else
     [POKENAV_MENU_TYPE_DEFAULT] =
     {
         .yStart = 42,
@@ -249,51 +337,6 @@ struct
             sOptionsLabelGfx_Condition,
             sOptionsLabelGfx_MatchCall,
             sOptionsLabelGfx_Ribbons,
-            sOptionsLabelGfx_SwitchOff
-        }
-    },
-#if IS_HNS
-    [POKENAV_MENU_TYPE_UNLOCK_MC_RADIO] =
-    {
-        .yStart = 42,
-        .deltaY = 20,
-        .gfx = {
-            sOptionsLabelGfx_RegionMap,
-            sOptionsLabelGfx_Condition,
-            sOptionsLabelGfx_MatchCall,
-            sOptionsLabelGfx_Radio,
-            sOptionsLabelGfx_SwitchOff
-        }
-    },
-    [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS_RADIO] =
-    {
-        .yStart = 40,
-        .deltaY = 16,
-        .gfx = {
-            sOptionsLabelGfx_RegionMap,
-            sOptionsLabelGfx_Condition,
-            sOptionsLabelGfx_MatchCall,
-            sOptionsLabelGfx_Radio,
-            sOptionsLabelGfx_Ribbons,
-            sOptionsLabelGfx_SwitchOff
-        }
-    },
-    [POKENAV_MENU_TYPE_DEFAULT_NO_COND] =
-    {
-        .yStart = 56,
-        .deltaY = 20,
-        .gfx = {
-            sOptionsLabelGfx_RegionMap,
-            sOptionsLabelGfx_SwitchOff
-        }
-    },
-    [POKENAV_MENU_TYPE_UNLOCK_MC_NO_COND] =
-    {
-        .yStart = 42,
-        .deltaY = 20,
-        .gfx = {
-            sOptionsLabelGfx_RegionMap,
-            sOptionsLabelGfx_MatchCall,
             sOptionsLabelGfx_SwitchOff
         }
     },
@@ -348,6 +391,7 @@ static const u8 *const sPageDescriptions[] =
     [POKENAV_MENUITEM_RIBBONS]                 = COMPOUND_STRING("てに　いれた　リボンを　みる"),
 #if IS_HNS
     [POKENAV_MENUITEM_RADIO]                   = COMPOUND_STRING("ラジオを　きく"),
+    [POKENAV_MENUITEM_TYPE_CHART]              = COMPOUND_STRING("タイプの　あいしょうを　みる"),
     [POKENAV_MENUITEM_SWITCH_OFF]              = COMPOUND_STRING("ポケギアを　しまう"),
     [POKENAV_MENUITEM_CONDITION_CANCEL]        = COMPOUND_STRING("ポケギアの　メニューに　もどる"),
 #else
@@ -546,14 +590,19 @@ static u32 LoopedTask_OpenMenu(s32 state)
             return LT_PAUSE;
         DecompressAndCopyTileDataToVram(2, sPokenavDeviceBgTiles, 0, 0, 0);
         DecompressAndCopyTileDataToVram(2, sPokenavDeviceBgTilemap, 0, 0, 1);
-        CopyPaletteIntoBufferUnfaded(sPokenavDeviceBgPal, BG_PLTT_ID(2), sizeof(sPokenavDeviceBgPal));
+        {
+            u16 pal[16];
+            HnsPokegear_TintPalette(pal, sPokenavDeviceBgPal, 16);
+            CopyPaletteIntoBufferUnfaded(pal, BG_PLTT_ID(2), sizeof(pal));
+        }
         return LT_INC_AND_PAUSE;
     case 2:
         if (FreeTempTileDataBuffersIfPossible())
             return LT_PAUSE;
         DecompressAndCopyTileDataToVram(3, sPokenavBgDotsTiles, 0, 0, 0);
         DecompressAndCopyTileDataToVram(3, sPokenavBgDotsTilemap, 0, 0, 1);
-        CopyPaletteIntoBufferUnfaded(sPokenavBgDotsPal, BG_PLTT_ID(3), sizeof(sPokenavBgDotsPal));
+        HnsPokegear_TintPalette(sSkinBgDotsPal, sPokenavBgDotsPal, 16);
+        CopyPaletteIntoBufferUnfaded(sSkinBgDotsPal, BG_PLTT_ID(3), sizeof(sSkinBgDotsPal));
         if (GetPokenavMenuType() == POKENAV_MENU_TYPE_CONDITION || GetPokenavMenuType() == POKENAV_MENU_TYPE_CONDITION_SEARCH)
             ChangeBgDotsColorToPurple();
         return LT_INC_AND_PAUSE;
@@ -1352,20 +1401,20 @@ static void Task_MoveBgDots(u8 taskId)
 static void CreateBgDotPurplePalTask(void)
 {
     u8 taskId = CreateTask(Task_UpdateBgDotsPalette, 3);
-    SetWordTaskArg(taskId, 1, (uintptr_t)(sPokenavBgDotsPal + 1));
-    SetWordTaskArg(taskId, 3, (uintptr_t)(sPokenavBgDotsPal + 7));
+    SetWordTaskArg(taskId, 1, (uintptr_t)(sSkinBgDotsPal + 1));
+    SetWordTaskArg(taskId, 3, (uintptr_t)(sSkinBgDotsPal + 7));
 }
 
 static void ChangeBgDotsColorToPurple(void)
 {
-    CopyPaletteIntoBufferUnfaded(sPokenavBgDotsPal + 7, BG_PLTT_ID(3) + 1, PLTT_SIZEOF(2));
+    CopyPaletteIntoBufferUnfaded(sSkinBgDotsPal + 7, BG_PLTT_ID(3) + 1, PLTT_SIZEOF(2));
 }
 
 static void CreateBgDotLightBluePalTask(void)
 {
     u8 taskId = CreateTask(Task_UpdateBgDotsPalette, 3);
-    SetWordTaskArg(taskId, 1, (uintptr_t)(sPokenavBgDotsPal + 7));
-    SetWordTaskArg(taskId, 3, (uintptr_t)(sPokenavBgDotsPal + 1));
+    SetWordTaskArg(taskId, 1, (uintptr_t)(sSkinBgDotsPal + 7));
+    SetWordTaskArg(taskId, 3, (uintptr_t)(sSkinBgDotsPal + 1));
 }
 
 static bool32 IsTaskActive_UpdateBgDotsPalette(void)

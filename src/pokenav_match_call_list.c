@@ -53,6 +53,25 @@ static const u8 sMatchCallOptionsHasCheckPage[] =
     MATCH_CALL_OPTION_CANCEL
 };
 
+// HnS JP: ふつうの トレーナーは でんわちょうから けせる
+static const u8 sMatchCallOptionsNoCheckPageDelete[] =
+{
+    MATCH_CALL_OPTION_CALL,
+    MATCH_CALL_OPTION_DELETE,
+    MATCH_CALL_OPTION_CANCEL
+};
+
+static const u8 sMatchCallOptionsHasCheckPageDelete[] =
+{
+    MATCH_CALL_OPTION_CALL,
+    MATCH_CALL_OPTION_CHECK,
+    MATCH_CALL_OPTION_DELETE,
+    MATCH_CALL_OPTION_CANCEL
+};
+
+static u32 CB2_HandleDeleteMsgInput(struct Pokenav_MatchCallMenu *);
+static u32 GetReopenMatchCallMenuId(struct Pokenav_MatchCallMenu *);
+
 bool32 PokenavCallback_Init_MatchCall(void)
 {
     struct Pokenav_MatchCallMenu *state = AllocSubstruct(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN, sizeof(struct Pokenav_MatchCallMenu));
@@ -98,13 +117,29 @@ static u32 CB2_HandleMatchCallInput(struct Pokenav_MatchCallMenu *state)
 
         if (MatchCall_HasCheckPage(state->matchCallEntries[selection].headerId))
         {
-            state->matchCallOptions = sMatchCallOptionsHasCheckPage;
-            state->maxOptionId = ARRAY_COUNT(sMatchCallOptionsHasCheckPage) - 1;
+            if (!state->matchCallEntries[selection].isSpecialTrainer)
+            {
+                state->matchCallOptions = sMatchCallOptionsHasCheckPageDelete;
+                state->maxOptionId = ARRAY_COUNT(sMatchCallOptionsHasCheckPageDelete) - 1;
+            }
+            else
+            {
+                state->matchCallOptions = sMatchCallOptionsHasCheckPage;
+                state->maxOptionId = ARRAY_COUNT(sMatchCallOptionsHasCheckPage) - 1;
+            }
         }
         else
         {
-            state->matchCallOptions = sMatchCallOptionsNoCheckPage;
-            state->maxOptionId = ARRAY_COUNT(sMatchCallOptionsNoCheckPage) - 1;
+            if (!state->matchCallEntries[selection].isSpecialTrainer)
+            {
+                state->matchCallOptions = sMatchCallOptionsNoCheckPageDelete;
+                state->maxOptionId = ARRAY_COUNT(sMatchCallOptionsNoCheckPageDelete) - 1;
+            }
+            else
+            {
+                state->matchCallOptions = sMatchCallOptionsNoCheckPage;
+                state->maxOptionId = ARRAY_COUNT(sMatchCallOptionsNoCheckPage) - 1;
+            }
         }
 
         return POKENAV_MC_FUNC_SELECT;
@@ -165,6 +200,14 @@ static u32 CB2_HandleMatchCallOptionsInput(struct Pokenav_MatchCallMenu *state)
         case MATCH_CALL_OPTION_CHECK:
             state->callback = CB2_HandleCheckPageInput;
             return POKENAV_MC_FUNC_SHOW_CHECK_PAGE;
+        case MATCH_CALL_OPTION_DELETE:
+        {
+            int selection = PokenavList_GetSelectedIndex();
+            if (!state->matchCallEntries[selection].isSpecialTrainer)
+                FlagClear(TRAINER_REGISTERED_FLAGS_START + state->matchCallEntries[selection].headerId);
+            state->callback = CB2_HandleDeleteMsgInput;
+            return POKENAV_MC_FUNC_DELETE_MSG;
+        }
         }
     }
 
@@ -175,6 +218,21 @@ static u32 CB2_HandleMatchCallOptionsInput(struct Pokenav_MatchCallMenu *state)
     }
 
     return POKENAV_MC_FUNC_NONE;
+}
+
+static u32 CB2_HandleDeleteMsgInput(struct Pokenav_MatchCallMenu *state)
+{
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        state->callback = GetReopenMatchCallMenuId;
+        return POKENAV_MC_FUNC_RELOAD;
+    }
+    return POKENAV_MC_FUNC_NONE;
+}
+
+static u32 GetReopenMatchCallMenuId(struct Pokenav_MatchCallMenu *state)
+{
+    return POKENAV_MATCH_CALL;
 }
 
 static u32 CB2_HandleCheckPageInput(struct Pokenav_MatchCallMenu *state)

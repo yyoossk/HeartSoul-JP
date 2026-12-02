@@ -3,6 +3,7 @@
 #include "bug_contest.h"
 #include "load_save.h"
 #include "battle_setup.h"
+#include "money.h"
 #include "battle_tower.h"
 #include "battle_transition.h"
 #include "main.h"
@@ -85,6 +86,7 @@ static void CB2_EndFirstBattle(void);
 static void SaveChangesToPlayerParty(void);
 static void HandleBattleVariantEndParty(void);
 static void CB2_EndTrainerBattle(void);
+static void HnsBattleRetry_Snapshot(void);
 static bool32 IsPlayerDefeated(u32 battleOutcome);
 #if FREE_MATCH_CALL == FALSE
 static u16 GetRematchTrainerId(u16 trainerId);
@@ -99,6 +101,18 @@ EWRAM_DATA u16 gPartnerTrainerId = 0;
 EWRAM_DATA static u8 *sTrainerBattleEndScript = NULL;
 EWRAM_DATA static bool8 sShouldCheckTrainerBScript = FALSE;
 EWRAM_DATA static u8 sNoOfPossibleTrainerRetScripts = 0;
+
+// HnS JP: 「まけたら　やりなおす」 — トレーナー戦の まえの ようすを おぼえておく
+struct BattleRetrySnapshot
+{
+    bool8 valid;
+    bool8 pending;
+    u8 partyCount;
+    u32 money;
+    struct Pokemon party[PARTY_SIZE];
+    struct Bag bag;
+};
+EWRAM_DATA static struct BattleRetrySnapshot sBattleRetry = {0};
 
 // The first transition is used if the enemy Pokémon are lower level than our Pokémon.
 // Otherwise, the second transition is used.
@@ -1646,6 +1660,7 @@ void BattleSetup_StartTrainerBattle(void)
     sShouldCheckTrainerBScript = FALSE;
     gWhichTrainerToFaceAfterBattle = 0;
     gMain.savedCallback = CB2_EndTrainerBattle;
+    HnsBattleRetry_Snapshot();
 
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InTrainerHillChallenge())
         DoBattlePyramidTrainerHillBattle();
@@ -1706,6 +1721,65 @@ static void HandleBattleVariantEndParty(void)
     FlagClear(B_FLAG_SKY_BATTLE);
 }
 
+static bool32 HnsBattleRetry_Allowed(void)
+{
+    if (!gSaveBlock3Ptr->challengeSettings.battleRetry)
+        return FALSE;
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_PYRAMID
+                          | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_INGAME_PARTNER))
+        return FALSE;
+    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InTrainerHillChallenge())
+        return FALSE;
+    if (GetTrainerBattleMode() == TRAINER_BATTLE_EARLY_RIVAL || TRAINER_BATTLE_PARAM.opponentA == TRAINER_SECRET_BASE)
+        return FALSE;
+    if (FlagGet(B_FLAG_NO_WHITEOUT) || FollowerNPCIsBattlePartner())
+        return FALSE;
+    return TRUE;
+}
+
+static void HnsBattleRetry_Snapshot(void)
+{
+    sBattleRetry.pending = FALSE;
+    sBattleRetry.valid = HnsBattleRetry_Allowed();
+    if (!sBattleRetry.valid)
+        return;
+    sBattleRetry.partyCount = gPlayerPartyCount;
+    sBattleRetry.money = GetMoney(&gSaveBlock1Ptr->money);
+    memcpy(sBattleRetry.party, gPlayerParty, sizeof(sBattleRetry.party));
+    memcpy(&sBattleRetry.bag, &gSaveBlock1Ptr->bag, sizeof(sBattleRetry.bag));
+}
+
+// まけても めのまえが まっくらに ならない（バトルの メッセージ よう）
+bool32 HnsBattleRetry_IsArmed(void)
+{
+    return sBattleRetry.valid && (gBattleTypeFlags & BATTLE_TYPE_TRAINER);
+}
+
+// まけたときに たたかう まえの ようすに もどす（もどしたら TRUE）
+static bool32 HnsBattleRetry_TryRestore(void)
+{
+    if (!sBattleRetry.valid || !(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        return FALSE;
+    sBattleRetry.valid = FALSE;
+    memcpy(gPlayerParty, sBattleRetry.party, sizeof(sBattleRetry.party));
+    gPlayerPartyCount = sBattleRetry.partyCount;
+    memcpy(&gSaveBlock1Ptr->bag, &sBattleRetry.bag, sizeof(sBattleRetry.bag));
+    SetMoney(&gSaveBlock1Ptr->money, sBattleRetry.money);
+    sBattleRetry.pending = TRUE;
+    return TRUE;
+}
+
+// gotobeatenscript / gotopostbattlescript から よばれる
+static const u8 *HnsBattleRetry_GetScript(void)
+{
+    if (sBattleRetry.pending)
+    {
+        sBattleRetry.pending = FALSE;
+        return EventScript_HnsBattleRetry;
+    }
+    return NULL;
+}
+
 static void CB2_EndTrainerBattle(void)
 {
     HandleBattleVariantEndParty();
@@ -1748,6 +1822,10 @@ static void CB2_EndTrainerBattle(void)
         DowngradeBadPoison();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }
+    else if ((DidPlayerForfeitNormalTrainerBattle() || IsPlayerDefeated(gBattleOutcome) == TRUE) && HnsBattleRetry_TryRestore())
+    {
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    }
     else if (DidPlayerForfeitNormalTrainerBattle())
     {
         if (FlagGet(B_FLAG_NO_WHITEOUT) || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InTrainerHillChallenge())
@@ -1764,6 +1842,7 @@ static void CB2_EndTrainerBattle(void)
     }
     else
     {
+        sBattleRetry.valid = FALSE;
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         DowngradeBadPoison();
         if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InTrainerHillChallenge())
@@ -1831,6 +1910,9 @@ void ShowTrainerIntroSpeech(void)
 
 const u8 *BattleSetup_GetScriptAddrAfterBattle(void)
 {
+    const u8 *retry = HnsBattleRetry_GetScript();
+    if (retry != NULL)
+        return retry;
     if (sTrainerBattleEndScript != NULL)
         return sTrainerBattleEndScript;
     else
@@ -1839,6 +1921,12 @@ const u8 *BattleSetup_GetScriptAddrAfterBattle(void)
 
 const u8 *BattleSetup_GetTrainerPostBattleScript(void)
 {
+    const u8 *retry = HnsBattleRetry_GetScript();
+    if (retry != NULL)
+    {
+        sShouldCheckTrainerBScript = FALSE;
+        return retry;
+    }
     if (sShouldCheckTrainerBScript)
     {
         sShouldCheckTrainerBScript = FALSE;

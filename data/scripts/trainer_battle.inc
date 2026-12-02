@@ -135,3 +135,16 @@ Std_MsgboxAutoclose::
 	waitbuttonpress
 	release
 	return
+
+@ HnS JP: 「まけたら　やりなおす」で まけたとき
+EventScript_HnsBattleRetry::
+	message Text_HnsBattleRetry
+	waitmessage
+	waitbuttonpress
+	closemessage
+	releaseall
+	end
+
+Text_HnsBattleRetry:
+	.string "{PLAYER}は　たたかう　まえの\n"
+	.string "ようすに　もどった！$"

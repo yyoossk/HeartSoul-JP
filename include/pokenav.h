@@ -88,6 +88,8 @@ enum
     POKENAV_SUBSTRUCT_RIBBONS_SUMMARY_MENU,
     POKENAV_SUBSTRUCT_RADIO,
     POKENAV_SUBSTRUCT_RADIO_GFX,
+    POKENAV_SUBSTRUCT_TYPE_CHART,
+    POKENAV_SUBSTRUCT_TYPE_CHART_GFX,
     POKENAV_SUBSTRUCT_REGION_MAP,
     POKENAV_SUBSTRUCT_LIST,
     POKENAV_SUBSTRUCT_MON_LIST,
@@ -135,6 +137,8 @@ enum
 #if IS_HNS
     POKENAV_RADIO,
     POKENAV_MAIN_MENU_CURSOR_ON_RADIO,
+    POKENAV_TYPE_CHART,
+    POKENAV_MAIN_MENU_CURSOR_ON_TYPE_CHART,
 #endif
 };
 
@@ -164,6 +168,7 @@ enum
     POKENAV_MENUITEM_RIBBONS,
 #if IS_HNS
     POKENAV_MENUITEM_RADIO,
+    POKENAV_MENUITEM_TYPE_CHART,
 #endif
     POKENAV_MENUITEM_SWITCH_OFF,
     POKENAV_MENUITEM_CONDITION_PARTY,
@@ -178,7 +183,7 @@ enum
 };
 
 // Max menu options (condition search uses 6)
-#define MAX_POKENAV_MENUITEMS 6
+#define MAX_POKENAV_MENUITEMS 7
 
 enum
 {
@@ -258,6 +263,7 @@ enum
 {
     MATCH_CALL_OPTION_CALL,
     MATCH_CALL_OPTION_CHECK,
+    MATCH_CALL_OPTION_DELETE,
     MATCH_CALL_OPTION_CANCEL,
     MATCH_CALL_OPTION_COUNT
 };
@@ -330,7 +336,9 @@ enum
     POKENAV_MC_FUNC_CHECK_PAGE_UP,
     POKENAV_MC_FUNC_CHECK_PAGE_DOWN,
     POKENAV_MC_FUNC_EXIT_CHECK_PAGE,
-    POKENAV_MC_FUNC_EXIT
+    POKENAV_MC_FUNC_EXIT,
+    POKENAV_MC_FUNC_DELETE_MSG,
+    POKENAV_MC_FUNC_RELOAD
 };
 
 enum
@@ -409,6 +417,7 @@ void ShowLeftHeaderGfx(u32 menuGfxId, bool32 isMain, bool32 isOnRightSide);
 void PokenavFadeScreen(s32 fadeType);
 bool32 AreLeftHeaderSpritesMoving(void);
 void InitBgTemplates(const struct BgTemplate *templates, int count);
+void HnsPokegear_TintPalette(u16 *dst, const u16 *src, u32 count);
 bool32 IsPaletteFadeActive(void);
 void PrintHelpBarText(u32 textId);
 bool32 WaitForHelpBar(void);
@@ -434,6 +443,14 @@ bool32 PokenavCallback_Init_MainMenuCursorOnMatchCall(void);
 bool32 PokenavCallback_Init_MainMenuCursorOnRibbons(void);
 #if IS_HNS
 bool32 PokenavCallback_Init_MainMenuCursorOnRadio(void);
+bool32 PokenavCallback_Init_MainMenuCursorOnTypeChart(void);
+bool32 PokenavCallback_Init_TypeChart(void);
+u32 GetTypeChartCallback(void);
+bool32 OpenPokenavTypeChart(void);
+void CreateTypeChartLoopedTask(s32 index);
+bool32 IsTypeChartLoopedTaskActive(void);
+void FreeTypeChartSubstruct1(void);
+void FreeTypeChartSubstruct2(void);
 #endif
 bool32 PokenavCallback_Init_ConditionMenu(void);
 bool32 PokenavCallback_Init_ConditionSearchMenu(void);
