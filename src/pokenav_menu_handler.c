@@ -34,14 +34,18 @@ static void SetMenuInputHandler(struct Pokenav_Menu *);
 // Number of entries - 1 for that menu type
 static const u8 sLastCursorPositions[] =
 {
+#if IS_HNS
+    [POKENAV_MENU_TYPE_DEFAULT]           = 3,
+    [POKENAV_MENU_TYPE_UNLOCK_MC]         = 4,
+    [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS] = 5,
+    [POKENAV_MENU_TYPE_UNLOCK_MC_RADIO]                = 5,
+    [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS_RADIO]        = 6,
+    [POKENAV_MENU_TYPE_DEFAULT_NO_COND]                = 2,
+    [POKENAV_MENU_TYPE_UNLOCK_MC_NO_COND]              = 3,
+#else
     [POKENAV_MENU_TYPE_DEFAULT]           = 2,
     [POKENAV_MENU_TYPE_UNLOCK_MC]         = 3,
     [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS] = 4,
-#if IS_HNS
-    [POKENAV_MENU_TYPE_UNLOCK_MC_RADIO]                = 4,
-    [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS_RADIO]        = 5,
-    [POKENAV_MENU_TYPE_DEFAULT_NO_COND]                = 1,
-    [POKENAV_MENU_TYPE_UNLOCK_MC_NO_COND]              = 2,
 #endif
     [POKENAV_MENU_TYPE_CONDITION]         = 2,
     [POKENAV_MENU_TYPE_CONDITION_SEARCH]  = 5
@@ -49,6 +53,64 @@ static const u8 sLastCursorPositions[] =
 
 static const u8 sMenuItems[][MAX_POKENAV_MENUITEMS] =
 {
+#if IS_HNS
+    [POKENAV_MENU_TYPE_DEFAULT] =
+    {
+        POKENAV_MENUITEM_MAP,
+        POKENAV_MENUITEM_CONDITION,
+        POKENAV_MENUITEM_TYPE_CHART,
+        [3 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
+    },
+    [POKENAV_MENU_TYPE_UNLOCK_MC] =
+    {
+        POKENAV_MENUITEM_MAP,
+        POKENAV_MENUITEM_CONDITION,
+        POKENAV_MENUITEM_MATCH_CALL,
+        POKENAV_MENUITEM_TYPE_CHART,
+        [4 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
+    },
+    [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS] =
+    {
+        POKENAV_MENUITEM_MAP,
+        POKENAV_MENUITEM_CONDITION,
+        POKENAV_MENUITEM_MATCH_CALL,
+        POKENAV_MENUITEM_RIBBONS,
+        POKENAV_MENUITEM_TYPE_CHART,
+        [5 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
+    },
+    [POKENAV_MENU_TYPE_UNLOCK_MC_RADIO] =
+    {
+        POKENAV_MENUITEM_MAP,
+        POKENAV_MENUITEM_CONDITION,
+        POKENAV_MENUITEM_MATCH_CALL,
+        POKENAV_MENUITEM_RADIO,
+        POKENAV_MENUITEM_TYPE_CHART,
+        [5 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
+    },
+    [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS_RADIO] =
+    {
+        POKENAV_MENUITEM_MAP,
+        POKENAV_MENUITEM_CONDITION,
+        POKENAV_MENUITEM_MATCH_CALL,
+        POKENAV_MENUITEM_RADIO,
+        POKENAV_MENUITEM_RIBBONS,
+        POKENAV_MENUITEM_TYPE_CHART,
+        POKENAV_MENUITEM_SWITCH_OFF
+    },
+    [POKENAV_MENU_TYPE_DEFAULT_NO_COND] =
+    {
+        POKENAV_MENUITEM_MAP,
+        POKENAV_MENUITEM_TYPE_CHART,
+        [2 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
+    },
+    [POKENAV_MENU_TYPE_UNLOCK_MC_NO_COND] =
+    {
+        POKENAV_MENUITEM_MAP,
+        POKENAV_MENUITEM_MATCH_CALL,
+        POKENAV_MENUITEM_TYPE_CHART,
+        [3 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
+    },
+#else
     [POKENAV_MENU_TYPE_DEFAULT] =
     {
         POKENAV_MENUITEM_MAP,
@@ -69,35 +131,6 @@ static const u8 sMenuItems[][MAX_POKENAV_MENUITEMS] =
         POKENAV_MENUITEM_MATCH_CALL,
         POKENAV_MENUITEM_RIBBONS,
         [4 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
-    },
-#if IS_HNS
-    [POKENAV_MENU_TYPE_UNLOCK_MC_RADIO] =
-    {
-        POKENAV_MENUITEM_MAP,
-        POKENAV_MENUITEM_CONDITION,
-        POKENAV_MENUITEM_MATCH_CALL,
-        POKENAV_MENUITEM_RADIO,
-        [4 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
-    },
-    [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS_RADIO] =
-    {
-        POKENAV_MENUITEM_MAP,
-        POKENAV_MENUITEM_CONDITION,
-        POKENAV_MENUITEM_MATCH_CALL,
-        POKENAV_MENUITEM_RADIO,
-        POKENAV_MENUITEM_RIBBONS,
-        POKENAV_MENUITEM_SWITCH_OFF
-    },
-    [POKENAV_MENU_TYPE_DEFAULT_NO_COND] =
-    {
-        POKENAV_MENUITEM_MAP,
-        [1 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
-    },
-    [POKENAV_MENU_TYPE_UNLOCK_MC_NO_COND] =
-    {
-        POKENAV_MENUITEM_MAP,
-        POKENAV_MENUITEM_MATCH_CALL,
-        [2 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
     },
 #endif
     [POKENAV_MENU_TYPE_CONDITION] =
@@ -217,6 +250,20 @@ bool32 PokenavCallback_Init_MainMenuCursorOnRadio(void)
     menu->menuType = GetPokenavMainMenuType();
     menu->cursorPos = GetCursorPosOfMenuItem(menu->menuType, POKENAV_MENUITEM_RADIO);
     menu->currMenuItem = POKENAV_MENUITEM_RADIO;
+    menu->helpBarIndex = HELPBAR_NONE;
+    SetMenuInputHandler(menu);
+    return TRUE;
+}
+
+bool32 PokenavCallback_Init_MainMenuCursorOnTypeChart(void)
+{
+    struct Pokenav_Menu *menu = AllocSubstruct(POKENAV_SUBSTRUCT_MAIN_MENU_HANDLER, sizeof(struct Pokenav_Menu));
+    if (!menu)
+        return FALSE;
+
+    menu->menuType = GetPokenavMainMenuType();
+    menu->cursorPos = GetCursorPosOfMenuItem(menu->menuType, POKENAV_MENUITEM_TYPE_CHART);
+    menu->currMenuItem = POKENAV_MENUITEM_TYPE_CHART;
     menu->helpBarIndex = HELPBAR_NONE;
     SetMenuInputHandler(menu);
     return TRUE;
@@ -341,6 +388,10 @@ static u32 HandleMainMenuInput(struct Pokenav_Menu *menu)
         case POKENAV_MENUITEM_RADIO:
             menu->helpBarIndex = HELPBAR_NONE;
             SetMenuIdAndCB(menu, POKENAV_RADIO);
+            return POKENAV_MENU_FUNC_OPEN_FEATURE;
+        case POKENAV_MENUITEM_TYPE_CHART:
+            menu->helpBarIndex = HELPBAR_NONE;
+            SetMenuIdAndCB(menu, POKENAV_TYPE_CHART);
             return POKENAV_MENU_FUNC_OPEN_FEATURE;
 #endif
         case POKENAV_MENUITEM_SWITCH_OFF:

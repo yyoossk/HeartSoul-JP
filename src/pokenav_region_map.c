@@ -17,6 +17,9 @@
 #include "task.h"
 #include "text_window.h"
 #include "window.h"
+#include "pokedex.h"
+#include "pokemon.h"
+#include "wild_encounter.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/region_map_sections.h"
@@ -225,11 +228,115 @@ u32 GetRegionMapCallback(void)
 static EWRAM_DATA u8 sDailyGiftWindowId = 0;
 static EWRAM_DATA u16 sDailyGiftSavedTilemap[(DAILY_GIFT_WIN_WIDTH + 2) * (DAILY_GIFT_WIN_HEIGHT + 2)] = {0};
 
+// HnS JP: Aボタンで その ばしょの「きょう まだ できること」と「でる ポケモン」を みる
+#define MAP_INFO_MAX_SPECIES 45
+#define MAP_INFO_PER_PAGE    9
+#define MAP_INFO_MAX_GIFTS   3
+struct MapInfoPopup
+{
+    u16 species[MAP_INFO_MAX_SPECIES];
+    const u8 *gifts[MAP_INFO_MAX_GIFTS];
+    u8 numSpecies;
+    u8 numGifts;
+    u8 page;
+    u8 numPages;
+};
+static EWRAM_DATA struct MapInfoPopup sMapInfo = {0};
+
 static const u8 sDailyGiftTextColors[3] = { TEXT_COLOR_RED, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY };
+static const u8 sMapInfoCaughtColors[3] = { 4, 1, 2 };   // しろ：つかまえた
+static const u8 sMapInfoNotCaughtColors[3] = { 4, 2, 5 };  // くろ：まだ
+
+static void AddMapInfoSpecies(u16 species)
+{
+    u32 i;
+    species = SanitizeSpeciesId(species);
+    if (species == SPECIES_NONE || sMapInfo.numSpecies >= MAP_INFO_MAX_SPECIES)
+        return;
+    for (i = 0; i < sMapInfo.numSpecies; i++)
+    {
+        if (sMapInfo.species[i] == species)
+            return;
+    }
+    sMapInfo.species[sMapInfo.numSpecies++] = species;
+}
+
+static void AddMapInfoTable(const struct WildPokemonInfo *info, u32 count)
+{
+    u32 i;
+    if (info == NULL || info->wildPokemon == NULL)
+        return;
+    for (i = 0; i < count; i++)
+        AddMapInfoSpecies(info->wildPokemon[i].species);
+}
+
+static void GatherMapSecSpecies(mapsec_u16_t mapSec)
+{
+    u32 i, t;
+    sMapInfo.numSpecies = 0;
+    for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+    {
+        const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
+        if (header == NULL || header->regionMapSectionId != mapSec)
+            continue;
+        for (t = 0; t < TIMES_OF_DAY_COUNT; t++)
+        {
+            const struct WildEncounterTypes *types = &gWildMonHeaders[i].encounterTypes[t];
+            AddMapInfoTable(types->landMonsInfo, LAND_WILD_COUNT);
+            AddMapInfoTable(types->waterMonsInfo, WATER_WILD_COUNT);
+            AddMapInfoTable(types->rockSmashMonsInfo, ROCK_WILD_COUNT);
+            AddMapInfoTable(types->fishingMonsInfo, FISH_WILD_COUNT);
+        }
+    }
+}
+
+static void DrawMapInfoPage(void)
+{
+    u32 i, first, n;
+    u32 pageStart = (sMapInfo.numGifts != 0) ? 1 : 0;
+    u8 buf[24];
+
+    FillWindowPixelBuffer(sDailyGiftWindowId, PIXEL_FILL(4));
+    FillWindowPixelRect(sDailyGiftWindowId, PIXEL_FILL(5), 0, 0, DAILY_GIFT_WIN_WIDTH * 8, 1);
+    if (sMapInfo.numPages > 1)
+    {
+        u8 *end = ConvertIntToDecimalStringN(buf, sMapInfo.page + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+        end = StringCopy(end, COMPOUND_STRING("／"));
+        ConvertIntToDecimalStringN(end, sMapInfo.numPages, STR_CONV_MODE_LEFT_ALIGN, 1);
+        AddTextPrinterParameterized3(sDailyGiftWindowId, FONT_NORMAL, DAILY_GIFT_WIN_WIDTH * 8 - 28, 1, sDailyGiftTextColors, TEXT_SKIP_DRAW, buf);
+    }
+
+    if (sMapInfo.numGifts != 0 && sMapInfo.page == 0)
+    {
+        AddTextPrinterParameterized3(sDailyGiftWindowId, FONT_NORMAL, 4, 1, sDailyGiftTextColors, TEXT_SKIP_DRAW, COMPOUND_STRING("きょう　まだ　できること"));
+        for (i = 0; i < sMapInfo.numGifts; i++)
+            AddTextPrinterParameterized3(sDailyGiftWindowId, FONT_NORMAL, 12, 16 + i * 14, sDailyGiftTextColors, TEXT_SKIP_DRAW, sMapInfo.gifts[i]);
+    }
+    else
+    {
+        bool32 showUnseen = gSaveBlock3Ptr->challengeSettings.dexNavShowUnseen;
+        AddTextPrinterParameterized3(sDailyGiftWindowId, FONT_NORMAL, 4, 1, sDailyGiftTextColors, TEXT_SKIP_DRAW, COMPOUND_STRING("でる　ポケモン　しろは　つかまえた"));
+        first = (sMapInfo.page - pageStart) * MAP_INFO_PER_PAGE;
+        n = sMapInfo.numSpecies - first;
+        if (n > MAP_INFO_PER_PAGE)
+            n = MAP_INFO_PER_PAGE;
+        for (i = 0; i < n; i++)
+        {
+            u16 species = sMapInfo.species[first + i];
+            u32 dexNum = SpeciesToNationalPokedexNum(species);
+            bool32 caught = GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT);
+            bool32 seen = caught || GetSetPokedexFlag(dexNum, FLAG_GET_SEEN);
+            const u8 *name = (seen || showUnseen) ? GetSpeciesName(species) : COMPOUND_STRING("？？？？？");
+            AddTextPrinterParameterized3(sDailyGiftWindowId, FONT_NORMAL, 6 + (i % 3) * 68, 16 + (i / 3) * 14,
+                caught ? sMapInfoCaughtColors : sMapInfoNotCaughtColors, TEXT_SKIP_DRAW, name);
+        }
+    }
+    CopyWindowToVram(sDailyGiftWindowId, COPYWIN_FULL);
+}
 
 static bool32 ShowDailyGiftWindow(mapsec_u16_t mapSec)
 {
-    const u8 *names[3];
+    const u8 *names[MAP_INFO_MAX_GIFTS];
     u32 count = GetDailyGiftsAtMapSec(mapSec, names, ARRAY_COUNT(names));
     u16 *tilemap = GetBgTilemapBuffer(0);
     u32 i, x, y;
@@ -244,10 +351,18 @@ static bool32 ShowDailyGiftWindow(mapsec_u16_t mapSec)
         .baseBlock = 0x60,
     };
 
-    if (count == 0 || tilemap == NULL)
+    if (tilemap == NULL)
         return FALSE;
     if (count > ARRAY_COUNT(names))
         count = ARRAY_COUNT(names);
+    sMapInfo.numGifts = count;
+    for (i = 0; i < count; i++)
+        sMapInfo.gifts[i] = names[i];
+    GatherMapSecSpecies(mapSec);
+    if (sMapInfo.numGifts == 0 && sMapInfo.numSpecies == 0)
+        return FALSE;
+    sMapInfo.page = 0;
+    sMapInfo.numPages = (sMapInfo.numGifts != 0 ? 1 : 0) + (sMapInfo.numSpecies + MAP_INFO_PER_PAGE - 1) / MAP_INFO_PER_PAGE;
 
     for (y = 0; y < DAILY_GIFT_WIN_HEIGHT; y++)
         for (x = 0; x < DAILY_GIFT_WIN_WIDTH; x++)
@@ -256,18 +371,27 @@ static bool32 ShowDailyGiftWindow(mapsec_u16_t mapSec)
     sDailyGiftWindowId = AddWindow(&template);
     if (sDailyGiftWindowId == WINDOW_NONE)
         return FALSE;
-    FillWindowPixelBuffer(sDailyGiftWindowId, PIXEL_FILL(4));
-    FillWindowPixelRect(sDailyGiftWindowId, PIXEL_FILL(5), 0, 0, DAILY_GIFT_WIN_WIDTH * 8, 1);
-    AddTextPrinterParameterized3(sDailyGiftWindowId, FONT_NORMAL, 4, 1, sDailyGiftTextColors, TEXT_SKIP_DRAW, COMPOUND_STRING("きょう　まだ　できること"));
-    for (i = 0; i < count; i++)
-        AddTextPrinterParameterized3(sDailyGiftWindowId, FONT_NORMAL, 12, 16 + i * 14, sDailyGiftTextColors, TEXT_SKIP_DRAW, names[i]);
     PutWindowTilemap(sDailyGiftWindowId);
-    CopyWindowToVram(sDailyGiftWindowId, COPYWIN_FULL);
+    DrawMapInfoPage();
     return TRUE;
 }
 
 static u32 HandleDailyGiftWindowInput(struct Pokenav_RegionMapMenu *state)
 {
+    if (JOY_NEW(DPAD_LEFT) && sMapInfo.page > 0)
+    {
+        PlaySE(SE_SELECT);
+        sMapInfo.page--;
+        DrawMapInfoPage();
+        return POKENAV_MAP_FUNC_NONE;
+    }
+    if (JOY_NEW(A_BUTTON | DPAD_RIGHT) && sMapInfo.page + 1 < sMapInfo.numPages)
+    {
+        PlaySE(SE_SELECT);
+        sMapInfo.page++;
+        DrawMapInfoPage();
+        return POKENAV_MAP_FUNC_NONE;
+    }
     if (JOY_NEW(A_BUTTON | B_BUTTON))
     {
         u16 *tilemap = GetBgTilemapBuffer(0);

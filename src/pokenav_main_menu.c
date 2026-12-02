@@ -94,10 +94,10 @@ static const u8 *const sHelpBarTexts[HELPBAR_COUNT] =
 {
     [HELPBAR_NONE]                  = COMPOUND_STRING("{CLEAR 0x80}"),
 #if IS_HNS
-    [HELPBAR_MAP_ZOOMED_OUT]        = COMPOUND_STRING("{B_BUTTON}もどる"),
-    [HELPBAR_MAP_ZOOMED_IN]         = COMPOUND_STRING("{B_BUTTON}もどる"),
-    [HELPBAR_MAP_ZOOMED_OUT_CANFLY] = COMPOUND_STRING("{B_BUTTON}もどる　{R_BUTTON}そらをとぶ"),
-    [HELPBAR_MAP_ZOOMED_IN_CANFLY]  = COMPOUND_STRING("{B_BUTTON}もどる　{R_BUTTON}そらをとぶ"),
+    [HELPBAR_MAP_ZOOMED_OUT]        = COMPOUND_STRING("{A_BUTTON}みる　{B_BUTTON}もどる"),
+    [HELPBAR_MAP_ZOOMED_IN]         = COMPOUND_STRING("{A_BUTTON}みる　{B_BUTTON}もどる"),
+    [HELPBAR_MAP_ZOOMED_OUT_CANFLY] = COMPOUND_STRING("{A_BUTTON}みる {B_BUTTON}もどる {R_BUTTON}そらをとぶ"),
+    [HELPBAR_MAP_ZOOMED_IN_CANFLY]  = COMPOUND_STRING("{A_BUTTON}みる {B_BUTTON}もどる {R_BUTTON}そらをとぶ"),
 #else
     [HELPBAR_MAP_ZOOMED_OUT]        = COMPOUND_STRING("{A_BUTTON}ズーム　{B_BUTTON}もどる"),
     [HELPBAR_MAP_ZOOMED_IN]         = COMPOUND_STRING("{A_BUTTON}ぜんたい　{B_BUTTON}もどる"),
@@ -354,7 +354,11 @@ static u32 LoopedTask_InitPokenavMenu(s32 state)
         DecompressAndCopyTileDataToVram(0, &gPokenavHeader_Gfx, 0, 0, 0);
         SetBgTilemapBuffer(0, menu->tilemapBuffer);
         CopyToBgTilemapBuffer(0, &gPokenavHeader_Tilemap, 0, 0);
-        CopyPaletteIntoBufferUnfaded(gPokenavHeader_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+        {
+            u16 pal[16];
+            HnsPokegear_TintPalette(pal, gPokenavHeader_Pal, 16);
+            CopyPaletteIntoBufferUnfaded(pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+        }
         CopyBgTilemapBufferToVram(0);
         return LT_INC_AND_PAUSE;
     case 2:
@@ -540,6 +544,51 @@ bool32 IsPaletteFadeActive(void)
 void FadeToBlackExceptPrimary(void)
 {
     BlendPalettes(PALETTES_ALL & ~(1 << 16 | 1), 16, RGB_BLACK);
+}
+
+// HnS JP: ポケギアの いろ（「せってい」の　ポケギアのいろ）
+static const u8 sPokegearSkinColors[][3] =
+{
+    {0, 0, 0},
+    {31, 6, 6},   // あか
+    {6, 12, 31},  // あお
+    {6, 26, 8},   // みどり
+    {31, 27, 4},  // きいろ
+    {31, 12, 22}, // ピンク
+    {20, 8, 30},  // むらさき
+};
+
+void HnsPokegear_TintPalette(u16 *dst, const u16 *src, u32 count)
+{
+    u32 skin = gSaveBlock3Ptr->challengeSettings.pokegearSkin;
+    u32 i, c;
+
+    for (i = 0; i < count; i++)
+    {
+        u32 col = src[i];
+        if (skin == 0 || skin >= ARRAY_COUNT(sPokegearSkinColors) || i == 0)
+        {
+            dst[i] = col;
+            continue;
+        }
+        {
+            s32 r = col & 31, g = (col >> 5) & 31, b = (col >> 10) & 31;
+            s32 lum = (r * 3 + g * 6 + b) / 10;
+            s32 out[3];
+            for (c = 0; c < 3; c++)
+            {
+                s32 t = sPokegearSkinColors[skin][c];
+                // しろは しろのまま、はいいろに いろを つける
+                out[c] = (lum * t) / 31 + ((31 - t) * lum * lum) / (31 * 31);
+                // もとの いろと まぜる（あざやかな いろは のこす）
+                if (r != g || g != b)
+                    out[c] = (out[c] + (c == 0 ? r : c == 1 ? g : b)) / 2;
+                if (out[c] > 31) out[c] = 31;
+                if (out[c] < 0) out[c] = 0;
+            }
+            dst[i] = RGB(out[0], out[1], out[2]);
+        }
+    }
 }
 
 void InitBgTemplates(const struct BgTemplate *templates, int count)

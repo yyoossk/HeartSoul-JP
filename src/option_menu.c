@@ -59,6 +59,7 @@ enum {
     ITEM_MAIN_CLOCK,
     ITEM_MAIN_FIELD_CONFIRM,
     ITEM_MAIN_DEXNAV_UNSEEN,
+    ITEM_MAIN_POKEGEAR_SKIN,
     ITEM_MAIN_FRAMETYPE,
     ITEM_MAIN_COUNT,
 };
@@ -73,6 +74,7 @@ enum {
     ITEM_BATTLE_LR_RUN,
     ITEM_BATTLE_LEVEL_CAP,
     ITEM_BATTLE_NICKNAME,
+    ITEM_BATTLE_RETRY,
     ITEM_BATTLE_COUNT,
 };
 
@@ -390,6 +392,32 @@ static const u8 *const sDesc_Nickname[] = {
     COMPOUND_STRING("つかまえた　ポケモンに\nニックネームを　つけるか　きく"),
     COMPOUND_STRING("つかまえた　ポケモンに\nニックネームを　つけるか　きかない"),
 };
+static const u8 *const sChoices_Retry[] = {
+    COMPOUND_STRING("もどる"),
+    COMPOUND_STRING("やりなおす"),
+};
+static const u8 *const sDesc_Retry[] = {
+    COMPOUND_STRING("トレーナーに　まけたら\nポケモンセンターに　もどります"),
+    COMPOUND_STRING("トレーナーに　まけたら　たたかう\nまえの　ようすに　もどります"),
+};
+static const u8 *const sChoices_PokegearSkin[] = {
+    COMPOUND_STRING("いつもの"),
+    COMPOUND_STRING("あか"),
+    COMPOUND_STRING("あお"),
+    COMPOUND_STRING("みどり"),
+    COMPOUND_STRING("きいろ"),
+    COMPOUND_STRING("ピンク"),
+    COMPOUND_STRING("むらさき"),
+};
+static const u8 *const sDesc_PokegearSkin[] = {
+    COMPOUND_STRING("ポケギアの　いろを　かえます"),
+    COMPOUND_STRING("ポケギアの　いろを　かえます"),
+    COMPOUND_STRING("ポケギアの　いろを　かえます"),
+    COMPOUND_STRING("ポケギアの　いろを　かえます"),
+    COMPOUND_STRING("ポケギアの　いろを　かえます"),
+    COMPOUND_STRING("ポケギアの　いろを　かえます"),
+    COMPOUND_STRING("ポケギアの　いろを　かえます"),
+};
 static const u8 *const sChoices_TimeOfDay[] = {
     COMPOUND_STRING("じどう"),
     COMPOUND_STRING("あさ"),
@@ -565,6 +593,12 @@ static const struct OptionMenuItem sTabItems_Main[] = {
         .numChoices   = 2,
         .choiceNames  = sChoices_DexNavUnseen,
     },
+    [ITEM_MAIN_POKEGEAR_SKIN] = {
+        .name         = COMPOUND_STRING("ポケギアのいろ"),
+        .descriptions = sDesc_PokegearSkin,
+        .numChoices   = 7,
+        .choiceNames  = sChoices_PokegearSkin,
+    },
     [ITEM_MAIN_FRAMETYPE] = {
         .name         = COMPOUND_STRING("ウインドウ"),
         .descriptions = sDesc_FrameType,
@@ -627,6 +661,12 @@ static const struct OptionMenuItem sTabItems_Battle[] = {
         .descriptions = sDesc_Nickname,
         .numChoices   = 2,
         .choiceNames  = sChoices_Confirm,
+    },
+    [ITEM_BATTLE_RETRY] = {
+        .name         = COMPOUND_STRING("まけたら"),
+        .descriptions = sDesc_Retry,
+        .numChoices   = 2,
+        .choiceNames  = sChoices_Retry,
     },
 };
 
@@ -1282,6 +1322,8 @@ static void SaveOptions(void)
     cs->fieldMoveNoConfirm = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_FIELD_CONFIRM);
     cs->tx_Challenges_LevelCap = *GetSelectionPtr(TAB_BATTLE, ITEM_BATTLE_LEVEL_CAP);
     cs->nicknameSkip       = *GetSelectionPtr(TAB_BATTLE, ITEM_BATTLE_NICKNAME);
+    cs->battleRetry        = *GetSelectionPtr(TAB_BATTLE, ITEM_BATTLE_RETRY);
+    cs->pokegearSkin       = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_POKEGEAR_SKIN);
     cs->timeOfDayMode      = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_TIMEOFDAY);
     cs->dexNavShowUnseen   = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_DEXNAV_UNSEEN);
 
@@ -1400,6 +1442,8 @@ void CB2_InitOptionMenu(void)
         *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_FIELD_CONFIRM) = cs->fieldMoveNoConfirm;
         *GetSelectionPtr(TAB_BATTLE, ITEM_BATTLE_LEVEL_CAP) = cs->tx_Challenges_LevelCap;
         *GetSelectionPtr(TAB_BATTLE, ITEM_BATTLE_NICKNAME)  = cs->nicknameSkip;
+        *GetSelectionPtr(TAB_BATTLE, ITEM_BATTLE_RETRY)     = cs->battleRetry;
+        *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_POKEGEAR_SKIN) = (cs->pokegearSkin < 7) ? cs->pokegearSkin : 0;
         *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_TIMEOFDAY)    = cs->timeOfDayMode;
         *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_DEXNAV_UNSEEN) = cs->dexNavShowUnseen;
 

@@ -113,6 +113,8 @@ static u32 ShowCheckPageUp(s32);
 static u32 ShowCheckPageDown(s32);
 static u32 ExitCheckPage(s32);
 static u32 ExitMatchCall(s32);
+static u32 DoDeleteContactMessage(s32);
+static u32 ReloadMatchCall(s32);
 
 static const u16 sMatchCallUI_Pal[] = INCBIN_U16("graphics/pokenav/match_call/ui.gbapal");
 static const u32 sMatchCallUI_Gfx[] = INCBIN_U32("graphics/pokenav/match_call/ui.4bpp.smol");
@@ -126,6 +128,7 @@ static const u32 sPokeball_Gfx[] = INCBIN_U32("graphics/pokenav/match_call/pokeb
 
 static const u8 gText_NumberRegistered[] = _("とうろくすう");
 static const u8 gText_NumberOfBattles[] = _("たいせんすう");
+static const u8 sText_ContactDeleted[] = _("でんわちょうから　けしました\nもう　でんわは　かかって　きません");
 static const u8 gText_TrainerCloseBy[] = _("その　トレーナーは　ちかくに　います\nちょくせつ　はなしかけてね！");
 static const u8 gText_Unknown[] = _("ふめい");
 
@@ -177,7 +180,9 @@ static const LoopedTask sMatchCallLoopTaskFuncs[] =
     [POKENAV_MC_FUNC_CHECK_PAGE_UP]       = ShowCheckPageUp,
     [POKENAV_MC_FUNC_CHECK_PAGE_DOWN]     = ShowCheckPageDown,
     [POKENAV_MC_FUNC_EXIT_CHECK_PAGE]     = ExitCheckPage,
-    [POKENAV_MC_FUNC_EXIT]                = ExitMatchCall
+    [POKENAV_MC_FUNC_EXIT]                = ExitMatchCall,
+    [POKENAV_MC_FUNC_DELETE_MSG]          = DoDeleteContactMessage,
+    [POKENAV_MC_FUNC_RELOAD]              = ReloadMatchCall,
 };
 
 static const struct WindowTemplate sMatchCallLocationWindowTemplate =
@@ -206,6 +211,7 @@ static const u8 *const sMatchCallOptionTexts[MATCH_CALL_OPTION_COUNT] =
 {
     [MATCH_CALL_OPTION_CALL]   = COMPOUND_STRING("でんわ"),
     [MATCH_CALL_OPTION_CHECK]  = COMPOUND_STRING("みる"),
+    [MATCH_CALL_OPTION_DELETE] = COMPOUND_STRING("けす"),
     [MATCH_CALL_OPTION_CANCEL] = COMPOUND_STRING("やめる")
 };
 
@@ -644,6 +650,49 @@ static u32 DoTrainerCloseByMessage(s32 state)
         break;
     }
 
+    return LT_FINISH;
+}
+
+// HnS JP: でんわちょうから けした ときの メッセージ
+static u32 DoDeleteContactMessage(s32 state)
+{
+    struct Pokenav_MatchCallGfx *gfx = GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_OPEN);
+    switch (state)
+    {
+    case 0:
+        PlaySE(SE_SELECT);
+        DrawMsgBoxForCloseByMsg(gfx);
+        PokenavList_ToggleVerticalArrows(TRUE);
+        return LT_INC_AND_PAUSE;
+    case 1:
+        if (IsDma3ManagerBusyWithBgCopy2(gfx))
+            return LT_PAUSE;
+        AddTextPrinterParameterized(gfx->msgBoxWindowId, FONT_NORMAL, sText_ContactDeleted, 0, 1, 1, NULL);
+        return LT_INC_AND_PAUSE;
+    case 2:
+        if (WaitForTrainerIsCloseByText(gfx))
+            return LT_PAUSE;
+        break;
+    }
+    return LT_FINISH;
+}
+
+// けした あと、ヘッダーは そのままで リストを つくりなおす
+static u32 ReloadMatchCall(s32 state)
+{
+    switch (state)
+    {
+    case 0:
+        PlaySE(SE_SELECT);
+        SetPokeballIconsFlashing(FALSE);
+        PokenavFadeScreen(POKENAV_FADE_TO_BLACK);
+        return LT_INC_AND_PAUSE;
+    case 1:
+        if (IsPaletteFadeActive())
+            return LT_PAUSE;
+        SetLeftHeaderSpritesInvisibility();
+        break;
+    }
     return LT_FINISH;
 }
 
