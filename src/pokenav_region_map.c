@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "party_menu.h"
 #include "bg.h"
 #include "decompress.h"
@@ -279,6 +280,11 @@ static void GatherMapSecSpecies(mapsec_u16_t mapSec)
         const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
         if (header == NULL || header->regionMapSectionId != mapSec)
             continue;
+#if IS_HNS
+        // KJ: 1しゅうめの　カントーは　ファイアレッドの　マップ、そのあとは　ハート＆ソウルの　マップ　だけ
+        if ((gWildMonHeaders[i].mapGroup >= MAP_GROUP(MAP_BATTLE_COLOSSEUM_2P_FRLG)) != (KJ_IsFirstKanto() != FALSE))
+            continue;
+#endif
         for (t = 0; t < TIMES_OF_DAY_COUNT; t++)
         {
             const struct WildEncounterTypes *types = &gWildMonHeaders[i].encounterTypes[t];
