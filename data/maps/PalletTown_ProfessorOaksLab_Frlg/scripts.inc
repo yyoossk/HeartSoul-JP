@@ -1117,6 +1117,7 @@ PalletTown_ProfessorOaksLab_EventScript_ChoseStarter::
 	msgbox PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic
 	call EventScript_RestorePrevTextColor
 	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_EXP_SHARE_ENABLED @ KJ: ハート＆ソウルと おなじく さいしょから がくしゅうそうち オン
 	setflag FLAG_KJ_PALLET_LADY_NOT_BLOCKING_SIGN
 	givemon PLAYER_STARTER_SPECIES, 5
 	copyvar VAR_STARTER_MON, PLAYER_STARTER_NUM
