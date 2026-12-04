@@ -48,7 +48,7 @@ SSAnne_CaptainsOffice_EventScript_Book::
 	end
 
 SSAnne_CaptainsOffice_Text_CaptainIFeelSeasick::
-	.string "　ハろがいかあぜぱにくそ　ナぱにくけえMうヌズぱにくニぅ　あぇえづぜのくりぇ　ぽあ　ゴぱのくア　　そ　Fぱにくけえでウああ　そ　ナぴにくは　ィウあはあィあ　はいィずあけけそ　ェぴにくけえるがいにンぞあ　フいそ　けぷにくけえネぽあ　ゼぱのくア　　フいぽあ　ゴぱのくア　　そ　,ぴにくけえフいそ　ひぷにくけういそ　ぃぷにくけういせんちょう“おえー…！\n"
+	.string "せんちょう“おえー…！\n"
 	.string "ふなよいで…　すっかり　ダウンだ\l"
 	.string "くるしい…　…　うえ！$"
 

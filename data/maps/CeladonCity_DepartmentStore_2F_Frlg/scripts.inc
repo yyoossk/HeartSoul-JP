@@ -61,7 +61,7 @@ CeladonCity_DepartmentStore_2F_TMs::
 	end
 
 CeladonCity_DepartmentStore_2F_Text_SuperRepelMorePowerfulRepel::
-	.string "　そ　デぐねくけいいそ　Tぐねくけいいそ　zぐねくけういゆガあむすィい　かあゲっのくハコヌヂごのくニョぶぐねくそ　フぃのくけえフい　　　う　に　ね　せ　つ　ち　そ　た　ウ　　　フいゆガあむすィい　かあゲっのくハコヌヂごのくニョャぐねくそ　フぃのくけえフい　ゆあぁあざあぜあぱあぷあ　　フいシルバースプレーは　よわい\n"
+	.string "シルバースプレーは　よわい\n"
 	.string "ポケモンが　とびでて　こなくなる\p"
 	.string "ほう！　むしよけスプレーの\n"
 	.string "きょうりょくな　やつだな$"

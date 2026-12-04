@@ -110,11 +110,6 @@ Route18_EastEntrance_1F_Movement_WalkRight::
 	step_end
 
 Route18_EastEntrance_1F_Text_NeedBicycleForCyclingRoad::
-	.string "　ャrねくア　　うち\n"
-	.string "ちち\n"
-	.string "ちちち\n"
-	.string "ちちちち\n"
-	.string "て\n"
 	.string "サイクリング　ロード　には\n"
 	.string "じてんしゃで　いって　ください！$"
 

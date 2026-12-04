@@ -84,10 +84,6 @@ Route6_NorthEntrance_Movement_BlockPlayerEntry::
 	step_end
 
 Route6_NorthEntrance_Text_ThirstyOnGuardDuty::
-	.string "　カSねくア　　うてて\n"
-	.string "て\n"
-	.string "り\n"
-	.string "た\n"
 	.string "わたし　まじめな　けいびいん\n"
 	.string "はー…\l"
 	.string "のどが　かわいた！\l"

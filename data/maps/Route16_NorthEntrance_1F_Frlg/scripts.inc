@@ -114,12 +114,7 @@ Route16_NorthEntrance_1F_EventScript_OldMan::
 	end
 
 Route16_NorthEntrance_1F_Text_NoPedestriansOnCyclingRoad::
-	.string "　１nねくア　　うち\n"
-	.string "ちち\n"
-	.string "ちちち\n"
-	.string "ちちちち\n"
-	.string "て\n"
-	.string "そ　てoねくけいいサイクリング　ロードは\n"
+	.string "サイクリング　ロードは\n"
 	.string "あるいて　すすむと　キケンです！\l"
 	.string "じてんしゃに　のって　きてね$"
 

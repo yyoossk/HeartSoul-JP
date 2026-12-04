@@ -96,10 +96,6 @@ Route8_WestEntrance_Movement_BlockPlayerEntry::
 	step_end
 
 Route8_WestEntrance_Text_ThirstyOnGuardDuty::
-	.string "　ホVねくア　　うち\n"
-	.string "ちち\n"
-	.string "よ\n"
-	.string "て\n"
 	.string "わたし　まじめな　けいびいん\n"
 	.string "はー…\l"
 	.string "のどが　かわいた！\l"
