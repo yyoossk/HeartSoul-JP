@@ -110,7 +110,7 @@ static const struct WindowTemplate sWindowTemplates[] =
         .width = 8,
         .height = 2,
         .paletteNum = 15,
-        .baseBlock = 69,
+        .baseBlock = 90,  // HnS JP: きのみタグの え（90タイル）の あと
     },
     [WIN_SIZE_FIRM] = {
         .bg = 1,
@@ -119,7 +119,7 @@ static const struct WindowTemplate sWindowTemplates[] =
         .width = 18,
         .height = 4,
         .paletteNum = 15,
-        .baseBlock = 85,
+        .baseBlock = 106,
     },
     [WIN_DESC] = {
         .bg = 1,
@@ -128,7 +128,7 @@ static const struct WindowTemplate sWindowTemplates[] =
         .width = 25,
         .height = 4,
         .paletteNum = 15,
-        .baseBlock = 157,
+        .baseBlock = 178,
     },
     [WIN_BERRY_TAG] = {
         .bg = 0,
@@ -137,7 +137,7 @@ static const struct WindowTemplate sWindowTemplates[] =
         .width = 8,
         .height = 2,
         .paletteNum = 15,
-        .baseBlock = 257,
+        .baseBlock = 278,
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -503,11 +503,12 @@ static void DestroyBerrySprite(void)
 
 static void CreateFlavorCircleSprites(void)
 {
-    sBerryTag->flavorCircleIds[FLAVOR_SPICY] = CreateBerryFlavorCircleSprite(64);
-    sBerryTag->flavorCircleIds[FLAVOR_DRY] = CreateBerryFlavorCircleSprite(104);
-    sBerryTag->flavorCircleIds[FLAVOR_SWEET] = CreateBerryFlavorCircleSprite(144);
-    sBerryTag->flavorCircleIds[FLAVOR_BITTER] = CreateBerryFlavorCircleSprite(184);
-    sBerryTag->flavorCircleIds[FLAVOR_SOUR] = CreateBerryFlavorCircleSprite(224);
+    // HnS JP: きのみタグの あじの なまえ（からい・しぶい・あまい・にがい・すっぱい）に あわせる
+    sBerryTag->flavorCircleIds[FLAVOR_SPICY] = CreateBerryFlavorCircleSprite(66);
+    sBerryTag->flavorCircleIds[FLAVOR_DRY] = CreateBerryFlavorCircleSprite(98);
+    sBerryTag->flavorCircleIds[FLAVOR_SWEET] = CreateBerryFlavorCircleSprite(130);
+    sBerryTag->flavorCircleIds[FLAVOR_BITTER] = CreateBerryFlavorCircleSprite(162);
+    sBerryTag->flavorCircleIds[FLAVOR_SOUR] = CreateBerryFlavorCircleSprite(194);
 }
 
 static void SetFlavorCirclesVisiblity(void)
