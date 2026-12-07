@@ -31,6 +31,14 @@
 #include "constants/region_map_sections.h"
 #include "nuzlocke.h"
 
+#if IS_HNS
+// KJ: SaveBlock1 に あきが ないので ハナダの そだてやの ポケモンは SaveBlock3 に おく
+STATIC_ASSERT(sizeof(gSaveBlock3Ptr->kjRoute5DayCareMon) == sizeof(struct DaycareMon), KjRoute5DayCareSize);
+#define ROUTE5_DAYCARE_MON (*(struct DaycareMon *)gSaveBlock3Ptr->kjRoute5DayCareMon)
+#else
+#define ROUTE5_DAYCARE_MON (gSaveBlock1Ptr->route5DayCareMon)
+#endif
+
 #define IS_DITTO(species) (gSpeciesInfo[species].eggGroups[0] == EGG_GROUP_DITTO || gSpeciesInfo[species].eggGroups[1] == EGG_GROUP_DITTO)
 
 static void ClearDaycareMonMail(struct DaycareMail *mail);
@@ -1291,9 +1299,9 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
 
 bool8 ShouldEggHatch(void)
 {
-#if IS_FRLG
-    if (GetBoxMonData(&gSaveBlock1Ptr->route5DayCareMon.mon, MON_DATA_SANITY_HAS_SPECIES))
-        gSaveBlock1Ptr->route5DayCareMon.steps++;
+#if IS_FRLG || IS_HNS // KJ: ハナダの そだてや
+    if (GetBoxMonData(&ROUTE5_DAYCARE_MON.mon, MON_DATA_SANITY_HAS_SPECIES))
+        ROUTE5_DAYCARE_MON.steps++;
 #endif
     return TryProduceOrHatchEgg(&gSaveBlock1Ptr->daycare);
 }
@@ -1688,16 +1696,16 @@ static u8 ModifyBreedingScoreForOvalCharm(u8 score)
 
 void PutMonInRoute5Daycare(void)
 {
-#if IS_FRLG
+#if IS_FRLG || IS_HNS // KJ: ハナダの そだてや
     u8 monIdx = GetCursorSelectionMonId();
-    StorePokemonInDaycare(&gPlayerParty[monIdx], &gSaveBlock1Ptr->route5DayCareMon);
+    StorePokemonInDaycare(&gPlayerParty[monIdx], &ROUTE5_DAYCARE_MON);
 #endif
 }
 
 void GetCostToWithdrawRoute5DaycareMon(void)
 {
-#if IS_FRLG
-    u16 cost = GetDaycareCostForSelectedMon(&gSaveBlock1Ptr->route5DayCareMon);
+#if IS_FRLG || IS_HNS // KJ: ハナダの そだてや
+    u16 cost = GetDaycareCostForSelectedMon(&ROUTE5_DAYCARE_MON);
 #else
     u16 cost = 100;
 #endif
@@ -1706,8 +1714,8 @@ void GetCostToWithdrawRoute5DaycareMon(void)
 
 bool8 IsThereMonInRoute5Daycare(void)
 {
-#if IS_FRLG
-    if (GetBoxMonData(&gSaveBlock1Ptr->route5DayCareMon.mon, MON_DATA_SPECIES) != SPECIES_NONE)
+#if IS_FRLG || IS_HNS // KJ: ハナダの そだてや
+    if (GetBoxMonData(&ROUTE5_DAYCARE_MON.mon, MON_DATA_SPECIES) != SPECIES_NONE)
         return TRUE;
 #endif
 
@@ -1716,8 +1724,8 @@ bool8 IsThereMonInRoute5Daycare(void)
 
 u8 GetNumLevelsGainedForRoute5DaycareMon(void)
 {
-#if IS_FRLG
-    return GetNumLevelsGainedForDaycareMon(&gSaveBlock1Ptr->route5DayCareMon);
+#if IS_FRLG || IS_HNS // KJ: ハナダの そだてや
+    return GetNumLevelsGainedForDaycareMon(&ROUTE5_DAYCARE_MON);
 #else
     return 0;
 #endif
@@ -1725,8 +1733,8 @@ u8 GetNumLevelsGainedForRoute5DaycareMon(void)
 
 u16 TakePokemonFromRoute5Daycare(void)
 {
-#if IS_FRLG
-    return TakeSelectedPokemonFromDaycare(&gSaveBlock1Ptr->route5DayCareMon);
+#if IS_FRLG || IS_HNS // KJ: ハナダの そだてや
+    return TakeSelectedPokemonFromDaycare(&ROUTE5_DAYCARE_MON);
 #else
     return SPECIES_NONE;
 #endif

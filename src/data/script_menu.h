@@ -904,7 +904,7 @@ static const struct MenuAction sMultichoiceList_SeagallopVermilion[] = {
 const u8 sText_NoThanks[] = _("いらない");
 
 static const struct MenuAction sMultichoiceList_GameCornerPokemonPrizes[] = {
-#if defined(FIRERED)
+#if defined(FIRERED) || defined(POKEMON_HNS) // KJ: ソウルフレイムの カントーは ファイアレッド
     { COMPOUND_STRING("ケーシィ{CLEAR_TO 0x55}{FONT_SMALL}180コイン") },
     { COMPOUND_STRING("ピッピ{CLEAR_TO 0x55}{FONT_SMALL}500コイン") },
     { COMPOUND_STRING("ミニリュウ{CLEAR_TO 0x4B}{FONT_SMALL}2800コイン") },

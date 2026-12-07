@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "item_use.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -204,7 +205,8 @@ static void DisplayCannotUseItemMessage(u8 taskId, bool8 isUsingRegisteredKeyIte
 
 void DisplayDadsAdviceCannotUseItemMessage(u8 taskId, bool8 isUsingRegisteredKeyItemOnField)
 {
-    DisplayCannotUseItemMessage(taskId, isUsingRegisteredKeyItemOnField, gText_DadsAdvice);
+    // KJ: 1しゅうめの カントーでは ファイアレッドと おなじ オーキドの ことば
+    DisplayCannotUseItemMessage(taskId, isUsingRegisteredKeyItemOnField, KJ_IsFirstKanto() ? gText_OaksAdviceKj : gText_DadsAdvice);
 }
 
 static void DisplayCannotDismountBikeMessage(u8 taskId, bool8 isUsingRegisteredKeyItemOnField)

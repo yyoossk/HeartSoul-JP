@@ -1,4 +1,7 @@
 SafariZone_EventScript_OutOfBallsMidBattle::
+#if IS_HNS
+	goto_if_unset FLAG_KJ_JOHTO_STARTED, SafariZone_EventScript_KjExitMidBattle @ KJ: 1しゅうめの カントーは ファイアレッドの サファリ
+#endif
 #if IS_FRLG
 	setvar VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 3
 #elif IS_HNS
@@ -23,6 +26,9 @@ SafariZone_EventScript_ExitKantoMidBattle::
 	end
 
 SafariZone_EventScript_Exit::
+#if IS_HNS
+	goto_if_unset FLAG_KJ_JOHTO_STARTED, SafariZone_EventScript_KjExit
+#endif
 #if IS_FRLG
 	setvar VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 1
 #elif IS_HNS
@@ -41,6 +47,22 @@ SafariZone_EventScript_Exit::
 #endif
 	waitstate
 	end
+
+#if IS_HNS
+@ KJ: ファイアレッドと おなじ セキチクシティの サファリゾーンの いりぐちへ もどる
+SafariZone_EventScript_KjExitMidBattle::
+	setvar VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 3
+	special ExitSafariMode
+	setwarp MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 4, 1
+	end
+
+SafariZone_EventScript_KjExit::
+	setvar VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 1
+	special ExitSafariMode
+	warp MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 4, 1
+	waitstate
+	end
+#endif
 
 SafariZone_EventScript_ExitKanto::
 	clearflag FLAG_IN_KANTO_SAFARI_ZONE

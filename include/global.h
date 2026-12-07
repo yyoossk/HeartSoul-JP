@@ -367,6 +367,9 @@ struct SaveBlock3
 #endif
     struct ChallengeSettings challengeSettings;
     u16 registeredItemHold;
+#if IS_HNS
+    u32 kjRoute5DayCareMon[35]; // カントー＆ジョウト: ハナダの そだてや（5ばんどうろ）の struct DaycareMon（140バイト）
+#endif
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

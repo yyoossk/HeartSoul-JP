@@ -39,6 +39,8 @@ FuchsiaCity_SafariZone_Entrance_EventScript_ExitWarpIn::
 @ When player re-enters the entrance building with balls/steps remaining
 FuchsiaCity_SafariZone_Entrance_EventScript_ExitEarly::
 	lockall
+	getplayerxy VAR_TEMP_3, VAR_TEMP_4
+	goto_if_ge VAR_TEMP_4, 6, FuchsiaCity_SafariZone_Entrance_EventScript_KjResetFromCity @ KJ: まちから はいってきた（サファリが おわって いなかった）
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox FuchsiaCity_SafariZone_Entrance_Text_GoingToLeaveSafariZoneEarly, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, FuchsiaCity_SafariZone_Entrance_EventScript_ReturnToSafariZone
@@ -46,6 +48,13 @@ FuchsiaCity_SafariZone_Entrance_EventScript_ExitEarly::
 	closemessage
 	applymovement LOCALID_PLAYER, FuchsiaCity_SafariZone_Entrance_Movement_Exit
 	waitmovement 0
+	special ExitSafariMode
+	setvar VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0
+	releaseall
+	end
+
+@ KJ: まちの いりぐちから はいって きたときは そのまま サファリを おわらせる（うごけなくなる のを ふせぐ）
+FuchsiaCity_SafariZone_Entrance_EventScript_KjResetFromCity::
 	special ExitSafariMode
 	setvar VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0
 	releaseall

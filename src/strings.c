@@ -174,6 +174,7 @@ const u8 gText_ThrewAwayVar2Var1s[] = _("{STR_VAR_1}を　{STR_VAR_2}こ\nすて
 const u8 gText_ConfirmTossItems[] = _("{STR_VAR_1}を　{STR_VAR_2}こ\nすてても\nいいですか？");
 #if IS_HNS
     const u8 gText_DadsAdvice[] = _("ウツギはかせの　ことば‥\n{PLAYER}！　ものには　つかう\lときと　ばしょが　あるのだよ！{PAUSE_UNTIL_PRESS}");
+    const u8 gText_OaksAdviceKj[] = _("オーキドの　ことば⋯⋯\n{PLAYER}よ！　こういうものには\lつかいどきが　あるのじゃ！{PAUSE_UNTIL_PRESS}");
 #else
     const u8 gText_DadsAdvice[] = _("パパの　ことば‥\n{PLAYER}！　ものには　つかう\lときと　ばしょが　あるんだ！{PAUSE_UNTIL_PRESS}");
 #endif

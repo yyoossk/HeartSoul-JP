@@ -2168,8 +2168,12 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     case MAPSEC_ROUTE_26:
         return FlagGet(FLAG_VISITED_RECEPTION_GATE) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_ROUTE_10:
+        if (Kj_FirstKanto())    // KJ: 1しゅうめの　カントーは　ポケモンセンターの　しるし　だけ（ファイアレッドと　おなじ）
+            return MAPSECTYPE_ROUTE;
         return FlagGet(FLAG_VISITED_ROUTE10) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_ROUTE_4:
+        if (Kj_FirstKanto())
+            return MAPSECTYPE_ROUTE;
         return FlagGet(FLAG_VISITED_ROUTE4) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
 #endif
 #if !IS_HNS
@@ -2434,18 +2438,7 @@ void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag)
         sRegionMap->playerIconSprite = NULL;
         return;
     }
-    #if IS_HNS
-    if (gSaveBlock2Ptr->playerGender == FEMALE)
-    {
-        sheet.data = sRegionMapPlayerIcon_KrisGfx;
-        palette.data = sRegionMapPlayerIcon_KrisPal;
-    }
-    else
-    {
-        sheet.data = sRegionMapPlayerIcon_GoldGfx;
-        palette.data = sRegionMapPlayerIcon_GoldPal;
-    }
-    #elif IS_FRLG
+    #if IS_FRLG || IS_HNS // KJ: ソウルフレイムの しゅじんこうは レッド／リーフ
     if (gSaveBlock2Ptr->playerGender == FEMALE)
     {
         sheet.data = sRegionMapPlayerIcon_LeafGfx;
