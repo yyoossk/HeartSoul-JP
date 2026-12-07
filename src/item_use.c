@@ -58,6 +58,7 @@ static void Task_UseItemfinder(u8);
 static void Task_CloseItemfinderMessage(u8);
 static void Task_HiddenItemNearby(u8);
 static void Task_StandingOnHiddenItem(u8);
+static void Task_DigUpUnderfootItemKj(u8);
 static void PlayerFaceHiddenItem(enum Direction);
 static void CheckForHiddenItemsInMapConnection(u8);
 static void Task_OpenRegisteredPokeblockCase(u8);
@@ -708,8 +709,50 @@ static void Task_StandingOnHiddenItem(u8 taskId)
         tCounter++;
 
         if (tCounter == 4)
-            DisplayItemMessageOnField(taskId, sText_ItemFinderOnTop, Task_CloseItemfinderMessage);
+            DisplayItemMessageOnField(taskId, sText_ItemFinderOnTop, Task_DigUpUnderfootItemKj);
     }
+}
+
+// KJ: ファイアレッドの マップの「あしもとに うまっている どうぐ」（underfoot）は
+// A ボタンでは ひろえないので、ダウジングマシンで まうえに いるとき ほりだす（ファイアレッドと おなじ）
+static bool32 SetUnderfootHiddenItemKj(void)
+{
+    s16 x, y;
+    u32 i;
+    const struct MapEvents *events = gMapHeader.events;
+
+    PlayerGetDestCoords(&x, &y);
+    x -= MAP_OFFSET;
+    y -= MAP_OFFSET;
+    for (i = 0; i < events->bgEventCount; i++)
+    {
+        const struct BgEvent *bg = &events->bgEvents[i];
+        if (bg->kind != BG_EVENT_HIDDEN_ITEM || bg->x != x || bg->y != y)
+            continue;
+        if (!bg->bgUnion.hiddenItem.underfoot)
+            continue;
+        if (FlagGet(bg->bgUnion.hiddenItem.hiddenItemId + FLAG_HIDDEN_ITEMS_START))
+            continue;
+        gSpecialVar_0x8004 = bg->bgUnion.hiddenItem.hiddenItemId + FLAG_HIDDEN_ITEMS_START;
+        gSpecialVar_0x8005 = bg->bgUnion.hiddenItem.item;
+        gSpecialVar_0x8009 = bg->bgUnion.hiddenItem.quantity;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static void Task_DigUpUnderfootItemKj(u8 taskId)
+{
+    if (!SetUnderfootHiddenItemKj())
+    {
+        Task_CloseItemfinderMessage(taskId);
+        return;
+    }
+    ClearDialogWindowAndFrame(0, TRUE);
+    ScriptUnfreezeObjectEvents();
+    UnlockPlayerFieldControls();
+    ScriptContext_SetupScript(EventScript_HiddenItemScript);
+    DestroyTask(taskId);
 }
 
 // Undefine itemfinder task data
