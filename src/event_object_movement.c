@@ -7477,16 +7477,17 @@ static void StartRunningAnim(struct ObjectEvent *objectEvent, struct Sprite *spr
 {
     // HnS JP: running shoes are faster (same step speed as the Acro Bike / water currents)
     InitNpcForMovement(objectEvent, sprite, direction, MOVE_SPEED_FAST_2);
-    // A fast step lasts only 4 frames, shorter than the first frame of the
-    // running animation, so the legs never moved. Show the left and right
-    // leg frames on alternate steps instead.
+    // A fast step lasts only 4 frames, shorter than the first (standing) frame
+    // of the running animation (5 frames), so starting each step there meant
+    // the legs never moved. Start each step on a leg frame instead (cmd 1 = one
+    // leg, cmd 3 = the other leg), alternating every step.
     if (!objectEvent->inanimate)
     {
         u8 animNum = GetRunningDirectionAnimNum(objectEvent->facingDirection);
-        bool32 secondLeg = (sprite->animNum == animNum && sprite->animCmdIndex < 2);
+        bool32 secondLeg = (sprite->animNum == animNum && (sprite->animCmdIndex == 1 || sprite->animCmdIndex == 2));
 
         sprite->animNum = animNum;
-        SeekSpriteAnim(sprite, secondLeg ? 2 : 0);
+        SeekSpriteAnim(sprite, secondLeg ? 3 : 1);
     }
 }
 
