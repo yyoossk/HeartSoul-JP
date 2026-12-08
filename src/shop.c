@@ -1285,8 +1285,12 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
             u16 berryId = GetBerryFromBall(itemId);
             if (berryId != ITEM_NONE)
             {
+                u32 len;
                 CopyItemName(berryId, gStringVar4);
-                gStringVar4[StringLength(gStringVar4) - 6] = EOS;
+                // HnS JP: drop the trailing "のみ" so the berry fits beside the ball name
+                len = StringLength(gStringVar4);
+                if (len > 2)
+                    gStringVar4[len - 2] = EOS;
                 StringAppend(gStringVar4, gText_Space);
                 StringAppend(gStringVar4, gText_xOne);
                 x = GetStringRightAlignXOffset(FONT_NARROW, gStringVar4, 120);
