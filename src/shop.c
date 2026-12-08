@@ -315,6 +315,8 @@ static void RemoveQuantityBerryIcon(void)
     }
 }
 
+static const u8 sText_KurtBerryKo[] = _("こ");
+
 static void PrintBerryCount(u8 windowId, u16 berryItem)
 {
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
@@ -326,9 +328,15 @@ static void PrintBerryCount(u8 windowId, u16 berryItem)
     }
 
     AddBerryIcon(berryItem);
-    ConvertIntToDecimalStringN(gStringVar1, CountTotalItemQuantityInBag(berryItem), STR_CONV_MODE_LEFT_ALIGN, 3);
-    StringExpandPlaceholders(gStringVar4, gText_InBagVar1);
-    AddTextPrinterParameterized(windowId, FONT_NORMAL, gStringVar4, 23, 5, 0, NULL);
+    // HnS JP: ボールの リストには きのみの なまえを ださず（ながい ボールの なまえと かさなるため）、ここに なまえと てもちの かずを だす
+    CopyItemName(berryItem, gStringVar4);
+    {
+        u8 *ptr = gStringVar4 + StringLength(gStringVar4);
+        *ptr++ = CHAR_SPACE;
+        ptr = ConvertIntToDecimalStringN(ptr, CountTotalItemQuantityInBag(berryItem), STR_CONV_MODE_LEFT_ALIGN, 3);
+        StringCopy(ptr, sText_KurtBerryKo);
+    }
+    AddTextPrinterParameterized(windowId, FONT_NARROW, gStringVar4, 23, 5, 0, NULL);
 }
 
 static u16 GetBPCostForItem(u16 itemId)
@@ -904,7 +912,7 @@ static const struct WindowTemplate sShopBuyMenuWindowTemplates[] =
         .bg = 0,
         .tilemapLeft = 1,
         .tilemapTop = 1,
-        .width = 10,
+        .width = 11,
         .height = 3,
         .paletteNum = 15,
         .baseBlock = 0x0222,
@@ -1285,10 +1293,7 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
             u16 berryId = GetBerryFromBall(itemId);
             if (berryId != ITEM_NONE)
             {
-                CopyItemName(berryId, gStringVar4);
-                gStringVar4[StringLength(gStringVar4) - 6] = EOS;
-                StringAppend(gStringVar4, gText_Space);
-                StringAppend(gStringVar4, gText_xOne);
+                StringCopy(gStringVar4, gText_xOne);
                 x = GetStringRightAlignXOffset(FONT_NARROW, gStringVar4, 120);
                 AddTextPrinterParameterized4(windowId, FONT_NARROW, x, y, 0, 0, sShopBuyMenuTextColors[COLORID_ITEM_LIST], TEXT_SKIP_DRAW, gStringVar4);
             }

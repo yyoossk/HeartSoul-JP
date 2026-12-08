@@ -237,7 +237,8 @@ static void CompleteWhenChosePokeblock(enum BattlerId battler)
 #if IS_HNS
 static void CB2_SafariBagExitAndReshow(void)
 {
-    if (gSpecialVar_ItemId != ITEM_NONE)
+    // HnS JP: サファリボールを なげた ときだけ のこりを へらす（じぶんの ボールでは へらさない）
+    if (gSpecialVar_ItemId == ITEM_SAFARI_BALL && gNumSafariBalls != 0)
         gNumSafariBalls--;
     CB2_SetUpReshowBattleScreenAfterMenu2();
 }
