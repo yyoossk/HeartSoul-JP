@@ -704,7 +704,7 @@ struct
     [MENU_ITEM]            = {COMPOUND_STRING("もちもの"),            CursorCb_Item},
     [MENU_GIVE]            = {gMenuText_Give,                     CursorCb_Give},
     [MENU_TAKE_ITEM]       = {COMPOUND_STRING("あずかる"),            CursorCb_TakeItem},
-    [MENU_MOVE_ITEM]       = {COMPOUND_STRING("わざ"),            CursorCb_MoveItem},
+    [MENU_MOVE_ITEM]       = {COMPOUND_STRING("いどう"),            CursorCb_MoveItem},
     [MENU_MAIL]            = {COMPOUND_STRING("メール"),            CursorCb_Mail},
     [MENU_TAKE_MAIL]       = {COMPOUND_STRING("とる"),            CursorCb_TakeMail},
     [MENU_READ]            = {COMPOUND_STRING("よむ"),            CursorCb_Read},
