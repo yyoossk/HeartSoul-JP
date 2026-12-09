@@ -25,9 +25,18 @@ CianwoodGym_Text_GymStatueCertified:
 CianwoodGym_EventScript_Chuck::
 	lock
 	faceplayer
+	goto_if_set FLAG_DEFEATED_CIANWOOD_GYM, CianwoodGym_EventScript_ChuckAfterWin
+	@ まだ　かって　いない　ときは　かならず　ここで　ジムせん（カントーに　いった　あとでも）。
+	@ まえの　バージョンで　どうじょうへ　いって　しまった　シジマも　もどす
+	setflag FLAG_HIDE_DOJO_CHUCK
+	goto CianwoodGym_EventScript_ChuckIntro
+
+CianwoodGym_EventScript_ChuckAfterWin::
 	goto_if_unset FLAG_HIDE_DOJO_CHUCK, CianwoodGym_EventScript_ChuckAtDojo
 	goto_if_set FLAG_VISITED_VERMILION_CITY, CianwoodGym_EventScript_ChuckGotoDojo
-	goto_if_set FLAG_DEFEATED_CIANWOOD_GYM, CianwoodGym_EventScript_Chuck_Defeated
+	goto CianwoodGym_EventScript_Chuck_Defeated
+
+CianwoodGym_EventScript_ChuckIntro::
 	msgbox CianwoodGym_Text_ChuckIntro1, MSGBOX_DEFAULT
 	applymovement LOCALID_CIANWOOD_CHUCK, CianwoodGym_Movement_ChuckLeft
 	waitmovement 0
@@ -64,7 +73,7 @@ CianwoodGym_EventScript_ChuckVictory::
 	msgbox CianwoodGym_Text_ChuckTMSpeech, MSGBOX_DEFAULT
 	setvar VAR_GETFLY, 1
 	setrespawn HEAL_LOCATION_CIANWOOD_CITY_HNS
-    call_if_eq VAR_NUM_BADGES, 7, MahoganyTown_Gym_EventScript_SetupElmRocketCall
+    special KJ_CheckElmRocketCall
 	closemessage
 	release
 	end

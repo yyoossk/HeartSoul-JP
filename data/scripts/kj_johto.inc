@@ -60,6 +60,7 @@ KJ_EventScript_SailToJohto::
 	waitse
 	delay 30
 	setflag FLAG_KJ_JOHTO_STARTED
+	removeitem ITEM_SS_TICKET
 	special KJ_StartJohto
 	call_if_set FLAG_SET_WALL_CLOCK, KJ_EventScript_JohtoClockAlreadySet
 	setrespawn HEAL_LOCATION_NEW_BARK_TOWN_HNS

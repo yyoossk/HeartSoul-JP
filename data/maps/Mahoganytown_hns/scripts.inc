@@ -4,6 +4,7 @@ Mahoganytown_hns_MapScripts::
 	.byte 0
 
 Mahoganytown_OnLoad::
+	special KJ_CheckElmRocketCall
 	call_if_ge VAR_MAHOGANY_TOWN_STATE, 13, MahoganyTown_EventScript_FixTree
 	end
 

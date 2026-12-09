@@ -93,8 +93,11 @@ OlivinePort_EventScript_Sailor::
 	goto_if_ge VAR_SSAQUA_STATE, 7, OlivinePort_EventScript_Sailor_AfterKanto
 	msgbox OlivinePort_Text_AskBoard, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, FALSE, OlivinePort_EventScript_Sailor_Refused
+	@ カントーで　オーキドに　もらった　ふねの　チケットでは　のれない（ウツギはかせに　もらって　から）
+	goto_if_lt VAR_NEWBARKTOWN_LABSTATE, 11, OlivinePort_EventScript_Sailor_NoJohtoTicket
 	checkitem ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, TRUE, OlivinePort_EventScript_Sailor_MaidenVoyage
+OlivinePort_EventScript_Sailor_NoJohtoTicket::
 	msgbox OlivinePort_Text_NoTicket, MSGBOX_DEFAULT
 	closemessage
 	release

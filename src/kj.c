@@ -34,7 +34,27 @@ bool32 KJ_UseKantoDex(void)
 {
     return !FlagGet(FLAG_KJ_JOHTO_STARTED) || !FlagGet(FLAG_DELIVERED_EGG);
 }
+
+// ラジオとうの　ロケットだんの　でんわ（ウツギはかせ）を　おこす　じょうけん：
+// チョウジジムに　かって　ジョウトの　バッジが　7こ　いじょう。
+// VAR_NUM_BADGES は　カントーの　バッジや　ふねで　かわって　しまうので　つかわない
+// （まえの　バージョンで　でんわが　こなかった　セーブデータも　これで　すすめる）
+void KJ_CheckElmRocketCall(void)
+{
+    u32 i, n = 0;
+
+    if (VarGet(VAR_TRIGGER_ELM_ROCKET_CALL) != 0 || !FlagGet(FLAG_DEFEATED_MAHOGANY_TOWN_GYM))
+        return;
+    for (i = 0; i < 8; i++)
+    {
+        if (FlagGet(FLAG_BADGE01_GET + i))
+            n++;
+    }
+    if (n >= 7)
+        VarSet(VAR_TRIGGER_ELM_ROCKET_CALL, 1);
+}
 #else
+void KJ_CheckElmRocketCall(void) {}
 void KJ_StartJohto(void) {}
 // セキエイこうげんの　そと（ファイアレッドの　でんどういりの　あと）で　エンディング：1しゅうめは　日本版ファイアレッドの　もの
 void CB2_StartCreditsSequenceFrlg(void);
