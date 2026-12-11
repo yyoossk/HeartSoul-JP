@@ -1740,6 +1740,14 @@ static u32 GetForcedTimeOfDayHours(void)
     return sForcedTimeOfDayHours[gSaveBlock3Ptr->challengeSettings.timeOfDayMode];
 }
 
+// HnS JP: せっていの「じかんたい」を　あさ・ひる・よるに　して　いる　ときは、
+// とけいの　ひょうじや　じかんで　かわる　イベントも　その　じかんに　する（ふんは　ほんとうの　とけい）
+u32 GetLocalHoursWithOverride(void)
+{
+    u32 forced = GetForcedTimeOfDayHours();
+    return forced ? forced : gLocalTime.hours;
+}
+
 void UpdateTimeOfDay(void)
 {
     s32 hours, minutes;
