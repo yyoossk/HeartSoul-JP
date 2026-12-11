@@ -83,8 +83,7 @@ void UpdateShoalTideFlag(void)
 
     if (IsMapTypeOutdoors(GetLastUsedWarpMapType()))
     {
-        RtcCalcLocalTime();
-        if (tide[gLocalTime.hours])
+        if (tide[GetTimeOfDayHours()]) // HnS JP: honour the じかんたい option
         {
             FlagSet(FLAG_SYS_SHOAL_TIDE);
 #if IS_HNS

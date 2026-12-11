@@ -575,19 +575,21 @@ static void ShowTimeWindow(void)
     const u8 *suffix;
     u8 *ptr;
     u8 convertedHours;
+    u32 hours;
 
     sStartClockWindowId = AddWindow(&sWindowTemplate_StartClock);
     PutWindowTilemap(sStartClockWindowId);
     DrawStdWindowFrame(sStartClockWindowId, FALSE);
 
-    if (gLocalTime.hours < 12)
+    hours = GetTimeOfDayHours(); // HnS JP: honour the じかんたい option
+    if (hours < 12)
     {
-        convertedHours = (gLocalTime.hours == 0) ? 12 : gLocalTime.hours;
+        convertedHours = (hours == 0) ? 12 : hours;
         suffix = sText_AM;
     }
     else
     {
-        convertedHours = (gLocalTime.hours == 12) ? 12 : gLocalTime.hours - 12;
+        convertedHours = (hours == 12) ? 12 : hours - 12;
         suffix = sText_PM;
     }
 

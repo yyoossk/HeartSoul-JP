@@ -912,8 +912,7 @@ bool8 ScrCmd_gettime(struct ScriptContext *ctx)
 {
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
 
-    RtcCalcLocalTime();
-    gSpecialVar_0x8000 = gLocalTime.hours;
+    gSpecialVar_0x8000 = GetTimeOfDayHours(); // HnS JP: honour the じかんたい option
     gSpecialVar_0x8001 = gLocalTime.minutes;
     gSpecialVar_0x8002 = gLocalTime.seconds;
     return FALSE;

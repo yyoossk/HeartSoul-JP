@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overworld.h"
 #include "battle_pyramid.h"
 #include "bg.h"
 #include "event_data.h"
@@ -703,8 +704,8 @@ static void UpdateSecondaryPopUpWindow(u8 secondaryPopUpWindowId)
 
     if (OW_POPUP_BW_TIME_MODE != OW_POPUP_BW_TIME_NONE)
     {
-        RtcCalcLocalTime();
-        FormatDecimalTimeWithoutSeconds(withoutPrefixPtr, gLocalTime.hours, gLocalTime.minutes, OW_POPUP_BW_TIME_MODE == OW_POPUP_BW_TIME_24_HR);
+        u32 hours = GetTimeOfDayHours(); // HnS JP: honour the じかんたい option
+        FormatDecimalTimeWithoutSeconds(withoutPrefixPtr, hours, gLocalTime.minutes, OW_POPUP_BW_TIME_MODE == OW_POPUP_BW_TIME_24_HR);
         AddTextPrinterParameterized(secondaryPopUpWindowId, FONT_SMALL, mapDisplayHeader, GetStringRightAlignXOffset(FONT_SMALL, mapDisplayHeader, DISPLAY_WIDTH) - 5, 8, TEXT_SKIP_DRAW, NULL);
     }
     CopyWindowToVram(secondaryPopUpWindowId, COPYWIN_FULL);
