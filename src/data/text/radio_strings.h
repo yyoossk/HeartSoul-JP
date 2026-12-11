@@ -12,7 +12,7 @@ static const u8 sRadioStationName_OaksPkmnTalk[]    = _("オーキドの　ポ�
 static const u8 sRadioStationName_PokedexShow[]     = _("ポケモンずかん　ショー");
 static const u8 sRadioStationName_PokemonMusic[]    = _("ポケモンミュージック");
 static const u8 sRadioStationName_LuckyChannel[]    = _("ラッキーチャンネル");
-static const u8 sRadioStationName_BuenasPassword[]  = _("クルミの　あいことば");
+static const u8 sRadioStationName_BuenasPassword[]  = _("アオイの　あいことば");
 static const u8 sRadioStationName_Unown[]           = _("?????");
 static const u8 sRadioStationName_PlacesAndPeople[] = _("ひとと　まちの　うわさ");
 static const u8 sRadioStationName_LetsAllSing[]     = _("みんなで　うたおう！");
@@ -223,7 +223,7 @@ static const u8 sRadioText_Rocket10[] = _("");
 // Buena's Password
 // ==========================================================
 
-static const u8 sRadioText_Buena1[] = _("クルミ「クルミ　です！");
+static const u8 sRadioText_Buena1[] = _("アオイ「アオイ　です！");
 static const u8 sRadioText_Buena2[] = _("きょうの　あいことば！");
 static const u8 sRadioText_Buena3[] = _("えーと…　それは");
 // "{password}!" built dynamically with STR_VAR_1
