@@ -144,7 +144,7 @@ GoldenrodCity_RadioTower_2F_EventScript_Jigglypuff::
 	end
 
 RadioTower2FBuenaPasswordIsHelpText:
-	.string "ブエナ『え？　きょうの\nあいことば？\lもちろん　たすけて　よ！$"
+	.string "アオイ『え？　きょうの\nあいことば？\lもちろん　たすけて　よ！$"
 
 GoldenrodCity_RadioTower_2F_Text_SuperNerd:
 	.string "ラジオは　どこでも\nきけるよ　きいてね！$"
@@ -204,25 +204,25 @@ GoldenrodCity_RadioTower_2F_Text_GruntF2After:
 	.string "まけた　ことは\nわすれないわよ！$"
 
 GoldenrodCity_RadioTower_2F_Text_BuenaShowPromo:
-	.string "ブエナ『わたしの　あいことば\nショーを　きいてね！\pきょうの　あいことばが\nわかるわよ！$"
+	.string "アオイ『わたしの　あいことば\nショーを　きいてね！\pきょうの　あいことばが\nわかるわよ！$"
 
 GoldenrodCity_RadioTower_2F_Text_BuenaAskPassword:
-	.string "ブエナ『はーい！\pきょうの　あいことば\nわかる？\pよし！　どれかな？$"
+	.string "アオイ『はーい！\pきょうの　あいことば\nわかる？\pよし！　どれかな？$"
 
 GoldenrodCity_RadioTower_2F_Text_BuenaCorrect:
-	.string "ブエナ『せいかい！\pしょうひんの　{STR_VAR_1}を\nどうぞ！$"
+	.string "アオイ『せいかい！\pしょうひんの　{STR_VAR_1}を\nどうぞ！$"
 
 GoldenrodCity_RadioTower_2F_Text_BuenaWrong:
-	.string "ブエナ『ブブー！　ざんねん！\pまた　あした　ちょうせん\nしてね！$"
+	.string "アオイ『ブブー！　ざんねん！\pまた　あした　ちょうせん\nしてね！$"
 
 GoldenrodCity_RadioTower_2F_Text_BuenaComeBack:
-	.string "ブエナ『こたえないの？\nわかったら　またきてね！$"
+	.string "アオイ『こたえないの？\nわかったら　またきてね！$"
 
 GoldenrodCity_RadioTower_2F_Text_BuenaAlreadyPlayed:
-	.string "ブエナ『きょうは　もう\nこたえた　でしょ！\pまた　あした\nきいてね！$"
+	.string "アオイ『きょうは　もう\nこたえた　でしょ！\pまた　あした\nきいてね！$"
 
 GoldenrodCity_RadioTower_2F_Text_BuenaBagFull:
-	.string "ブエナ『せいかい　だけど\nバッグが　いっぱいね！\pかたづけたら　また\nはなしかけてね！$"
+	.string "アオイ『せいかい　だけど\nバッグが　いっぱいね！\pかたづけたら　また\nはなしかけてね！$"
 
 GoldenrodCity_RadioTower_2F_Text_SalesSign:
 	.string "2F　えいぎょうぶ$"
