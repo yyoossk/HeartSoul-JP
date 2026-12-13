@@ -2275,9 +2275,9 @@ static void Task_LinkContest_WaitDisconnect(u8 taskId)
 
 void SetContestTrainerGfxIds(void)
 {
-    gSaveBlock1Ptr->vars[VAR_OBJ_GFX_ID_0 - VARS_START] = gContestMons[0].trainerGfxId;
-    gSaveBlock1Ptr->vars[VAR_OBJ_GFX_ID_1 - VARS_START] = gContestMons[1].trainerGfxId;
-    gSaveBlock1Ptr->vars[VAR_OBJ_GFX_ID_2 - VARS_START] = gContestMons[2].trainerGfxId;
+    (*GetVarPointer(VAR_OBJ_GFX_ID_0)) = gContestMons[0].trainerGfxId;
+    (*GetVarPointer(VAR_OBJ_GFX_ID_1)) = gContestMons[1].trainerGfxId;
+    (*GetVarPointer(VAR_OBJ_GFX_ID_2)) = gContestMons[2].trainerGfxId;
 }
 
 // Unused

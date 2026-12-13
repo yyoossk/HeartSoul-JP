@@ -191,6 +191,10 @@ u16 *GetVarPointer(u16 id)
 {
     if (id < VARS_START)
         return NULL;
+#if IS_HNS
+    else if (id >= EXT_VARS_START && id <= EXT_VARS_END)
+        return &gSaveBlock3Ptr->extVars[id - EXT_VARS_START];
+#endif
     else if (id < SPECIAL_VARS_START)
         return &gSaveBlock1Ptr->vars[id - VARS_START];
 #if TESTING
@@ -235,6 +239,10 @@ u8 *GetFlagPointer(u16 id)
 {
     if (id == 0)
         return NULL;
+#if IS_HNS
+    else if (id >= EXT_FLAGS_START && id <= EXT_FLAGS_END)
+        return &gSaveBlock3Ptr->extFlags[(id - EXT_FLAGS_START) / 8];
+#endif
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];
 #if TESTING

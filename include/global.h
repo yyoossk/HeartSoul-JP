@@ -367,6 +367,10 @@ struct SaveBlock3
 #endif
     struct ChallengeSettings challengeSettings;
     u16 registeredItemHold;
+#if IS_HNS
+    u8 extFlags[NUM_EXT_FLAGS / 8];   // 3ちほうばん: エメラルド・FRLG のフラグ
+    u16 extVars[NUM_EXT_VARS];        // 3ちほうばん: エメラルドの変数
+#endif
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

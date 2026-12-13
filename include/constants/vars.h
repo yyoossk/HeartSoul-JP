@@ -6,6 +6,11 @@
 
 #define VARS_START 0x4000
 
+// 3ちほうばん: 拡張変数（SaveBlock3）
+#define EXT_VARS_START 0x4100
+#define NUM_EXT_VARS   0x100
+#define EXT_VARS_END   (EXT_VARS_START + NUM_EXT_VARS - 1)
+
 // temporary vars
 // The first 0x10 vars are temporary--they are cleared every time a map is loaded.
 #define TEMP_VARS_START            0x4000
@@ -338,5 +343,9 @@
 #define TESTING_VAR_UNUSED_6                (TESTING_VARS_START + 0x6)
 #define TESTING_VAR_UNUSED_7                (TESTING_VARS_START + 0x7)
 #endif // TESTING
+
+#ifdef POKEMON_HNS
+#include "constants/vars_ext_hns.h"
+#endif
 
 #endif // GUARD_CONSTANTS_VARS_H
