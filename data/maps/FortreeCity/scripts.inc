@@ -88,69 +88,38 @@ FortreeCity_Movement_KecleonFlee:
 	step_end
 
 FortreeCity_Text_SawGiganticPokemonInSky:
-	.string "No one believes me, but I saw this\n"
-	.string "gigantic POKéMON in the sky.\p"
-	.string "It seemed to squirm as it flew toward\n"
-	.string "ROUTE 131.\p"
-	.string "By the way… Sniff…\n"
-	.string "Um… You, uh…smell singed.\p"
-	.string "Were you at a volcano or something?$"
+	.string "だれも　しんじて　くれないけど\nおおきな　ポケモンが　からだを　くねらせ\lそらを　とんでいるのを　みたんだ‥‥\pそいつは　１３１ばん　すいどうの　ほうへ\nとんでいったよ‥‥\p‥‥ところで\nなんか　きみ　コゲくさいね\pかざんに　でも　いってきた？$"
 
 FortreeCity_Text_SomethingBlockingGym:
-	.string "I want to go to the POKéMON GYM,\n"
-	.string "but something's blocking the way.\p"
-	.string "After all the bother I went through\n"
-	.string "training on ROUTE 120…$"
+	.string "ポケモンジムに　いきたいのに\nなにかが　みちを　ふさいでいるのよ！\pせっかく　１２０ばん　どうろで\nポケモン　そだてて　きたのに！$"
 
 FortreeCity_Text_ThisTimeIllBeatWinona:
-	.string "I've got my pride-and-joy POKéMON\n"
-	.string "with me. This time, I'll beat WINONA.$"
+	.string "あたしの　じまんの　ポケモンで\nこんどこそ　ナギさんに　かってみせるわ！$"
 
 FortreeCity_Text_TreesGrowByDrinkingRainwater:
-	.string "The ground absorbs rainwater, and\n"
-	.string "trees grow by drinking that water…\p"
-	.string "Our FORTREE CITY exists because\n"
-	.string "there's both water and soil.$"
+	.string "あめが　じめんに　すいこまれて\nその　みずを　すって　きがそだつ‥‥\pみずと　つちが　りょうほう　あるから\nこの　ヒワマキシティも　あるのよね$"
 
 FortreeCity_Text_EveryoneHealthyAndLively:
-	.string "The CITY consists of homes built on\n"
-	.string "trees.\p"
-	.string "Perhaps because of that lifestyle,\n"
-	.string "everyone is healthy and lively.\p"
-	.string "Why, even myself--I feel as if I've\n"
-	.string "grown thirty years younger.$"
+	.string "このまちは　きのうえに\nいえを　たてて　くらしている‥‥\pそのせいか　みんな　げんきで\nイキイキと　している　のですよ\pわしも　このまちに　きてから\n３０ねんほど　わかがえった　きぶんです$"
 
 FortreeCity_Text_BugPokemonComeThroughWindow:
-	.string "Living on top of trees is okay.\p"
-	.string "But sometimes BUG POKéMON come in\n"
-	.string "through windows.\l"
-	.string "It can be really startling.$"
+	.string "きのうえで　くらすのは　いいんだけど\pときどき　まどの　そとから\nむしポケモンが　はいって　きたりして\lびっくり　しちゃうんだよね$"
 
 FortreeCity_Text_PokemonThatEvolveWhenTraded:
-	.string "There are POKéMON that evolve when\n"
-	.string "you trade them! That's what I heard.$"
+	.string "ともだちと　こうかんを　すると\nしんか　する　ポケモンが　いるんだって！$"
 
 FortreeCity_Text_SomethingUnseeable:
-	.string "Something unseeable is in the way.$"
+	.string "みえない　なにかが　いるようだ$"
 
 FortreeCity_Text_UnseeableUseDevonScope:
-	.string "Something unseeable is in the way.\p"
-	.string "Want to use the DEVON SCOPE?$"
+	.string "みえない　なにかが　いるようだ\pデボンスコープを　つかいますか？$"
 
 FortreeCity_Text_UsedDevonScopePokemonFled:
-	.string "{PLAYER} used the DEVON SCOPE.\p"
-	.string "An invisible POKéMON became completely\n"
-	.string "visible!\p"
-	.string "The startled POKéMON fled!$"
+	.string "{PLAYER}は\nデボンスコープを　つかった！\pとうめいに　なっていた\nポケモンの　すがたが　まるわかりだ！\pポケモンは\nおどろいて　にげだした！$"
 
 FortreeCity_Text_CitySign:
-	.string "FORTREE CITY\n"
-	.string "“The treetop city that frolics with\l"
-	.string "nature.”$"
+	.string "ここは　ヒワマキ　シティ\nきの　うえで　しぜんと　たわむれる　まち$"
 
 FortreeCity_Text_GymSign:
-	.string "FORTREE CITY POKéMON GYM\n"
-	.string "LEADER: WINONA\p"
-	.string "“The bird user taking flight into\n"
-	.string "the world.”$"
+	.string "ヒワマキ　シティ　ポケモンジム\nリーダー　ナギ\lせかいに　はばたく　とりつかい！$"
 

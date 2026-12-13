@@ -533,65 +533,31 @@ BattleFrontier_BattlePyramidLobby_Text_WelcomeToBattlePyramid:
 	.string "トレーナーの　ゆうきが\nためされる　ばしょ！\pバトルピラミッドへ　ようこそ！\pバトルクエストの\nうけつけ　です$"
 
 BattleFrontier_BattlePyramidLobby_Text_EmbarkOnChallenge:
-	.string "Have you the courage to embark on\n"
-	.string "the Battle Quest challenge?$"
+	.string "バトルアドベンチャーに\nちょうせん　されますかな？$"
 
 BattleFrontier_BattlePyramidLobby_Text_AwaitFutureChallenge:
-	.string "We await your challenge in the future!$"
+	.string "またの　ちょうせんを\nおまちして　おりますぞ！$"
 
 BattleFrontier_BattlePyramidLobby_Text_ExplainBattlePyramid:
-	.string "The Battle Quest is a battling\n"
-	.string "event in which you must explore\l"
-	.string "the PYRAMID and try to reach the top.\p"
-	.string "In the PYRAMID are seven floors of\n"
-	.string "mazes, all of them filled with not only\l"
-	.string "skilled TRAINERS but also wild POKéMON.\p"
-	.string "You must enter with three POKéMON,\n"
-	.string "none of them holding an item.\p"
-	.string "On your ascent, you will be provided\n"
-	.string "with a BATTLE BAG for items.\p"
-	.string "If you fail in your challenge, any item\n"
-	.string "placed in the BATTLE BAG disappears.\p"
-	.string "If you want to interrupt your\n"
-	.string "challenge, you must select “REST”\l"
-	.string "and save the game.\p"
-	.string "If you don't save before interrupting,\n"
-	.string "you will be disqualified.$"
+	.string "バトルアドベンチャーは\nピラミッドの　なかへ　はいり\lちょうじょう　せいはを　めざす\lぼうけん　イベント　ですぞ！\pピラミッドの　なかは\n７だんの　めいろで　わかれていて\lうでに　おぼえの　ある　トレーナーと\lやせい　ポケモンが　まって　いますぞ！\pどうぐを　もたせて　いない\n３ひきの　ポケモンと\lおわたしする　バトルバッグを　もって\lちょうじょうを　めざして　いただきますぞ！\pこの　バトルバッグに　いれた　どうぐは\nぼうけんに　しっぱいすると\lなくなって　しまいますので\lおきをつけ　くだされ！\pまた　ぼうけんを　ちゅうだん　するときは\n「やすむ」を　えらんで　おわらせないと\lぼうけんは　ちゅうしと　なってしまいます！\lじゅうぶん　おきをつけ　くだされ！$"
 
 BattleFrontier_BattlePyramidLobby_Text_WhichLevelMode:
-	.string "The PYRAMID offers two courses,\n"
-	.string "Level 50 and Open Level.\l"
-	.string "Which will you enter?$"
+	.string "ピラミッドには\nレベル５０と　オープンレベルと　ありますが\lどちらに　はいられますかな？$"
 
 BattleFrontier_BattlePyramidLobby_Text_SelectThreeMons:
-	.string "Very good. Now, please select the three\n"
-	.string "POKéMON you wish to accompany you.$"
+	.string "では　つれていく　ポケモンを\n３ひき　おえらび　くだされ！$"
 
 BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLvOpen:
-	.string "A slight problem, adventurer!\p"
-	.string "You seem to not have the three\n"
-	.string "POKéMON qualified for the challenge.\p"
-	.string "Please also remember to take all\n"
-	.string "items from your POKéMON.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "ぼうけんしゃよ！！\pつれていける　ポケモンが\n３ひき　いないようですぞ！\pまた　ポケモンに　もたせている　どうぐは\nすべて　はずしてくだされ！\pなお　タマゴ{STR_VAR_1}さんか　させる　ことは　できませんぞ！\pじゅんびが　できましたら\nまた　おこし　くだされ！$"
 
 BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLv50:
-	.string "A slight problem, adventurer!\p"
-	.string "You seem to not have the three\n"
-	.string "POKéMON qualified for the challenge.\p"
-	.string "The three POKéMON must be different\n"
-	.string "and each no higher than Level 50.\p"
-	.string "Please also remember to take all\n"
-	.string "items from your POKéMON.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "ぼうけんしゃよ！！\pつれていける　ポケモンが\n３ひき　いないようですぞ！\pつれていく　ためには　レベルが　５０いかで\nすべて　ちがう　しゅるいの　ポケモンを\l３ひき　よういして　くだされ！\pまた　ポケモンに　もたせている　どうぐは\nすべて　はずしてくだされ！\pなお　タマゴ{STR_VAR_1}さんか　させる　ことは　できませんぞ！\pじゅんびが　できましたら\nまた　おこし　くだされ！$"
 
 BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsEnd:
-	.string "When you are ready, please have\n"
-	.string "a word with me.$"
+	.string "かわりに　ぜんかい　おつかいになった\nこの　バトルバッグを　おもちくだされ！$"
 
 BattleFrontier_BattlePyramidLobby_Text_OkayToSaveBeforeChallenge:
-	.string "Before you enter the BATTLE PYRAMID,\n"
-	.string "the game must be saved. Is that okay?$"
+	.string "バトルピラミッドへ　はいる　まえに\nレポートを　かきますが　よろしいですかな？$"
 
 BattleFrontier_BattlePyramidLobby_Text_ShowYouIntoPyramid:
 	.string "よろしい　それでは\nバトルピラミッドへ\lごあんない　します$"
@@ -634,8 +600,7 @@ BattleFrontier_BattlePyramidLobby_Text_PickItemsToKeep:
 
 @ Unused
 BattleFrontier_BattlePyramidLobby_Text_ReturnedEverythingMonsHeld:
-	.string "{PLAYER} returned everything that\n"
-	.string "the POKéMON held.$"
+	.string "{PLAYER}は　ポケモンに　もたせている\nどうぐを　かえした！$"
 
 BattleFrontier_BattlePyramidLobby_Text_UsedBattleBagWillBeKept:
 	.string "つかった　バトルバッグは\nつぎの　ちょうせんまで\lおあずかり　します\p{PLAYER}は　バトルバッグを\nわたして　バッグを\lかえして　もらった$"
@@ -645,20 +610,15 @@ BattleFrontier_BattlePyramidLobby_Text_RecordResultsWait:
 
 @ Unused
 BattleFrontier_BattlePyramidLobby_Text_ForConqueringPyramidTakeThis:
-	.string "As a memento for conquering\n"
-	.string "the BATTLE PYRAMID, please take this.$"
+	.string "バトルピラミッド　せいはの　きねんとして\nこの　しょうひんを　おうけとり　くだされ！$"
 
 @ Unused
 BattleFrontier_BattlePyramidLobby_Text_ReceivedPrizeItem:
-	.string "{PLAYER} received the prize\n"
-	.string "{STR_VAR_1}.$"
+	.string "{PLAYER}は\n{STR_VAR_1}を　もらった！$"
 
 @ Unused
 BattleFrontier_BattlePyramidLobby_Text_BagIsFull:
-	.string "…Ah…\n"
-	.string "Your BAG appears to be filled.\p"
-	.string "Please return after you've organized\n"
-	.string "your BAG's contents.$"
+	.string "‥‥ほう！\nどうぐが　いっぱいの　ようですな\pどうぐを　せいりしてから\nまた　おこしくだされ！$"
 
 BattleFrontier_BattlePyramidLobby_Text_DisappointingHereIsBag:
 	.string "ざんねん　でしたね‥\pおあずかり　していた\nバッグを　おかえし　します\p{PLAYER}は　バッグを\nかえして　もらった$"

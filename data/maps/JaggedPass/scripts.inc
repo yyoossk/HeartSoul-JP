@@ -148,119 +148,83 @@ JaggedPass_EventScript_Autumn::
 	end
 
 JaggedPass_Text_EricIntro:
-	.string "MT. CHIMNEY's JAGGED PASS…\p"
-	.string "Now this is what I've always wanted\n"
-	.string "in a mountain.\p"
-	.string "This jagged bumpiness…\n"
-	.string "It rocks my soul!$"
+	.string "えんとつやまの　デコボコさんどう\nまさに　わたしが　もとめていた　やま！\lこの　デコボコした　ところが　たまらん！$"
 
 JaggedPass_Text_EricDefeat:
-	.string "Losing left me bitter!$"
+	.string "まけて　くやしいぞ！$"
 
 JaggedPass_Text_EricPostBattle:
-	.string "Yes, I did lose at POKéMON…\p"
-	.string "But, when it comes to the love of\n"
-	.string "the mountains, I have you beat!$"
+	.string "たしかに　ポケモンでは　まけた‥‥\pだが　やまを　あいする　きもちなら\nわたしの　ほうが　まさっているだろ！$"
 
 JaggedPass_Text_DianaIntro:
-	.string "This place isn't your casual hike.\n"
-	.string "It's not suited for a picnic.$"
+	.string "ここは　きがるに　のぼって　いけないもの\nちょっと　ピクニックむき　じゃないわ$"
 
 JaggedPass_Text_DianaDefeat:
-	.string "Ohhh, no!\n"
-	.string "The ground is too bumpy…$"
+	.string "あーん　もう！\nしたが　デコボコだから‥‥$"
 
 JaggedPass_Text_DianaPostBattle:
-	.string "Did you know?\p"
-	.string "Some people cleverly ride their\n"
-	.string "bicycles up this horribly bumpy pass.$"
+	.string "こんな　デコボコしたところ\nじてんしゃで　じょうずに　のぼっていく\lひとも　いるのよ！$"
 
 JaggedPass_Text_DianaRegister:
-	.string "Will you ever be back in this area?\n"
-	.string "If you do return, I'd like a rematch.$"
+	.string "また　ここに　くることって　あるかな？\nそしたら　わたしと　しょうぶしてね！$"
 
 JaggedPass_Text_DianaRematchIntro:
-	.string "Picnics are fun wherever you go.\n"
-	.string "Just like POKéMON!$"
+	.string "どんな　みちも　ピクニックは　たのしい！\nポケモンも　いっしょ　だしね！$"
 
 JaggedPass_Text_DianaRematchDefeat:
-	.string "I only lost because the ground is\n"
-	.string "too bumpy!$"
+	.string "まけたのは\nしたが　デコボコだからよ！$"
 
 JaggedPass_Text_DianaPostRematch:
-	.string "I'll forget about losing and just\n"
-	.string "enjoy this bumpy hike.$"
+	.string "まけたことは　さっさと　わすれて\nこの　デコボコみちを　たのしんじゃお！$"
 
 JaggedPass_Text_EthanIntro:
-	.string "JAGGED PASS is hard to walk on.\n"
-	.string "It's a good place for training.$"
+	.string "この　デコボコさんどうは　あるきにくい！\nポケモンを　きたえるのに　むいてるよ！$"
 
 JaggedPass_Text_EthanDefeat:
-	.string "It was all over while we were still\n"
-	.string "trying to find a good footing…$"
+	.string "あしばを　きにしてる　うちに\nおわっちゃった　かんじだ‥‥$"
 
 JaggedPass_Text_EthanPostBattle:
-	.string "If I had an ACRO BIKE, I'd be able to\n"
-	.string "jump ledges.$"
+	.string "ぼくも　ダートじてんしゃ　もっていれば\nだんさを　とびこえて　いけるのにな$"
 
 JaggedPass_Text_EthanRegister:
-	.string "When I get more used to this bumpiness,\n"
-	.string "I'll be sure to win!\p"
-	.string "Can you register me in your POKéNAV?$"
+	.string "もうちょっと　デコボコに　なれたら\nこんどこそ　かつぞ！\lぼくを　ポケナビに　とうろく　しといてよ$"
 
 JaggedPass_Text_EthanRematchIntro:
-	.string "I got used to this bumpiness.\n"
-	.string "I sing while I climb now.$"
+	.string "デコボコに　なれちゃったから\nちかごろだと　うたいながら　のぼるのさ！$"
 
 JaggedPass_Text_EthanRematchDefeat:
-	.string "It's still not easy to battle on this\n"
-	.string "bumpy ground…$"
+	.string "やっぱり　デコボコだと\nたたかいにくいよ‥‥$"
 
 JaggedPass_Text_EthanPostRematch:
-	.string "I should get an ACRO BIKE from RYDEL\n"
-	.string "in MAUVILLE CITY…$"
+	.string "ぼくも　キンセツで　カゼノさんから\nダートじてんしゃ　もらおうかな$"
 
 JaggedPass_Text_GruntIntro:
-	.string "Wah!\n"
-	.string "What are you doing here?\p"
-	.string "What am I doing in a place like this?\p"
-	.string "What business is it of yours?$"
+	.string "うわっ！？　‥‥なんだ　おまえ！\pオレが\n　　こんな\l　　　　ところで\lなにを\l　　してるか\l　　　　なんて\lおまえにゃ　カンケー\lな　い　だ　ろ　が！$"
 
 JaggedPass_Text_GruntDefeat:
-	.string "Urrrgh…\p"
-	.string "I should've ducked into our HIDEOUT\n"
-	.string "right away…$"
+	.string "うぐぐ‥‥\pはやく\n　　アジトに\l　　　　にげこめば\l　　　　　　よかった‥‥$"
 
 JaggedPass_Text_GoWhereverYouWant:
-	.string "Okay, oh-kay!\n"
-	.string "I admit it--you're strong!\p"
-	.string "Don't worry about me.\n"
-	.string "Go wherever you want!$"
+	.string "わかった　わかった！\nキミが　つよいのは　みとめて　やるよ！\pオレのことは　きにせず\nすきな　ところへ　いきな！$"
 
 JaggedPass_Text_BoulderShakingInResponseToEmblem:
-	.string "Oh! This boulder is shaking in response\n"
-	.string "to the MAGMA EMBLEM!$"
+	.string "あ！　マグマのしるしに　はんのうして‥‥\nおおきな　いわが‥‥\lブルブルと　しんどう　している！$"
 
 JaggedPass_Text_JulioIntro:
-	.string "Aiyeeh! It's awfully scary to shoot\n"
-	.string "down the mountain in one go!$"
+	.string "じてんしゃで　いっきに\nおりて　くると　こわいぃぃ！$"
 
 JaggedPass_Text_JulioDefeat:
 	.string "I feel like I'm falling apart…$"
 
 JaggedPass_Text_JulioPostBattle:
-	.string "My bicycle bounced around so much,\n"
-	.string "my rear end's sore…$"
+	.string "じてんしゃが　おもいっきり\nバウンド　して　おしりが　イタイ‥‥$"
 
 JaggedPass_Text_AutumnIntro:
-	.string "I climb this hill every day.\n"
-	.string "I have confidence in my strength!$"
+	.string "まいにち　ここを　のぼっているわ\nパワーには　じしん　あるんだから！$"
 
 JaggedPass_Text_AutumnDefeat:
-	.string "Hmm…\n"
-	.string "What went wrong?$"
+	.string "んー　おっかしいな‥‥$"
 
 JaggedPass_Text_AutumnPostBattle:
-	.string "What is that odd rock protrusion\n"
-	.string "a little up the hill from here?$"
+	.string "すこし　のぼった　ところにある\nおかしな　でっぱりは　なにかしら‥‥？$"
 

@@ -40,30 +40,17 @@ PacifidlogTown_House3_Text_WillingToTradeIt:
 	.string "to trade it for a {STR_VAR_1}.$"
 
 PacifidlogTown_House3_Text_ItsSubtlyDifferentThankYou:
-	.string "Oh, so this is a {STR_VAR_1}?\p"
-	.string "It's sort of like a {STR_VAR_2},\n"
-	.string "and yet it's subtly different.\p"
-	.string "Thank you!$"
+	.string "おっ　これが　{STR_VAR_1}　かあー！\nやっぱ　{STR_VAR_2}　とは\lいろいろ　にている　ようで\lびみょうに　ちがうなあ！\pサンキュ！$"
 
 PacifidlogTown_House3_Text_WontAcceptAnyLessThanRealMon:
-	.string "No, no, no! I won't accept any\n"
-	.string "less than a real {STR_VAR_1}!$"
+	.string "だめだめ！　{STR_VAR_1}　じゃないと　\nひきうけられないね！$"
 
 PacifidlogTown_House3_Text_NotDesperateOrAnything:
-	.string "Oh, so you're not going to go through\n"
-	.string "with this?\p"
-	.string "That's cool. I'm not desperate to make\n"
-	.string "a trade or anything.$"
+	.string "ふーん　やめるのか‥‥\pまっ　おれのほうも\nどうしても　って　わけじゃ　ないしね$"
 
 PacifidlogTown_House3_Text_ReallyWantedToGetBagon:
-	.string "I know I could go looking for one\n"
-	.string "on my own, but…\p"
-	.string "But I really wanted to get a BAGON\n"
-	.string "that another TRAINER caught…$"
+	.string "じぶんで　さがしても　いいんだけど‥‥\pほかの　トレーナーが　つかまえた\nタツベイ　って　いうのが\lどうしても　ほしかったんだよね$"
 
 PacifidlogTown_House3_Text_IsThatAPokedex:
-	.string "Is that a POKéDEX?\p"
-	.string "Did you get to meet a lot of different\n"
-	.string "POKéMON?\p"
-	.string "I wish I was like you.$"
+	.string "それって　ポケモンずかん？\pそれって　あなた　たくさんの\nポケモンと　であった　ってこと？\pそれって　すっごい　うらやましい！$"
 

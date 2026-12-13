@@ -945,18 +945,14 @@ BattleFrontier_BattleTowerLobby_Text_CongratsBeatenSeven:
 
 @ Unused
 BattleFrontier_BattleTowerLobby_Text_EarnedFabulousPrize:
-	.string "For beating seven TRAINERS in a row,\n"
-	.string "you have earned this fabulous prize!\p"
-	.string "$"
+	.string "７にんぬきを　たっせい　されましたので\nこの　しょうひんを　さしあげます！\p$"
 
 BattleFrontier_BattleTowerLobby_Text_ReceivedPrize:
 	.string "{PLAYER}は　しょうひんの\n{STR_VAR_1}を　もらった！$"
 
 @ Unused
 BattleFrontier_BattleTowerLobby_Text_BagFullMakeRoom:
-	.string "Oh, your BAG appears to be full.\p"
-	.string "Please make room in your BAG, then come\n"
-	.string "see me.$"
+	.string "‥あら　どうぐが　いっぱいですね\pどうぐを　せいりしてから\nまたおこしください$"
 
 BattleFrontier_BattleTowerLobby_Text_ThankYouForPlaying:
 	.string "ありがとう　ございました！\p$"
@@ -1028,22 +1024,17 @@ BattleFrontier_BattleTowerLobby_Text_LookForwardToAnotherChallenge:
 	.string "また　の　ちょうせんを\nおまちして　おります！$"
 
 BattleFrontier_BattleTowerLobby_Text_WhichLevelMode:
-	.string "The BATTLE ROOM offers two levels\n"
-	.string "of challenge, Level 50 and Open Level.\l"
-	.string "Which is your choice?$"
+	.string "バトルルームには\nレベル５０と　オープンレベルと　ありますが\lどちらに　はいりますか？$"
 
 @ Unused
 BattleFrontier_BattleTowerLobby_Text_PleaseSelectMons:
-	.string "Please select the POKéMON you wish\n"
-	.string "to enter.$"
+	.string "では　さんかする　ポケモンを\nおえらび　ください！$"
 
 BattleFrontier_BattleTowerLobby_Text_OkayToSaveBeforeEntering:
-	.string "Before entering a BATTLE ROOM, your\n"
-	.string "progress must be saved. Is that okay?$"
+	.string "ごあんないする　まえに\nレポートを　かきますが　よろしいですか？$"
 
 BattleFrontier_BattleTowerLobby_Text_ShowYouToBattleRoom:
-	.string "I will now show you to the\n"
-	.string "{STR_VAR_1} BATTLE ROOM.$"
+	.string "それでは　{STR_VAR_1}　バトルルームに\nごあんない　いたします！$"
 
 BattleFrontier_BattleTowerLobby_Text_RecordLastMatch:
 	.string "さいごの　バトルタワーの\nしあいを　フロンティアパスに\lきろく　しますか？$"
@@ -1059,236 +1050,107 @@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50:
 	.string "EGGS{STR_VAR_1}.$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsEnd:
-	.string "Please come see me when you are ready.$"
+	.string "またの　ちょうせんを\nおまちして　おります！$"
 
 @ Unused
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpen:
-	.string "Excuse me!\p"
-	.string "You don't have {STR_VAR_2} eligible POKéMON.\p"
-	.string "You must have {STR_VAR_2} different POKéMON\n"
-	.string "to enter.\p"
-	.string "They also must be holding different\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おきゃくさま！\pさんかできる　ポケモンが　{STR_VAR_2}ひき　いません！\pさんかする　ためには\nすべて　ちがうしゅるいの　ポケモンを\l{STR_VAR_2}ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{STR_VAR_1}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Singles:
-	.string "Excuse me!\p"
-	.string "You don't have three eligible POKéMON.\p"
-	.string "You must have three different POKéMON\n"
-	.string "of Level 50 or less to enter.\p"
-	.string "They also must be holding different\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おきゃくさま！\pさんかできる　ポケモンが　３ひき　いません！\pさんかする　ためには　レベルが　５０いかで\nすべて　ちがうしゅるいの　ポケモンを\l３ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{STR_VAR_1}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenSingles:
-	.string "Excuse me!\p"
-	.string "You don't have three eligible POKéMON.\p"
-	.string "You must have three different POKéMON\n"
-	.string "to enter.\p"
-	.string "They also must be holding different\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おきゃくさま！\pさんかできる　ポケモンが　３ひき　いません！\pさんかする　ためには\nすべて　ちがうしゅるいの　ポケモンを\l３ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{STR_VAR_1}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Doubles:
-	.string "Excuse me!\p"
-	.string "You don't have four eligible POKéMON.\p"
-	.string "You must have four different POKéMON\n"
-	.string "of Level 50 or less to enter.\p"
-	.string "They also must be holding different\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おきゃくさま！\pさんかできる　ポケモンが　４ひき　いません！\pさんかする　ためには　レベルが　５０いかで\nすべて　ちがうしゅるいの　ポケモンを\l４ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{STR_VAR_1}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenDoubles:
-	.string "Excuse me!\p"
-	.string "You don't have four eligible POKéMON.\p"
-	.string "You must have four different POKéMON\n"
-	.string "to enter.\p"
-	.string "They also must be holding different\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おきゃくさま！\pさんかできる　ポケモンが　４ひき　いません！\pさんかする　ためには\nすべて　ちがうしゅるいの　ポケモンを\l４ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{STR_VAR_1}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Multis:
-	.string "Excuse me!\p"
-	.string "You don't have two eligible POKéMON.\p"
-	.string "You must have two different POKéMON\n"
-	.string "of Level 50 or less to enter.\p"
-	.string "They also must be holding different\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おきゃくさま！\pさんかできる　ポケモンが　２ひき　いません！\pさんかする　ためには　レベルが　５０いかで\nすべて　ちがうしゅるいの　ポケモンを\l２ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{STR_VAR_1}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenMultis:
-	.string "Excuse me!\p"
-	.string "You don't have two eligible POKéMON.\p"
-	.string "You must have two different POKéMON\n"
-	.string "to enter.\p"
-	.string "They also must be holding different\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おきゃくさま！\pさんかできる　ポケモンが　２ひき　いません！\pさんかする　ためには\nすべて　ちがうしゅるいの　ポケモンを\l２ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{STR_VAR_1}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください$"
 
 BattleFrontier_BattleTowerLobby_Text_WelcomSingleBattle:
 	.string "トレーナーの　さいのうが\nためされる　ばしょ！\pバトルタワーへ　ようこそ！\pシングル　バトルルームの\nうけつけ　です$"
 
 BattleFrontier_BattleTowerLobby_Text_TakeSinglesChallenge:
-	.string "Would you like to take the SINGLE\n"
-	.string "BATTLE ROOM challenge?$"
+	.string "シングル　バトルルームに\nちょうせん　されますか？$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainSinglesChallenge:
-	.string "The BATTLE TOWER's SINGLE BATTLE\n"
-	.string "ROOMS are facilities for conducting\l"
-	.string "SINGLE BATTLES with three POKéMON.\p"
-	.string "There are many SINGLE BATTLE ROOMS\n"
-	.string "in the BATTLE TOWER for team battles.\p"
-	.string "In each of the SINGLE BATTLE ROOMS,\n"
-	.string "seven TRAINERS await your challenge.\p"
-	.string "If you manage to defeat all seven,\n"
-	.string "you will earn Battle Points.\p"
-	.string "If you want to interrupt your\n"
-	.string "challenge, please save the game.\p"
-	.string "If you don't save before interrupting,\n"
-	.string "you will be disqualified.$"
+	.string "バトルタワー　シングル　バトルルームは\n３ひきの　ポケモンで\lシングルバトルを　おこなう　しせつです！\pタワーには　シングル　バトルルーム　という\nたいせんの　ための　へやが\lたくさん　ようい　されています！\pそれぞれの　シングル　バトルルームには\n７にんの　トレーナーが　いて\lあなたの　チャレンジを　まっています！\pみごと　その　７にんを　たおせたら\nバトルポイントを　しんてい　いたします！\pまた　とちゅうで　ちょうせんを\nちゅうだん　したい　ばあいは　しっかりと\lレポートに　かいて　おわらせないと\lちょうせんは　むこうに　なってしまうので\lじゅうぶん　ちゅうい　してください！$"
 
 BattleFrontier_BattleTowerLobby_Text_SelectThreeMons:
-	.string "Now please select the three POKéMON\n"
-	.string "that are to be entered.$"
+	.string "では　さんかする　ポケモンを\n３ひき　おえらび　ください！$"
 
 BattleFrontier_BattleTowerLobby_Text_WelcomeDoubleBattle:
 	.string "トレーナーの　さいのうが\nためされる　ばしょ！\pバトルタワーへ　ようこそ！\pダブル　バトルルームの\nうけつけ　です$"
 
 BattleFrontier_BattleTowerLobby_Text_TakeDoublesChallenge:
-	.string "Would you like to take the DOUBLE\n"
-	.string "BATTLE ROOM challenge?$"
+	.string "ダブル　バトルルームに\nちょうせん　されますか？$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainDoublesChallenge:
-	.string "The BATTLE TOWER's DOUBLE BATTLE\n"
-	.string "ROOMS are facilities for conducting\l"
-	.string "DOUBLE BATTLES with four POKéMON.\p"
-	.string "There are many DOUBLE BATTLE ROOMS\n"
-	.string "in the BATTLE TOWER for team battles.\p"
-	.string "In each of the DOUBLE BATTLE ROOMS,\n"
-	.string "seven TRAINERS await your challenge.\p"
-	.string "If you manage to defeat all seven,\n"
-	.string "you will earn Battle Points.\p"
-	.string "If you want to interrupt your\n"
-	.string "challenge, please save the game.\p"
-	.string "If you don't save before interrupting,\n"
-	.string "you will be disqualified.$"
+	.string "バトルタワー　ダブル　バトルルームは\n４ひきの　ポケモンで\lダブルバトルを　おこなう　しせつです！\pタワーには　ダブル　バトルルーム　という\nたいせんの　ための　へやが\lたくさん　ようい　されています！\pそれぞれの　ダブル　バトルルームには\n７にんの　トレーナーが　いて\lあなたの　チャレンジを　まっています！\pみごと　その　７にんを　たおせたら\nバトルポイントを　しんてい　いたします！\pまた　とちゅうで　ちょうせんを\nちゅうだん　したい　ばあいは　しっかりと\lレポートに　かいて　おわらせないと\lちょうせんは　むこうに　なってしまうので\lじゅうぶん　ちゅうい　してください！$"
 
 BattleFrontier_BattleTowerLobby_Text_PleaseSelectFourMons:
-	.string "Now please select the four POKéMON\n"
-	.string "that are to be entered.$"
+	.string "では　さんかする　ポケモンを\n４ひき　おえらび　ください！$"
 
 BattleFrontier_BattleTowerLobby_Text_WelcomeMultiBattle:
 	.string "トレーナーの　さいのうが\nためされる　ばしょ！\pバトルタワーへ　ようこそ！\pマルチ　バトルルームの\nうけつけ　です$"
 
 BattleFrontier_BattleTowerLobby_Text_TakeMultisChallenge:
-	.string "Would you like to take the MULTI\n"
-	.string "BATTLE ROOM challenge?$"
+	.string "マルチ　バトルルームに\nちょうせん　されますか？$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainMultisChallenge:
-	.string "The BATTLE TOWER's MULTI BATTLE\n"
-	.string "ROOMS are facilities for conducting\l"
-	.string "MULTI BATTLES.\p"
-	.string "For MULTI BATTLES, you must partner\n"
-	.string "with a TRAINER in the TOWER and enter\l"
-	.string "with two POKéMON each.\p"
-	.string "Inside the TOWER is a room named\n"
-	.string "the BATTLE SALON where you may meet\l"
-	.string "other TRAINERS.\p"
-	.string "There, you must find a TRAINER to act\n"
-	.string "as your partner in MULTI BATTLES.\p"
-	.string "Once you have partnered up, you will\n"
-	.string "be shown to a MULTI BATTLE ROOM.\p"
-	.string "In the MULTI BATTLE ROOM, seven\n"
-	.string "tag teams await your challenge.\p"
-	.string "If you manage to defeat all seven\n"
-	.string "teams, you will earn Battle Points.\p"
-	.string "If you want to interrupt your\n"
-	.string "challenge, please save the game.\p"
-	.string "If you don't save before interrupting,\n"
-	.string "you will be disqualified.$"
+	.string "マルチ　バトルルームは　タワーに　いる\nトレーナーと　きょうりょくして\lポケモンを　２ひきずつ　もちより\lマルチバトルで　たたかう　しせつです！\pタワーないには　バトルサロン　という\nトレーナーの　あつまる　へやが\lようい　されています！\pここで　いっしょに　タッグを　くみたい\nトレーナーを　みつけて　ください！\pタッグが　くめたところで\nマルチ　バトルルームへ　おつれします！\pこの　マルチ　バトルルームには\n７くみの　タッグ　トレーナーが　いて\lあなたの　チャレンジを　まっています！\pみごと　その　７くみを　たおせたら\nバトルポイントを　しんてい　いたします！\pまた　とちゅうで　ちょうせんを\nちゅうだん　したい　ばあいは　しっかりと\lレポートに　かいて　おわらせないと\lちょうせんは　むこうに　なってしまうので\lじゅうぶん　ちゅうい　してください！$"
 
 BattleFrontier_BattleTowerLobby_Text_PleaseSelectTwoMons:
-	.string "Now please select the two POKéMON\n"
-	.string "that are to be entered.$"
+	.string "では　さんかする　ポケモンを\n２ひき　おえらび　ください！$"
 
 BattleFrontier_BattleTowerLobby_Text_WelcomeLinkMultiBattle:
 	.string "トレーナーの　さいのうが\nためされる　ばしょ！\pバトルタワーへ　ようこそ！\pつうしんマルチ\nバトルルームの　うけつけ　です$"
 
 BattleFrontier_BattleTowerLobby_Text_TakeLinkMultisChallenge:
-	.string "Would you like to take the LINK MULTI\n"
-	.string "BATTLE ROOM challenge?$"
+	.string "つうしんマルチ　バトルルームに\nちょうせん　されますか？$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainLinkMultisChallenge:
-	.string "The BATTLE TOWER's MULTI BATTLE\n"
-	.string "ROOMS are facilities for conducting\l"
-	.string "MULTI BATTLES with a friend.\p"
-	.string "You must link with your friend using\n"
-	.string "Wireless Adapters or a Game Boy\l"
-	.string "Advance Game Link cable.\p"
-	.string "You must partner with your friend and\n"
-	.string "enter two different kinds of POKéMON.\p"
-	.string "There are many MULTI BATTLE ROOMS\n"
-	.string "in the BATTLE TOWER for team battles.\p"
-	.string "In a MULTI BATTLE ROOM, seven\n"
-	.string "tag teams await you and your friend\l"
-	.string "to make a tag-team challenge.\p"
-	.string "If you manage to defeat all seven\n"
-	.string "teams, you will earn Battle Points.\p"
-	.string "Please beware that unlike other ROOMS,\n"
-	.string "you may not interrupt your challenge.\p"
-	.string "Once you start, you must battle seven\n"
-	.string "MULTI BATTLES in a row nonstop.$"
+	.string "つうしんマルチ　バトルルームは\nワイヤレスアダプタや　つうしんケーブルを\lつないだ　ともだちと　ふたりで\lちがう　しゅるいの　ポケモンを\l２ひきずつ　もちより\lマルチバトルで　たたかう　しせつです！\pタワーないには　マルチ　バトルルームという\nたいせんの　ための　へやが\lたくさん　ようい　されています！\pそれぞれ　マルチ　バトルルームには\n７くみの　タッグ　トレーナーが　いて\lあなたと　ともだちの　タッグでの\lチャレンジを　まっています！\pみごと　その　７くみを　たおせたら\nバトルポイントを　しんてい　いたします！\pまた　ほかの　しせつと　ちがって\nここでは　とちゅうで　ちょうせんを\lちゅうだん　できません！\p７かい　れんぞくで　たたかうことに　なるので\nじゅうぶん　ちゅうい　してください！$"
 
 BattleFrontier_BattleTowerLobby_Text_PleaseSelectTwoMons2:
-	.string "Now please select the two POKéMON\n"
-	.string "that are to be entered.$"
+	.string "では　さんかする　ポケモンを\n２ひき　おえらび　ください！$"
 
 @ Unused
 BattleFrontier_BattleTowerLobby_Text_ChoseSameMonAsFriend:
-	.string "You have chosen the same kind of\n"
-	.string "POKéMON as your friend.\p"
-	.string "Please choose two POKéMON different\n"
-	.string "from your friend's, match the level\l"
-	.string "you wish to enter, and register again.$"
+	.string "ともだちと\nおなじ　ポケモンを　えらんでいます！\pともだちの　ポケモンと\nちがう　しゅるいの　ポケモンを\l２ひき　えらび\lさんかする　レベルを　あわせて\lとうろくを　やりなおして　ください！$"
 
 BattleFrontier_BattleTowerLobby_Text_LinkMultiOnlyForTwoPlayers:
-	.string "The LINK MULTI BATTLE ROOM challenge\n"
-	.string "is only for two linked players.$"
+	.string "さんかしている　にんずうが\nただしく　ありません$"
 
 BattleFrontier_BattleTowerLobby_Text_FriendAlsoSelectedMon:
-	.string "Your friend has also selected\n"
-	.string "the POKéMON {STR_VAR_1}.$"
+	.string "ともだちも\n{STR_VAR_1}を　えらんでいます！$"
 
 BattleFrontier_BattleTowerLobby_Text_FriendAlsoSelectedMons:
-	.string "Your friend has also selected the\n"
-	.string "POKéMON {STR_VAR_1} and {STR_VAR_2}.$"
+	.string "ともだちも\n{STR_VAR_1}と　{STR_VAR_2}を\lえらんでいます！$"
 
 BattleFrontier_BattleTowerLobby_Text_FriendChoseDifferentLvlMode:
-	.string "Your friend has chosen a different\n"
-	.string "battle level.$"
+	.string "ともだちと\nえらんだ　レベルが　ちがいます！$"
 
 @ Unused
 BattleFrontier_BattleTowerLobby_Text_FriendChoseDifferentLvlModeSameMon:
-	.string "Your friend has chosen a different\n"
-	.string "battle level.\p"
-	.string "Your friend has also selected\n"
-	.string "the POKéMON {STR_VAR_1}.$"
+	.string "ともだちと\nえらんだ　レベルが　ちがいます！\pともだちも\n{STR_VAR_1}を　えらんでいます！$"
 
 @ Unused
 BattleFrontier_BattleTowerLobby_Text_FriendChoseDifferentLvlModeSameMons:
-	.string "Your friend has chosen a different\n"
-	.string "battle level.\p"
-	.string "Your friend has also selected the\n"
-	.string "POKéMON {STR_VAR_1} and {STR_VAR_2}.$"
+	.string "ともだちと\nえらんだ　レベルが　ちがいます！\pともだちも\n{STR_VAR_1}と　{STR_VAR_2}を\lえらんでいます$"
 
 BattleFrontier_BattleTowerLobby_Text_ChooseDifferentMonsMatchLvlMode:
-	.string "Please choose two POKéMON different\n"
-	.string "from your friend's, match the level\l"
-	.string "you wish to enter, and register again.$"
+	.string "ともだちの　ポケモンと\nちがう　しゅるいの　ポケモンを\l２ひき　えらび\lさんかする　レベルを　あわせて\lとうろくを　やりなおして　ください！$"
 
 BattleFrontier_BattleTowerLobby_Text_SaveGameBeforeShowingIn:
-	.string "I will save the game before\n"
-	.string "showing you in. Please wait.$"
+	.string "おたがいが　えらんだ　ものが\nちがっている　ようです$"
 
 BattleFrontier_BattleTowerLobby_Text_CongratsDefeatedMaiden:
 	.string "おめでとう　ございます！\nタワータイクーンを　やぶり\l7にんに　かちました！$"
@@ -1315,4 +1177,4 @@ BattleFrontier_BattleTowerLobby_Text_ExplainSalonRules:
 	.string "バトルサロンは　マルチ\nバトルルームの　パートナーを\lさがす　ばしょ　です\pほかの　トレーナーの　ポケモンと\nわざを　みて　いちばん\lいい　パートナーを\lえらんで　ください\p7れんしょう　したら\nあたらしい　パートナーを\lえらべます$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainMultiLinkRules:
-	.string "つうしんマルチバトルは\nともだちと　ふたりで\lちょうせん　する　モードです\pワイヤレスアダプタか\nGBA　つうしんケーブルで\lつないで　ください\pうけつけで　ポケモンを\n2ひき　えらんで　ください\pともだちと　ちがう\nポケモンで　なければ\lなりません\pほかの　モードと　ちがい\nとちゅうで　ちゅうだん\lできません$"
+	.string "バトルタワーは\nシングルバトル　ダブルバトル　マルチバトル\lつうしんマルチバトル　というように\l４つの　たたかいが\lおこなわれる　しせつです\pそれぞれの　たたかい　ごとに\nバトルルームと　よばれる\lたいせんの　へやが　ようい　されています\pちょうせん　したい　たたかいの　うけつけに\nはなしかけて　いどみましょう$"

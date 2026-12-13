@@ -382,73 +382,31 @@ BattleFrontier_BattlePalaceLobby_Text_WelcomeForSingleBattle:
 	.string "トレーナーの　こころが\nためされる　ばしょ\pバトルパレスへ　ようこそ\pシングルバトルホールへの\nちょうせんを　うけつけます$"
 
 BattleFrontier_BattlePalaceLobby_Text_TakeSingleBattleChallenge:
-	.string "Do you wish to take\n"
-	.string "the SINGLE BATTLE HALL challenge?$"
+	.string "せいせきを　レポートに　かくぞ\nしばし　またれよ‥‥$"
 
 BattleFrontier_BattlePalaceLobby_Text_ExplainSingleBattleChallenge:
-	.string "In the BATTLE PALACE, there are\n"
-	.string "several auditoriums for SINGLE BATTLES\l"
-	.string "that are named SINGLE BATTLE HALLS.\p"
-	.string "The SINGLE BATTLES are conducted in\n"
-	.string "the usual way, except with one crucial\l"
-	.string "rule that must be obeyed.\p"
-	.string "TRAINERS are permitted only to switch\n"
-	.string "their POKéMON in and out.\p"
-	.string "TRAINERS are otherwise forbidden to\n"
-	.string "command their POKéMON.\p"
-	.string "The POKéMON are to behave according\n"
-	.string "to their nature and battle on their own.\p"
-	.string "You must put your trust in your\n"
-	.string "POKéMON and watch over them.\p"
-	.string "If you achieve the honor of beating\n"
-	.string "seven TRAINERS in succession,\l"
-	.string "we will present you with Battle Points.\p"
-	.string "If you want to interrupt your\n"
-	.string "challenge, you must save the game.\p"
-	.string "If you don't save before interrupting,\n"
-	.string "you will be disqualified.$"
+	.string "ここには　シングル　バトルホールと\nよばれる　シングルバトルの　ための\lひろまを　いくつか　ようい　しておる\pここでの　たたかいには\nまもらなければ　ならない\lひとつの　おきてが　ある\pここでは　ポケモンは\nいれかえ　しか　できない！\pそれいがいの　めいれいは\nいっさい　きんし　して　おるのだ！\pポケモンには　せいかくの　ままに\nかんがえ　こうどう　して　もらう！\pおぬしは　じぶんの\nポケモンたちを　しんじて\lたたかいを　みまもって　やれ\pみごと　７にんの　トレーナーを\nうちやぶることが　できれば\lバトルポイントを　さしあげよう\pまた　とちゅうで　ちょうせんを\nちゅうだん　したい　ときは\lきちんと　レポートを　かかないと\lつづけて　ちょうせん　できんからな\lきを　つけてくれ‥‥$"
 
 BattleFrontier_BattlePalaceLobby_Text_ReturnWhenFortified:
 	.string "こころと　ポケモンを\nきたえたら　また　きなさい$"
 
 BattleFrontier_BattlePalaceLobby_Text_WhichChallenge:
-	.string "There are two BATTLE HALLS,\n"
-	.string "Level 50 and Open Level.\l"
-	.string "Which is your choice of a challenge?$"
+	.string "レベル５０のへや　オープンレベルのへやが\nあるが　どちらに　ちょうせん　するのだ？$"
 
 BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLv50:
-	.string "Sigh…\p"
-	.string "You do not have the three POKéMON\n"
-	.string "required for the challenge.\p"
-	.string "To enter, you must provide three\n"
-	.string "different kinds of POKéMON.\p"
-	.string "These POKéMON must all be of\n"
-	.string "Level 50 or lower.\p"
-	.string "They also must not be holding\n"
-	.string "the same kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おぬし‥‥\pちょうせん　できる　ポケモンが\n３ひき　おらんぞ！\pちょうせん　するには　レベルが　５０いかで\nすべて　ちがう　しゅるいの　ポケモンを\p３ひき　ようい　してくれ\pまた　もたせる　どうぐも\nすべて　ちがう　もので　なければ　いかん\pそして　タマゴ{STR_VAR_1}ちょうせん　させる　ことは　できん！\pじゅんびを　ととのえてから　また　きなさい$"
 
 BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsEnd:
-	.string "Come back when you have made\n"
-	.string "your preparations.$"
+	.string "パレスガーディアンを　たおし\n７にんぬきを　たっせいするとは‥‥$"
 
 BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLvOpen:
-	.string "Sigh…\p"
-	.string "You do not have the three POKéMON\n"
-	.string "required for the challenge.\p"
-	.string "To enter, you must provide three\n"
-	.string "different kinds of POKéMON.\p"
-	.string "They also must not be holding\n"
-	.string "the same kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おぬし‥‥\pちょうせん　できる　ポケモンが\n３ひき　おらんぞ！\pちょうせん　するには\nすべて　ちがう　しゅるいの　ポケモンを\p３ひき　ようい　してくれ\pまた　もたせる　どうぐも\nすべて　ちがう　もので　なければ　いかん\pそして　タマゴ{STR_VAR_1}ちょうせん　させる　ことは　できん！\pじゅんびを　ととのえてから　また　きなさい$"
 
 BattleFrontier_BattlePalaceLobby_Text_NowSelectThreeMons:
-	.string "Good. Now, you must select your\n"
-	.string "three POKéMON.$"
+	.string "では　ちょうせんする　ポケモンを\n３ひき　えらんでくれ$"
 
 BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge2:
-	.string "I must save before I show you to\n"
-	.string "the BATTLE HALL. Is that okay?$"
+	.string "バトルホールへ　むかうまえに\nレポートを　かくが　よろしいか？$"
 
 BattleFrontier_BattlePalaceLobby_Text_FollowMe:
 	.string "よろしい\nでは　ついて　きなさい$"
@@ -500,31 +458,10 @@ BattleFrontier_BattlePalaceLobby_Text_WelcomeForDoubleBattle:
 	.string "トレーナーの　こころが\nためされる　ばしょ\pバトルパレスへ　ようこそ\pダブルバトルホールへの\nちょうせんを　うけつけます$"
 
 BattleFrontier_BattlePalaceLobby_Text_TakeDoubleBattleChallenge:
-	.string "Do you wish to take\n"
-	.string "the DOUBLE BATTLE HALL challenge?$"
+	.string "おのれの　こころと　ポケモンを　きたえたら\nまた　くるがよい‥‥$"
 
 BattleFrontier_BattlePalaceLobby_Text_ExplainDoubleBattleChallenge:
-	.string "In the BATTLE PALACE, there are\n"
-	.string "several auditoriums for DOUBLE BATTLES\l"
-	.string "that are named DOUBLE BATTLE HALLS.\p"
-	.string "The DOUBLE BATTLES are conducted in\n"
-	.string "the usual way, except with one crucial\l"
-	.string "rule that must be obeyed.\p"
-	.string "TRAINERS are permitted only to switch\n"
-	.string "their POKéMON in and out.\p"
-	.string "TRAINERS are otherwise forbidden to\n"
-	.string "command their POKéMON.\p"
-	.string "The POKéMON are to behave according\n"
-	.string "to their nature and battle on their own.\p"
-	.string "You must put your trust in your\n"
-	.string "POKéMON and watch over them.\p"
-	.string "If you achieve the honor of beating\n"
-	.string "seven TRAINERS in succession,\l"
-	.string "we will present you with Battle Points.\p"
-	.string "If you want to interrupt your\n"
-	.string "challenge, please save the game.\p"
-	.string "If you don't save before interrupting,\n"
-	.string "you will be disqualified.$"
+	.string "ここには　ダブル　バトルホールと\nよばれる　ダブルバトルの　ための\lひろまを　いくつか　ようい　しておる\pここでの　たたかいには\nまもらなければ　ならない\lひとつの　おきてが　ある\pここでは　ポケモンは\nいれかえ　しか　できない！\pそれいがいの　めいれいは\nいっさい　きんし　して　おるのだ！\pポケモンには　せいかくの　ままに\nかんがえ　こうどう　して　もらう！\pおぬしは　じぶんの\nポケモンたちを　しんじて\lたたかいを　みまもって　やれ\pみごと　７にんの　トレーナーを\nうちやぶることが　できれば\lバトルポイントを　さしあげよう\pまた　とちゅうで　ちょうせんを\nちゅうだん　したい　ときは\lきちんと　レポートを　かかないと\lつづけて　ちょうせん　できんからな\lきを　つけてくれ‥‥$"
 
 BattleFrontier_BattlePalaceLobby_Text_ToDefeatMavenAnd7Trainers:
 	.string "パレスガーディアンと\n7にんの　トレーナーに\lれんぞくで　かつとは‥$"
@@ -548,7 +485,7 @@ BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature:
 	.string "せいかくに　よっては　とにかく\nこうげき　したがる　ポケモンも　います\pじぶんの　みを　まもりたがる\nポケモンも　います\pあいてを　まどわせるのが\nすきな　ポケモンも　います\pせいかくに　よって　とくいな\nわざが　あります\pにがてな　わざも　あります$"
 
 BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves:
-	.string "あいてに　ちょくせつ　ダメージを\nあたえる　こうげきの　わざ\pあいての　こうげきに　そなえたり\nHPを　かいふく　したり　する\lまもりの　わざ\pどくや　まひ　などで　あいてを\nよわらせる　ちょっと　かわった\lわざも　あります\pポケモンは　この　3つの\nなかから　わざを　えらびます$"
+	.string "とにかく　こうげきが\nすきな　せいかく\pじぶんの　からだを　まもる　ことが\nすきな　せいかく\pあいてを　こまらせたり　かわった　ことを\nするのが　すきな　せいかく\pポケモンは　せいかくに　よって\nすきで　とくいな　わざと\lきらいで　にがてな　わざが　ちがいます$"
 
 BattleFrontier_BattlePalaceLobby_Text_ExplainRulesUnderpowered:
 	.string "トレーナーの　めいれいが　ないと\nうまく　つかえない　わざも\lあります\pポケモンは　きらいな　わざを\nうまく　つかえません\pせいかくに　あわない　わざしか\nおぼえて　いないと　ちからを\lだしきれない　ことが　おおいです$"

@@ -1,29 +1,14 @@
 PetalburgCity_Gym_Text_GiveEnigmaBerry:
-	.string "DAD: Hi, {PLAYER}!\p"
-	.string "I just received a very rare BERRY.\n"
-	.string "I'd like you to have it.$"
+	.string "パパ『やあ　{PLAYER}！\pめずらしい　きのみを　てに　いれたから\nプレゼント　するよ！$"
 
 Route104_Text_PlantBerriesInSoilTakeThis:
-	.string "If you see BERRIES growing in loamy\n"
-	.string "soil, feel free to take them.\p"
-	.string "But make sure you plant a BERRY in the\n"
-	.string "same spot. That's common courtesy.\p"
-	.string "Here, I'll share this with you.$"
+	.string "ふかふかの　つちに　はえている　きのみは\nじゆうに　とっても　よいのじゃが‥\p１つだけ　きのみを　おなじ　ばしょに　うめる\nそれが　れいぎと　いうものじゃ\pほれ　これを　わけてやろう$"
 
 Route104_Text_TrainersOftenMakeMonHoldBerries:
-	.string "The way you look, you must be a\n"
-	.string "TRAINER, no?\p"
-	.string "TRAINERS often make POKéMON hold\n"
-	.string "BERRIES.\p"
-	.string "It's up to you whether to grow BERRIES\n"
-	.string "or use them.$"
+	.string "あんた　みたところ　トレーナーじゃろ？\pトレーナーは　よく　きのみを　ポケモンに\nもたせとるわい\pふやすも　つかうも　あんた　しだいじゃ$"
 
 Route111_Text_WateredPlantsEveryDayTakeBerry:
-	.string "I watered the plants every day.\n"
-	.string "They grew lots of flowers.\p"
-	.string "And they gave me lots of BERRIES, too.\p"
-	.string "Here you go!\n"
-	.string "You can have it!$"
+	.string "いつも　みずを　あげてたら\nたくさん　はなが　さいたんだ\pそしたら　きのみも　たくさん　できた！\pはい！\nこれ　あげる$"
 
 Route111_Text_GoingToTryToMakeDifferentColorBerries:
 	.string "I'm going to try really hard and make\n"
@@ -31,159 +16,88 @@ Route111_Text_GoingToTryToMakeDifferentColorBerries:
 	.string "I hope you try hard, too!$"
 
 Route111_Text_WhatColorBerriesToLookForToday:
-	.string "I wonder what color BERRIES I'll look\n"
-	.string "for today?$"
+	.string "ざんねん！\nバッグが　いっぱいだ‥‥$"
 
 Route114_Text_LoveUsingBerryCrushShareBerry:
-	.string "I love using the BERRY CRUSH machine,\n"
-	.string "so I'm collecting BERRIES.\p"
-	.string "I'll share one with you, if you'd like.$"
+	.string "きのみクラッシュが　だいすきだから\nきのみを　あつめているんだ\pよかったら　きみにも　わけて　あげるよ！$"
 
 Route114_Text_TryBerryCrushWithFriends:
-	.string "You should try the BERRY CRUSH\n"
-	.string "machine with your friends.$"
+	.string "きみも　ともだちと\nきのみクラッシュ　やってみなよ！$"
 
 Route114_Text_FunToThinkAboutBerries:
-	.string "Which BERRY should be planted?\n"
-	.string "Should you use or hoard BERRIES?\p"
-	.string "It's fun to think about.$"
+	.string "どの　きのみを　うめるか？\nきのみは　つかうのか　ふやすのか？\pって　なやむのも　また　たのしいよ$"
 
 Route120_Text_BerriesExpressionOfLoveIsntIt:
-	.string "BERRIES grow by soaking up sunlight.\p"
-	.string "We help the BERRIES grow by watering\n"
-	.string "them regularly.\p"
-	.string "It's an expression of love, isn't it?$"
+	.string "ひかりを　いっぱい　あびて\nそだつ　きのみたち‥\pそして　きのみが　げんきに　そだつように\nじょうろで　みずを　あげる　わたしたち‥\pこれって　あい　だよね？$"
 
 Route120_Text_YesYouUnderstand:
-	.string "Yes, yes.\n"
-	.string "You understand what I mean.\p"
-	.string "You should take this.$"
+	.string "うん　うん！\nやっぱ　わかるひとには　わかるよね\pこれ　あげる$"
 
 Route120_Text_MakeYourOwnImpressions:
-	.string "Oh… But it is important to make your\n"
-	.string "own impressions, I guess…\p"
-	.string "You can have this.$"
+	.string "そっか‥‥\nでも　ちがうと　かんじることも　たいせつだね\pこれ　あげる$"
 
 Route120_Text_BerryIsRareRaiseItWithCare:
-	.string "I think that BERRY is rare.\n"
-	.string "I hope you raise it with loving care.$"
+	.string "その　きのみは　めずらしいもの　らしいから\nたいせつに　そだててね！$"
 
 Route120_Text_IllGetMoreBerriesFromBerryMaster:
-	.string "I'll get more BERRIES from\n"
-	.string "the BERRY MASTER.$"
+	.string "また　きのみめいじんに　もらって　こようっと$"
 
 LilycoveCity_Text_BerrySuitsYou:
-	.string "When it gets right down to it…\p"
-	.string "The same way suits suit me perfectly,\n"
-	.string "a crisp breeze suits the sea.\p"
-	.string "And you, a BERRY suits you to a “T”…\p"
-	.string "Why should that be so?$"
+	.string "やっぱり\pわたしに　スーツが　にあうように\nうみには　しおかぜが　にあうな\lそして　きみには　きのみが　にあいそうだ‥‥\pなんでだろうね？$"
 
 LilycoveCity_Text_BecauseYoureTrainer:
-	.string "When it gets right down to it…\p"
-	.string "It's because you're a TRAINER!$"
+	.string "やっぱり　それは‥‥‥‥\pきみが　トレーナーだからだ！$"
 
 LilycoveCity_Text_PokeblocksSuitPokemon:
-	.string "When it gets right down to it…\p"
-	.string "The way dignified simplicity suits me,\n"
-	.string "ポロックS perfectly suit POKéMON.$"
+	.string "やっぱり\pわたしに　シンプルさが　にあうように\nポケモンには　ポロックが　にあうな$"
 
 Route123_BerryMastersHouse_Text_YoureDeservingOfBerry:
-	.string "You may call me the BERRY MASTER.\p"
-	.string "I dream of filling the world with\n"
-	.string "beautiful flowers, so I raise BERRIES\l"
-	.string "and hand them out to everyone.\p"
-	.string "You're deserving of one!$"
+	.string "わしは　きのみめいじんと　よばれておる\pわしは　せかいじゅうを　うつくしい　はなで\nうめつくそうと　きのみを　そだてて\lそして　くばり　まくって　おるのじゃ\pきみにも　きのみを　わけて　あげよう！$"
 
 Route123_BerryMastersHouse_Text_WhyBeStingyTakeAnother:
-	.string "Why be stingy?\n"
-	.string "Take another!$"
+	.string "ほれ　えんりょ　せずに　もう　ひとつ！$"
 
 Route123_BerryMastersHouse_Text_VisitPrettyPetalFlowerShop:
-	.string "Be sure to visit the PRETTY PETAL\n"
-	.string "flower shop near RUSTBORO.\p"
-	.string "Let flowers fill the world!$"
+	.string "カナズミの　ちかくにある　サン・トウカという\nフラワーショップも　よろしくの\pせかいに　はなを　さかせましょう！$"
 
 Route123_BerryMastersHouse_Text_DoneForToday:
-	.string "I'm done for today.\n"
-	.string "Come again another day.\p"
-	.string "Let flowers fill the world!$"
+	.string "きょうは　もう　おしまいじゃ\nまた　おいで\pせかいに　はなを　さかせましょう！$"
 
 Route123_BerryMastersHouse_Text_HeardAGoodSayingLately:
-	.string "The way my husband grows BERRIES,\n"
-	.string "oh, he's the best in the world.\p"
-	.string "He makes me proud, that he does.\p"
-	.string "Incidentally, child, have you heard\n"
-	.string "a good saying lately?$"
+	.string "じいさんの　きのみの　そだてかたは\nそりゃあ　せかいいちじゃ\pわしも　はなが　たかいわい\pところで　あんた\nいい　ことばを　きいたことが　ないかい？$"
 
 Route123_BerryMastersHouse_Text_InspirationalTakeThis:
-	.string "Ah! What a remarkable saying!\n"
-	.string "Inspirational, it is!\p"
-	.string "I want you to have this.$"
+	.string "おお！　とても　よい　ことばじゃ！\nかんどう　したわい\pほれ　これを　もっていきなされ$"
 
 Route123_BerryMastersHouse_Text_GoodSayingTakeThis:
-	.string "Oh! A good saying it is.\n"
-	.string "You're quite remarkable.\p"
-	.string "I want you to have this.$"
+	.string "おお！　なかなか　よい　ことばじゃ\nあんたも　たいしたもんじゃ\pほれ　これを　もっていきなされ$"
 
 Route123_BerryMastersHouse_Text_JoyNeverGoesOutOfMyLife:
-	.string "Our four grandchildren should become\n"
-	.string "more accomplished than my husband.\p"
-	.string "Joy never goes out of my life!$"
+	.string "まごたち　４にんも　じいさんを　しのぐ\nおおものに　なるじゃろうて\pじんせい　たのしいことが　つきんのう！$"
 
 Route123_BerryMastersHouse_Text_Ah:
 	.string "Ah…$"
 
 Route104_PrettyPetalFlowerShop_Text_ThisIsPrettyPetalFlowerShop:
-	.string "Hello!\p"
-	.string "This is the PRETTY PETAL flower shop.\n"
-	.string "Spreading flowers all over the world!$"
+	.string "こんにちは！\pはなを　せかいに　ひろめる\nフラワーショップ　サン・トウカです！$"
 
 Route104_PrettyPetalFlowerShop_Text_LearnAboutBerries:
-	.string "{PLAYER}{KUN}, would you like to learn about\n"
-	.string "BERRIES?$"
+	.string "{PLAYER}{KUN}　きのみの　こと　しりたい？$"
 
 Route104_PrettyPetalFlowerShop_Text_IntroLearnAboutBerries:
-	.string "Your name is?\p"
-	.string "{PLAYER}{KUN}.\n"
-	.string "That's a nice name.\p"
-	.string "{PLAYER}{KUN}, would you like to learn about\n"
-	.string "BERRIES?$"
+	.string "あなたの　なまえは‥‥\p{PLAYER}{KUN}ね！\nとっても　いい　なまえだね！\l{PLAYER}{KUN}　きのみのこと　しりたい？$"
 
 Route104_PrettyPetalFlowerShop_Text_BerriesExplanation:
-	.string "BERRIES grow on trees that thrive\n"
-	.string "only in soft, loamy soil.\p"
-	.string "If you take some BERRIES, be sure to\n"
-	.string "plant one in the loamy soil again.\p"
-	.string "A planted BERRY will soon sprout,\n"
-	.string "grow into a plant, flower beautifully,\l"
-	.string "then grow BERRIES again.\p"
-	.string "I want to see the whole wide world\n"
-	.string "filled with beautiful flowers.\l"
-	.string "That's my dream.\p"
-	.string "Please help me, {PLAYER}{KUN}. Plant BERRIES\n"
-	.string "and bring more flowers into the world.$"
+	.string "きのみはね　くろい　ふかふかの　つちの\nところで　たまに　とれるの\lでね‥‥\pとったら　その１つを　また　うめるの！\pそうすると　その　きのみ　から\nめがでて　みきが　できて　はながさいて\lまた　きのみ　が　できるの\pそうやって　はなを　ふやして\nせかいじゅうを　はなに　するのが\lわたしの　ゆめ　なんだ！\pだから　{PLAYER}{KUN}も　きのみを　うめて\nせかいに　はなを　ふやしてね！$"
 
 Route104_PrettyPetalFlowerShop_Text_FlowersBringHappiness:
-	.string "Flowers bring so much happiness to\n"
-	.string "people, don't they?$"
+	.string "おはなって　とっても　しあわせな　きぶんに\nしてくれるよね$"
 
 Route104_PrettyPetalFlowerShop_Text_YouCanHaveThis:
-	.string "Hello!\p"
-	.string "The more attention you give to flowers,\n"
-	.string "the more beautifully they bloom.\p"
-	.string "You'll like tending flowers. I'm sure\n"
-	.string "of it. You can have this.$"
+	.string "こんにちは！\pおはなは　せわを　すれば　するほど\nたくさん　きれいに　さいて　くれるの\pあなたも　せわを　したく　なった　でしょ？\nこれ　あげるわ$"
 
 Route104_PrettyPetalFlowerShop_Text_WailmerPailExplanation:
-	.string "While BERRY plants are growing,\n"
-	.string "water them with the WAILMER PAIL.\p"
-	.string "Oh, another thing.\p"
-	.string "If you don't pick BERRIES for a while,\n"
-	.string "they'll drop off onto the ground.\l"
-	.string "But they'll sprout again.\p"
-	.string "Isn't that awesome?\n"
-	.string "It's like they have the will to live.$"
+	.string "きのみが　そだつ　たびに\nじょうろで　みずを　あげてね！\pあとね\pきのみは　ずっと　ずっと　ほうっておくと\nじめんに　おちてしまうの\lでもね　そこから　また　めがでて　くるの！\pすごいよね！\nいきものの　ちからを　かんじるよね$"
 
 Route104_PrettyPetalFlowerShop_Text_ImGrowingFlowers:
 	.string "おねえちゃん　たちみたいに\nわたしも　おはなを\lそだててるの！\pはい　どうぞ！\nあげる！$"
@@ -206,14 +120,10 @@ SootopolisCity_Text_GiveYouThisBerryToo:
 	.string "I really like it lots!$"
 
 SootopolisCity_Text_WhatKindOfWishInYourName:
-	.string "I wonder what kind of wish is included\n"
-	.string "in your name.$"
+	.string "ざんねん！\nバッグが　いっぱいだ‥‥$"
 
 SootopolisCity_Text_LikeSeasonBornIn:
-	.string "Spring, summer, autumn, and winter.\p"
-	.string "If you're born in springtime, do you like\n"
-	.string "the spring, and if you're born in the\l"
-	.string "summer, do you like the summer?$"
+	.string "はる　なつ　あき　ふゆ\nはるに　うまれると　はるが　すきで\lなつに　うまれると　なつが　すきなのかな？$"
 
 SootopolisCity_Text_ThenILoveAutumn:
 	.string "Then KIRI was born in the autumn,\n"
@@ -221,6 +131,4 @@ SootopolisCity_Text_ThenILoveAutumn:
 	.string "Which season do you like?$"
 
 SootopolisCity_Text_OhDoesntMatter:
-	.string "Oh…\n"
-	.string "It doesn't matter…\p"
-	.string "There's so much that I want to know…$"
+	.string "そっか‥\nかんけいないのか‥\pしりたいことって　たくさんあるなー$"

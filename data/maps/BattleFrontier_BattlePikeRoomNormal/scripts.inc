@@ -634,205 +634,140 @@ BattleFrontier_BattlePikeRoomNormal_Movement_CameraPanDown:
 	step_end
 
 BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreToFullHealth:
-	.string "Welcome…\n"
-	.string "You must be commended for your luck…\p"
-	.string "Your POKéMON shall be restored\n"
-	.string "to full health…$"
+	.string "ようこそ‥‥\nおきゃくさまは　ラッキー　ですね‥‥\pポケモンを　かいふくして　さしあげます‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge:
-	.string "I urge you to enjoy the rest of your\n"
-	.string "Battle Choice challenge…$"
+	.string "それでは　ひきつづき\nゲームを　おたのしみ　ください‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreOneMon:
-	.string "Ah, you're a lucky one.\n"
-	.string "I'm in somewhat-good spirits now.\p"
-	.string "I will restore one of your POKéMON\n"
-	.string "to full health.$"
+	.string "おお　きみは　ツイてるな\pいまの　わしは　ちょっとだけ\nきげんが　いいからな\pきみの　ポケモンを　１ひき　だけ\nかいふくして　あげようじゃ　ないか！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_BestOfLuckFarewell:
-	.string "The best of luck to you.\n"
-	.string "Farewell.$"
+	.string "それでは　ごきげんよう‥‥$"
 
 @ Seems there was a planned room type where the player could choose to battle and would be healed if they won
 @ Possibly replaced/superseded by the hard battle room, which is the same but the battle isnt optional
 @ Unused
 BattleFrontier_BattlePikeRoomNormal_Text_CareForBattleWillRestoreMons:
-	.string "Excuse me…\p"
-	.string "Would you care for a battle?\n"
-	.string "I'll restore your POKéMON if you win.$"
+	.string "きみ‥‥\pわたしと　バトルしないかね？\nかてば　ポケモンを　かいふくして　あげよう$"
 
 @ Unused
 BattleFrontier_BattlePikeRoomNormal_Text_NowShallWe:
-	.string "Very well…\n"
-	.string "Now, shall we?$"
+	.string "よろしい‥‥\n‥‥それでは　いくぞ！$"
 
 @ Unused
 BattleFrontier_BattlePikeRoomNormal_Text_HowUnsportingOfYou:
-	.string "I see…\n"
-	.string "How unsporting of you…$"
+	.string "そうか‥　ざんねんだな‥‥$"
 
 @ Unused
 BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreMonsAsPromised:
-	.string "Magnificent…\p"
-	.string "As promised, I shall restore your\n"
-	.string "POKéMON to full health.$"
+	.string "すばらしい‥‥\pやくそくどおり　ポケモンを\nかいふくしよう‥‥$"
 
 @ Unused
 BattleFrontier_BattlePikeRoomNormal_Text_BestOfLuckFarewell2:
-	.string "The best of luck to you.\n"
-	.string "Farewell.$"
+	.string "それでは　ごきげんよう‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_WatchOut:
-	.string "Oh, my!\p"
-	.string "Watch out!$"
+	.string "！！\pきみ！　あぶないっ！！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_KirliaStop:
-	.string "Now, now!\n"
-	.string "KIRLIA, stop that!$"
+	.string "おいっ！\nキルリア！！　やめなさいっ！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_DusclopsStop:
-	.string "Now, now!\n"
-	.string "DUSCLOPS, stop that!$"
+	.string "おいっ！\nサマヨール！！　やめなさいっ！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_KirliaUsedToxic:
-	.string "KIRLIA used TOXIC!$"
+	.string "キルリアの　おにび！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_KirliaUsedHypnosis:
-	.string "KIRLIA used HYPNOSIS!$"
+	.string "サマヨールの　れいとうビーム！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_KirliaUsedThunderWave:
-	.string "KIRLIA used THUNDER WAVE!$"
+	.string "キルリアの　さいみんじゅつ！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_KirliaUsedWillOWisp:
-	.string "KIRLIA used WILL-O-WISP!$"
+	.string "キルリアの　でんじは！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_DusclopsUsedWillOWisp:
-	.string "DUSCLOPS used WILL-O-WISP!$"
+	.string "キルリアの　おにび！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_DusclopsUsedIceBeam:
-	.string "DUSCLOPS used ICE BEAM!$"
+	.string "サマヨールの　おにび！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ThatsEnough:
-	.string "Look here!\n"
-	.string "That's quite enough!$"
+	.string "ええいっ！　いいかげんに　しないかっ！！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ApologizeForKirlia:
-	.string "I must apologize to you…\p"
-	.string "My KIRLIA has a TIMID nature…$"
+	.string "もうしわけない‥‥\pわたしの　キルリアは　おくびょう　でな‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ApologizeForDusclops:
-	.string "I must apologize to you…\p"
-	.string "My DUSCLOPS has a TIMID nature…$"
+	.string "もうしわけない　‥‥\pわたしの　サマヨールは　おくびょう　でな‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_AttacksWhenStartled:
-	.string "It attacks without warning if it is\n"
-	.string "startled by another person…\p"
-	.string "Are you and your POKéMON all right?$"
+	.string "きゅうに　ひとを　みると　おどろいて\nおそいかかって　しまうのだ‥‥\pきみも　ポケモンも　だいじょうぶか？$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ApologizeHopeMonsAreFine:
-	.string "I do apologize for what happened…\n"
-	.string "I do hope your POKéMON are fine.$"
+	.string "すまなかったな‥‥\nきみの　ポケモンは　ぶじか？$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_Silence:
 	.string "… … … … … …\n"
 	.string "… … … … … …$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_BattleSomewhatToughTrainer:
-	.string "Welcome…\p"
-	.string "Here, we will have you battle\n"
-	.string "a somewhat-tough TRAINER…$"
+	.string "ようこそ‥‥\pこちらでは　しょうしょう　うでの　たつ\nトレーナーと　たたかって　いただきます‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_RestoreToFullHealth:
-	.string "How wonderful…\p"
-	.string "To honor your victory, your POKéMON\n"
-	.string "shall be restored to full health…$"
+	.string "‥‥すばらしい‥‥\pおきゃくさまの　しょうりを　たたえ\nポケモンを　かいふくして　さしあげます‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge2:
-	.string "I urge you to enjoy the rest of your\n"
-	.string "Battle Choice challenge…$"
+	.string "それでは　ひきつづき\nゲームを　おたのしみ　ください‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ImThePikeQueen:
-	.string "I am LUCY…\n"
-	.string "I am the law here…\l"
-	.string "For I am the PIKE QUEEN…\p"
-	.string "You already know it, but to advance,\n"
-	.string "you must defeat me…\p"
-	.string "…I'm not one for idle chatter.\n"
-	.string "Hurry. Come on…$"
+	.string "あたしは　アザミ‥‥\nここの　あるじ‥‥　チューブクイーン‥‥\p‥‥　まあ　わかると　おもうけど\nあたしを　たおさなきゃ\lこのさき　すすめないよ‥‥\p‥‥　おしゃべりは　すきじゃ　ないからね\nさっさと　かかっといで‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_HopeYouDidntUseUpLuck:
-	.string "Your luck…\n"
-	.string "I hope you didn't use it all up here…$"
+	.string "あんたの　うん‥‥\nここで　つきなきゃ　いい　けどね‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_LucyShowMeFrontierPass:
-	.string "LUCY: … … … … … …\n"
-	.string "Show me your FRONTIER PASS…$"
+	.string "アザミ『‥‥　‥‥　‥‥　‥‥\nフロンティアパス　よこしな‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ReceivedLuckSymbol:
-	.string "The Luck Symbol was embossed on\n"
-	.string "the FRONTIER PASS!$"
+	.string "フロンティアパスに\nラックシンボルが　きざまれた！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_AllThereIsDisappear:
-	.string "…That's all there is…\n"
-	.string "Disappear already…$"
+	.string "‥‥　ほら‥‥　さっさと　きえな‥‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_LucyYouAgain:
-	.string "LUCY: …You again…\p"
-	.string "… … … … … …\p"
-	.string "…I've trampled flowers and braved\n"
-	.string "storms to get to where I am…\p"
-	.string "I don't feel any compulsion to keep\n"
-	.string "losing to the same opponent…\p"
-	.string "… … … … … …\n"
-	.string "Fine… I'll do it…$"
+	.string "アザミ『‥‥　また　あんたか‥‥\p‥‥　‥‥　‥‥　‥‥\p‥‥　‥‥　はなも　あらしも　ふみこえて\nいきてきた　この　あたし‥‥　‥‥\pそうそう　おなじ　あいてに\nまけて　やる　ひつようも　ないね‥‥\l‥‥　‥‥　‥‥　‥‥　いいわ‥‥\lやって　やるよ‥‥　‥‥　‥‥　‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_NowComeOn:
-	.string "Now!\n"
-	.string "Come on!$"
+	.string "おらっ！！　かかっといでっ！！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_LucyFrontierPass:
-	.string "LUCY: … … … … … …\p"
-	.string "…FRONTIER PASS…$"
+	.string "アザミ『‥‥　‥‥　‥‥　‥‥\p‥‥　‥‥　フロンティアパス‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_LuckSymbolTookGoldenShine:
-	.string "The Luck Symbol took on\n"
-	.string "a golden shine!$"
+	.string "ラックシンボルが\nきんいろに　かがやいた！$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_IWontForget:
-	.string "…You, I won't forget…\n"
-	.string "…Ever…$"
+	.string "‥‥　‥‥　あんた‥‥\nいっしょう　わすれない　からね‥‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomNoHeal:
-	.string "I welcome you…\p"
-	.string "Giggle…\n"
-	.string "You seem to be bereft of luck…\p"
-	.string "If only you hadn't chosen this room,\n"
-	.string "your POKéMON could have been healed…$"
+	.string "ようこそ　いらっしゃい　ました‥‥\pうふふ‥‥\nなんて　うんの　ない　おかた‥‥\pさいごに　えらんだのが\nこのへやで　なければ　ポケモンたちを\lかいふくして　さしあげたのに‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomHealOne:
-	.string "I welcome you…\p"
-	.string "Since you have chosen this room, I will\n"
-	.string "restore one POKéMON to full health…$"
+	.string "ようこそ　いらっしゃい　ました‥‥\pさいごに　このへやを　えらばれた\nおきゃくさまは　ポケモンを　１ひきだけ\lかいふくして　さしあげましょう‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomHealTwo:
-	.string "I welcome you…\p"
-	.string "Since you have chosen this room, I will\n"
-	.string "restore two POKéMON to full health…$"
+	.string "ようこそ　いらっしゃい　ました‥‥\pさいごに　このへやを　えらばれた\nおきゃくさまは　ポケモンを　２ひき\lかいふくして　さしあげましょう‥‥$"
 
 @ Unused
 BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreAllMons:
-	.string "I welcome you…\p"
-	.string "Giggle…\n"
-	.string "You should thank your lucky stars…\p"
-	.string "Since you have chosen this room,\n"
-	.string "all your POKéMON will be restored…$"
+	.string "ようこそ　いらっしゃい　ました‥‥\pうふふ‥‥\nほんとうに　ラッキーな　おかた‥‥\pさいごに　このへやを　えらばれた\nおきゃくさまは　ポケモンを　すべて\lかいふくして　さしあげましょう‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ShallFetchOurMaster:
-	.string "I shall go fetch our master…$"
+	.string "では　わたくしどもの　あるじを\nよんで　まいり　ますね‥‥$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreTwoMons:
-	.string "Ah, you're a lucky one!\n"
-	.string "I'm in good spirits now.\p"
-	.string "I will restore two of your POKéMON\n"
-	.string "to full health!$"
+	.string "おお　きみは　ツイてるぞ！\pいまの　わしは　きげんが　いいからな！\nきみの　ポケモンを　２ひき\lかいふくして　あげよう！$"
 

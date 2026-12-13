@@ -995,174 +995,97 @@ Route104_EventScript_Darian::
 	end
 
 Route104_Text_BrineyLivesInSeasideCottage:
-	.string "That seaside cottage is where\n"
-	.string "MR. BRINEY lives.\p"
-	.string "He was once a mighty sailor who never\n"
-	.string "feared the sea, however stormy.$"
+	.string "その　はまべの　こやには\nハギろうじん　という　ひとが　すんでるの！\pむかしは　どんな　あらなみも　おそれない\nすごうでの　ふなのり　だった　らしいわ！$"
 
 Route104_Text_WhatsItLikeAtBottomOfSea:
-	.string "The sea, huh?\p"
-	.string "I wonder what it's like at the bottom\n"
-	.string "of the sea?$"
+	.string "うみ　かぁ‥‥\pうみのそこ　って　いったい\nどんな　ふうに　なってるのかな？$"
 
 Route104_Text_ThrowBallAtWeakenedPokemon:
-	.string "If you're going to throw a POKé BALL,\n"
-	.string "weaken the wild POKéMON first.\p"
-	.string "It will be easier to catch if it's been\n"
-	.string "poisoned, burned, or lulled to sleep.$"
+	.string "モンスターボールを　なげるときは\nポケモンの　わざで\lどくや　やけどに　したり\lねむらせると　つかまえ　やすいよ！$"
 
 Route104_Text_OnlyThrowBallAtWildPokemon:
-	.string "You're a thief if you try to steal\n"
-	.string "someone else's POKéMON.\p"
-	.string "You should throw POKé BALLS only at\n"
-	.string "wild POKéMON.$"
+	.string "ひとの　ポケモンを　とったら　どろぼうよ\pモンスターボールは\nやせいの　ポケモンにだけ　なげましょうね！$"
 
 Route104_Text_ImNotATrainer:
-	.string "Oh, no, I'm not a TRAINER.\p"
-	.string "But that's right, if TRAINERS lock eyes,\n"
-	.string "it's a challenge to battle.\p"
-	.string "If you don't want to battle, stay out\n"
-	.string "of their sight.$"
+	.string "わたし　トレーナーじゃ　ないわよ\pでも　トレーナーどうし　しせんが　あうのは\nしょうぶしようって　サイン　なのよね！\pもし　たたかいたく　なかったら\nしせんを　あわさなければ　いいのよね！$"
 
 Route104_Text_LikeFillingMouthWithSeedsTakeThis:
-	.string "I like filling my mouth with seeds,\n"
-	.string "then spitting them out fast!\p"
-	.string "You can have this, so you try it out!\p"
-	.string "Use it on a POKéMON, and it will learn\n"
-	.string "a move for firing seeds rapidly.$"
+	.string "くちのなかに　タネを　いっぱい　いれて\nそれを　プププッ！　とふきだすのが　すき！\pおまえも　これを　やるから　つかえよ！\pポケモンに　つかうとさ\nタネを　とばす　わざを　おぼえるから！$"
 
 Route104_Text_TMsAreOneTimeUse:
-	.string "A word of advice!\p"
-	.string "A TM, TECHNICAL MACHINE, is good only\n"
-	.string "for one-time use.\p"
-	.string "Once you use it, it's gone.\n"
-	.string "Think twice before using it!$"
+	.string "ひとこと　アドバイスな！\pわざマシンは　つかいすて！\nつかうと　なくなるから\lよく　かんがえてから　つかえよな！$"
 
 Route104_Text_DontNeedThisTakeIt:
-	.string "This FLOWER SHOP started selling\n"
-	.string "saplings recently.\p"
-	.string "It made me so happy, I went overboard\n"
-	.string "shopping.\p"
-	.string "I don't need this WHITE HERB anymore.\n"
-	.string "Would you take it, please?$"
+	.string "この　フラワーショップ　ちかごろ\nうえきも　うって　くれるのよ！\pうれしくて　たくさん　かっちゃったから\nあたしの　しろいハーブは　もう　いらないわ\lあなた　もらってよ！$"
 
 Route104_Text_FlowerShopSellingSaplings:
-	.string "This FLOWER SHOP started selling\n"
-	.string "saplings recently.\p"
-	.string "It made me so happy, I went overboard\n"
-	.string "shopping. Where should I put them?$"
+	.string "この　フラワーショップ　ちかごろ\nうえきも　うって　くれるのよ！\pうれしくて　たくさん　かっちゃった！\nどこに　かざろうかしら？$"
 
 Route104_Text_MrBrineysCottage:
-	.string "MR. BRINEY'S COTTAGE$"
+	.string "「ハギろうじんの　こや」$"
 
 Route104_Text_RouteSignPetalburg:
-	.string "ROUTE 1O4\n"
-	.string "{RIGHT_ARROW} PETALBURG CITY$"
+	.string "ここは　１０４ばん　どうろ\n{ESCAPE 3}　トウカシティ$"
 
 Route104_Text_RouteSignRustboro:
-	.string "ROUTE 1O4\n"
-	.string "{UP_ARROW} RUSTBORO CITY$"
+	.string "ここは　１０４ばん　どうろ\n{ESCAPE 0}　カナズミシティ$"
 
 Route104_Text_PrettyPetalFlowShop:
-	.string "PRETTY PETAL FLOWER SHOP$"
+	.string "「フラワーショップ　サン・トウカ」$"
 
 Route104_Text_TrainerTipsDoubleBattles:
-	.string "TRAINER TIPS\p"
-	.string "In the HOENN region there are pairs\n"
-	.string "of TRAINERS who challenge others\l"
-	.string "for 2-on-2 POKéMON battles called\l"
-	.string "DOUBLE BATTLES.\p"
-	.string "In a DOUBLE BATTLE, the TRAINER must\n"
-	.string "send out two POKéMON, the one at the\l"
-	.string "left of the list and the top one.\l"
-	.string "Watch how POKéMON are lined up.$"
+	.string "おとくな　けいじばん！！\pホウエンちほう　には\nダブルバトルと　いって　２たい２の\lポケモンしょうぶを　いどんでくる\lトレーナーが　います！\pダブルバトルでは　ポケモンの　リストの\nひだりと　いちばん　うえにいる\lポケモンが　とびだして　たたかうので\lリストの　ならびには　ようちゅうい！$"
 
 Route104_Text_MayWeShouldRegister:
-	.string "MAY: Oh, hi, {PLAYER}{KUN}!\p"
-	.string "DEVON upgraded your POKéNAV with\n"
-	.string "the MATCH CALL system, huh?\p"
-	.string "We should register each other so we\n"
-	.string "can get in contact anytime.$"
+	.string "ハルカ『あっ　{PLAYER}{KUN}！\pデボンコーポレーションで　ポケナビに\nエントリーコールを　つけて　もらったのね！\pじゃあ　あたしたちも\nおたがいに　よびだせる　ように\lなまえを　とうろく　しておこうよ！$"
 
 Route104_Text_RegisteredMay:
-	.string "{PLAYER} registered MAY\n"
-	.string "in the POKéNAV.$"
+	.string "{PLAYER}は　ハルカを\nポケナビに　とうろく　した！$"
 
 Route104_Text_MayHowsYourPokedex:
-	.string "MAY: Oh, by the way, {PLAYER}{KUN},\n"
-	.string "how's your POKéDEX coming along?$"
+	.string "ハルカ『ところで　{PLAYER}{KUN}の\nポケモンずかんの　ちょうしは　どう？$"
 
 Route104_Text_MayMinesDecentLetsBattle:
-	.string "Mine's looking pretty decent.\n"
-	.string "So…\l"
-	.string "How about a little battle?$"
+	.string "あたしは　かなり　いい　かんじ！\nどう？　ちょっと　しょうぶ　してみる？$"
 
 Route104_Text_MayHaventRaisedPokemon:
-	.string "MAY: Oh, what's the matter?\p"
-	.string "Haven't you caught or raised your\n"
-	.string "POKéMON very much?\p"
-	.string "That's not very good for a TRAINER!$"
+	.string "ハルカ『えー　なんでよー\nあんまり　ポケモン　つかまえたり\lそだてたり　してないのかな？\pそれじゃあ　トレーナーとして\nまだまだ　ね！$"
 
 Route104_Text_MayLetsBattle:
-	.string "MAY: So, what do you think?\n"
-	.string "How about a little battle here?$"
+	.string "ハルカ『どう？　あたしと　ここで\nちょっと　しょうぶ　してみる？$"
 
 Route104_Text_MayIntro:
-	.string "MAY: You just became a TRAINER,\n"
-	.string "{PLAYER}{KUN}. I'm not going to lose!$"
+	.string "ハルカ『トレーナーに　なった　ばかりの\n{PLAYER}{KUN}には　まけないよ！$"
 
 Route104_Text_MayDefeat:
-	.string "Yikes!\n"
-	.string "You're better than I expected!$"
+	.string "うわあ‥‥\nもう　こんなに　つよいなんて‥‥$"
 
 Route104_Text_MayPostBattle:
-	.string "MAY: I can tell you've gotten pretty\n"
-	.string "good with the way you handle POKéMON.\p"
-	.string "But instead of only making them\n"
-	.string "battle, you should be like MR. BRINEY.\p"
-	.string "It's important to become friends with\n"
-	.string "POKéMON, too.$"
+	.string "ハルカ『けっこう　ポケモンの　あつかい\nうまく　なってきた　みたいね！\pでも　たたかわせる　だけじゃなくて\nそこの　ハギろうじん　みたいに\lポケモンと　なかよくする　っていうのも\lだいじなこと　なのよ！$"
 
 Route104_Text_BrendanWeShouldRegister:
-	.string "BRENDAN: Oh, hey, {PLAYER}!\p"
-	.string "Cool, you had DEVON install the MATCH\n"
-	.string "CALL system on your POKéNAV!\p"
-	.string "Let's register each other in our\n"
-	.string "POKéNAVS so we can keep in touch.$"
+	.string "ユウキ『おっ　{PLAYER}！\pデボンコーポレーションで　ポケナビに\nエントリーコールを　つけて　もらったな！\pじゃあ　オレたち\nおたがいに　よびだせる　ように\lなまえを　とうろく　しておこうよ！$"
 
 Route104_Text_RegisteredBrendan:
-	.string "{PLAYER} registered BRENDAN\n"
-	.string "in the POKéNAV.$"
+	.string "{PLAYER}は　ユウキを\nポケナビに　とうろく　した！$"
 
 Route104_Text_BrendanHowsYourPokedex:
-	.string "BRENDAN: {PLAYER}, how's your POKéDEX?\n"
-	.string "Have you filled in any pages yet?$"
+	.string "ユウキ『ところで　{PLAYER}の\nポケモンずかんは　どう？\lちょっとは　ページ　うまったか？$"
 
 Route104_Text_BrendanDoingGreatLetsBattle:
-	.string "Me, I'm doing great!\p"
-	.string "Want to check out how good I am with\n"
-	.string "a battle?$"
+	.string "オレは　すごいよ！\nどうだ　ポケモン　しょうぶで\lそのせいかを　ためして　やろうか？$"
 
 Route104_Text_BrendanNoConfidence:
-	.string "BRENDAN: What's the matter? Don't have\n"
-	.string "any confidence in your POKéMON?$"
+	.string "ユウキ『なんだよ\nもってる　ポケモンに　じしんが　ないのか？$"
 
 Route104_Text_BrendanLetsBattle:
-	.string "BRENDAN: What's up?\n"
-	.string "Want to have a battle with me?$"
+	.string "ユウキ『どうだい　オレと　ここで\nしょうぶ　してみるか？$"
 
 Route104_Text_BrendanIntro:
-	.string "BRENDAN: I know you just became\n"
-	.string "a TRAINER, but I won't go easy!$"
+	.string "ユウキ『トレーナーに　なりたて　だって\nてかげんは　しないからな！$"
 
 Route104_Text_BrendanDefeat:
-	.string "Hmm…\n"
-	.string "You're pretty good.$"
+	.string "へえ‥‥\nなかなか　やるじゃないか$"
 
 Route104_Text_BrendanPostBattle:
-	.string "BRENDAN: You've gotten pretty decent\n"
-	.string "at handling POKéMON.\p"
-	.string "But, you know, you shouldn't just be\n"
-	.string "making POKéMON battle.\p"
-	.string "Like MR. BRINEY, it's important to\n"
-	.string "become friends with your POKéMON.$"
+	.string "ユウキ『けっこう　ポケモンの　あつかい\nうまく　なってきたな！\pでも　たたかわせる　だけじゃなくて\nそこの　ハギろうじん　みたいに\lポケモンと　なかよくする　ってのも\lだいじなこと　なんだぜ！$"

@@ -601,8 +601,7 @@ LilycoveCity_PokemonCenter_1F_Text_YouGotItRightYouveWonPersonsPrize:
 
 @ Unused
 LilycoveCity_PokemonCenter_1F_Text_XReceivedOneY:
-	.string "{STR_VAR_1} received\n"
-	.string "one {STR_VAR_2}!$"
+	.string "{STR_VAR_1}は\n{STR_VAR_2}を　もらった！$"
 
 LilycoveCity_PokemonCenter_1F_Text_YourBagIsFilledUp:
 	.string "あら？　バッグが　いっぱい！\nあきが　できたら　きてね$"

@@ -329,17 +329,10 @@ RivalsHouse_1F_Text_OhYoureTheNewNeighbor:
 	.string "Our {STR_VAR_1} is upstairs, I think.$"
 
 RivalsHouse_1F_Text_LikeChildLikeFather:
-	.string "Like child, like father.\p"
-	.string "My husband is as wild about POKéMON\n"
-	.string "as our child.\p"
-	.string "If he's not at his LAB, he's likely\n"
-	.string "scrabbling about in grassy places.$"
+	.string "おとうさんも　あのこに　まけず\nポケモンに　むちゅう　なのよ\pけんきゅうじょに　いなければ\nきっと　どこかの　くさむらにでも\lもぐりに　いってるんじゃ　ないかしら‥‥$"
 
 RivalsHouse_1F_Text_TooBusyToNoticeVisit:
-	.string "That {RIVAL}!\p"
-	.string "I guess our child is too busy with\n"
-	.string "POKéMON to notice that you came\l"
-	.string "to visit, {PLAYER}{KUN}.$"
+	.string "{RIVAL}ったら　せっかく　{PLAYER}{KUN}が\nごあいさつに　きてくれたって　いうのに\lポケモンに　むちゅう　みたいね$"
 
 RivalsHouse_1F_Text_WentOutToRoute103:
 	.string "Oh, {RIVAL} went out to ROUTE 103\n"
@@ -348,36 +341,10 @@ RivalsHouse_1F_Text_WentOutToRoute103:
 	.string "{RIVAL} can't stay quietly at home.$"
 
 RivalsHouse_1F_Text_ShouldGoHomeEverySoOften:
-	.string "I think it's wonderful for people to\n"
-	.string "travel with POKéMON.\p"
-	.string "But you should go home every so often\n"
-	.string "to let your mother know you're okay.\p"
-	.string "She might not say it, but I'm sure she\n"
-	.string "worries about you, {PLAYER}{KUN}.$"
+	.string "ポケモンと　いっしょに\nぼうけん　するのも　いいけど\pたまには　おうちに　かえって　おかあさんに\nげんきな　かおを　みせてあげてね！\pこころの　なかでは　きっと\n{PLAYER}{KUN}の　こと\lしんぱい　してる　はずだから‥‥$"
 
 RivalsHouse_1F_Text_MayWhoAreYou:
-	.string "Huh?\n"
-	.string "Who… Who are you?\p"
-	.string "… … … … … … … …\n"
-	.string "… … … … … … … …\p"
-	.string "Oh, you're {PLAYER}{KUN}.\n"
-	.string "So your move was today.\p"
-	.string "Um… I'm MAY.\n"
-	.string "Glad to meet you!\p"
-	.string "I…\n"
-	.string "I have this dream of becoming friends\l"
-	.string "with POKéMON all over the world.\p"
-	.string "I… I heard about you, {PLAYER}{KUN}, from\n"
-	.string "my dad, PROF. BIRCH.\p"
-	.string "I was hoping that you would be nice,\n"
-	.string "{PLAYER}{KUN}, and that we could be friends.\p"
-	.string "Oh, this is silly, isn't it?\n"
-	.string "I… I've just met you, {PLAYER}{KUN}.\p"
-	.string "Eheheh…\p"
-	.string "Oh, no! I forgot!\p"
-	.string "I was supposed to go help Dad catch\n"
-	.string "some wild POKéMON!\p"
-	.string "{PLAYER}{KUN}, I'll catch you later!$"
+	.string "あら？　あなた‥‥だれ？\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\pあなたが　{PLAYER}{KUN}‥‥\nそうか　きょう　ひっこし　だったんだ‥‥\pあ　あたし　ハルカ！\nよ　よろしくね\pあたし‥‥\nせかいじゅうの　ポケモンと\lともだちに　なるのが　ゆめ　なの‥‥\pで　でね\nおとうさん‥‥　オダマキはかせ　から\l{PLAYER}{KUN}の　おはなし　きいて\pあたし　{PLAYER}{KUN}　とも\nおともだちに　なれたらなあ‥‥\lなんて　おもってたの‥‥\pあっ　あたしったら　{PLAYER}{KUN}と\nはじめて　おはなし　してるのに\lなに　いってんだろ‥‥\pてへへ‥‥\pあっ　いけない！\pあたし　おとうさんの　おてつだいで\nやせいの　ポケモン\lつかまえに　いくところ　だったんだ！\pでかける　したくを　するから\n{PLAYER}{KUN}　また　あとでね！$"
 
 RivalsHouse_1F_Text_BrendanWhoAreYou:
 	.string "Hey!\n"

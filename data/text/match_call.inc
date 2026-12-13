@@ -1740,765 +1740,268 @@ MatchCall_Text_Winona4::
 	.string "you never lost sight of your dream.$"
 
 MatchCall_Text_TateLiza1::
-	.string "TATE: Oh! You're…\n"
-	.string "LIZA: {PLAYER}!\p"
-	.string "TATE: We're in training again…\n"
-	.string "LIZA: So we can reopen our GYM!\p"
-	.string "TATE: When our GYM is ready…\n"
-	.string "LIZA: When our GYM is ready…\p"
-	.string "TATE: A mark'll appear by our name…\n"
-	.string "LIZA: On the MATCH CALL list.$"
+	.string "フウ『あっ　あなたは\nラン『{PLAYER}さん　ですね！\pフウ『ぼくたち　ジムを　さいかい　するため\nラン『しゅぎょう　しなおして　いるんです！\pフウ『ジムの　じゅんびが　できたら\nラン『ジムの　じゅんびが　できたら\pフウ『エントリーコールの　なまえに\nラン『しるしが　つくので　わかるんです！$"
 
 MatchCall_Text_TateLiza2::
-	.string "TATE: {PLAYER}, congratulations!\n"
-	.string "LIZA: {PLAYER}, congratulations!\p"
-	.string "TATE: The two of us are…\n"
-	.string "LIZA: Still in training!\p"
-	.string "TATE: We need some more time, but…\n"
-	.string "LIZA: When our GYM is ready…\p"
-	.string "TATE: A mark'll appear by our name…\n"
-	.string "LIZA: On the MATCH CALL list.$"
+	.string "フウ『{PLAYER}さん　おめでとう！\nラン『{PLAYER}さん　おめでとう！\pフウ『ぼくたち　ふたりは\nラン『まだ　しゅぎょうちゅう！\pフウ『もうすこし　じかんが　かかるけど\nラン『もし　ジムを　さいかい　できたら\pフウ『エントリーコールの　なまえに\nラン『しるしが　つくから　わかりますよ！$"
 
 MatchCall_Text_TateLiza3::
-	.string "TATE: {PLAYER}!\n"
-	.string "LIZA: {PLAYER}!\p"
-	.string "TATE: Our GYM is ready!\n"
-	.string "LIZA: Our GYM is ready!\p"
-	.string "TATE: Please come visit…\n"
-	.string "LIZA: MOSSDEEP anytime!$"
+	.string "フウ『{PLAYER}さん！\nラン『{PLAYER}さん！\pフウ『ジムの　じゅんびが　できました！\nラン『ジムの　じゅんびが　できました！\pフウ『いつでも　トクサネ　シティまで\nラン『きてくださいね！$"
 
 MatchCall_Text_TateLiza4::
-	.string "TATE: {PLAYER}, the battle we had…\n"
-	.string "LIZA: Is an invaluable experience.\p"
-	.string "TATE: It would be nice if…\n"
-	.string "LIZA: We could all battle again!$"
+	.string "フウ『{PLAYER}さんとの　しょうぶは\nラン『わたしたちの　だいじな　けいけん\pフウ『いつか　また　３にんで\nラン『しょうぶが　できると　いいですね$"
 
 MatchCall_Text_Juan1::
-	.string "JUAN: Hmm…\n"
-	.string "{PLAYER}{KUN}… Was it?\p"
-	.string "Our battle together--it brought\n"
-	.string "to me memories of when I first\l"
-	.string "encountered WALLACE.\p"
-	.string "Perhaps you are a genius who may\n"
-	.string "yet surpass WALLACE!$"
+	.string "アダン『ほ‥‥\n{PLAYER}{KUN}‥‥　でしたね\pユーとの　たたかいは\nはじめて　ミクリと　であったときを\lおもいださせて　くれましたよ\pもしかすると　ユーは\nミクリを　こえるほどの　ジーニアス！\lすなわち　てんさい　かもしれません$"
 
 MatchCall_Text_Juan2::
-	.string "JUAN: Fufu… {PLAYER}{KUN}…\n"
-	.string "You've finally achieved your goal.\p"
-	.string "My eye for appraising talent wasn't\n"
-	.string "mistaken…\p"
-	.string "I wish for another chance to meet\n"
-	.string "you, for you have scaled the peak\l"
-	.string "of power and prestige.$"
+	.string "アダン『ふ‥‥　{PLAYER}{KUN}\nついに　やりとげた　ようですね\pやはり　わたくしの　ひとを　みるめは\nまちがって　いなかった‥‥\pつよさを　きわめた　ユーとは\nぜひ　また　しょうぶ　したい　ものです$"
 
 MatchCall_Text_Juan3::
-	.string "JUAN: Hoho… {PLAYER}{KUN}…\p"
-	.string "Our SOOTOPOLIS GYM has finally\n"
-	.string "reopened.\p"
-	.string "If you wish to see me, you are\n"
-	.string "welcome to visit anytime.$"
+	.string "アダン『ほっほ‥‥　{PLAYER}{KUN}\pわが　ルネシティ　ジムが\nふたたび　オープン　したのですよ\pわたくしの　すがたを　みたくなったら\nまあ　いつでも　おいでなさい$"
 
 MatchCall_Text_Juan4::
-	.string "JUAN: {PLAYER}{KUN}…\p"
-	.string "Like the finest music, the battles\n"
-	.string "we wage together strike chords\l"
-	.string "of inspiration in my heart…\p"
-	.string "When I close my eyes, I see visions\n"
-	.string "of you soaring with the melody…$"
+	.string "アダン『{PLAYER}{KUN}‥‥\pユーと　かなでる　ポケモン　しょうぶは\nせんれんされた　おんがくにも　にて\lハートに　ふかく　ひびいて　きます‥‥\pめを　とじれば　メロディーに　あわせて\nゆうがに　まう　ユーの　すがたが‥‥$"
 
 MatchCall_Text_Sidney::
-	.string "SIDNEY: Yo, {PLAYER}!\p"
-	.string "If you want to battle with me\n"
-	.string "again, you come on back whenever\l"
-	.string "you like to the POKéMON LEAGUE.\p"
-	.string "I'll always be here!\n"
-	.string "I'll be waiting!$"
+	.string "カゲツ『よお　{PLAYER}！\pおれと　ポケモン　しょうぶ　したけりゃ\nいつでも　ポケモン　リーグに　おいで！\pおれは　いつでも　ここに　いるからな\nじゃあ　まってるぜ！$"
 
 MatchCall_Text_Phoebe::
-	.string "PHOEBE: Hi, {PLAYER}!\p"
-	.string "How about coming back here again\n"
-	.string "sometime?\p"
-	.string "I'd like to see how much tighter\n"
-	.string "your bond has grown with your\l"
-	.string "POKéMON.$"
+	.string "フヨウ『ハーイ　{PLAYER}！\pあなたと　ポケモンの　きずなが\nどれぐらい　ふかく　なったか\lたまには　ここまで　みせに　きてよね！$"
 
 MatchCall_Text_Glacia::
-	.string "GLACIA: Hello, {PLAYER}.\p"
-	.string "I trust you haven't become\n"
-	.string "complacent with your power?\p"
-	.string "If you feel the need to cool your\n"
-	.string "hot emotions just a little, do come\l"
-	.string "to the POKéMON LEAGUE…$"
+	.string "プリム『こんにちは　{PLAYER}\pあなたは　その　つよさに\nおぼれたり　していない　でしょうね\pあつい　きもちを　すこしだけ\nひやしたいと　おもったら\lポケモン　リーグに　いらっしゃい‥‥$"
 
 MatchCall_Text_Drake::
-	.string "DRAKE: That voice… {PLAYER}, is it?\n"
-	.string "You sound well…\p"
-	.string "I understand that there is now\n"
-	.string "a facility called the BATTLE\l"
-	.string "FRONTIER that tests the skills of\l"
-	.string "TRAINERS.\p"
-	.string "However, if you wish to have real\n"
-	.string "battles, there is no substitute for\l"
-	.string "the POKéMON LEAGUE!\p"
-	.string "Don't you agree, {PLAYER}?$"
+	.string "ゲンジ『そのこえは　{PLAYER}か\nげんきそう　だな‥‥\pさいきん　ポケモン　リーグとは　べつに\nトレーナーの　うでを　きそわせる\lバトル　フロンティア　とかいう　しせつが\lあるらしいが‥‥\pほんとうの　しょうぶを　したいのなら\nやはり　ポケモン　リーグだ！\pなあ　{PLAYER}も　そうおもう　だろう？$"
 
 MatchCall_Text_Wallace::
-	.string "WALLACE: Hello, {PLAYER}{KUN}.\n"
-	.string "Have you met STEVEN?\p"
-	.string "He is…\n"
-	.string "Actually incredibly skilled.\p"
-	.string "However, he's an odd soul who\n"
-	.string "rarely battles.\p"
-	.string "Instead, he would rather look for\n"
-	.string "rare stones.\p"
-	.string "I'm sure he's digging in a cave or\n"
-	.string "a craggy mountain somewhere.\p"
-	.string "But what is a rare stone exactly?\n"
-	.string "All I can think of is a METEORITE…$"
+	.string "ミクリ『やあ　{PLAYER}{KUN}\nきみは　ダイゴには　あったかな？\pかれって‥‥\nほんとうは　ものすごく　つよいのに\pあまり　ポケモン　しょうぶを　しないで\nめずらしい　いしを　さがして　ばかりいる\lかわりもの　なんだよ\pどこかの　どうくつか　いわやまに\nもぐってるんじゃ　ないかな\pめずらしい　いし　なんて\nわたしには　いんせき　ぐらいしか\lおもい　うかばないんだけど‥‥$"
 
 MatchCall_Text_MayRayquazaCall:
-	.string "… … … … … …\n"
-	.string "… … … … … Beep!\p"
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
-	.string "I was just in PACIFIDLOG a little\n"
-	.string "while ago.\p"
-	.string "I saw a giant green POKéMON\n"
-	.string "flying high in the sky.\p"
-	.string "I…\n"
-	.string "I've never seen anything like it.\p"
-	.string "I wonder what it was.\n"
-	.string "Is this maybe a major discovery?\p"
-	.string "… … … … … …\n"
-	.string "… … … … … Click!$"
+	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥　ピッ！\pハルカ『あっ　{PLAYER}{KUN}！？\pあたしね　さっきまで　キナギ　タウンに\nいってたんだけど\lおおきな　みどりいろの　ポケモンが\lそらを　とんで　いくのを　みたの！\pあたし‥‥\nあんな　ポケモン　みたこと　ない！\pなんだろう　もしかしたら　これって\nだいはっけん！？\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥　ツー$"
 
 MatchCall_Text_BrendanRayquazaCall:
-	.string "… … … … … …\n"
-	.string "… … … … … Beep!\p"
-	.string "BRENDAN: Hey, {PLAYER}!\n"
-	.string "I was in PACIFIDLOG just now.\p"
-	.string "I saw this huge green POKéMON\n"
-	.string "flying across the sky.\p"
-	.string "I've never seen anything that\n"
-	.string "amazing before.\p"
-	.string "I wish you could've seen it,\n"
-	.string "{PLAYER}.\p"
-	.string "… … … … … …\n"
-	.string "… … … … … Click!$"
+	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥　ピッ！\pユウキ『おっ　{PLAYER}！？\pオレ　さっきまで　キナギ　タウンに\nいってたんだけどさ\lでっかい　みどりいろの　ポケモンが\lそらを　とんで　いくのを　みたんだ！\pあんな　すごいの　みたこと　ないよ\n{PLAYER}にも　みせたかったなあ！\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥　ツー$"
 
 MatchCall_Text_May1::
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
-	.string "MR. BRINEY retired as a SAILOR,\n"
-	.string "but I still see him out on the sea\l"
-	.string "with his pet PEEKO sometimes.\p"
-	.string "He must love the sea still.$"
+	.string "ハルカ『あっ　{PLAYER}{KUN}！\pハギろうじんは\nふなのりを　いんたい　したけど\pときどき　ピーコちゃんと　いっしょに\nうみに　でてるのを　みかけるよ\pきっと　いまも　うみが　すきなんだね！$"
 
 MatchCall_Text_May2::
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
-	.string "You know how little towns like\n"
-	.string "PETALBURG and DEWFORD have GYMS?\p"
-	.string "For some reason, the big port of\n"
-	.string "SLATEPORT doesn't have a GYM.\p"
-	.string "When they finally build a GYM there,\n"
-	.string "I should apply to be the LEADER.$"
+	.string "ハルカ『ねえねえ　{PLAYER}{KUN}！\pトウカや　ムロみたいな\nちいさい　まちに　ジムが　あるのに\pおおきな　みなとまちの　カイナには\nなぜか　ジムが　ないのよね\pいつか　ジムが　できたら　あたし\nジムリーダーに　りっこうほ　しよっかなー$"
 
 MatchCall_Text_May3::
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
-	.string "Do you remember a man named\n"
-	.string "the CUTTER in RUSTBORO?\l"
-	.string "He had a house there, remember?\p"
-	.string "Well, I found out his younger\n"
-	.string "brother lives in MAUVILLE.\p"
-	.string "Can you guess his name?\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "The ROCK SMASH GUY!$"
+	.string "ハルカ『あっ　{PLAYER}{KUN}！\pそういえば　カナズミシティに\nいあいぎりオヤジ　っていう　ひとの\lいえが　あったでしょ？\pキンセツシティには\nその　おとうとが　すんでるんだって！\pどんな　なまえだと　おもう？\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\pいわくだきオヤジ　っていうの！$"
 
 MatchCall_Text_May4::
-	.string "MAY: {PLAYER}{KUN}?\p"
-	.string "RUSTURF TUNNEL…\n"
-	.string "They named it that because it\l"
-	.string "joins RUSTBORO and VERDANTURF.$"
+	.string "ハルカ『{PLAYER}{KUN}？\pカナシダトンネル　って\nカナズミと　シダケを　むすぶから\lカナシダトンネル　って　いうのよね！$"
 
 MatchCall_Text_May5::
-	.string "MAY: {PLAYER}{KUN}, how are you?\p"
-	.string "I'm out on ROUTE 111 now.\p"
-	.string "I'm going to get a rest at an old\n"
-	.string "lady's house.\p"
-	.string "She lives just north of\n"
-	.string "the desert.$"
+	.string "ハルカ『{PLAYER}{KUN}　げんきー？\pあたしは　いま\n１１１ばんどうろに　きているの！\pさばくの　うえのほうに　すんでる\nおばあさんの　ところで\lひとやすみ　していく　つもりよ！$"
 
 MatchCall_Text_May6::
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
-	.string "Did you know about the MIRAGE\n"
-	.string "TOWER in the desert?\p"
-	.string "They say, like a mirage, it seems\n"
-	.string "to mysteriously come and go.\p"
-	.string "I wish I could see it.$"
+	.string "ハルカ『あっ　{PLAYER}{KUN}！\pさばくに　げんえいのとう　っていうのが\nたってるの　しってる？\pしんきろう　みたいに\nみえたり　みえなかったり　するんだって！\pあたしも　みてみたいなー$"
 
 MatchCall_Text_May7::
-	.string "MAY: {PLAYER}{KUN}, yahoo!\n"
-	.string "I'm on ROUTE 119 now.\p"
-	.string "There's a big river here, and\n"
-	.string "it often rains.\p"
-	.string "I got soaked!$"
+	.string "ハルカ『{PLAYER}{KUN}　やっほー！\pあたしは　いま\n１１９ばんどうろに　きているの！\pこのあたりは　おおきな　かわが　あるし\nあめも　しょっちゅう　ふってるから\lずぶぬれに　なっちゃったよ！$"
 
 MatchCall_Text_May8::
-	.string "MAY: {PLAYER}{KUN}, hi.\p"
-	.string "MT. PYRE is a memorial to POKéMON\n"
-	.string "whose lives have ended.\p"
-	.string "Maybe as a result, it's infested\n"
-	.string "with many GHOST-type POKéMON!$"
+	.string "ハルカ『{PLAYER}{KUN}！\pおくりびやまには　じゅみょうを　おえた\nポケモンが　まつられてるの！\pそのせいか　しゅつげんする　ポケモンも\nゴーストタイプが　おおいのよ！$"
 
 MatchCall_Text_May9::
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
-	.string "I was thinking of going to the hot\n"
-	.string "spring in LAVARIDGE.\p"
-	.string "But on the way, around JAGGED\n"
-	.string "PASS, I ran into some bad-looking\l"
-	.string "characters. The mood was ugly!$"
+	.string "ハルカ『ねえねえ　{PLAYER}{KUN}！\pあたし　また　フエンタウンの\nおんせんに　いこうと　おもったんだけど\pデコボコさんどうに\nにんそうの　わるいのが　うろついていて\lなんか　いやーな　かんじ　だったわ！$"
 
 MatchCall_Text_May10::
-	.string "MAY: Hi, {PLAYER}{KUN}!\n"
-	.string "Did you see the news?\p"
-	.string "They say CAPT. STERN discovered\n"
-	.string "the SEAFLOOR CAVERN while on his\l"
-	.string "submarine expedition.$"
+	.string "ハルカ『あっ　{PLAYER}{KUN}！\pクスノキかんちょうが　せんすいていで\nかいていどうくつを　はっけんした　って\lニュースで　やってたけど　みた？$"
 
 MatchCall_Text_May11::
-	.string "MAY: Hi, {PLAYER}{KUN}!\n"
-	.string "Don't you think it's neat?\p"
-	.string "Even if you don't have a boat,\n"
-	.string "you can cross the sea using\l"
-	.string "a POKéMON's move.\p"
-	.string "Did you know there's more?\p"
-	.string "There's a POKéMON move that lets\n"
-	.string "you go to the bottom of the sea.$"
+	.string "ハルカ『ねえねえ　{PLAYER}{KUN}！\pふねが　なくても　ポケモンの　わざで\nうみのうえを　わたって　いけるって\lすごいよね！\pでも　それだけじゃなくて\nポケモンと　いっしょに　うみのそこに\lもぐれちゃう　わざも　あるんだって！$"
 
 MatchCall_Text_May12::
-	.string "MAY: Hi, {PLAYER}{KUN}!\n"
-	.string "Hope things are okay!\p"
-	.string "Have you been on the sea and\n"
-	.string "found your way to the other side\l"
-	.string "blocked?\p"
-	.string "Try diving deep underwater and\n"
-	.string "following trenches.\p"
-	.string "When you get to the other side,\n"
-	.string "come up to the surface. Easy!$"
+	.string "ハルカ『{PLAYER}{KUN}　おつかれ！\pうみのうえで　みえてるのに　むこうがわへ\nいけない　ところ　なんかは\pどこかから　いったん　もぐって\nかいていの　みちを　とおりぬけて\lむこうの　すいめんに　でれば　いいの！$"
 
 MatchCall_Text_May13::
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
-	.string "How's it going?\n"
-	.string "Are you filling your POKéDEX?\p"
-	.string "I heard a rumor that there are\n"
-	.string "super-ancient POKéMON out there.\l"
-	.string "And there are three of them!\p"
-	.string "I would love to see even one…$"
+	.string "ハルカ『はーい　{PLAYER}{KUN}\pどう？　ずかんは　じゅんちょうに\nうまっていってる？\pあのね　うわさで　きいたんだけど\nどこかに　ちょうこだいポケモン　というのが\l３しゅるいも　いるらしいの！\pうーん　１しゅるい　だけでも　いいから\nみてみたいなあ‥‥$"
 
 MatchCall_Text_May14::
-	.string "MAY: {PLAYER}{KUN}!\n"
-	.string "I heard the rumors!\p"
-	.string "You beat the SOOTOPOLIS GYM\n"
-	.string "LEADER?\p"
-	.string "That means you don't have far\n"
-	.string "to go, do you?$"
+	.string "ハルカ『{PLAYER}{KUN}！\nうわさは　きいたよ！\pルネの　ジムリーダーにも　かったって？\nということは　もうひといき　だね！$"
 
 MatchCall_Text_May15::
-	.string "MAY: There isn't a single TRAINER\n"
-	.string "left in HOENN who doesn't know who\l"
-	.string "you are, {PLAYER}{KUN}!\p"
-	.string "When I tell people that I'm friends\n"
-	.string "with you, {PLAYER}{KUN}, they're all\l"
-	.string "surprised!$"
+	.string "ハルカ『もう　ホウエンちほうで\n{PLAYER}{KUN}を　しらない\lトレーナー　なんて　いないんだよ！\pあたしが　{PLAYER}{KUN}と\nともだちだ　っていうと\lみんな　ビックリ　するんだから！$"
 
 MatchCall_Text_Brendan1::
-	.string "BRENDAN: Hey, {PLAYER}!\p"
-	.string "MR. BRINEY retired as a SAILOR,\n"
-	.string "but I still see him out on the sea\l"
-	.string "with his pet PEEKO sometimes.\p"
-	.string "I guess he must love\n"
-	.string "the sea still.$"
+	.string "ユウキ『おっ　{PLAYER}！\pハギろうじんは\nふなのりを　いんたい　したけど\pときどき　ピーコちゃんと　いっしょに\nうみに　でてるのを　みかけるんだ\pきっと　いまも　うみが　すきなんだろうな！$"
 
 MatchCall_Text_Brendan2::
-	.string "BRENDAN: Hey, {PLAYER}!\p"
-	.string "I don't get how little towns like\n"
-	.string "PETALBURG and DEWFORD have GYMS.\p"
-	.string "I mean, not when the big port of\n"
-	.string "SLATEPORT doesn't have a GYM.\p"
-	.string "When they finally build a GYM there,\n"
-	.string "I should apply to be the LEADER.$"
+	.string "ユウキ『やあ　{PLAYER}！\pトウカや　ムロみたいな\nちいさい　まちに　ジムが　あるのに\pおおきな　みなとまちの　カイナには\nなぜか　ジムが　ないんだよな\pいつか　ジムが　できたら　オレ\nジムリーダーに　りっこうほ　しようかな$"
 
 MatchCall_Text_Brendan3::
-	.string "BRENDAN: Yo, {PLAYER}!\p"
-	.string "Do you remember a guy named\n"
-	.string "the CUTTER in RUSTBORO?\l"
-	.string "He had a house there, right?\p"
-	.string "Well, it turns out his little\n"
-	.string "brother lives in MAUVILLE.\p"
-	.string "Can you guess his name?\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "The ROCK SMASH GUY!$"
+	.string "ユウキ『おっ　{PLAYER}！\pそういえば　カナズミシティに\nいあいぎりオヤジ　っていう　ひとの\lいえが　あっただろう？\pキンセツシティには\nその　おとうとが　すんでるんだって！\pどんな　なまえだと　おもう？\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\pいわくだきオヤジ　だってさ！$"
 
 MatchCall_Text_Brendan4::
-	.string "BRENDAN: This voice… {PLAYER}?\p"
-	.string "They gave RUSTURF TUNNEL its name\n"
-	.string "because it joins RUSTBORO and\l"
-	.string "VERDANTURF.\p"
-	.string "Did you know that?$"
+	.string "ユウキ『そのこえは　{PLAYER}？\pカナシダトンネル　って\nカナズミと　シダケを　むすぶから\lカナシダトンネル　なんだよ\pおまえ‥‥　しってたか？$"
 
 MatchCall_Text_Brendan5::
-	.string "BRENDAN: {PLAYER}, what's up?\p"
-	.string "Hey, I'm out on ROUTE 111 now.\p"
-	.string "I'm going to rest up at an old\n"
-	.string "lady's house north of the desert.\p"
-	.string "If you're in the area, you should\n"
-	.string "visit her, too.$"
+	.string "ユウキ『{PLAYER}　げんきか？\pオレは　いま\n１１１ばんどうろに　きてるんだ！\pさばくの　うえのほうに　すんでる\nばあさんの　ところで\lひとやすみ　していく　つもりさ！\pちかくまで　きたら\nおまえも　よっていくと　いいよ！$"
 
 MatchCall_Text_Brendan6::
-	.string "BRENDAN: Hey, {PLAYER}!\p"
-	.string "Did you know about the MIRAGE\n"
-	.string "TOWER in the desert?\p"
-	.string "They say, like a mirage, it can be\n"
-	.string "seen only sometimes.\p"
-	.string "I'd like to see that!$"
+	.string "ユウキ『あっ　{PLAYER}！\pさばくに　げんえいのとう　っていうのが\nたってるの　しってるか？\pしんきろう　みたいに\nみえたり　みえなかったり　するんだよ！\pオレも　みてみたいなー$"
 
 MatchCall_Text_Brendan7::
-	.string "BRENDAN: Who's this? Oh, {PLAYER}?\n"
-	.string "Guess what? I'm on ROUTE 119 now.\p"
-	.string "There's a big river here, and\n"
-	.string "it rains all the time.\p"
-	.string "I got soaked to the bone!$"
+	.string "ユウキ『だれ？　{PLAYER}か？\pオレは　いま\n１１９ばんどうろに　きてるんだ！\pこのへんは　でっかい　かわが　あるし\nいっつも　あめが　ふってるから\lずぶぬれに　なっちまったよ！$"
 
 MatchCall_Text_Brendan8::
-	.string "BRENDAN: {PLAYER}!\p"
-	.string "MT. PYRE is a memorial to POKéMON\n"
-	.string "whose lives have ended.\p"
-	.string "That's probably why it's infested\n"
-	.string "with many GHOST-type POKéMON!$"
+	.string "ユウキ『{PLAYER}！\pおくりびやまには　じゅみょうを　おえた\nポケモンが　まつられてるんだ！\pそのせいか　しゅつげんする　ポケモンも\nゴーストタイプが　おおいんだよな！$"
 
 MatchCall_Text_Brendan9::
-	.string "BRENDAN: Hey there, {PLAYER}.\p"
-	.string "I was on my way back to the hot\n"
-	.string "spring in LAVARIDGE.\p"
-	.string "But around JAGGED PASS, I ran into\n"
-	.string "some nasty-looking characters.\p"
-	.string "Those creeps…\n"
-	.string "I think they were TEAM MAGMA.$"
+	.string "ユウキ『なあなあ　{PLAYER}！\pオレ　また　フエンタウンの\nおんせんに　いこうと　おもったんだけど\pデコボコさんどうの　とちゅうに\nにんそうの　わるいのが　いたんだよ！\pあれって　マグマだん‥‥　だよな！？$"
 
 MatchCall_Text_Brendan10::
-	.string "BRENDAN: Hi, {PLAYER}!\n"
-	.string "Did you catch the news?\p"
-	.string "They say CAPT. STERN discovered\n"
-	.string "the SEAFLOOR CAVERN while on his\l"
-	.string "submarine expedition.$"
+	.string "ユウキ『おっ　{PLAYER}！\pクスノキかんちょうが　せんすいていで\nかいていどうくつを　はっけんした　って\lニュースで　やってたけど　みたか？$"
 
 MatchCall_Text_Brendan11::
-	.string "BRENDAN: Hey there, {PLAYER}!\n"
-	.string "Don't you think it's awesome?\p"
-	.string "Even if you don't have a boat,\n"
-	.string "you can cross the sea using\l"
-	.string "a POKéMON's move.\p"
-	.string "And, there's a move that lets you\n"
-	.string "travel to the bottom of the sea.\p"
-	.string "Man, POKéMON can do anything!$"
+	.string "ユウキ『なあなあ　{PLAYER}！\pふねが　なくても　ポケモンの　わざで\nうみのうえを　わたって　いけるって\lなんだか　すごくないか！？\pしかも　ポケモンと　いっしょに\nうみのそこに　もぐれる　わざも　あるって！\pポケモンって　なんでも　できるんだなー！$"
 
 MatchCall_Text_Brendan12::
-	.string "BRENDAN: Howdy, {PLAYER}!\n"
-	.string "How are you holding up?\p"
-	.string "Ever found your way to the other\n"
-	.string "side blocked while on the sea?\p"
-	.string "Try diving deep underwater and\n"
-	.string "following trenches at the bottom.\p"
-	.string "When you get to the other side,\n"
-	.string "come up to the surface. Simple!$"
+	.string "ユウキ『{PLAYER}　おつかれ！\pうみのうえで　みえてるのに　むこうがわへ\nいけない　ところ　なんかは\pどこかから　いったん　もぐって\nかいていの　みちを　とおりぬけて\lむこうの　すいめんに　でれば　いいんだ！$"
 
 MatchCall_Text_Brendan13::
-	.string "BRENDAN: Hey there, {PLAYER}!\p"
-	.string "How's it going? Filling up your\n"
-	.string "POKéDEX successfully?\p"
-	.string "I heard a rumor that there are\n"
-	.string "super-ancient POKéMON out there.\l"
-	.string "And not just one--three!\p"
-	.string "I'd love to catch even one…$"
+	.string "ユウキ『おーす　{PLAYER}！\pどうだ？　ずかんは　じゅんちょうに\nうまっていってるか？\pあのな　うわさで　きいたんだけど\nどこかに　ちょうこだいポケモン　ってのが\l３しゅるいも　いるらしいんだよ！\pうーん　１しゅるい　だけでも　いいから\nつかまえて　みたいよなあ‥‥$"
 
 MatchCall_Text_Brendan14::
-	.string "BRENDAN: {PLAYER}!\n"
-	.string "I heard the rumors!\p"
-	.string "You beat the SOOTOPOLIS GYM\n"
-	.string "LEADER? Awesome!\p"
-	.string "You're getting awful close now!$"
+	.string "ユウキ『{PLAYER}！\nうわさは　きいたよ！\pルネの　ジムリーダーにも　かったって？\nすげえなあ　もうひといき　だな！$"
 
 MatchCall_Text_Brendan15::
-	.string "BRENDAN: There isn't a TRAINER in\n"
-	.string "all of HOENN who doesn't know who\l"
-	.string "you are, {PLAYER}!\p"
-	.string "When I tell people that I'm friends\n"
-	.string "with you, {PLAYER}, they get pretty\l"
-	.string "envious!$"
+	.string "ユウキ『もう　ホウエンちほうで\n{PLAYER}のこと　しらない\lトレーナー　なんて　いないんだ！\pオレが　{PLAYER}と\nともだちだ　っていうと\lみんな　うらやましそうに　するよ！$"
 
 MatchCall_Text_Wally1::
-	.string "WALLY: Oh, {PLAYER}!\p"
-	.string "I've been getting healthier and\n"
-	.string "more physically fit.\p"
-	.string "I hope I can become a TRAINER like\n"
-	.string "you soon, {PLAYER}!$"
+	.string "ミツル『あっ　{PLAYER}さん！\pさいきんは　からだの　ぐあいも\nずいぶん　よくなって　きたし\pぼくも　はやく　{PLAYER}さん　みたいな\nトレーナーに　なりたいな！$"
 
 MatchCall_Text_Wally2::
-	.string "WALLY: {PLAYER}, hello!\p"
-	.string "After RUSTURF TUNNEL went\n"
-	.string "through, WANDA's been very happy!$"
+	.string "ミツル『{PLAYER}さん　こんにちは！\pカナシダトンネルが　かいつう　したせいで\nミチルおねえちゃんも\lすっごく　うれしそう　ですよ！$"
 
 MatchCall_Text_Wally3::
-	.string "WALLY: Oh, {PLAYER}!\p"
-	.string "I… I left my uncle's place in\n"
-	.string "VERDANTURF without telling anyone.\p"
-	.string "I wonder if he's furious with me…\p"
-	.string "{PLAYER}, you understand how\n"
-	.string "I feel, don't you?$"
+	.string "ミツル『あっ　{PLAYER}さん！\pぼく‥‥　シダケの　おじさんに\nなにも　いわずに　でてきちゃった　けど\lおじさん　おこってないかな‥‥\p{PLAYER}さん　なら\nぼくの　きもち　わかって　くれますよね？$"
 
 MatchCall_Text_Wally4::
-	.string "WALLY: {PLAYER}?\n"
-	.string "It's me, WALLY!\p"
-	.string "The world of TRAINERS is amazing!\p"
-	.string "When I have my POKéMON with me,\n"
-	.string "all sorts of people say hi!\p"
-	.string "It's as if everyone's getting\n"
-	.string "connected through POKéMON!$"
+	.string "ミツル『{PLAYER}さん？\nぼくです　ミツルです！\pトレーナーの　せかいって　すごいですね！\nポケモンを　つれて　あるいていると\lみんなが　こえを　かけて　くれるんです！\pまるで　ポケモンを　つうじて\nみんなが　つながっている　みたいに！$"
 
 MatchCall_Text_Wally5::
-	.string "WALLY: {PLAYER}? It's awesome!\n"
-	.string "That RALTS we caught together?\l"
-	.string "It evolved, {PLAYER}!\p"
-	.string "Maybe I'm talented…\p"
-	.string "Oh, but I shouldn't get a big head\n"
-	.string "like that!\p"
-	.string "After all, it's the POKéMON that\n"
-	.string "should be praised!$"
+	.string "ミツル『{PLAYER}さん？　すごいですよ！\n{PLAYER}さんと　いっしょに　つかまえた\lラルトスが　しんか　したんです！\pぼくって　さいのう　あるのかなあ‥‥\pなーんて　ちょうしに　のったら\nいけませんよね\pえらいのは　ポケモン　ですもん！$"
 
 MatchCall_Text_Wally6::
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "WALLY appears to be out of\n"
-	.string "the POKéNAV's service area…$"
+	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\pミツルは　ポケナビの　よびだしが\nとどかない　ところに　いるようだ‥‥$"
 
 MatchCall_Text_Wally7::
-	.string "WALLY: Oh, {PLAYER}!\p"
-	.string "Before I met you, I hardly ever\n"
-	.string "left my house…\p"
-	.string "But now, I'm on an adventure with\n"
-	.string "my very own POKéMON…\p"
-	.string "{PLAYER}…\n"
-	.string "Thank you…$"
+	.string "ミツル『あっ　{PLAYER}さん！\pいままで　ほとんど　いえから\nでたことの　ない　ぼくが\pこうして　ポケモンと　いっしょに\nぼうけんを　している　なんて‥‥\p{PLAYER}さん‥‥　ありがとう$"
 
 MatchCall_Text_Scott1::
-	.string "SCOTT: Howdy, {PLAYER}{KUN}!\p"
-	.string "You know how POKéMON can be found\n"
-	.string "everywhere?\p"
-	.string "Like in the mountains, in the sea,\n"
-	.string "in tall grass anywhere?\p"
-	.string "Just like POKéMON, you can find\n"
-	.string "TRAINERS everywhere, too.\p"
-	.string "As a result, I have to hurry\n"
-	.string "everywhere, too. Busy, busy!$"
+	.string "エニシダ『どーも　どーも　{PLAYER}{KUN}\pやまでも　うみでも　くさむらでも\nどこにだって　ポケモンが　いるように\lトレーナーさん　というのも\lいろんな　ところに　いるもんだねえ\pおかげで　わたしも\nアッチいったり　コッチいったり\lいそがしくて　しょうがないよ！$"
 
 MatchCall_Text_Scott2::
-	.string "SCOTT: I'm on ROUTE 119 right now.\n"
-	.string "It's teeming with TRAINERS!\p"
-	.string "It's also overgrown with tall grass\n"
-	.string "everywhere, it seems.\p"
-	.string "Walking around in shorts here\n"
-	.string "makes me all ticklish!$"
+	.string "エニシダ『わたしは　いま\n１１９ばん　どうろに　きてるんだけど\lたくさんの　トレーナーが　いるねえ！\pでも　このあたりは　せのたかい　くさが\nいっぱい　はえてるから\pはんズボンで　あるきまわると\nあしが　くすぐったくて　こまるよ！$"
 
 MatchCall_Text_Scott3::
-	.string "SCOTT: Hi, hi, {PLAYER}{KUN}!\p"
-	.string "Have you had the chance to climb\n"
-	.string "MT. PYRE?\p"
-	.string "The place is a memorial to POKéMON\n"
-	.string "that have passed away.\p"
-	.string "It's somewhere every TRAINER\n"
-	.string "should climb to the top of once.$"
+	.string "エニシダ『やあやあ　{PLAYER}{KUN}！\pきみは　おくりびやま　って\nのぼったこと　ある？\pあそこは　ポケモンの　たましいが\nまつられている　ばしょ　だからねえ\pトレーナー　ならば　いちど　ぐらいは\nてっぺんまで　のぼって　みないとね！$"
 
 MatchCall_Text_Scott4::
-	.string "SCOTT: Hi, {PLAYER}{KUN}!\p"
-	.string "I've been hearing about these odd\n"
-	.string "gangs being a nuisance.\p"
-	.string "TEAM MAGMA and TEAM AQUA,\n"
-	.string "I think they were.\p"
-	.string "I would think there'd be some\n"
-	.string "skilled TRAINERS among them.\p"
-	.string "…But if they're thugs…$"
+	.string "エニシダ『んー　{PLAYER}{KUN}！\pどうも　ちかごろは\nマグマだん　とか　アクアだん　とか\lおかしな　れんちゅうが　あばれてるね\pかれらの　なかには\nすぐれた　トレーナーも　いるんだろうけど\lでも　わるもの　じゃあなあ‥‥$"
 
 MatchCall_Text_Scott5::
-	.string "SCOTT: Oh, hi, {PLAYER}{KUN}.\p"
-	.string "Might there be tough TRAINERS\n"
-	.string "at the bottom of the sea?\p"
-	.string "I can't go check for myself.\n"
-	.string "I can't swim, for one.\l"
-	.string "And I don't raise POKéMON…$"
+	.string "エニシダ『おおー　{PLAYER}{KUN}\pあのね　うみのそこにも　すごうでの\nトレーナーが　いたり　するのかな？\pでも　たしかめに　いこうにも\nわたしは　およげないし\lポケモンも　もってないし‥‥$"
 
 MatchCall_Text_Scott6::
-	.string "SCOTT: Hi, hi, {PLAYER}{KUN}!\p"
-	.string "You know that you can challenge\n"
-	.string "the POKéMON LEAGUE when you've\l"
-	.string "collected all the GYM BADGES?\p"
-	.string "With your talent, becoming the\n"
-	.string "CHAMPION isn't a pipe dream.\p"
-	.string "But did you know?\n"
-	.string "There's somewhere even better.\p"
-	.string "But, that's all I'm willing to say\n"
-	.string "for the time being.\p"
-	.string "It's something you can look\n"
-	.string "forward to.\p"
-	.string "When you've won your way through\n"
-	.string "the POKéMON LEAGUE into the HALL\l"
-	.string "OF FAME!$"
+	.string "エニシダ『やあやあ　{PLAYER}{KUN}！\pぜんぶの　ジムバッジを　あつめたら\nポケモンリーグに　ちょうせん　できる\lというのは　しってるよね？\pきみほどの　じつりょくが　あるなら\nチャンピオンも　ゆめじゃない　けど‥‥\lじつは　もっと　いいところが　あるんだよ\pまあ　いまは　それいじょう\nいわないで　おくよ\pポケモンリーグを　かちぬいて\nでんどういり　してからの　おたのしみだね！$"
 
 MatchCall_Text_Scott7::
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "SCOTT appears to be out of\n"
-	.string "the POKéNAV's service area…$"
+	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\pエニシダは　ポケナビの　よびだしが\nとどかない　ところに　いるようだ‥‥$"
 
 MatchCall_Text_Norman1::
-	.string "DAD: In RUSTBORO, there's a man\n"
-	.string "that goes by the odd name of\l"
-	.string "the CUTTER.\p"
-	.string "If you're in the area, you should\n"
-	.string "pay him a visit.$"
+	.string "パパ『カナズミの　まちには\nいあいぎりおやじ　という\lかわった　なまえの　ひとが　すんでいる！\pちかくまで　いったら\nおまえも　たずねて　みると　いいぞ！$"
 
 MatchCall_Text_Norman2::
-	.string "DAD: Hm… Little by little, but also\n"
-	.string "very surely, you're getting\l"
-	.string "tougher, {PLAYER}.\p"
-	.string "The stronger you get, the farther\n"
-	.string "and higher you soar from Mother\l"
-	.string "and me…\p"
-	.string "This feeling is hard to explain.$"
+	.string "パパ『ふむ‥‥　{PLAYER}は\nすこしずつ　しかし　かくじつに\lつよく　なっているな\pおまえが　つよくなれば　なるほど\nわたしや　ママの　もとから\lとおくへ　はなれて　いってしまう‥‥\pなんとも　ふくざつな　きぶんだよ$"
 
 MatchCall_Text_Norman3::
-	.string "DAD: I see…\n"
-	.string "You've collected four GYM BADGES…\p"
-	.string "There's no avoiding it now.\n"
-	.string "We will battle like I promised.\p"
-	.string "Come anytime.\n"
-	.string "We'll all be waiting for you!$"
+	.string "パパ『そうか‥‥\nジムバッジを　４つ　あつめたのか\pでは　やくそく　どおり\nポケモンしょうぶ　だな‥‥\pいつでも　おいで　まってるぞ！$"
 
 MatchCall_Text_Norman4::
-	.string "DAD: {PLAYER}! You'd better go visit\n"
-	.string "Mother every so often.\p"
-	.string "I'm going to remain here and\n"
-	.string "redouble my training.\p"
-	.string "The way of battling is deep\n"
-	.string "and unforgiving!$"
+	.string "パパ『{PLAYER}！　たまには　ママにも\nあいに　いって　あげるんだぞ！\pわたしは　ここで\nじぶんを　きたえなおす！\pポケモンしょうぶの　みちは\nおくが　ふかい　からな！$"
 
 MatchCall_Text_Norman5::
-	.string "DAD: Oh, hi, {PLAYER}!\p"
-	.string "What's that? MAGMA EMBLEM?\n"
-	.string "I don't know what that's about.\p"
-	.string "But with a name like that, it may\n"
-	.string "be somehow linked to a volcano!$"
+	.string "パパ『おお　{PLAYER}！\pなになに？　マグマのしるし‥‥？\nなんのことか　わたしには　わからないが\pマグマと　いうぐらい　だから\nなにか　かざんと　かんけい　ありそうだな！$"
 
 MatchCall_Text_Norman6::
-	.string "DAD: Hiyah! Haah! Dwah!\p"
-	.string "…Oh? {PLAYER}!\p"
-	.string "You caught me right in the middle\n"
-	.string "of a POKéMON training session!$"
+	.string "パパ『せや！　うりゃ！　どりゃー！\p‥‥お　{PLAYER}か！\pわたしは　いま　ポケモンと　いっしょに\nトレーニングの　まっさいちゅうだ！$"
 
 MatchCall_Text_Norman7::
-	.string "DAD: {PLAYER}!\p"
-	.string "Who would've thought you'd become\n"
-	.string "the POKéMON LEAGUE CHAMPION…\p"
-	.string "Okay!\n"
-	.string "I won't be left behind!$"
+	.string "パパ『{PLAYER}！\pまさか　おまえが　でんどういりを\nはたして　しまうとは‥‥\pよし！\nわたしも　まけては　いられないぞ！$"
 
 MatchCall_Text_Norman8::
-	.string "DAD: Hm? {PLAYER}?\n"
-	.string "What good timing!\p"
-	.string "This time, I'm going to challenge\n"
-	.string "you to battle.\p"
-	.string "I'm waiting in the PETALBURG GYM.\n"
-	.string "Accept my challenge anytime!$"
+	.string "パパ『‥‥ん？　{PLAYER}か？\nこれは　ちょうど　よかった！\pこんどは　パパから　おまえに\nしょうぶを　もうしこんで　やろう\pトウカの　ジムで　まってるから\nいつでも　ちょうせんしに　おいで！$"
 
 MatchCall_Text_Norman9::
-	.string "DAD: …You amaze me, {PLAYER}.\n"
-	.string "How much higher will you soar?$"
+	.string "パパ『‥‥すごいなあ　{PLAYER}\nどこまで　つよく　なっちゃうんだろう　$"
 
 MatchCall_Text_Steven1::
-	.string "STEVEN: Hi, {PLAYER}{KUN}!\p"
-	.string "Have you been to MAUVILLE\n"
-	.string "already?\p"
-	.string "You should visit the BIKE SHOP\n"
-	.string "and get a MACH BIKE.\p"
-	.string "Then, try exploring the GRANITE\n"
-	.string "CAVE thoroughly.\p"
-	.string "You may make a new discovery\n"
-	.string "there.$"
+	.string "ダイゴ『やあ　{PLAYER}{KUN}！\pもう　キンセツシティには　いったかな？\pまちの　サイクルショップで\nマッハじてんしゃを　てにいれたら\pもういちど　いしのどうくつの　おくに\nいってみるのも　いいね！\pなにか　あたらしい　はっけんが\nあるかも　しれないよ！$"
 
 MatchCall_Text_Steven2::
-	.string "STEVEN: Hi, {PLAYER}{KUN}!\p"
-	.string "I've met a lot of different\n"
-	.string "TRAINERS so far.\p"
-	.string "But you're one of a kind.\n"
-	.string "You're not like anyone else.$"
+	.string "ダイゴ『やあ　{PLAYER}{KUN}！\pボクは　これまでに　ずいぶん　いろいろな\nトレーナーを　みてきた　けれど\pキミは　だれにも　にていない\nはじめて　みる　タイプの　ひとだよ！$"
 
 MatchCall_Text_Steven3::
-	.string "STEVEN: Hi, {PLAYER}{KUN}!\p"
-	.string "When you're on an adventure with\n"
-	.string "your POKéMON, what do you think?\p"
-	.string "Do you consider them to be strong\n"
-	.string "partners?\p"
-	.string "Do you think of them as fun\n"
-	.string "companions?\p"
-	.string "Depending on how you think, your\n"
-	.string "adventure's significance changes.$"
+	.string "ダイゴ『やあ　{PLAYER}{KUN}！\pキミは　ポケモンと　ぼうけんを　していて\nどんな　きぶんに　なる？\pつよいみかた　だと　おもうかい？\nたのしいなかま　だと　おもうかい？\pキミが　どう　かんじるかに　よって\nその　ぼうけんの　いみは　かわるんだ！$"
 
 MatchCall_Text_Steven4::
-	.string "STEVEN: Hello?\n"
-	.string "{PLAYER}{KUN}?\p"
-	.string "I'm involved in a spot of trouble\n"
-	.string "at the SPACE CENTER.\p"
-	.string "I'm sorry, but I can't talk now.\n"
-	.string "Bye!$"
+	.string "ダイゴ『ああ　{PLAYER}{KUN}　かい？\pちょっと　いま　うちゅうセンターで\nめんどうな　ことが　おきてるんだ\pわるいけど　また　あとでね！$"
 
 MatchCall_Text_Steven5::
-	.string "STEVEN: Oh!\n"
-	.string "{PLAYER}{KUN}!\p"
-	.string "There's no need to talk.\n"
-	.string "It's past time for talking.\p"
-	.string "You have to believe in yourself\n"
-	.string "and do what's right.$"
+	.string "ダイゴ『あっ　{PLAYER}{KUN}！\pなにも　いわなくて　いいよ！\nとにかく　いまは‥‥\pキミが　おもうように　すすむんだ！$"
 
 MatchCall_Text_Steven6::
-	.string "… … … … … …\p"
-	.string "STEVEN appears not to be getting\n"
-	.string "the call…$"
+	.string "‥‥　‥‥　‥‥\pダイゴには　よびだしが\nつうじていない　ようだ‥‥$"
 
 MatchCall_Text_Steven7::
-	.string "STEVEN: {PLAYER}{KUN}… Congratulations\n"
-	.string "for entering the HALL OF FAME.\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "I hope we can meet again\n"
-	.string "somewhere!$"
+	.string "ダイゴ『{PLAYER}{KUN}‥‥\nでんどういり　おめでとう\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\pまた　いつか　あえると　いいね！$"
 
 MatchCall_Text_BirchRegisterCall:
-	.string "PROF. BIRCH: Oh, {PLAYER}{KUN}!\n"
-	.string "I've already heard about you!\p"
-	.string "It seems your POKéNAV's been\n"
-	.string "upgraded with MATCH CALL.\p"
-	.string "Well, I should register, too!\p"
-	.string "That way, I'd be able to examine\n"
-	.string "your POKéDEX even while you're\l"
-	.string "out in the field.\p"
-	.string "… … … … … …$"
+	.string "オダマキ『おお　{PLAYER}{KUN}！\nはなしは　すでに　きいて　いるよ！\pきみの　ポケナビに　エントリーコールが\nセットされた　らしいな！\pならば　わたしも　とうろく　しておこう！\pこれで　きみと　はなれていても\nすぐに　ポケモンずかんの　ひょうかを\lしてあげられる　からね！\p‥‥　‥‥　‥‥$"
 
 MatchCall_Text_RegisteredBirch:
-	.string "Registered PROF. BIRCH\n"
-	.string "in the POKéNAV.$"
+	.string "オダマキはかせを\nポケナビに　とうろく　した！$"
 
 MatchCall_Text_UnusedProfBirch:
-	.string "PROF. BIRCH: When one has both\n"
-	.string "the POKéDEX and POKéNAV, studying\l"
-	.string "POKéMON becomes more fun, eh?$"
+	.string "オダマキ『ずかんと　ポケナビが　あれば\nポケモンの　ちょうさも\lより　いっそう　たのしくなるな！$"
 
 MatchCall_Text_MrStone1::
-	.string "MR. STONE: Oh? {PLAYER}{KUN}!\p"
-	.string "Since you called me, the POKéNAV\n"
-	.string "must be working properly!\p"
-	.string "Other people will be registered,\n"
-	.string "so try calling them up, too!\p"
-	.string "Good! Good!\n"
-	.string "You seem to be quite happy!\p"
-	.string "Hm…\n"
-	.string "How could I know that?\p"
-	.string "It's because I'm looking down at\n"
-	.string "you from my office window!\p"
-	.string "Wahahaha!\n"
-	.string "See you again!$"
+	.string "ツワブキ『おっ！　{PLAYER}{KUN}か？\pこうして　わしを　よびだした　ってことは\nポケナビの　ちょうしは　よさそうだな！\pわしの　ほかにも　いろんな　ひとが\nとうろく　されて　いくから　どんどん\lよびだして　はなしを　すると　いいぞ！\pけっこう！　けっこう！\nうれしそうに　しとる　ようだな！\p‥‥ん？　なんで　わかるのかって？\pそれは‥‥　しゃちょうしつの　まどから\nきみを　みおろして　いるからだよ！\pわははは！　じゃあ　またな！$"
 
 MatchCall_Text_MrStone2::
-	.string "MR. STONE: Oh? {PLAYER}{KUN}!\p"
-	.string "What's wrong? Have you forgotten\n"
-	.string "about that little errand of mine?\p"
-	.string "I need you to deliver my letter\n"
-	.string "to STEVEN in DEWFORD.\p"
-	.string "After that, deliver our parcel to\n"
-	.string "CAPT. STERN in SLATEPORT.\p"
-	.string "You remember, don't you?\p"
-	.string "Now, since I am a busy PRESIDENT,\n"
-	.string "I have to go! Bye-bye!$"
+	.string "ツワブキ『おっ！　{PLAYER}{KUN}か？\pどうした！　わしが　たのんだ　しごと\nわすれちゃったの　かな？\pまずは　ムロタウンで　ダイゴに\nてがみを　わたしてくれ！\pそのあと　カイナシティの　クスノキくんに\nわがしゃの　にもつを　とどけるんだ！\pな？　おぼえたかな？\nわしは　いそがしい　しゃちょう　だからね\lこれで　しつれい　するよ！$"
 
 MatchCall_Text_MrStone3::
-	.string "MR. STONE: Oh! {PLAYER}{KUN}!\p"
-	.string "Ah, so you've met STEVEN!\n"
-	.string "I'd better reward you, then!\p"
-	.string "When you visit RUSTBORO again,\n"
-	.string "come see me at my office.\p"
-	.string "I'll be waiting for you!$"
+	.string "ツワブキ『おっ！　{PLAYER}{KUN}！\pそうか　ダイゴに　あえたのか！\nよーし　おれいに　プレゼントを　やろう！\pカナズミに　くることが　あったら\nわしの　へやに　よっていって　おくれ！\pじゃあな　まっとるぞ！$"
 
 MatchCall_Text_MrStone4::
-	.string "MR. STONE: Oh! {PLAYER}{KUN}!\p"
-	.string "Did you know that DEVON was\n"
-	.string "digging the RUSTURF TUNNEL?\p"
-	.string "But we shut down the operation to\n"
-	.string "protect the POKéMON in the area.\p"
-	.string "It's a no-brainer, really.\p"
-	.string "It's more important to let POKéMON\n"
-	.string "live in peace than worry about our\l"
-	.string "own convenience.$"
+	.string "ツワブキ『おお！　{PLAYER}{KUN}！\pそうそう　カナシダトンネルは\nわがしゃが　ほって　いたんだけどね\pあの　あたりに　せいそく　している\nポケモンを　ほご　するために\lこうじは　ちゅうし　したんだよ\pまあ　にんげんの　べんりさ　よりは\nポケモンが　しずかに　くらせる\lそのほうが　だいじな　ことだからね！$"
 
 MatchCall_Text_MrStone5::
-	.string "MR. STONE: Hello, hello, {PLAYER}{KUN}!\p"
-	.string "I heard from someone in PETALBURG\n"
-	.string "that you're NORMAN's child!\p"
-	.string "No wonder you're such a capable\n"
-	.string "being!$"
+	.string "ツワブキ『やあやあ　{PLAYER}{KUN}！\pトウカシティの　ひとから　きいたんだけど\nきみは　センリさんの　こども　なんだね\pどうりで　たのもしいと　おもったよ！$"
 
 MatchCall_Text_MrStone6::
-	.string "MR. STONE: What's that?\p"
-	.string "You battled your own father and\n"
-	.string "defeated him?\p"
-	.string "That's astounding!\p"
-	.string "I had no idea that I befriended\n"
-	.string "someone so special! Wahaha!$"
+	.string "ツワブキ『ええっ！\nきみは　じぶんの　おとうさんと\lポケモンしょうぶを　して　かったのかい？\pこりゃ　びっくりだ！\nわしは　すごい　ひとと　ともだちに\lなっちゃったんだなあ！　わはは！$"
 
 MatchCall_Text_MrStone7::
-	.string "Hello!\n"
-	.string "This is DEVON CORPORATI…\l"
-	.string "Oh, hello, {PLAYER}!\p"
-	.string "Our PRESIDENT was here a little\n"
-	.string "while ago, but he's gone out.\p"
-	.string "Our PRESIDENT is busy, but you\n"
-	.string "seem to be just as busy, {PLAYER}.$"
+	.string "もしもし！\nデボンコーポレーションで　ございま‥‥\lああ　{PLAYER}さん　ですね！\pしゃちょうは　さっきまで　いたんですけど\nいまは　るすに　してるんですよ！\pうちの　しゃちょうも　いそがしいけど\n{PLAYER}さんも　いそがしそう　ですね！$"
 
 MatchCall_Text_MrStone8::
-	.string "…Huh? …What's that?\p"
-	.string "GROU… Yes? …DON?\p"
-	.string "You're breaking up…\n"
-	.string "…can't hear…\p"
-	.string "BZZZZ…$"
+	.string "‥‥え　‥‥なにかね？\pグラ‥‥　はい？　‥‥ドン？\pなんだか‥‥　きこえな‥‥\pザザザザザ‥‥　‥‥　‥‥$"
 
 MatchCall_Text_MrStone9::
-	.string "…Huh? …What's that?\p"
-	.string "Seaflo… Yes? …Caver…?\p"
-	.string "You're breaking up…\n"
-	.string "…can't hear…\p"
-	.string "BZZZZ…$"
+	.string "‥‥え　‥‥なにかね？\pかいて‥‥　はい？　‥‥どうくつ？\pなんだか‥‥　きこえな‥‥\pザザザザザ‥‥　‥‥　‥‥$"
 
 MatchCall_Text_MrStone10::
-	.string "MR. STONE: {PLAYER}{KUN}! It's me!\p"
-	.string "You were apparently involved in all\n"
-	.string "sorts of things, but I, being busy,\l"
-	.string "haven't a clue exactly what!\p"
-	.string "However, I urge you to take\n"
-	.string "the road you believe in and walk it.\p"
-	.string "I'll always be in your corner!\n"
-	.string "Take care!$"
+	.string "ツワブキ『{PLAYER}{KUN}！　わしだ！\pなんだか　いろいろ　あった　らしいが\nいそがしい　わしには\lなんの　ことだか　サッパリ　わからん！\pとにかく　キミは　じぶんの　しんじた\nみちを　あゆんで　いきたまえ！\pわしも　カゲながら　おうえん　しとるぞ！\nじゃあな！$"
 
 MatchCall_Text_MrStone11::
-	.string "MR. STONE: … … … … … …\n"
-	.string "Is this maybe {PLAYER}{KUN}?\p"
-	.string "Your voice is so full of confidence,\n"
-	.string "I didn't recognize you right off!\p"
-	.string "Hm! You must come visit us at DEVON\n"
-	.string "sometime!$"
+	.string "ツワブキ『‥‥　‥‥　‥‥\nもしかして　{PLAYER}{KUN}　か？\pこえに　じしんが　みなぎっていて\nいっしゅん　ちがうひとかと　おもったぞ！\pうむ！　たまには　わがしゃにも\nあそびに　きておくれ！$"

@@ -98,20 +98,10 @@ LilycoveCity_House3_EventScript_WereDoingContest::
 	end
 
 LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks:
-	.string "Oh, my, my! Are you traveling alone?\n"
-	.string "But you're so young! Good for you!\p"
-	.string "I'm sure my kids could learn a thing\n"
-	.string "or two from you!\p"
-	.string "Me? I'm a master of ポロックS.\p"
-	.string "If I get serious just a little, why,\n"
-	.string "I can concoct great ポロックS.\p"
-	.string "Would you like to learn from me,\n"
-	.string "a master of ポロックS?$"
+	.string "あら　あら　あら！　あなた　わかいのに\nひとりたび？　えらいわねえー！\lうちのこ　たちにも　みならわせたいわあ\pおばさんは　ポロックめいじん！\nちょいと　ほんきを　だせば\lすごく　いい　ポロックを　つくれるのよー！\pポロックめいじんの　おばさんが\nいろいろと　おしえてあげようか？$"
 
 LilycoveCity_House3_Text_OhAreYouSure:
-	.string "Oh? Are you sure?\p"
-	.string "You shouldn't always try to do\n"
-	.string "everything by yourself, dear!$"
+	.string "あらあ　そう？\nなんでも　じぶん　ひとりだけで\lがんばろうと　しちゃ　ダメよー！$"
 
 LilycoveCity_House3_Text_ExplainPokeblocks:
 	.string "Oh, good! You're a smart soul!\n"
@@ -143,26 +133,17 @@ LilycoveCity_House3_Text_ExplainPokeblocks:
 	.string "Don't give up, dear!$"
 
 LilycoveCity_House3_Text_HappyToHaveQuadruplets:
-	.string "When my wife gave birth to quadruplets,\n"
-	.string "you bet I was shocked.\p"
-	.string "But, now, seeing them play together,\n"
-	.string "it makes me happy.$"
+	.string "よつごが　うまれた　ときは\nすごく　ビックリ　したが\lみんなで　なかよく　あそんでいる　すがたを\lみていると　しあわせ　きぶんに　なるよ！$"
 
 LilycoveCity_House3_Text_GoingToWinMultiBattles:
-	.string "We're having MULTI BATTLES, but I know\n"
-	.string "I'm going to win.$"
+	.string "マルチバトル　してるけど\nぼくが　かつに　きまってるぜ！$"
 
 LilycoveCity_House3_Text_LikeMixingAtRecordCorner:
-	.string "We like mixing stuff at\n"
-	.string "the RECORD CORNER.\p"
-	.string "But what gets mixed up?$"
+	.string "レコードコーナーで　まぜまくる！\nって　なにが　まざってるんだ？$"
 
 LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender:
-	.string "We're going to make super ポロックS\n"
-	.string "with a BERRY BLENDER!$"
+	.string "きのみブレンダーで\nとびっきりの　ポロック　つくっちゃうぜ！$"
 
 LilycoveCity_House3_Text_GoingToEnterContest:
-	.string "I want to brag about how tough my\n"
-	.string "POKéMON is, so we're going to enter\l"
-	.string "a CONTEST together.$"
+	.string "ポケモンの　たくましさ　じまん　したいから\nみんなで　コンテスト　してるんだ！$"
 

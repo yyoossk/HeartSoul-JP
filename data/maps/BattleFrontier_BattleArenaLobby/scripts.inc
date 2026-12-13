@@ -361,72 +361,32 @@ BattleFrontier_BattleArenaLobby_Text_WelcomeToBattleArena:
 	.string "トレーナーの　とうしが\nためされる　ばしょ！\pバトルアリーナへ　ようこそ！\pセットKOトーナメントの\nうけつけ　です！$"
 
 BattleFrontier_BattleArenaLobby_Text_WishToTakeChallenge:
-	.string "Now, do you wish to take\n"
-	.string "the BATTLE ARENA challenge?$"
+	.string "バトルアリーナに\nちょうせん　されますかな？$"
 
 BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge:
-	.string "We await your challenge on\n"
-	.string "another occasion!$"
+	.string "またの　ちょうせんを\nおまちして　おりますぞ！$"
 
 BattleFrontier_BattleArenaLobby_Text_ExplainChallenge:
-	.string "In the BATTLE ARENA, we undertake\n"
-	.string "the Set KO Tourney.\p"
-	.string "All participants enter with a team of\n"
-	.string "three POKéMON.\p"
-	.string "The three POKéMON must be lined up in\n"
-	.string "the order in which they are to appear.\p"
-	.string "During battle, the POKéMON will appear\n"
-	.string "one at a time in the preset order.\p"
-	.string "Once a POKéMON enters battle, it must\n"
-	.string "remain out until the match is decided.\p"
-	.string "If a match remains undecided in\n"
-	.string "three turns, it goes to judging.\p"
-	.string "If you wish to interrupt your challenge,\n"
-	.string "please save the game.\p"
-	.string "If you don't save, you will not be able\n"
-	.string "to continue with your challenge.\p"
-	.string "If you pull off the feat of beating\n"
-	.string "seven TRAINERS in succession,\l"
-	.string "we will present you with Battle Points.$"
+	.string "バトルアリーナは　かちぬきチームバトルを\nおこなう　しせつですぞ！\pさんかする　かたには　しゅつじょう　させる\n３ひきの　ポケモンと　たたかいに　だす\lじゅんばんを　きめて　いただきますぞ！\pたたかいの　あいだは\nこの　じゅんばん　どおりに\lポケモンを　だすことに　なりますな！\pたたかいに　いちど　だした　ポケモンは\nけっちゃくが　つくまで\lこうたい　させる　ことが　できませぬ！\pさらに　３ターン　いないに\nたたかいの　けっちゃくが　つかなければ\lはんていと　なりますぞ！\pまた　とちゅうで　ちょうせんを\nちゅうだんしたい　ばあいは\lレポートを　かかないと\lつづけて　ちょうせんが　できないので\lおきをつけ　くだされ！\pみごと　７にんぬきを　なされた　あかつきには\nバトルポイントを　おおくり　いたしますぞ！$"
 
 BattleFrontier_BattleArenaLobby_Text_OkayToSave:
-	.string "Before showing you to the BATTLE\n"
-	.string "ARENA, you must save. Is that okay?$"
+	.string "バトルアリーナへ　おつれする　まえに\nレポートを　かきますが　よろしいですかな？$"
 
 BattleFrontier_BattleArenaLobby_Text_WhichLevelMode:
-	.string "The BATTLE ARENA offers two levels\n"
-	.string "of challenge, Level 50 and Open Level.\l"
-	.string "Which is your choice?$"
+	.string "バトルアリーナには\nレベル５０と　オープンレベルと　ありますが\lどちらに　まいられますかな？$"
 
 BattleFrontier_BattleArenaLobby_Text_SelectThreeMons:
-	.string "Very well, now select your\n"
-	.string "three POKéMON, please.$"
+	.string "では　さんかする　ポケモンを\n３ひき　おえらび　くだされ！$"
 
 BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLvOpen:
-	.string "My dear challenger!\p"
-	.string "You do not have the three POKéMON\n"
-	.string "required for entry.\p"
-	.string "To qualify, you must bring three\n"
-	.string "different kinds of POKéMON.\p"
-	.string "They also must not hold the same\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おきゃくじん！！\pさんかできる　ポケモンが\n３ひき　おりませぬ！\pさんかする　ためには\nすべて　ちがう　しゅるいの　ポケモンを\l３ひき　よういして　くだされ！\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してくだされ！\pなお　タマゴ{STR_VAR_1}さんか　させる　ことは　できませぬ！\pじゅんびが　できましたら\nまた　おこし　くだされ！$"
 
 BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsEnd:
 	.string "When you have made your preparations,\n"
 	.string "please do return.$"
 
 BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLv50:
-	.string "My dear challenger!\p"
-	.string "You do not have the three POKéMON\n"
-	.string "required for entry.\p"
-	.string "To qualify, you must bring three\n"
-	.string "different kinds of POKéMON.\p"
-	.string "The three different POKéMON\n"
-	.string "must all be Level 50 or lower.\p"
-	.string "They also must not hold the same\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おきゃくじん！！\pさんかできる　ポケモンが\n３ひき　おりませぬ！\pさんかする　ためには　レベルが　５０いかで\nすべて　ちがう　しゅるいの　ポケモンを\l３ひき　よういして　くだされ！\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してくだされ！\pなお　タマゴ{STR_VAR_1}さんか　させる　ことは　できませぬ！\pじゅんびが　できましたら\nまた　おこし　くだされ！$"
 
 BattleFrontier_BattleArenaLobby_Text_GuideYouToArena:
 	.string "それでは　バトルアリーナへ\nごあんない　いたします$"
@@ -497,7 +457,7 @@ BattleFrontier_BattleArenaLobby_Text_ExplainSkillRules:
 	.string "2つめの　しんさは「わざ」\nわざを　どれだけ　うまく\lつかったかを　ひょうか　します\pわざが　うまく　きまれば\nひょうかが　あがります\pわざが　しっぱい　すると\nひょうかが　さがります\pこうげきわざなら　こうかばつぐんで\nあがり　いまひとつで　さがります\pまもる　や　みきり　などの　わざでは\nひょうかは　あがりません\pあいてが　まもる　や　みきりを\nつかって　わざが　あたらなかった\lときは　ひょうかは　さがりません$"
 
 BattleFrontier_BattleArenaLobby_Text_ExplainBodyRules:
-	.string "3つめの　しんさは「からだ」\nバトルの　おわりに　のこった\lHPで　きまります\pバトルの　はじめの　HPと\nおわりに　のこった　HPで\lひょうか　します$"
+	.string "かちぬきチームバトルの\nルールが　かかれている！$"
 
 BattleFrontier_BattleArenaLobby_Text_CongratsOnDefeatingTycoon:
 	.string "アリーナキャプテンから\nしょうりを　うばい　7にん\lれんしょうを　はたしました！\pすばらしい　ちょうせんを\nたたえます！$"

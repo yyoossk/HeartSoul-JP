@@ -277,71 +277,34 @@ BattleFrontier_BattlePikeLobby_Text_WelcomeToBattlePike:
 	.string "トレーナーの　うんが\nためされる　ばしょ‥\pバトルチューブへ　ようこそ‥\pバトルチューブの\nうけつけ　です‥$"
 
 BattleFrontier_BattlePikeLobby_Text_TakeChallenge:
-	.string "Would you like to take the Battle\n"
-	.string "Choice challenge?$"
+	.string "バトルゲームに\nちょうせん　されますか‥‥？$"
 
 BattleFrontier_BattlePikeLobby_Text_ExplainBattlePike:
-	.string "Here we conduct an event we call\n"
-	.string "the Battle Choice.\p"
-	.string "The Battle Choice rules are very\n"
-	.string "simple…\p"
-	.string "Choose one of three paths and make\n"
-	.string "your way to the goal room at the end\l"
-	.string "of the BATTLE PIKE. It's that simple.\p"
-	.string "However, what happens on the chosen\n"
-	.string "path depends entirely on the luck\l"
-	.string "of the challenger…\p"
-	.string "If you reach the goal, you will be\n"
-	.string "rewarded with Battle Points.\p"
-	.string "If you want to interrupt your\n"
-	.string "challenge, please have a word with\l"
-	.string "our staff in the big rooms on the way.\p"
-	.string "If you don't save before interrupting,\n"
-	.string "you will be disqualified.$"
+	.string "こちらでは　バトルゲームと　いう\nもよおしを　かいさいして　おります\pバトルゲームの　ルールは　かんたん‥‥\p３つの　みちを　えらびながら\nバトルチューブの　いちばん　おくに　ある\lゴールの　へやを　めざして\lすすんで　いく　だけで　よいのです\p‥‥　ただし　えらんだ　みちの　さきで\nなにが　おこるかは　おきゃくさまの\lうん　しだい　ですが‥‥\pもしも　ゴールに　つくことが　できたなら\nバトルポイントを　さしあげましょう\pなお　ゲームの　ちょうせんを\nちゅうだんしたい　ばあいは\lおおべやに　たいき　している　スタッフに\lおもうしつけ　ください‥‥\pレポートを　かかないと\nゲームの　さいかいが　できません‥‥\pくれぐれも　ごちゅうい　ください‥‥$"
 
 BattleFrontier_BattlePikeLobby_Text_LookForwardToSeeingYou:
 	.string "また　の　おこしを\nおまちして　おります‥$"
 
 BattleFrontier_BattlePikeLobby_Text_WhichChallengeMode:
-	.string "You have the choice of two courses,\n"
-	.string "Level 50 and Open Level.\l"
-	.string "Which will you challenge?$"
+	.string "レベル５０と　オープンレベルの　ゲーム\nどちらに　ちょうせん　しますか？$"
 
 BattleFrontier_BattlePikeLobby_Text_NotEnoughValidMonsLv50:
-	.string "I beg your pardon, but…\p"
-	.string "You do not have three eligible\n"
-	.string "POKéMON for the Battle Choice event.\p"
-	.string "You must have three different POKéMON\n"
-	.string "of Level 50 or less to enter.\p"
-	.string "They also must be holding different\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "‥‥　おきゃくさま\pバトルゲームに　さんかできる\nポケモンが　３ひき　おりません‥‥\pさんかには　レベルが　５０いかで\nすべて　ちがう　しゅるいの　ポケモンを\l３ひき　ごようい　ください\pまた　もたせる　どうぐも　すべて\nちがうもので　なければ　いけません‥‥\pなお　タマゴ{STR_VAR_1}さんか　させる　ことは　できません\pじゅんびが　ととのいましたら\nまた　おこしください‥‥$"
 
 BattleFrontier_BattlePikeLobby_Text_NotEnoughValidMonsEnd:
-	.string "Please come see me when\n"
-	.string "you are ready…$"
+	.string "では　またの　きかいを\nおまちして　おります‥‥$"
 
 BattleFrontier_BattlePikeLobby_Text_NotEnoughValidMonsLvOpen:
-	.string "I beg your pardon, but…\p"
-	.string "You do not have three eligible\n"
-	.string "POKéMON for the Battle Choice event.\p"
-	.string "You must have three different\n"
-	.string "POKéMON to enter.\p"
-	.string "They also must be holding different\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "‥‥　おきゃくさま\pバトルゲームに　さんかできる\nポケモンが　３ひき　おりません‥‥\pさんかには　レベルが　５０いかで\nすべて　ちがう　しゅるいの　ポケモンを\l３ひき　ごようい　ください\pまた　もたせる　どうぐも　すべて\nちがうもので　なければ　いけません‥‥\pなお　タマゴ{STR_VAR_1}さんか　させる　ことは　できません\pじゅんびが　ととのいましたら\nまた　おこしください‥‥$"
 
 BattleFrontier_BattlePikeLobby_Text_PleaseChooseThreeMons:
-	.string "Please choose the three POKéMON\n"
-	.string "you wish to enter in the challenge…$"
+	.string "それでは　ゲームに　ちょうせんする\nポケモンを　３ひき　おえらび　ください‥‥$"
 
 BattleFrontier_BattlePikeLobby_Text_SaveBeforeChallenge:
-	.string "Before starting your Battle Choice\n"
-	.string "challenge, I must save the game.\l"
-	.string "Is that acceptable?$"
+	.string "バトルゲームを　かいしする　まえに\nレポートを　かきます‥‥　よろしいですか？$"
 
 BattleFrontier_BattlePikeLobby_Text_StepThisWay:
-	.string "Please step this way…$"
+	.string "では　こちらに　どうぞ‥‥$"
 
 BattleFrontier_BattlePikeLobby_Text_ChallengeEndedRecordResults:
 	.string "ちょうせんが　おわりました‥\pけっかを　きろく　します\nしょうしょう　おまちください‥$"

@@ -257,165 +257,96 @@ MauvilleCity_Gym_EventScript_GymStatue::
 	end
 
 MauvilleCity_Gym_Text_GymGuideAdvice:
-	.string "Hey, how's it going, CHAMPION-\n"
-	.string "bound {PLAYER}?\p"
-	.string "WATTSON, the LEADER of MAUVILLE\n"
-	.string "GYM, uses ELECTRIC-type POKéMON.\p"
-	.string "If you challenge him with WATER-type\n"
-	.string "POKéMON, he'll zap them! Bzzt!\p"
-	.string "And, he's put in switch-controlled\n"
-	.string "doors all over his GYM! Eccentric!\p"
-	.string "Hey, go for it!$"
+	.string "げんき　しとぉや！！\nチャンピオンを　めざす　{PLAYER}！！\pキンセツシティの　ジムリーダー　テッセンは\nでんきタイプ　ポケモンの　つかいてだ！\pみずタイプの　ポケモンで　むかうと\nビリビリ　しびれさせられるぞ！\pしかも　スイッチで　あけたり　する\nけったいな　とびらを\lジムに　つくって　しまったんだ！\pきばってこー　な！$"
 
 MauvilleCity_Gym_Text_GymGuidePostVictory:
-	.string "Whoa, you're electrifying!\n"
-	.string "You've powered the door open!$"
+	.string "こりゃ　びっくり　たまげたッ！\nきみの　おかげで　とびらは　ひらかれた！$"
 
 MauvilleCity_Gym_Text_KirkIntro:
-	.string "My electric soul, it'll shatter your\n"
-	.string "dreams whole, whoa-yeahah!$"
+	.string "しびれる　オレの　ハートが\nきみの　やぼうを　ふんさい　するっ！$"
 
 MauvilleCity_Gym_Text_KirkDefeat:
 	.string "That was plugged in, amped up,\n"
 	.string "over-driven electric, man!$"
 
 MauvilleCity_Gym_Text_KirkPostBattle:
-	.string "POKéMON and rock, it's all about heart,\n"
-	.string "whoa-yeah!$"
+	.string "ポケモンも　ロックも　ハートが　すべて\nいぇーい！$"
 
 MauvilleCity_Gym_Text_ShawnIntro:
-	.string "I trained under WATTSON!\n"
-	.string "There ain't no way I'll lose easily!$"
+	.string "テッセンさんに　きたえられた　この　オレが\nそう　かんたんに　まける　はずがねえ！$"
 
 MauvilleCity_Gym_Text_ShawnDefeat:
-	.string "Unplugged and turned off…$"
+	.string "キュ　キュイィィィン‥‥$"
 
 MauvilleCity_Gym_Text_ShawnPostBattle:
-	.string "WATTSON, our GYM LEADER, has been\n"
-	.string "around for a long, long time.\p"
-	.string "He was battling even before your\n"
-	.string "daddy was born, that tough coot.$"
+	.string "このジムの　リーダー　テッセンさんは\nきみの　おやじが　うまれる　まえから\lポケモンと　たたかってきた　つわものさ！$"
 
 MauvilleCity_Gym_Text_BenIntro:
-	.string "This GYM's got puzzles!\n"
-	.string "Isn't it fun?$"
+	.string "この　ポケモンジムは\nしかけが　あって　たのしいな！$"
 
 MauvilleCity_Gym_Text_BenDefeat:
-	.string "It's no fun to lose…$"
+	.string "まけると　たのしくないよ$"
 
 MauvilleCity_Gym_Text_BenPostBattle:
-	.string "WATTSON says he likes setting up\n"
-	.string "little traps with switches.$"
+	.string "テッセンさんは　スイッチを　つかった\nしかけを　つくるのが　しゅみ　なんだって！$"
 
 MauvilleCity_Gym_Text_VivianIntro:
-	.string "With my charm and my POKéMON's moves,\n"
-	.string "you'll be shocked!$"
+	.string "あたしの　みりょくと\nポケモンの　わざで　しびれさせちゃう！$"
 
 MauvilleCity_Gym_Text_VivianDefeat:
-	.string "I'm shocked by your power!$"
+	.string "あなたの　つよさに　しびれたわ！$"
 
 MauvilleCity_Gym_Text_VivianPostBattle:
-	.string "I've heard that MAUVILLE was founded\n"
-	.string "by WATTSON.\p"
-	.string "He was a TRAINER long before we\n"
-	.string "became TRAINERS.\l"
-	.string "He must know all sorts of things!$"
+	.string "この　キンセツシティは\nテッセンさんが　つくったって　はなし\pあなたや　わたしが\nうまれる　まえからの　トレーナーだもの\lきっと　いろんな　ことを　しってるわ$"
 
 MauvilleCity_Gym_Text_AngeloIntro:
-	.string "I love shiny things!$"
+	.string "ぼく　ひかるもの　だーいすき　なんだ！$"
 
 MauvilleCity_Gym_Text_AngeloDefeat:
-	.string "Oh…\n"
-	.string "My eyes are frazzled…$"
+	.string "ああ‥\nめのまえが　チカ　チカ$"
 
 MauvilleCity_Gym_Text_AngeloPostBattle:
-	.string "MAUVILLE GYM's WATTSON has a shiny\n"
-	.string "forehead. It makes me happy!$"
+	.string "キンセツジムも　テッセンさんの　おデコも\nピカピカ　ひかってて　うれしいな！$"
 
 MauvilleCity_Gym_Text_WattsonIntro:
-	.string "I've given up on my plans to convert\n"
-	.string "the city, I have.\p"
-	.string "And so, I put my time into making\n"
-	.string "door traps in my GYM.\p"
-	.string "Oh? Now, what are you doing here?\p"
-	.string "What's that? You say you've gotten\n"
-	.string "past all my rigged doors?\p"
-	.string "Wahahahah!\n"
-	.string "Now, that is amusing!\p"
-	.string "Then, I, WATTSON, the LEADER of\n"
-	.string "MAUVILLE GYM, shall electrify you!$"
+	.string "まちを　かいぞうする　けいかくは\nあきらめた　わし　じゃが\pいまは　このジムの　とびらの　しかけを\nつくることに　うちこんで　おるのじゃ！\p‥‥あれ？　おまえさん\nなんで　わしの　まえに　いるんじゃ？\pなにー！　とびらの　しかけを\nくぐりぬけて　きたと　いうのかっ！\pわっはははは！　こりゃ　おもしろい！\pならば　この　キンセツ　ポケモン　ジムの\nリーダー　テッセンが\lポケモンで　しびれさせて　やるぞい！$"
 
 MauvilleCity_Gym_Text_WattsonDefeat:
-	.string "Wahahahah!\n"
-	.string "Fine, I lost!\p"
-	.string "You ended up giving me a thrill!\n"
-	.string "Take this BADGE!$"
+	.string "わっはははは！　わしの　まけじゃ！\nおまえさんには　しびれた　わい\lこの　バッジ　もっていくが　いいぞ！$"
 
 MauvilleCity_Gym_Text_ReceivedDynamoBadge:
-	.string "{PLAYER} received the DYNAMO BADGE\n"
-	.string "from WATTSON.$"
+	.string "{PLAYER}は　テッセンから\nダイナモバッジを　もらった！$"
 
 MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis:
-	.string "With the DYNAMO BADGE, POKéMON can\n"
-	.string "use ROCK SMASH out of battle.\p"
-	.string "And, it will make your POKéMON a little\n"
-	.string "bit faster, too.\p"
-	.string "Hmm…\n"
-	.string "You should take this, too!$"
+	.string "ダイナモバッジを　もっておると\nひでんの　いわくだきが\lつかえるように　なるんじゃ！\pそれに　おまえさんの　ポケモン\nいっそう　すばやく　なるぞい！\pうむ‥‥\nこれも　もっていくが　いいぞ！$"
 
 MauvilleCity_Gym_Text_ExplainShockWave:
-	.string "That TM34 there contains SHOCK WAVE.\p"
-	.string "It's a trustworthy move that never\n"
-	.string "misses! You can count on it!\p"
-	.string "… … … … … …$"
+	.string "その　わざマシン３４　には\nでんげきは　が　はいっておる！\pかならず　めいちゅう　する\nたのもしい　わざ　なんじゃよ！\p‥‥　‥‥　‥‥$"
 
 MauvilleCity_Gym_Text_RegisteredWattson:
-	.string "Registered GYM LEADER WATTSON\n"
-	.string "in the POKéNAV.$"
+	.string "ジムリーダー　テッセンを\nポケナビに　とうろく　した！$"
 
 MauvilleCity_Gym_Text_WattsonPostBattle:
-	.string "I swell with optimism, seeing a promising\n"
-	.string "young TRAINER like you!$"
+	.string "みどころの　ある　わかものの　しゅつげん\nじつに　たのもしい　ことじゃ！$"
 
 MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor:
-	.string "Wahahahah!\n"
-	.string "Go forth and endeavor, youngster!$"
+	.string "わっはははは！\nわかものよ　もっともっと　がんばるんじゃ！$"
 
 MauvilleCity_Gym_Text_GymStatue:
-	.string "MAUVILLE CITY POKéMON GYM$"
+	.string "キンセツシティ　ポケモンジム$"
 
 MauvilleCity_Gym_Text_GymStatueCertified:
-	.string "MAUVILLE CITY POKéMON GYM\p"
-	.string "WATTSON'S CERTIFIED TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "キンセツシティ　ポケモンジム\pテッセン　にんてい　トレーナー！\n{PLAYER}$"
 
 MauvilleCity_Gym_Text_WattsonPreRematch:
-	.string "WATTSON: Ah-ha! Here at last!\n"
-	.string "I know what you want.\l"
-	.string "You want to battle my POKéMON!\p"
-	.string "Wahahahaha!\p"
-	.string "I'll make sparks fly from you!\n"
-	.string "Don't say I didn't warn you!$"
+	.string "テッセン『おーっと　あらわれたな！\nわかっとる！　わしと　ポケモンの\lしょうぶを　したいんじゃろう！？\pわっはははは！\pひばな　バチバチ　いわせて　やるから\nかくご　するんじゃぞ！$"
 
 MauvilleCity_Gym_Text_WattsonRematchDefeat:
-	.string "Oof…\n"
-	.string "Our batteries ran dry…$"
+	.string "ふぅ　バッテリーぎれ　じゃ‥‥$"
 
 MauvilleCity_Gym_Text_WattsonPostRematch:
-	.string "WATTSON: We'll have to recharge our\n"
-	.string "batteries again.\p"
-	.string "When we're fully charged up, we'll\n"
-	.string "gladly accept your challenge.\p"
-	.string "So, come back again sometime,\n"
-	.string "won't you?$"
+	.string "テッセン『わしゃ　じゅうでんの　しなおしだ\pたいせいを　たてなおしたら\nまた　きみの　ちょうせんを　うけるから\lしばらく　してから　きておくれ‥‥$"
 
 MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons:
-	.string "WATTSON: Ah-ha! Here at last!\n"
-	.string "I know what you want.\l"
-	.string "You want to battle my POKéMON!\p"
-	.string "Wahahahaha!\p"
-	.string "Oops! Wait!\n"
-	.string "You've only one POKéMON with you!\p"
-	.string "Come see me with two or more\n"
-	.string "POKéMON, all right?$"
+	.string "テッセン『おーっと　あらわれたな！\nわかっとる！　わしと　ポケモンの\lしょうぶを　したいんじゃろう！？\pわっはははは！\p‥‥ありゃ？　たたかえる　ポケモンを\n１ひきしか　もっておらん　ようだな\pすまんが　２ひき　いじょうの\nポケモンを　もって　きておくれ！$"
 

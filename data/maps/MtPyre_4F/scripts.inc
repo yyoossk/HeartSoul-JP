@@ -9,14 +9,11 @@ MtPyre_5F_EventScript_Atsushi::
 	end
 
 MtPyre_5F_Text_AtsushiIntro:
-	.string "Teacher…\n"
-	.string "Please watch over my progress!$"
+	.string "おししょうさま‥‥\nいまの　わたしの　じつりょく\lみていて　ください！$"
 
 MtPyre_5F_Text_AtsushiDefeat:
-	.string "Teacher…\n"
-	.string "Please forgive me!$"
+	.string "おししょうさま‥‥\nすんません‥‥$"
 
 MtPyre_5F_Text_AtsushiPostBattle:
-	.string "Until I improve, my teacher, who rests\n"
-	.string "here, will never find true peace…$"
+	.string "もっと　つよくならないと\nここに　ねむる　おししょうさまも\lあんしん　できないよな‥‥$"
 

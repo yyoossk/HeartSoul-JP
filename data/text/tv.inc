@@ -248,46 +248,31 @@ gTV3CheersForPokeblocksText05::
 	.string "また　みてね！\nあいことばは\l『ポロック　バンザイ！』$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_WhatsYourOpinionOfTrainer::
-	.string "Hi, there!\p"
-	.string "I'm a big fan of {STR_VAR_1}.\n"
-	.string "What's your opinion of {STR_VAR_1}?$"
+	.string "やあ！\pボク　{STR_VAR_1}の　ファン　なんだけど\n{STR_VAR_1}　って　どう　おもう？$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_ThatsWhatYouThink::
-	.string "I see, I see. That's what you think\n"
-	.string "about the TRAINER.$"
+	.string "なるほどねー\nそんな　ふうに　おもっているんだね！$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer::
-	.string "Have you completely forgotten\n"
-	.string "about {STR_VAR_1}?$"
+	.string "{STR_VAR_1}の　こと\nわすれちゃったの‥‥？$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_WhatsYourOpinionOfTrainer2::
-	.string "I'm a big fan of {STR_VAR_1}.\n"
-	.string "What's your opinion of {STR_VAR_1}?$"
+	.string "ボク　{STR_VAR_1}の　ファン　なんだけど\n{STR_VAR_1}　って　どうおもう？$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_HowStrongRateTrainer::
-	.string "How strong would you rate {STR_VAR_1}\n"
-	.string "on a scale of one hundred?$"
+	.string "じゃあ　こんどは\n{STR_VAR_1}の　つよさを\lてんすうで　おしえてくれる？$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer2::
-	.string "Have you completely forgotten\n"
-	.string "about {STR_VAR_1}?$"
+	.string "{STR_VAR_1}の　こと\nわすれちゃったの‥‥？$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_YouShouldMeetTrainer::
-	.string "Oh, I see!\n"
-	.string "You should meet {STR_VAR_1} sometime.\l"
-	.string "I'm sure you'll become a fan, too!$"
+	.string "そっか！\nこんど　{STR_VAR_1}に　あってみてよ！\lきみも　きっと　ファンに　なっちゃうよ！$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_ThankYouIllShareThisInfo::
-	.string "I see, I see.\p"
-	.string "Thank you!\n"
-	.string "That's very useful to know.\p"
-	.string "I'll share this information with other\n"
-	.string "{STR_VAR_1} fans and discuss it.$"
+	.string "そうなんだー！\pありがとう！\nとっても　さんこうに　なったよ！\pさっそく　{STR_VAR_1}の　ファン　みんなで\nこの　ことに　ついて　はなしあって　みるよ！$"
 
 LilycoveCity_PokemonTrainerFanClub_HopeYouCatchTVSpecial::
-	.string "There's going to be a TV special on\n"
-	.string "{STR_VAR_1} very soon.\p"
-	.string "I hope you catch it!$"
+	.string "もうすぐ　{STR_VAR_1}に　ついての\nテレビ　ばんぐみが　ほうそう　されるんだ！\pきみも　ぜひ　みてね！$"
 
 gTVTrainerFanClubSpecialText00::
 	.string "トレーナーファンクラブ\n{STR_VAR_1}　スペシャル！\pホウエン　じゅうの\n{STR_VAR_1}ファンに　おくる\lとくべつ　ばんぐみ！\pきょうの　テーマは\n『{STR_VAR_1}って　どんな\lひと？』\pトレーナー　だいひょうの\n{STR_VAR_2}に　きいて　みました\p『{STR_VAR_1}を　ひとことで\nいうと？』\pこたえは　『{STR_VAR_3}』\pさすが　{STR_VAR_2}！\nするどい　いけん！\p『{STR_VAR_3}　{STR_VAR_1}』\nいい　ひびき　ですね！\p{STR_VAR_2}には　{STR_VAR_1}の\nつよさを　0から　100で\lさいてん　して　もらいました$"

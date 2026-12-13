@@ -1,77 +1,44 @@
 LilycoveCity_DepartmentStore_1F_Text_LotteryCornerDrawTicket:
-	.string "This is the POKéMON LOTTERY CORNER.\p"
-	.string "All shoppers at our DEPARTMENT STORE\n"
-	.string "get to draw a POKéMON LOTO TICKET.\p"
-	.string "If the LOTO TICKET's number matches\n"
-	.string "the ID number of any of your POKéMON,\l"
-	.string "you will receive a fabulous gift.\p"
-	.string "Would you like to draw a POKéMON\n"
-	.string "LOTO TICKET?$"
+	.string "こちらは　ポケモンくじ\nちゅうせん　コーナーです\pとうデパートに　おこし　いただいた　かたに\nもれなく　ポケモンくじを\lひいて　いただいて　います！\pひいた　くじの　ナンバーと\nおきゃくさまの　ポケモンの　IDが\lあっていましたら　すてきな　しょうひんを\lプレゼント　いたします！\pポケモンくじを　ひかれますか？$"
 
 LilycoveCity_DepartmentStore_1F_Text_ComeBackTomorrow:
-	.string "Please come back tomorrow.$"
+	.string "また　あした　いこう\nおこし　ください$"
 
 LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain:
-	.string "Please do visit again.$"
+	.string "それでは　また　おこし　ください$"
 
 LilycoveCity_DepartmentStore_1F_Text_PleasePickTicket:
-	.string "Please pick a LOTO TICKET.\n"
-	.string "…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}$"
+	.string "では　くじを　ひいて　ください\n‥{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}‥{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}‥{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}$"
 
 LilycoveCity_DepartmentStore_1F_Text_TicketNumberIsXPleaseWait:
-	.string "The LOTO TICKET number is {STR_VAR_1}.\p"
-	.string "I need to run a check on this number\n"
-	.string "to see if it matches any of your\l"
-	.string "POKéMON's ID numbers. Please wait.$"
+	.string "くじの　ナンバーは　{STR_VAR_1}です！\pナンバーが　あなたの　ポケモンの　IDと\nいっちしているか　おしらべ　いたしますので\lしょうしょう　おまちください$"
 
 LilycoveCity_DepartmentStore_1F_Text_TicketMatchesPartyMon:
-	.string "Congratulations!\p"
-	.string "The ID number of your team's\n"
-	.string "{STR_VAR_1} matches your\l"
-	.string "LOTO TICKET's number!$"
+	.string "おめでとう　ございます！\pあなたが　つれている\n{STR_VAR_1}ちゃんの　IDが　みごとに\lくじの　ナンバーと　いっち　しました！$"
 
 LilycoveCity_DepartmentStore_1F_Text_TicketMatchesPCMon:
-	.string "Congratulations!\p"
-	.string "The ID number of your PC-boxed\n"
-	.string "{STR_VAR_1} matches your\l"
-	.string "LOTO TICKET's number!$"
+	.string "おめでとう　ございます！\pパソコンに　あずけている\n{STR_VAR_1}ちゃんの　IDが　みごとに\lくじの　ナンバーと　いっち　しました！$"
 
 LilycoveCity_DepartmentStore_1F_Text_NoNumbersMatched:
-	.string "I'm sorry.\n"
-	.string "None of the numbers matched.$"
+	.string "ざんねんでした\nすべて　はずれの　ようです$"
 
 LilycoveCity_DepartmentStore_1F_Text_TwoDigitsMatched:
-	.string "Two digits matched, so you win the\n"
-	.string "third prize!\l"
-	.string "You've won the {STR_VAR_1}!$"
+	.string "２ケタ　あって　いましたので\n３とう　です！\l{STR_VAR_1}を　さしあげます！！$"
 
 LilycoveCity_DepartmentStore_1F_Text_ThreeDigitsMatched:
-	.string "Three digits matched, so you win the\n"
-	.string "second prize!\l"
-	.string "You've won the {STR_VAR_1}!$"
+	.string "３ケタ　あって　いましたので\n２とう　です！\l{STR_VAR_1}を　さしあげます！！$"
 
 LilycoveCity_DepartmentStore_1F_Text_FourDigitsMatched:
-	.string "Four digits matched, so you win the\n"
-	.string "first prize!\l"
-	.string "You've won the {STR_VAR_1}!$"
+	.string "４ケタ　あって　いましたので\n１とう　です！\l{STR_VAR_1}を　さしあげます！！$"
 
 LilycoveCity_DepartmentStore_1F_Text_AllFiveDigitsMatched:
-	.string "Oh, my goodness, all five digits\n"
-	.string "matched!\p"
-	.string "You've won the jackpot prize!\n"
-	.string "You've won the {STR_VAR_1}!$"
+	.string "なんと　５ケタ　すべて\nあって　いました！！\pとくとうです！！\n{STR_VAR_1}を　さしあげます！！$"
 
 LilycoveCity_DepartmentStore_1F_Text_NoRoomForThis:
-	.string "Oh?\n"
-	.string "You seem to have no room for this.\p"
-	.string "Please make room in your BAG and\n"
-	.string "let me know.$"
+	.string "‥‥‥あら？\nどうぐが　いっぱいの　ようですね\pどうぐを　せいりしてから　もういちど\nおこし　ください$"
 
 LilycoveCity_DepartmentStore_1F_Text_PrizeWeveBeenHolding:
-	.string "{PLAYER}?\n"
-	.string "Yes, I've been expecting you.\p"
-	.string "This is the prize we've been holding\n"
-	.string "for you.$"
+	.string "{PLAYER}さん　ですね\nおまちして　おりました！\pでは　しょうひんを\nおわたし　いたします$"
 
 LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain2:
-	.string "Please do visit again.$"
+	.string "それでは　また　おこし　ください$"

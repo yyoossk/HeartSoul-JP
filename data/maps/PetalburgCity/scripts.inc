@@ -699,63 +699,37 @@ PetalburgCity_EventScript_GymBoy::
 	end
 
 PetalburgCity_Text_WhereIsWally:
-	.string "Where has our WALLY gone?\p"
-	.string "We have to leave for VERDANTURF TOWN\n"
-	.string "very soon…$"
+	.string "うちの　ミツルは　どこまで\nあそびに　いっちゃったの　かしら‥‥\pもう　そろそろ　シダケタウンに\nでかける　じかん　だって　いうのに‥‥$"
 
 PetalburgCity_Text_AreYouRookieTrainer:
-	.string "Hiya! Are you maybe…\n"
-	.string "A rookie TRAINER?\p"
-	.string "Do you know what POKéMON TRAINERS\n"
-	.string "do when they reach a new town?\p"
-	.string "They first check what kind of GYM\n"
-	.string "is in the town.$"
+	.string "きみ！　もしかして‥‥\nトレーナーに　なりたて　かい？\pぼくら　ポケモン　トレーナーは\nあたらしい　まちに　とうちゃく　したら\pまずは　そこに　どんな　ジムがあるのか\nかくにん　しておく　ものなんだ！$"
 
 PetalburgCity_Text_ThisIsPetalburgGym:
-	.string "See? This is PETALBURG CITY's GYM.$"
+	.string "ほら　ここが　トウカシティの　ジムさ！$"
 
 PetalburgCity_Text_ThisIsGymSign:
-	.string "This is the GYM's sign. Look for it\n"
-	.string "whenever you're looking for a GYM.$"
+	.string "これが　ジムの　かんばん　だから\nかたちを　よく　おぼえておくと　いいね！$"
 
 PetalburgCity_Text_WaterReflection:
-	.string "My face is reflected in the water.\p"
-	.string "It's a shining grin full of hope…\p"
-	.string "Or it could be a look of somber silence\n"
-	.string "struggling with fear…\p"
-	.string "What do you see reflected in your face?$"
+	.string "ぼくの　かおが　すいめんに　うつってる‥‥\pきぼうに　あふれた\nかがやく　えがお‥‥\pふあんと　たたかう\nしずかな　ちんもく‥‥\pきみの　かおは　どんなふうに　うつってる？$"
 
 PetalburgCity_Text_FullPartyExplanation:
-	.string "Let's say you have six POKéMON.\n"
-	.string "If you catch another one…\p"
-	.string "It is automatically sent to a STORAGE\n"
-	.string "BOX over a PC connection.$"
+	.string "ポケモンを　すでに　６ぴき　もってるときに\nあたらしく　ポケモンを　つかまえる\pすると　パソコン　つうしんで　じどうてきに\nボックスに　おくられるのだよ！$"
 
 PetalburgCity_Text_GymSign:
-	.string "PETALBURG CITY POKéMON GYM\n"
-	.string "LEADER: NORMAN\l"
-	.string "“A man in pursuit of power!”$"
+	.string "トウカ　シティ　ポケモンジム\nリーダー　センリ\lつよさを　おいもとめる　おとこ！$"
 
 PetalburgCity_Text_CitySign:
-	.string "PETALBURG CITY\n"
-	.string "“Where people mingle with nature.”$"
+	.string "ここは　トウカ　シティ\nしぜんと　ひとが　ふれあう　まち$"
 
 PetalburgCity_Text_WallyHouseSign:
-	.string "WALLY'S HOUSE$"
+	.string "「ミツルの　いえ」$"
 
 PetalburgCity_Text_AreYouATrainer:
-	.string "Excuse me!\p"
-	.string "Let me guess, from the way you're\n"
-	.string "dressed, are you a POKéMON TRAINER?$"
+	.string "きみ！　その　いでたちは‥‥\nポケモン　トレーナーさん　かい？$"
 
 PetalburgCity_Text_WellMaybeNot:
-	.string "… … … … … …\p"
-	.string "Well, maybe not.\n"
-	.string "Your clothes aren't all that dirty.\p"
-	.string "You're either a rookie TRAINER,\n"
-	.string "or maybe you're just an ordinary kid.$"
+	.string "‥‥　‥‥　‥‥\pいや　それにしては\nふくが　あまり　よごれて　いない‥‥\pデビューしたての　トレーナーか\nあるいは　ふつうの　おこさま‥‥　かな？$"
 
 PetalburgCity_Text_ImLookingForTalentedTrainers:
-	.string "I'm roaming the land in search of\n"
-	.string "talented TRAINERS.\p"
-	.string "I'm sorry to have taken your time.$"
+	.string "わたしは　さいのうある　トレーナーを\nさがし　もとめて\lかくちを　たびして　いるんだ\pよびとめたりして　すまなかったね$"

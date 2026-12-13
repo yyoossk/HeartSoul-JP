@@ -120,9 +120,7 @@ BattleFrontier_Lounge2_Text_SwingByForTheLatestWord::
 
 @ Unused
 BattleFrontier_Lounge2_Text_MyInformationsBeenUsefulRight::
-	.string "Well? Well? Well?\p"
-	.string "I'm sure my information's been\n"
-	.string "seriously useful to you, right?$"
+	.string "どう？　どう？　どう？\pぼくの　じょうほうは　もちろん\nすごーく　さんこうに　なってるだろ？$"
 
 BattleFrontier_Lounge2_Text_FacilityIsHottest::
 	.string "ええと‥\pいま　いちばん　あつい\nばしょは\l{STR_VAR_1}　らしいよ$"

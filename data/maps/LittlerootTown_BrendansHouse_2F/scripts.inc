@@ -288,18 +288,11 @@ PlayersHouse_2F_Text_HowDoYouLikeYourRoom:
 	.string "ママ『{PLAYER}　あたらしい\nへやは　どう？\pよかった！\nちゃんと　かたづいてるわね！\pしたの　ひっこしも\nぜんぶ　おわったわよ\pポケモンの　ひっこしやさんって\nほんとに　べんりね！\pあ　つくえの　うえの　ものも\nちゃんと　あるか　たしかめてね$"
 
 PlayersHouse_2F_Text_Notebook:
-	.string "{PLAYER} flipped open the notebook.\p"
-	.string "ADVENTURE RULE NO. 1\n"
-	.string "Open the MENU with START.\p"
-	.string "ADVENTURE RULE NO. 2\n"
-	.string "Record your progress with SAVE.\p"
-	.string "The remaining pages are blank…$"
+	.string "{PLAYER}は　ノートを　ひらいた！\pたんけんの　こころえ　その１\nスタートボタンで　メニューが　ひらく！\pたんけんの　こころえ　その２\nポケモン　レポートで　きろく　できる！\pあとは　まっしろ　だ‥‥$"
 
 Common_Text_LookCloserAtMap:
 	.string "{PLAYER}は　{REGION}の\n"
 	.string "ちずを　よく　みた$"
 
 PlayersHouse_2F_Text_ItsAGameCube:
-	.string "It's a Nintendo GameCube.\p"
-	.string "A Game Boy Advance is connected to\n"
-	.string "serve as the Controller.$"
+	.string "ゲームキューブが　ある！\pコントローラの　かわりに\nゲームボーイ　アドバンスが　つながってる！$"

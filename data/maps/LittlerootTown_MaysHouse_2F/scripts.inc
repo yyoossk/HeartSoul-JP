@@ -309,32 +309,10 @@ LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC::
 	end
 
 RivalsHouse_2F_Text_MayWhoAreYou:
-	.string "Huh?\n"
-	.string "Who… Who are you?\p"
-	.string "… … … … … … … …\n"
-	.string "… … … … … … … …\p"
-	.string "Oh, you're {PLAYER}{KUN}.\n"
-	.string "So your move was today.\p"
-	.string "Um… I'm MAY.\n"
-	.string "Glad to meet you!\p"
-	.string "I…\n"
-	.string "I have this dream of becoming friends\l"
-	.string "with POKéMON all over the world.\p"
-	.string "I… I heard about you, {PLAYER}{KUN}, from\n"
-	.string "my dad, PROF. BIRCH.\p"
-	.string "I was hoping that you would be nice,\n"
-	.string "{PLAYER}{KUN}, and that we could be friends.\p"
-	.string "Oh, this is silly, isn't it?\n"
-	.string "I… I've just met you, {PLAYER}{KUN}.\p"
-	.string "Eheheh…\p"
-	.string "Oh, no! I forgot!\p"
-	.string "I was supposed to go help Dad catch\n"
-	.string "some wild POKéMON!\p"
-	.string "{PLAYER}{KUN}, I'll catch you later!$"
+	.string "えっ‥‥！？\nあなた　だれ‥‥　なの？\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\pあなたが　{PLAYER}{KUN}‥‥\nそうか　きょう　ひっこし　だったんだ‥‥\pあ　あたし　ハルカ！\nよ　よろしくね\pあたし‥‥\nせかいじゅうの　ポケモンと\lともだちに　なるのが　ゆめ　なの‥‥\pで　でね\nおとうさん‥‥　オダマキはかせ　から\l{PLAYER}{KUN}の　おはなし　きいて\pあたし　{PLAYER}{KUN}　とも\nおともだちに　なれたらなあ‥‥\lなんて　おもってたの‥‥\pあっ　あたしったら　{PLAYER}{KUN}と\nはじめて　おはなし　してるのに\lなに　いってんだろ‥‥\pてへへ‥‥\pあっ　いけない！\pあたし　おとうさんの　おてつだいで\nやせいの　ポケモン\lつかまえに　いくところ　だったんだ！\pでかける　したくを　するから\n{PLAYER}{KUN}　また　あとでね！$"
 
 RivalsHouse_2F_Text_MayGettingReady:
-	.string "POKéMON fully restored!\n"
-	.string "Items ready, and…$"
+	.string "ポケモンは　たいりょく　まんたん！\nどうぐも　これで　よし‥‥と！$"
 
 RivalsHouse_2F_Text_BrendanWhoAreYou:
 	.string "Hey!\n"
@@ -357,41 +335,19 @@ RivalsHouse_2F_Text_BrendanWhoAreYou:
 	.string "Some other time, okay?$"
 
 RivalsHouse_2F_Text_BrendanGettingReady:
-	.string "POKéMON fully restored…\n"
-	.string "Items all packed, and…$"
+	.string "ポケモンは　たいりょく　まんたん\nどうぐも　これで　だいじょうぶ　‥‥か$"
 
 RivalsHouse_2F_Text_ItsRivalsPokeBall:
-	.string "It's {RIVAL}'s POKé BALL!\p"
-	.string "Better leave it right where it is.$"
+	.string "{RIVAL}の　モンスターボールだ！\pこのままに　しておこう‥‥$"
 
 RivalsHouse_2F_Text_MayJustCheckingMyPokedex:
-	.string "MAY: {PLAYER}{KUN}!\p"
-	.string "I was just checking my POKéDEX.\p"
-	.string "There's still a lot of POKéMON that\n"
-	.string "I've seen but haven't caught.\p"
-	.string "And there are many others that\n"
-	.string "I think will evolve.\p"
-	.string "I wonder where I should go catch\n"
-	.string "some POKéMON next?$"
+	.string "ハルカ『{PLAYER}{KUN}！\pあたし　いまね\nポケモンずかんを　ながめていたの\pみつけた　だけで\nつかまえていない　ポケモンや\lしんか　しそうな　ポケモン\lまだまだ　いっぱい　いるんだよね\pこんどは　どこに\nポケモン　つかまえに　いこうかな？$"
 
 RivalsHouse_2F_Text_MayWhereShouldIGoNext:
-	.string "MAY: I wonder where I should go catch\n"
-	.string "some POKéMON next?\p"
-	.string "Wouldn't it be funny if we ran into each\n"
-	.string "other, {PLAYER}{KUN}?$"
+	.string "ハルカ『こんどは　どこに\nポケモン　つかまえに　いこうかな？\pいった　さきで　また\n{PLAYER}{KUN}と　であったりして！？$"
 
 RivalsHouse_2F_Text_BrendanJustCheckingMyPokedex:
-	.string "BRENDAN: Hey, it's {PLAYER}.\p"
-	.string "I was just checking out my POKéDEX.\p"
-	.string "There are still many POKéMON that\n"
-	.string "I need to catch, I know, but this\l"
-	.string "is looking pretty good.\p"
-	.string "Checking this POKéDEX out gives me\n"
-	.string "the urge to hit the road again.$"
+	.string "ユウキ『{PLAYER}か\pいま　ポケモンずかんを\nチェック　してたんだ\pまだまだ　つかまえていない\nポケモンも　いるけど\lかなり　いい　かんじだろ？\pこうして　ずかんを　みていると\nまた　ぼうけんに　いきたくなるな$"
 
 RivalsHouse_2F_Text_BrendanWhereShouldIGoNext:
-	.string "BRENDAN: I'm having a hard time deciding\n"
-	.string "where I should catch POKéMON next.\p"
-	.string "Hey, {PLAYER}, if I see you while I'm out\n"
-	.string "catching POKéMON, I can pitch you a\l"
-	.string "battle if you'd like.$"
+	.string "ユウキ『こんどは　どこで\nポケモン　つかまえるか　なやむな‥‥\pもし　ポケモン　つかまえているとき\n{PLAYER}と　であったら\lしょうぶ　してやろうか？$"

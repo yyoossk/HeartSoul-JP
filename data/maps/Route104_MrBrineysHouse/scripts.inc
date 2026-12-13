@@ -95,8 +95,7 @@ Route104_MrBrineysHouse_EventScript_Peeko::
 	end
 
 Route104_MrBrineysHouse_Text_WaitUpPeeko:
-	.string "MR. BRINEY: Hold on, lass!\n"
-	.string "Wait up, PEEKO!$"
+	.string "ハギ『こらこら！\nまて　まて　ピーコちゃん！$"
 
 Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford:
 	.string "Hm? You're {PLAYER}{KUN}!\n"
@@ -114,45 +113,23 @@ Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford:
 	.string "We'll set sail for DEWFORD.$"
 
 Route104_MrBrineysHouse_Text_SetSailForDewford:
-	.string "MR. BRINEY: DEWFORD it is, then!\p"
-	.string "Anchors aweigh!\n"
-	.string "PEEKO, we're setting sail, my darling!$"
+	.string "ハギ『ムロタウン　か\pよっしゃ！　いくぞ　ピーコちゃん！$"
 
 Route104_MrBrineysHouse_Text_DeclineDeliverySail:
-	.string "MR. BRINEY: Is that so?\n"
-	.string "Your deliveries can wait?\p"
-	.string "You just go on and tell me whenever\n"
-	.string "you want to set sail!$"
+	.string "ハギ『そうかね\nたのまれごとは　いいのかね？\pまあ　ふねに　のる　ひつようが　あるときは\nいつでも　えんりょなく　いっておくれ！$"
 
 Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford:
-	.string "MR. BRINEY: Ahoy!\n"
-	.string "I know exactly what you want to say!\p"
-	.string "You're to deliver a LETTER to DEWFORD\n"
-	.string "and a package to SLATEPORT.\p"
-	.string "What you need me to do is no problem\n"
-	.string "at all--I'm the man for the job!\p"
-	.string "First, we'll set sail for DEWFORD.$"
+	.string "ハギ『きみの　いいたいことは　わかっとる！\pムロに　てがみを　とどけて\nカイナへ　にもつを　とどけるんだろう\pそれくらい　おやすい　ごようだ！\nわしに　まかせて　おきなさい！\lでは　まず　ムロに　むかうとするか！$"
 
 Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford:
-	.string "MR. BRINEY: Ahoy!\n"
-	.string "I know exactly what you want to say!\p"
-	.string "You're to deliver a package to\n"
-	.string "CAPT. STERN in SLATEPORT.\p"
-	.string "What you need me to do is no problem\n"
-	.string "at all--I'm the man for the job!\p"
-	.string "First, we'll set sail for DEWFORD.$"
+	.string "ハギ『きみの　いいたいことは　わかっとる！\pカイナの　クスノキさんに\nにもつを　とどけるんだろう\pそれくらい　おやすい　ごようだ！\nわしに　まかせて　おきなさい！\lでは　まず　ムロに　むかうとするか！$"
 
 Route104_MrBrineysHouse_Text_WhereAreWeBound:
-	.string "MR. BRINEY: Ahoy!\n"
-	.string "For you, I'll go out to sea anytime!\p"
-	.string "Now, my friend, where are we bound?$"
+	.string "ハギ『やあ！　きみのため　なら\nいつでも　ふねを　だそう！\pきみが　いきたいのは　どこ　かな？$"
 
 Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail:
-	.string "MR. BRINEY: Is that so?\n"
-	.string "Well, PEEKO owes her life to you.\p"
-	.string "You just go on and tell me whenever\n"
-	.string "you want to set sail!$"
+	.string "ハギ『そうか‥‥　きみは\nピーコちゃんの　いのちの　おんじんだ\pふねに　のる　ひつようが　あるときは\nいつでも　えんりょなく　いっておくれ！$"
 
 Route104_MrBrineysHouse_Text_Peeko:
-	.string "PEEKO: Pii piihyoro!$"
+	.string "ピーコちゃん『ピー　ピひょろー！$"
 

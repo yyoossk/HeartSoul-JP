@@ -441,55 +441,28 @@ BattleFrontier_BattleDomeLobby_Text_WelcomeSingleBattle:
 	.string "トレーナーの　せんりゃくが\nためされる　ばしょ！\pバトルドームへ　ようこそ！\pシングルバトル　トーナメントの\nうけつけ　です$"
 
 BattleFrontier_BattleDomeLobby_Text_TakeSinglesChallenge:
-	.string "Would you like to challenge\n"
-	.string "the SINGLE BATTLE Tournament?$"
+	.string "それでは　バトルドームへ\nごあんない　します！$"
 
 BattleFrontier_BattleDomeLobby_Text_HopeToSeeYouAgain:
 	.string "また　おこし　ください$"
 
 BattleFrontier_BattleDomeLobby_Text_ExplainSinglesChallenge:
-	.string "The SINGLE BATTLE Tournament\n"
-	.string "is exactly as the name suggests--\l"
-	.string "a tournament of SINGLE BATTLES.\p"
-	.string "All participating TRAINERS must\n"
-	.string "enter three POKéMON each.\p"
-	.string "In each battle, one of the three\n"
-	.string "POKéMON must be held in reserve.\p"
-	.string "The other two POKéMON can battle\n"
-	.string "one at a time.\p"
-	.string "Choose the two battling POKéMON after\n"
-	.string "examining the opponent's trio.\p"
-	.string "You win the tournament by defeating\n"
-	.string "four TRAINERS.\p"
-	.string "Battle Points are awarded to\n"
-	.string "the tournament winner.\p"
-	.string "If you want to interrupt your\n"
-	.string "tournament, please save the game.\p"
-	.string "If you don't save before interrupting,\n"
-	.string "you will be disqualified.$"
+	.string "シングル　バトルトーナメントは\nシングルバトルで　おこなわれる\lトーナメントたいかい　です\pさんかする　かたには　しゅつじょう　させる\nポケモンを　３ひき　えらんで　いただきます\pしあいでは　３ひきの　てもち　ポケモンから\n１ひきを　ひかえにして\l２ひきずつで　たいせんを　おこないます\pだす　ポケモンは　たいせん　あいての\nポケモンを　よくみて　えらんで　くださいね\pトーナメントを　４かい　かちすすむと\nみごと　ゆうしょうと　なります\pバトルポイントが　もらえますので\nがんばって　くださいね！\pまた　とちゅうで　ちょうせんを\nちゅうだんしたい　ばあいは\lちゃんと　レポートを　かかないと\lつづけて　ちょうせんが　できないので\lきをつけて　くださいね！$"
 
 BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge:
-	.string "Before I show you to the BATTLE DOME,\n"
-	.string "I must save the data. Is that okay?$"
+	.string "バトルドームへ　ごあんないする　まえに\nレポートを　かきますが　よろしいですか？$"
 
 BattleFrontier_BattleDomeLobby_Text_WhichLevelMode:
-	.string "The tournament offers two levels\n"
-	.string "of challenge, Level 50 and Open Level.\l"
-	.string "Which is your choice?$"
+	.string "トーナメントには\nレベル５０と　オープンレベルと　ありますが\lどちらに　ちょうせん　しますか？$"
 
 BattleFrontier_BattleDomeLobby_Text_SelectThreeMons:
-	.string "Now select the three POKéMON that\n"
-	.string "you wish to enter, please.$"
+	.string "それでは　さんかする　ポケモンを\n３ひき　おえらび　ください$"
 
 BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLvOpen:
-	.string "Excuse me!\p"
-	.string "You don't have three eligible POKéMON.\p"
-	.string "Also, the POKéMON must be holding\n"
-	.string "different kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おきゃくさま！\pさんかできる　ポケモンが　３ひき　いません！\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{STR_VAR_1}さんか　させる　ことは　できません！\pじゅんびが　できましたら\nまた　おこし　ください$"
 
 BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsEnd:
-	.string "Please come see me when you are ready.$"
+	.string "ダブル　バトルトーナメントに\nちょうせん　しますか？$"
 
 BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLv50:
 	.string "Excuse me!\p"
@@ -511,8 +484,7 @@ BattleFrontier_BattleDomeLobby_Text_CongratsForWinningTourney:
 
 @ Unused
 BattleFrontier_BattleDomeLobby_Text_HereIsYourPrize:
-	.string "Here is your prize for your Battle\n"
-	.string "Tournament victory.$"
+	.string "ゆうしょう　されましたので\nこの　しょうひんを　さしあげます！$"
 
 @ Used by Verdanturf Tent
 BattleFrontier_BattleDomeLobby_Text_ReceivedPrize:
@@ -520,9 +492,7 @@ BattleFrontier_BattleDomeLobby_Text_ReceivedPrize:
 
 @ Unused
 BattleFrontier_BattleDomeLobby_Text_BagFullMakeRoom:
-	.string "Oh, your BAG appears to be full.\p"
-	.string "Please make room in your BAG, then come\n"
-	.string "see me.$"
+	.string "‥‥あら　どうぐが　いっぱいですね\pどうぐを　せいりしてから\nまたおこしください$"
 
 BattleFrontier_BattleDomeLobby_Text_ThankYouForPlaying:
 	.string "ありがとう　ございました！$"
@@ -540,29 +510,10 @@ BattleFrontier_BattleDomeLobby_Text_WelcomeDoubleBattle:
 	.string "トレーナーの　せんりゃくが\nためされる　ばしょ！\pバトルドームへ　ようこそ！\pダブルバトル　トーナメントの\nうけつけ　です$"
 
 BattleFrontier_BattleDomeLobby_Text_TakeDoublesChallenge:
-	.string "Would you like to challenge\n"
-	.string "the DOUBLE BATTLE Tournament?$"
+	.string "シングル　バトルトーナメントに\nちょうせん　しますか？$"
 
 BattleFrontier_BattleDomeLobby_Text_ExplainDoublesChallenge:
-	.string "The DOUBLE BATTLE Tournament\n"
-	.string "is exactly as the name suggests--\l"
-	.string "a tournament of DOUBLE BATTLES.\p"
-	.string "All participating TRAINERS must\n"
-	.string "enter three POKéMON each.\p"
-	.string "In each battle, one of the three\n"
-	.string "POKéMON must be held in reserve.\p"
-	.string "The remaining two POKéMON must take\n"
-	.string "part in a DOUBLE BATTLE.\p"
-	.string "Choose the two battling POKéMON after\n"
-	.string "examining the opponent's trio.\p"
-	.string "You win the tournament by defeating\n"
-	.string "four TRAINERS.\p"
-	.string "Battle Points are awarded to\n"
-	.string "the tournament winner.\p"
-	.string "If you want to interrupt your\n"
-	.string "tournament, please save the game.\p"
-	.string "If you don't save before interrupting,\n"
-	.string "you will be disqualified.$"
+	.string "ダブル　バトルトーナメントは\nダブルバトルで　おこなわれる\lトーナメントたいかい　です\pさんかする　かたには　しゅつじょう　させる\nポケモンを　３ひき　えらんで　いただきます\pしあいでは　３ひきの　てもち　ポケモンから\n１ひきを　ひかえにして\l２ひきによる　ダブルバトルの\lたいせんを　おこないます\pだす　ポケモンは　たいせん　あいての\nポケモンを　よくみて　えらんで　くださいね\pトーナメントを　４かい　かちすすむと\nみごと　ゆうしょうと　なります\pゆうしょうされると　バトルポイントが\nもらえますので　がんばってください！\pまた　とちゅうで　ちょうせんを\nちゅうだんしたい　ばあいは\lちゃんと　レポートを　かかないと\lつづけて　ちょうせんが　できないので\lきをつけて　くださいね$"
 
 BattleFrontier_BattleDomeLobby_Text_PrevTourneyResultsSinglesLv50:
 	.string "まえの　レベル50　シングル\nトーナメントの　けっか　です$"

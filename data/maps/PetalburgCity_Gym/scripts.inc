@@ -1139,77 +1139,40 @@ PetalburgCity_Gym_EventScript_GymStatue::
 	end
 
 PetalburgCity_Gym_Text_DadYoureHereWithYourPokemon:
-	.string "DAD: Hm?\p"
-	.string "Well, if it isn't {PLAYER}!\n"
-	.string "So you're all finished moving in?\p"
-	.string "I'm surprised that you managed to\n"
-	.string "get here by yourself.\p"
-	.string "Oh, I see.\n"
-	.string "You're with your POKéMON.\p"
-	.string "Hm… Then I guess you're going to\n"
-	.string "become a TRAINER like me, {PLAYER}.\p"
-	.string "That's great news!\n"
-	.string "I'll be looking forward to it!$"
+	.string "パパ『ん？\p{PLAYER}じゃ　ないか！\nそうか　ひっこしが　おわったんだね\pそれにしても\nよく　ここまで　ひとりで　これたな\pなるほど‥‥\nポケモンと　いっしょ　なのか\pふむ‥‥　じゃあ　{PLAYER}も\nわたしの　ように\lポケモントレーナーに　なるのか\pそれは　たのしみ　だな！$"
 
 PetalburgCity_Gym_Text_WallyIdLikeAPokemon:
-	.string "Um… I…\n"
-	.string "I'd like to get a POKéMON, please…$"
+	.string "あの‥‥　ぼく‥‥\nポケモンが　ほしいん　ですけど‥‥$"
 
 PetalburgCity_Gym_Text_DadOhYoureWallyRight:
-	.string "DAD: Hm? You're… Uh… Oh, right.\n"
-	.string "You're WALLY, right?$"
+	.string "パパ『ん？　きみは‥‥　たしか\nミツルくんと　いったよね$"
 
 PetalburgCity_Gym_Text_WallyIveNeverCaughtAPokemon:
-	.string "WALLY: I'm going to go stay with my\n"
-	.string "relatives in VERDANTURF TOWN.\p"
-	.string "I thought I would be lonely by myself,\n"
-	.string "so I wanted to take a POKéMON along.\p"
-	.string "But I've never caught a POKéMON before.\n"
-	.string "I don't know how…$"
+	.string "ミツル『ぼく　きょうから　シダケタウンの\nしんせきの　うちに　いくんですけど\pひとりじゃ　さみしいから　ポケモンを\nつれて　いこうかと　おもって‥‥\pでも　いままで　じぶんで　ポケモンを\nつかまえた　ことが　ないから\lどう　やったら　いいのか‥‥$"
 
 PetalburgCity_Gym_Text_DadHmISee:
-	.string "DAD: Hm. I see.$"
+	.string "パパ『‥‥ふむ　なるほど$"
 
 PetalburgCity_Gym_Text_DadPlayerGoWithWally:
-	.string "DAD: {PLAYER}, you heard that,\n"
-	.string "right?\p"
-	.string "Go with WALLY and make sure that he\n"
-	.string "safely catches a POKéMON.$"
+	.string "パパ『{PLAYER}！　はなしは　きいたね\pミツルくんが　ぶじに\nポケモンを　つかまえられるか\lみまもって　あげるんだ$"
 
 PetalburgCity_Gym_Text_IllLoanYouMyZigzagoon:
-	.string "WALLY, here, I'll loan you my POKéMON.\p"
-	.string "WALLY received a ZIGZAGOON!$"
+	.string "ミツルくん\nわたしの　ポケモンを　かして　あげよう！\pミツルは\nジグザグマを　あずかった！$"
 
 PetalburgCity_Gym_Text_WallyThankYouAndDadGivesPokeBall:
-	.string "WALLY: Oh, wow!\n"
-	.string "A POKéMON!\p"
-	.string "DAD: Hm. I'll give you a POKé BALL, too.\n"
-	.string "Go for it!\p"
-	.string "WALLY received a POKé BALL!$"
+	.string "ミツル『わあ‥‥\nポケモンだぁ‥‥！\pパパ『うむ‥‥\nモンスターボールは　あげるから\lがんばって　みなさい！\pミツルは\nモンスターボールを　もらった！$"
 
 PetalburgCity_Gym_Text_WallyOhWowThankYou:
-	.string "WALLY: Oh, wow!\n"
-	.string "Thank you!$"
+	.string "ミツル『おじさん　ありがとう！$"
 
 PetalburgCity_Gym_Text_WouldYouReallyComeWithMe:
-	.string "{PLAYER}… Would you really come\n"
-	.string "with me?$"
+	.string "{PLAYER}さん‥‥\nぼくと　いっしょに　きてくれますよね$"
 
 PetalburgCity_Gym_Text_DadSoDidItWorkOut:
-	.string "DAD: So, did it work out?$"
+	.string "パパ『うまく　いったかい？$"
 
 PetalburgCity_Gym_Text_WallyThankYouBye:
-	.string "WALLY: Thank you, yes, it did.\n"
-	.string "Here's your POKéMON back.\p"
-	.string "{PLAYER}, thank you for coming along\n"
-	.string "with me.\p"
-	.string "You two are why I was able to catch\n"
-	.string "my POKéMON.\p"
-	.string "I promise I'll take really good\n"
-	.string "care of it.\p"
-	.string "Oh! My mom's waiting for me,\n"
-	.string "so I have to go!\p"
-	.string "Bye, {PLAYER}!$"
+	.string "ミツル『おじさん\nおかりした　ポケモン　おかえし　します\p{PLAYER}さん　いっしょに　きてくれて\nどうも　ありがとう‥‥\pポケモンを　つかまえることが　できたのは\nふたりの　おかげです！\lつかまえた　ポケモン　たいせつに　しますね\p‥‥あ！　おかあさんが　まってるから\nぼくは　もう　いかなきゃ！\pじゃあね　{PLAYER}さん！$"
 
 PetalburgCity_Gym_Text_DadGoCollectBadges:
 	.string "DAD: Now…\p"
@@ -1229,55 +1192,22 @@ PetalburgCity_Gym_Text_DadGoCollectBadges:
 	.string "stronger.$"
 
 PetalburgCity_Gym_Text_NormanGoToRustboro:
-	.string "DAD: Hm? Aren't you going to the\n"
-	.string "POKéMON GYM in RUSTBORO CITY?\p"
-	.string "There's no challenge for me to\n"
-	.string "battle a greenhorn TRAINER.\p"
-	.string "{PLAYER}, I want you to challenge me\n"
-	.string "when you become a lot stronger.\p"
-	.string "I'll battle you, {PLAYER}, when you\n"
-	.string "can show me four GYM BADGES, okay?$"
+	.string "パパ『ん？　カナズミの\nポケモンジムには　いかないのか？\pまだまだ　かけだしの　トレーナーと\nたたかっても　おもしろく　ないからな\p{PLAYER}には　もっと　つよくなって\nわたしの　まえに　あらわれて　ほしいんだ\pそうだな　ジムバッジを\n４つ　あつめられたら　そのときは\l{PLAYER}と　しょうぶ　しよう！$"
 
 PetalburgCity_Gym_Text_NormanGoToDewford:
-	.string "DAD: I see… So, you've beaten\n"
-	.string "the GYM LEADER in RUSTBORO CITY.\p"
-	.string "But there are many more TRAINERS\n"
-	.string "who are stronger than you, {PLAYER}.\p"
-	.string "Across the sea in DEWFORD TOWN is a\n"
-	.string "GYM LEADER named BRAWLY.\p"
-	.string "You should go challenge him.$"
+	.string "パパ『なるほど‥‥\nカナズミの　ジムリーダーに　かったのか\pだが　まだまだ　{PLAYER}より\nつよい　トレーナーは　いっぱい　いる\pうみの　むこう　ムロタウンには\nトウキ　という　ジムリーダーが　いる\lかれとも　しょうぶ　してみると　いい$"
 
 PetalburgCity_Gym_Text_YouHaveGottenStronger:
-	.string "DAD: Hm… {PLAYER}, you have gotten\n"
-	.string "stronger.\p"
-	.string "I can tell by the number of BADGES\n"
-	.string "that you've earned.$"
+	.string "パパ『ふむ‥‥\n{PLAYER}は　つよくなって　いるな\pその　バッジの　かずを　みれば　わかるよ$"
 
 PetalburgCity_Gym_Text_NormanIntro:
-	.string "DAD: Hm…\n"
-	.string "So, you did get four GYM BADGES.\p"
-	.string "Fine, as I promised, we will have\n"
-	.string "a POKéMON battle.\p"
-	.string "{PLAYER}…\p"
-	.string "I'm so happy that I can have\n"
-	.string "a real battle with my own child.\p"
-	.string "But, a battle is a battle!\p"
-	.string "I will do everything in my power as\n"
-	.string "a GYM LEADER to win.\p"
-	.string "{PLAYER}, you'd better give it your\n"
-	.string "best shot, too!$"
+	.string "パパ『そうか‥‥\nジムバッジを　４つ　あつめたのか\pでは　やくそく　どおり\nポケモンしょうぶ　だな‥‥\p{PLAYER}‥‥\pわたしは　いま　こうして\nじぶんの　こどもと\lしんけん　しょうぶ　できることが\lうれしくて　たまらない！\pだが　しょうぶは　しょうぶ！\pわたしは　ジムリーダーとして\nぜんりょくを　つくす！\l{PLAYER}も　ほんきで　かかってくるんだ！$"
 
 PetalburgCity_Gym_Text_NormanDefeat:
-	.string "…\p"
-	.string "I… I can't…\p"
-	.string "I can't believe it. {PLAYER}…\p"
-	.string "I lost to {PLAYER}?\p"
-	.string "But, rules are rules!\n"
-	.string "Here, take this.$"
+	.string "‥‥！\pまさか‥‥\pまさか　{PLAYER}に‥‥\p{PLAYER}に　まける　とは‥‥\p‥‥わかった！　きまりは　きまりだ！\nこれを　わたそう$"
 
 PetalburgCity_Gym_Text_ReceivedBalanceBadge:
-	.string "{PLAYER} received the BALANCE BADGE\n"
-	.string "from DAD!$"
+	.string "{PLAYER}は　パパから\nバランスバッジを　もらった！$"
 
 PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
 	.string "DAD: With that BADGE, the DEFENSE\n"
@@ -1288,305 +1218,159 @@ PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
 	.string "sure you can use it correctly.$"
 
 PetalburgCity_Gym_Text_ExplainFacade:
-	.string "DAD: TM42 contains FACADE.\p"
-	.string "It doubles the power of moves if\n"
-	.string "the POKéMON is poisoned, paralyzed,\l"
-	.string "or burned.\p"
-	.string "It might be able to turn a bad\n"
-	.string "situation into an advantage.$"
+	.string "パパ『わざマシン４２は　からげんき\pどくや　まひ　やけどに　なると\nわざの　いりょくが　ばいに　なる！\pピンチを　チャンスに\nかえることが　できるかも　しれないな$"
 
 PetalburgCity_Gym_Text_DadHappyAndSad:
-	.string "DAD: As the GYM LEADER, I can't\n"
-	.string "express how upset I am…\p"
-	.string "But as a father, it makes me both\n"
-	.string "happy and a little sad. It's odd…$"
+	.string "パパ『ジムリーダーとして\nいいようが　ないくらい　くやしい‥‥\pだが　おや　としては\nうれしいような　さびしいような\lふしぎな　きもち　だ‥‥$"
 
 PetalburgCity_Gym_Text_PleaseComeWithMe:
-	.string "Ah, there you are, {PLAYER}{KUN}!\p"
-	.string "Please come with me.\n"
-	.string "I have something I want you to have.$"
+	.string "おお　いたいた　{PLAYER}{KUN}！\pちょっと　きてくれないか\nきみに　わたしたい　ものが　あるんだ！$"
 
 PetalburgCity_Gym_Text_LetMeBorrowPlayer:
-	.string "NORMAN, you don't mind, do you?\p"
-	.string "Let me borrow your {PLAYER}{KUN} for\n"
-	.string "a minute or two.$"
+	.string "なあ　センリさん　いいだろう？\pおたくの　{PLAYER}{KUN}を\nちょっと　おかりして　いくよ！$"
 
 PetalburgCity_Gym_Text_DadGoingToKeepTraining:
-	.string "DAD: {PLAYER}, you should go visit\n"
-	.string "your mother every so often.\p"
-	.string "I'm going to stay here and redouble\n"
-	.string "my training.\p"
-	.string "It would bother me as a TRAINER to\n"
-	.string "not avenge my loss to you, {PLAYER}!$"
+	.string "パパ『{PLAYER}！　たまには　ママにも\nあいに　いって　あげるんだぞ！\pわたしは　ここで\nじぶんを　きたえなおす！\p{PLAYER}に　まけた　ままでは\nトレーナーとして　くやしすぎる　からな$"
 
 PetalburgCity_Gym_Text_DadNoAmountOfTrainingIsEnough:
-	.string "DAD: {PLAYER}, how are things going?\p"
-	.string "The world of POKéMON is deep.\p"
-	.string "I honestly think that no amount of\n"
-	.string "training would ever be enough.$"
+	.string "パパ『{PLAYER}！\nちょうしは　どうだ？\pポケモンは　おくが　ふかい！\nわたしは　いくら　しゅぎょう　しても\lたりなく　おもっている　ところだよ$"
 
 PetalburgCity_Gym_Text_GymGuideAdvice:
-	.string "Hey, how's it going, CHAMPION-\n"
-	.string "bound {PLAYER}?\p"
-	.string "The doors in this GYM open when you\n"
-	.string "beat the awaiting TRAINERS.\p"
-	.string "Whoops! The doors in this room are\n"
-	.string "already open, so don't attack me!\p"
-	.string "The TRAINERS of PETALBURG GYM\n"
-	.string "use all kinds of items.\p"
-	.string "The door at the left leads to\n"
-	.string "the SPEED ROOM.\p"
-	.string "The door at the right leads to\n"
-	.string "the ACCURACY ROOM.\p"
-	.string "The room's name will be on\n"
-	.string "the door, so choose carefully.\p"
-	.string "Once you've chosen the door…\n"
-	.string "Well, hey, go for it!$"
+	.string "げんき　しとぉや！！\nチャンピオンを　めざす　{PLAYER}！！\pこの　ジムは　へやにいる　トレーナーを\nたおせば　おくの　とびらが　ひらくッ！\p‥‥おっと！　この　へやは　すでに\nとびらが　ひらく　ように　なってるから\lぼくを　たおしたり　しないで　くれよ！\pこの　トウカジムの　トレーナーたちは\nいろんな　わざを　つかってくるぞ！\pちなみに　ここから　いけるのは\nひだり‥‥　すばやさの　へや\lみぎ‥‥　めいちゅうの　へや　だ！\pとびらにも　かいてあるから　それを\nよんでから　すすむんだ\pさあ！　すきな　ほうを　えらんだら\nきばってこォー！！$"
 
 PetalburgCity_Gym_Text_GymGuidePostVictory:
-	.string "{PLAYER}! Whoa! You've overcome even\n"
-	.string "your own father!\p"
-	.string "Like, whoa!\n"
-	.string "What a stunning turn of events!$"
+	.string "{PLAYER}は　じぶんの　パパさえも\nのりこえて　しまったのか！？\pこらァ　びっくり　たまげたッ！！$"
 
 PetalburgCity_Gym_Text_RandallIntro:
-	.string "The ability to attack before the\n"
-	.string "opponent…\p"
-	.string "Just that alone puts me at a great\n"
-	.string "advantage, don't you agree?$"
+	.string "あいてよりも　さきに　こうげき　できる‥‥\pそれだけで　しょうぶは\nかなり　ゆうりに　なるだろう？$"
 
 PetalburgCity_Gym_Text_RandallDefeat:
-	.string "That was a magnificent battle!$"
+	.string "すばらしい　しょうぶ　だった‥‥！$"
 
 PetalburgCity_Gym_Text_RandallPostBattle:
-	.string "Go on to the next room where a new\n"
-	.string "challenge awaits you.\p"
-	.string "At the left is the CONFUSION ROOM.\p"
-	.string "The right door leads to the DEFENSE\n"
-	.string "ROOM.$"
+	.string "おくの　へやに　すすみたまえ！\nさらなる　しれんが　きみを　まっている\pひだりは　こんらんの　へや！\nみぎは　まもりの　へや　だ！$"
 
 PetalburgCity_Gym_Text_RandallPostBadge:
-	.string "Whomever you beat, and whomever you\n"
-	.string "may lose to, you never shirk from\l"
-	.string "training yourself and your POKéMON.\p"
-	.string "That's what I think being a\n"
-	.string "GYM LEADER is all about.$"
+	.string "だれに　かとうとも\nだれに　まけようとも\lおのれと　ポケモンを　きたえつづける‥‥\pそれが　ジムリーダー　なのさ$"
 
 PetalburgCity_Gym_Text_ParkerIntro:
-	.string "This is the CONFUSION ROOM.\p"
-	.string "Let me see how well bonded you are\n"
-	.string "with your POKéMON!$"
+	.string "ここは　こんらんの　へや！\pきみと　ポケモンの　きずな\nみせて　もらうよ！$"
 
 PetalburgCity_Gym_Text_ParkerDefeat:
-	.string "I couldn't confuse your team enough…\n"
-	.string "You share a strong bond together.$"
+	.string "こんらん　させきれなかった\nふかい　きずなを　もっているね‥‥$"
 
 PetalburgCity_Gym_Text_ParkerPostBattle:
-	.string "The next room is the STRENGTH ROOM.\n"
-	.string "Can you withstand brute force?$"
+	.string "つぎは　ちからの　へや！\nその　こうげきりょくに　たえられるかい？$"
 
 PetalburgCity_Gym_Text_ParkerPostBadge:
-	.string "After you beat our LEADER, the\n"
-	.string "training has become a lot tougher.$"
+	.string "ジムリーダーが　きみに　まけてから\nくんれんが　さらに　きびしく　なったよ！$"
 
 PetalburgCity_Gym_Text_GeorgeIntro:
-	.string "Just when you think you're going to\n"
-	.string "win, your opponent restores HP…\p"
-	.string "Can you just imagine how awful that\n"
-	.string "must feel?\p"
-	.string "I'll show you exactly how awful it\n"
-	.string "feels!$"
+	.string "あとすこしで　たおせると　おもったとき\nあいての　たいりょくが　かいふく　する\lそれが　どんなに　つらい　ことか‥‥\pその　つらさ　あじわってもらうよ！$"
 
 PetalburgCity_Gym_Text_GeorgeDefeat:
-	.string "I couldn't restore HP enough…\n"
-	.string "What ATTACK power…$"
+	.string "かいふく　しきれなかった‥‥\nすごい　こうげきりょく　だ‥‥$"
 
 PetalburgCity_Gym_Text_GeorgePostBattle:
-	.string "I should have expected no less from\n"
-	.string "our LEADER's kid.\p"
-	.string "No, wait! A TRAINER's abilities are\n"
-	.string "earned only through effort.\p"
-	.string "I lost because my own efforts\n"
-	.string "weren't enough.\p"
-	.string "Go on! The ONE-HIT KO ROOM is next.$"
+	.string "さすがは　ジムリーダーの　こども‥‥\pいや！　トレーナーの　さいのうは\nどりょくで　つちかわれる　もの‥‥\pきみに　まけたのは　ぼくの　どりょくが\nたりなかった　から　なんだ‥‥！\pさあ　つぎは　いちげきの　へや　だ！$"
 
 PetalburgCity_Gym_Text_GeorgePostBadge:
-	.string "I'm going to keep training at GYMS.\n"
-	.string "One day, I'll become a LEADER.$"
+	.string "ポケモンジムで　しゅぎょうを　かさね\nいつかは　ジムリーダーに　なってみせるよ$"
 
 PetalburgCity_Gym_Text_BerkeIntro:
-	.string "I'm not going to take it easy just\n"
-	.string "because you're our LEADER's kid.\p"
-	.string "I'll show you how horrid it is for\n"
-	.string "a POKéMON to take a critical hit!$"
+	.string "ジムリーダーの　こども　だからって\nてかげんは　しない！\pきゅうしょに　あたる　こわさ\nとくと　あじわって　もらうよ！$"
 
 PetalburgCity_Gym_Text_BerkeDefeat:
-	.string "Your power…\n"
-	.string "You're the real deal.$"
+	.string "きみの　つよさは　ほんものだ‥‥！$"
 
 PetalburgCity_Gym_Text_BerkePostBattle:
-	.string "Your father really is strong.\n"
-	.string "He's a TRAINER worth my respect.\p"
-	.string "And, I sense the same glow coming\n"
-	.string "from you as your father.\p"
-	.string "I hope that you'll stage a terrific\n"
-	.string "battle with your father!$"
+	.string "きみの　パパは　ほんとうに　つよい\nそんけいに　あたいする　トレーナーだ！\pそして　きみにも\nきみの　パパと　おなじ\lかがやきを　かんじる‥‥\pおやこ　ふたりが　のうりょくを　きそう\nさいこうの　めいしょうぶを　みせてくれ！$"
 
 PetalburgCity_Gym_Text_BerkePostBadge:
-	.string "Since your dad became the LEADER,\n"
-	.string "the TRAINERS of PETALBURG CITY have\l"
-	.string "become a lot tougher.$"
+	.string "きみの　パパが　ジムリーダーに　なってから\nトウカの　トレーナーたちも　つよくなった$"
 
 PetalburgCity_Gym_Text_MaryIntro:
-	.string "Giggle…\n"
-	.string "This is the ACCURACY ROOM.\p"
-	.string "It's pretty nasty when every attack\n"
-	.string "lands without fail.$"
+	.string "ふふふ‥‥\nここは　めいちゅうの　へや！\pすべての　こうげきが　あたるのって\nけっこう　いやな　ものよ$"
 
 PetalburgCity_Gym_Text_MaryDefeat:
-	.string "You were a cut above me…$"
+	.string "あなたの　ほうが　いちまい　うわてね‥‥$"
 
 PetalburgCity_Gym_Text_MaryPostBattle:
-	.string "There are some even stronger\n"
-	.string "TRAINERS waiting for you.\p"
-	.string "The left is the DEFENSE ROOM, and\n"
-	.string "the right is the RECOVERY ROOM.\p"
-	.string "Your POKéMON's ATTACK power will be\n"
-	.string "on trial either way.$"
+	.string "おくで　さらに　てごわい　トレーナーが\nあなたを　まっている\pひだりは　まもりの　へや\nみぎは　かいふくの　へや　よ\pあなたの　ポケモンの\nこうげきりょくが　とわれるわ$"
 
 PetalburgCity_Gym_Text_MaryPostBadge:
-	.string "Do you know what we're trying to\n"
-	.string "achieve as TRAINERS?\p"
-	.string "We're striving to become soul mates\n"
-	.string "with our POKéMON.$"
+	.string "あなたは　わたしたち　トレーナーが\nなにを　めざしているか　しってる？\p‥‥それはね　ポケモンと\nこころを　ひとつに　する　ことよ！$"
 
 PetalburgCity_Gym_Text_AlexiaIntro:
-	.string "The higher the DEFENSE, the more\n"
-	.string "reckless I can be in attack.$"
+	.string "まもりが　かたければ　かたいほど\nおもいきった　こうげきが　できるのよ$"
 
 PetalburgCity_Gym_Text_AlexiaDefeat:
-	.string "Our defenses weren't enough…$"
+	.string "まもりきれなかった‥‥$"
 
 PetalburgCity_Gym_Text_AlexiaPostBattle:
-	.string "I think you've taught me a valuable\n"
-	.string "lesson here.\p"
-	.string "Now, go on! The left door goes to\n"
-	.string "the STRENGTH ROOM.\p"
-	.string "The right door opens to\n"
-	.string "the ONE-HIT KO ROOM.\p"
-	.string "Both of them have TRAINERS who are\n"
-	.string "skilled at offense.$"
+	.string "あなたには　たいせつな　ことを\nおしえて　もらった　きが　するわ‥‥\pさあ　すすみなさい！\nひだりは　ちからの　へや\lみぎは　いちげきの　へや\pともに　こうげきを　とくいと　しているわ！$"
 
 PetalburgCity_Gym_Text_AlexiaPostBadge:
-	.string "Hi! Have you tried using SURF?$"
+	.string "どう？　なみのりは　つかってる？$"
 
 PetalburgCity_Gym_Text_JodyIntro:
-	.string "Our GYM LEADER told us to go all out\n"
-	.string "and beat you.\p"
-	.string "Even if you happen to be the\n"
-	.string "LEADER's kid!$"
+	.string "ぜんりょくで　あなたを　たおせと\nジムリーダーから　いわれている‥‥\pたとえ　その　あいてが\nリーダーの　こども　だとしても！$"
 
 PetalburgCity_Gym_Text_JodyDefeat:
-	.string "But… I went all out!$"
+	.string "ぜんりょくを　だしたのに‥‥！$"
 
 PetalburgCity_Gym_Text_JodyPostBattle:
-	.string "The way you use your POKéMON…\n"
-	.string "It's like your father's style.\p"
-	.string "Go on through! The GYM LEADER, your\n"
-	.string "father, is waiting!$"
+	.string "あなたの　ポケモンの　つかいかた‥‥\nどことなく　おとうさんに　にているわ\pさあ！　この　おくには　ジムリーダー\nあなたの　おとうさんが　まっているわ！$"
 
 PetalburgCity_Gym_Text_JodyPostBadge:
-	.string "Sure, it's fine to make your POKéMON\n"
-	.string "stronger.\p"
-	.string "But what decides the winner?\p"
-	.string "Why, it's the feelings TRAINERS have\n"
-	.string "for their POKéMON.$"
+	.string "ポケモンを　つよく　するのも　いいけど\pしょうぶの　ゆくえを　きめるのは\nそのひと　じしんの　ポケモンに　たいする\lきもち　なのよね‥‥！$"
 
 PetalburgCity_Gym_Text_DoorAppearsLocked:
-	.string "This door appears to be locked\n"
-	.string "right now…$"
+	.string "いまは　まだ　この　とびらは\nとざされて　いる　ようだ‥‥$"
 
 PetalburgCity_Gym_Text_EnterSpeedRoom:
-	.string "“SPEED ROOM,” the sign says.\p"
-	.string "Do you want to go through?$"
+	.string "このさき　すばやさの　へや\p‥‥と　かいてある\nおくに　すすみますか？$"
 
 @ Unused
 PetalburgCity_Gym_Text_DoorAppearsLocked2:
-	.string "This door appears to be locked\n"
-	.string "right now…$"
+	.string "いまは　まだ　この　とびらは\nとざされて　いる　ようだ‥‥$"
 
 PetalburgCity_Gym_Text_EnterAccuracyRoom:
-	.string "“ACCURACY ROOM,” the sign says.\p"
-	.string "Do you want to go through?$"
+	.string "このさき　めいちゅうの　へや\p‥‥と　かいてある\nおくに　すすみますか？$"
 
 PetalburgCity_Gym_Text_EnterConfusionRoom:
-	.string "“CONFUSION ROOM,” the sign says.\p"
-	.string "Do you want to go through?$"
+	.string "このさき　こんらんの　へや\p‥‥と　かいてある\nおくに　すすみますか？$"
 
 PetalburgCity_Gym_Text_EnterDefenseRoom:
-	.string "“DEFENSE ROOM,” the sign says.\p"
-	.string "Do you want to go through?$"
+	.string "このさき　まもりの　へや\p‥‥と　かいてある\nおくに　すすみますか？$"
 
 PetalburgCity_Gym_Text_EnterRecoveryRoom:
-	.string "“RECOVERY ROOM,” the sign says.\p"
-	.string "Do you want to go through?$"
+	.string "このさき　かいふくの　へや\p‥‥と　かいてある\nおくに　すすみますか？$"
 
 PetalburgCity_Gym_Text_EnterStrengthRoom:
-	.string "“STRENGTH ROOM,” the sign says.\p"
-	.string "Do you want to go through?$"
+	.string "このさき　ちからの　へや\p‥‥と　かいてある\nおくに　すすみますか？$"
 
 PetalburgCity_Gym_Text_EnterOHKORoom:
-	.string "“ONE-HIT KO ROOM,” the sign says.\p"
-	.string "Do you want to go through?$"
+	.string "このさき　いちげきの　へや\p‥‥と　かいてある\nおくに　すすみますか？$"
 
 PetalburgCity_Gym_Text_EnterGymLeadersRoom:
-	.string "“GYM LEADER'S ROOM\p"
-	.string "“See for yourself what POKéMON await\n"
-	.string "you!” the sign says.\p"
-	.string "Do you want to go through?$"
+	.string "このさき　ジムリーダー\pどんな　ポケモンが　まっているか　は\nじぶんの　めで　たしかめよ！\p‥‥と　かいてある\nおくに　すすみますか？$"
 
 PetalburgCity_Gym_Text_GymStatue:
-	.string "PETALBURG CITY POKéMON GYM$"
+	.string "トウカシティ　ポケモンジム$"
 
 PetalburgCity_Gym_Text_GymStatueCertified:
-	.string "PETALBURG CITY POKéMON GYM\p"
-	.string "NORMAN'S CERTIFIED TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "トウカシティ　ポケモンジム\pセンリ　にんてい　トレーナー！\n{PLAYER}$"
 
 PetalburgCity_Gym_Text_NormanPreRematch:
-	.string "DAD: {PLAYER}…\n"
-	.string "I had a feeling that you would come.\p"
-	.string "I would never refuse to accept\n"
-	.string "a challenge from you.\p"
-	.string "You do understand, don't you?\p"
-	.string "Inside a GYM, it doesn't matter that\n"
-	.string "we are a parent and child.\p"
-	.string "…No, because we are parent and child,\n"
-	.string "we owe it to each other to do the best\l"
-	.string "we can. Isn't that right, {PLAYER}?$"
+	.string "パパ『{PLAYER}‥‥\nやはり　あらわれたな‥‥\pおまえに　しょうぶを　いどまれて\nこの　わたしが　ことわる　はずがない\pわかっているな？\pジムの　なかでは　おたがいに\nおやこで　あることなど　かんけいない\p‥‥いや　おやこ　だからこそ\nぜんりょくで　ぶつかるんだ\lそうだろ？　{PLAYER}！$"
 
 PetalburgCity_Gym_Text_NormanRematchDefeat:
-	.string "Uh… Haha…\n"
-	.string "Maybe that was going too hard…$"
+	.string "はは　はは‥‥\nぜんりょくを　だしすぎた‥‥　かな？$"
 
 PetalburgCity_Gym_Text_NormanPostRematch:
-	.string "DAD: {PLAYER}…\n"
-	.string "What is your dream?\p"
-	.string "My dream…\n"
-	.string "Hahaha…\l"
-	.string "It has already come true, actually.$"
+	.string "パパ『{PLAYER}‥‥\nおまえの　ゆめは　なんだ？\pわたしの　ゆめは‥‥\nははは‥‥\lじつは　もう　かなったんだよ$"
 
 PetalburgCity_Gym_Text_NormanRematchNeedTwoMons:
-	.string "DAD: {PLAYER}…\n"
-	.string "I had a feeling that you would come.\p"
-	.string "I would never refuse to accept\n"
-	.string "a challenge from you.\p"
-	.string "You do understand, don't you?\p"
-	.string "Inside a GYM, it doesn't matter that\n"
-	.string "we are a parent and child.\p"
-	.string "Hm? Wait a second, {PLAYER}.\p"
-	.string "Do you only have one POKéMON that is\n"
-	.string "capable of battle?\p"
-	.string "Sorry, but you'll have to come back\n"
-	.string "with at least two POKéMON.$"
+	.string "パパ『{PLAYER}‥‥\nやはり　あらわれたな‥‥\pおまえに　しょうぶを　いどまれて\nこの　わたしが　ことわる　はずがない\pわかっているな？\pジムの　なかでは　おたがいに\nおやこで　あることなど　かんけいない‥‥\p‥‥うん？　なんだ　{PLAYER}\nおまえは　たたかえる　ポケモンを\l１ひきしか　もっていないのか\pわるいけれど　２ひき　いじょうの\nポケモンを　もって　また　きておくれ$"
 

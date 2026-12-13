@@ -326,42 +326,23 @@ BattleFrontier_BattleFactoryLobby_Text_WelcomeForSingleBattle:
 	.string "トレーナーの　ちせいが\nためされる　ばしょ！\pバトルファクトリーへ　ようこそ！\pレンタルバトル　シングルの\nうけつけ　です$"
 
 BattleFrontier_BattleFactoryLobby_Text_TakeSinglesChallenge:
-	.string "Would you like to take the Battle\n"
-	.string "Swap Single challenge?$"
+	.string "バトルトレード　シングルに\nちょうせん　しますか？$"
 
 BattleFrontier_BattleFactoryLobby_Text_ExplainSinglesChallenge:
-	.string "The Battle Swap Single Tournament\n"
-	.string "is a SINGLE BATTLE competition using\l"
-	.string "only rental POKéMON.\p"
-	.string "First, you will be loaned three\n"
-	.string "POKéMON specifically for this event.\p"
-	.string "Using the supplied rental POKéMON,\n"
-	.string "you must conduct a SINGLE BATTLE.\p"
-	.string "If you win, you are permitted to trade\n"
-	.string "one of your rental POKéMON.\p"
-	.string "Repeat this cycle of battling and\n"
-	.string "trading--if you win seven times in\l"
-	.string "a row, you will earn Battle Points.\p"
-	.string "If you want to interrupt your\n"
-	.string "challenge, please save the game.\p"
-	.string "If you don't save, you will be\n"
-	.string "disqualified from your challenge.$"
+	.string "こちらでは　レンタルポケモンを　つかった\nバトルトレード　シングル　という\lイベントを　おこなって　います！\pまずは　バトルトレード　せんようの\nポケモン　３ひきを　おかし　します！\pつぎに　そちらの　ポケモンを\nつかって　シングルバトルを\lおこなって　いただきます！\pたたかいに　しょうりすると　いちど　だけ\nポケモンを　トレード　できます！\pトレードと　たたかいを　くりかえし\nみごと　７れんしょう　したら\lバトルポイントを　さしあげます！\pなお　とちゅうで　ちょうせんを\nちゅうだん　したい　ばあいは\lきちんと　レポートを　かかないと\lつづけて　ちょうせんが　できません！\pくれぐれも　きをつけて　くださいね！$"
 
 BattleFrontier_BattleFactoryLobby_Text_LookForwardToNextVisit:
 	.string "また　の　おこしを\nおまちして　おります$"
 
 BattleFrontier_BattleFactoryLobby_Text_WhichLevelMode:
-	.string "Which level do you wish to challenge?\n"
-	.string "Level 50 or Open Level?$"
+	.string "レベル５０と　オープンレベルの　イベント\nどちらに　ちょうせん　しますか？$"
 
 BattleFrontier_BattleFactoryLobby_Text_OkayToSaveBeforeChallenge:
-	.string "Before you begin your challenge,\n"
-	.string "I need to save the game. Is that okay?$"
+	.string "では　ちょうせんを　はじめる　まえに\nレポートを　かきますが　よろしいですか？$"
 
 @ Unused
 BattleFrontier_BattleFactoryLobby_Text_WillHoldMonsForSafekeeping:
-	.string "Okay, I will hold your POKéMON for\n"
-	.string "safekeeping while you compete.$"
+	.string "それでは　ポケモンを\nおあずかり　します！$"
 
 BattleFrontier_BattleFactoryLobby_Text_StepThisWay:
 	.string "こちらへ　どうぞ$"
@@ -408,26 +389,10 @@ BattleFrontier_BattleFactoryLobby_Text_WelcomeForDoubleBattle:
 	.string "トレーナーの　ちせいが\nためされる　ばしょ！\pバトルファクトリーへ　ようこそ！\pレンタルバトル　ダブルの\nうけつけ　です$"
 
 BattleFrontier_BattleFactoryLobby_Text_TakeDoublesChallenge:
-	.string "Would you like to take the Battle\n"
-	.string "Swap Double challenge?$"
+	.string "バトルトレード　ダブルに\nちょうせん　しますか？$"
 
 BattleFrontier_BattleFactoryLobby_Text_ExplainDoublesChallenge:
-	.string "The Battle Swap Double Tournament\n"
-	.string "is a DOUBLE BATTLE competition using\l"
-	.string "only rental POKéMON.\p"
-	.string "First, you will be loaned three\n"
-	.string "POKéMON specifically for this event.\p"
-	.string "Using the supplied rental POKéMON,\n"
-	.string "you must conduct a DOUBLE BATTLE.\p"
-	.string "If you win, you are permitted to trade\n"
-	.string "one of your rental POKéMON.\p"
-	.string "Repeat this cycle of battling and\n"
-	.string "trading--if you win seven times in\l"
-	.string "a row, you will earn Battle Points.\p"
-	.string "If you want to interrupt your\n"
-	.string "challenge, please save the game.\p"
-	.string "If you don't save before interrupting,\n"
-	.string "you will be disqualified.$"
+	.string "こちらでは　レンタルポケモンを　つかった\nバトルトレード　ダブル　という\lイベントを　おこなって　います\pまずは　バトルトレード　せんようの\nポケモン　３ひきを　おかし　します！\pつぎに　そちらの　ポケモンを\nつかって　ダブルバトルを\lおこなって　いただきます！\pたたかいに　しょうりすると　いちど　だけ\nポケモンを　トレード　できます！\pトレードと　たたかいを　くりかえし\nみごと　７れんしょうを　したら\lバトルポイントを　さしあげます！\pなお　とちゅうで　ちょうせんを\nちゅうだん　したい　ときには\lきちんと　レポートを　かかないと\lつづけて　ちょうせんが　できません！\pくれぐれも　きをつけて　くださいね！$"
 
 BattleFrontier_BattleFactoryLobby_Text_CongratsForDefeatingHead:
 	.string "ファクトリーヘッドを　やぶり\n7れんしょう　おめでとう\lございます！$"

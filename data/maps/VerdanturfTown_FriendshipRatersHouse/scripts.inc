@@ -87,5 +87,5 @@ VerdanturfTown_FriendshipRatersHouse_Text_DetestsYou:
 	.string "ちょっと　いいにくいん　だけど‥\pあなたの　こと\nほんとうに　きらい　みたい\lきまずく　ないの？$"
 
 VerdanturfTown_FriendshipRatersHouse_Text_Pikachu:
-	.string "PIKACHU: Pika pika!$"
+	.string "ピカチュウ『ピカピカッ！$"
 
