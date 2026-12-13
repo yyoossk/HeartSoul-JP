@@ -26,6 +26,12 @@
 - セーブの空き：SaveBlock3 は 52/1624 バイト使用 → 約1.5KB 空き。追加フラグ・変数・トレーナーフラグはここに置く
 - ROM：29.78MB 使用、空き約2.2MB（エメラルドのタイル・ナナシマを入れると不足しそう → 使わないデータを削って空ける）
 
+## 進み具合
+- 済：拡張フラグ（0x3000〜、2122こ）・拡張変数（0x4100〜、222こ）を SaveBlock3 へ（tools_ja/three_regions/gen_ext_ids.py、include/constants/vars_ext_hns.h）
+- 済：mapjson で hns にエメラルドのマップも組みこむ／エメラルドのタイルセット有効化 → ROM 30.69MB
+- 次：ホウエンへの入口（船）を作ってテストできるようにする → トレーナー・野生・回復場所・そらをとぶ
+- ビルド：ツールチェーンは xpack arm-none-eabi-gcc 14.2.1 を /opt/armgcc に展開、`PATH=/opt/armgcc/bin:$PATH make hns -j2`
+
 ## 作業の順番
 1. 拡張フラグ・変数（SaveBlock3）と、エメラルド・FRLG のフラグ名を実在の番号に割り当てる
 2. mapjson で emerald マップと FRLG のナナシマのマップも組みこむ。エメラルドのタイルセットを有効化
