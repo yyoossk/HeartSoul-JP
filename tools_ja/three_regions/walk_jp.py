@@ -8,7 +8,13 @@ TB={0:(2,None),1:(2,2),2:(2,2),3:(1,None),4:(3,None),5:(2,None),6:(3,3),7:(3,Non
 class JP:
     def __init__(s,rom,repo):
         s.d=open(rom,'rb').read()
-        s.t=[(o,FIX.get(o,n)) for o,n in scr.cmdtable(repo)]
+        if repo.endswith('pf'):
+            base=[(o,FIX.get(o,n)) for o,n in scr.cmdtable(repo[:-2]+'pe')]
+            over={199:('FR_TEXTCOLOR',2),200:('FR_LOADHELP',5),201:('FR_UNLOADHELP',1),202:('FR_SIGNMSG',1),203:('FR_NORMALMSG',1),
+                  204:('FR_COMPARESTAT',6),205:('X',3),206:('X',3),208:('FR_SETWORLDMAPFLAG',3),211:('FR_BRAILLEW',5),212:('FR_ITEMPLURAL',6),213:('SCR_OP_NOP',1)}
+            s.t=[over.get(i,x) for i,x in enumerate(base[:214])]
+        else:
+            s.t=[(o,FIX.get(o,n)) for o,n in scr.cmdtable(repo)]
         s.op={o:i for i,(o,n) in enumerate(s.t)}
     def u32(s,a): return struct.unpack_from('<I',s.d,a-0x08000000)[0]
     def ok(s,a): return 0x08000000<=a<0x08000000+len(s.d)

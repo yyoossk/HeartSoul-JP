@@ -4,8 +4,9 @@ R='/home/claude/heartsoul-jp/'
 j=json.load(open(sys.argv[1]))
 t=j['texts'];w=j['where']
 byf={}
+only=sys.argv[2] if len(sys.argv)>2 else ''
 for l,f in w.items():
-    if f: byf.setdefault(f,[]).append(l)
+    if f and only in f: byf.setdefault(f,[]).append(l)
 LAB=re.compile(r'^([A-Za-z_]\w*)::?\s*$');ST=re.compile(r'^\s*\.string\s+"(.*)"\s*$')
 n=0
 for f,labs in byf.items():

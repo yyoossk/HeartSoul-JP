@@ -314,71 +314,46 @@ VermilionCity_Text_GymSign::
 	.string "クチバシティ　ポケモンジム\nリーダー　マチス\lイナズマ　アメリカン！$"
 
 VermilionCity_Text_VermilionHarbor::
-	.string "VERMILION HARBOR$"
+	.string "クチバ　みなと　いりぐち$"
 
 VermilionCity_Text_WelcomeToTheSSAnne::
-	.string "Welcome to the S.S. ANNE!$"
+	.string "ようこそ　サント・アンヌ　ごうへ！$"
 
 VermilionCity_Text_DoYouHaveATicket::
-	.string "Welcome to the S.S. ANNE!\p"
-	.string "Excuse me, do you have a ticket?$"
+	.string "ようこそ　サント・アンヌ　ごうへ！\pちょっと　まって！\nおきゃくさん　チケットは？$"
 
 VermilionCity_Text_FlashedSSTicket::
-	.string "{FONT_NORMAL}{PLAYER} flashed the S.S. TICKET!\p"
-	.string "{FONT_MALE}Great!\n"
-	.string "Welcome to the S.S. ANNE!$"
+	.string "{FONT 2}{PLAYER}は　せんいんに\nふねのチケットを　みせた！\p{FONT 4}はい！　けっこう　です！\nようこそ　サント・アンヌ　ごうへ！$"
 
 VermilionCity_Text_DontHaveNeededSSTicket::
-	.string "{FONT_NORMAL}{PLAYER} doesn't have the needed\n"
-	.string "S.S. TICKET.\p"
-	.string "{FONT_MALE}Sorry!\p"
-	.string "You need a ticket to get aboard.$"
+	.string "{FONT 2}{PLAYER}は　せんいんに\nチケットを　みせようとした‥\lチケットが‥　ない‥！\p{FONT 4}‥もうしわけ　ありません！\pはいれる　のは\nチケットの　ある　かた　だけです$"
 
 VermilionCity_Text_TheShipSetSail::
-	.string "The ship set sail.$"
+	.string "ふねは　しゅっこうしました$"
 
 VermilionCity_Text_BoardSeagallopTriPass::
-	.string "Ah, you have a TRI-PASS.\p"
-	.string "Would you like to board\n"
-	.string "a SEAGALLOP ferry?$"
+	.string "トライパスを　おもち　なのですね！\nせんようせん　シーギャロップに\lおのりに　なりますか？$"
 
 VermilionCity_Text_Seagallop7Departing::
-	.string "Okay, everything's in order.\p"
-	.string "SEAGALLOP HI-SPEED 7 will be\n"
-	.string "departing immediately.$"
+	.string "では　どうぞ！\nシーギャロップ　ハイスピード７は\lすぐに　しゅっこう　しますよ！$"
 
 VermilionCity_Text_BoardSeagallopRainbowPass::
-	.string "Ah, you have a RAINBOW PASS.\p"
-	.string "Would you like to board\n"
-	.string "a SEAGALLOP ferry?$"
+	.string "レインボーパスを　おもち　ですね！\nせんようせん　シーギャロップに\lおのりに　なりますか？$"
 
 VermilionCity_Text_OhMysticTicketTakeYouToNavelRock::
-	.string "Oh! That's a MYSTICTICKET!\n"
-	.string "Now that is rare.\p"
-	.string "We'll be happy to take you to\n"
-	.string "NAVEL ROCK anytime.$"
+	.string "それは　しんぴのチケット‥！\nわかりました\pあなたを　へそのいわへ\nいつでも　おつれ　しましょう！$"
 
 VermilionCity_Text_OhAuroraTicketTakeYouToBirthIsland::
-	.string "Oh! That's an AURORATICKET!\n"
-	.string "Now that is rare.\p"
-	.string "We'll be happy to take you to\n"
-	.string "BIRTH ISLAND anytime.$"
+	.string "それは　オーロラチケット‥！\nわかりました\pあなたを　たんじょうのしまへ\nいつでも　おつれ　しましょう！$"
 
 VermilionCity_Text_BoardSeagallopFerry::
-	.string "Would you like to board\n"
-	.string "a SEAGALLOP ferry?$"
+	.string "せんようせん　シーギャロップに\nおのりに　なりますか？$"
 
 VermilionCity_Text_Seagallop10Departing::
-	.string "Okay, everything's in order for you\n"
-	.string "to board a special ferry.\p"
-	.string "SEAGALLOP HI-SPEED 10 will be\n"
-	.string "departing immediately.$"
+	.string "では　どうぞ！\pとくべつ　せんようせん\nシーギャロップ　ハイスピード１０\lはっしん　します！$"
 
 VermilionCity_Text_Seagallop12Departing::
-	.string "Okay, everything's in order for you\n"
-	.string "to board a special ferry.\p"
-	.string "SEAGALLOP HI-SPEED 12 will be\n"
-	.string "departing immediately.$"
+	.string "では　どうぞ！\pとくべつ　せんようせん\nシーギャロップ　ハイスピード１２\lはっしん　します！$"
 
 VermilionCity_Text_Route2AideHasPackageForYou::
 	.string "Oh, hello, {PLAYER}!\n"

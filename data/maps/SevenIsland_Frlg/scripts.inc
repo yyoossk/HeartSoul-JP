@@ -19,40 +19,23 @@ SevenIsland_EventScript_Scientist::
 	end
 
 Text_SwordsDanceTeach::
-	.string "Not many people come out here.\p"
-	.string "If I train here, I'm convinced that\n"
-	.string "I'll get stronger and stronger.\p"
-	.string "Yep, stronger and stronger…\p"
-	.string "How would you like to learn a move\n"
-	.string "like that? It's SWORDS DANCE.$"
+	.string "あまり　ひとが　こない\nこの　ばしょで　しゅぎょう　すると\lどんどん　つよく　なっていく\lそんな　きが　する！\pどんどん　つよく　なる‥\pそう　そんな　わざ\nつるぎのまい‥　おぼえて　みるか？$"
 
 Text_SwordsDanceDeclined::
-	.string "Well, that's fine, too.$"
+	.string "ふむ\nそれも　いいだろう$"
 
 Text_SwordsDanceWhichMon::
-	.string "All right, pick which POKéMON\n"
-	.string "I should teach it to.$"
+	.string "よし\nおしえる　ポケモンを　えらんでくれ$"
 
 Text_SwordsDanceTaught::
-	.string "If only we could keep getting\n"
-	.string "stronger and stronger, eh?$"
+	.string "われわれも\nどんどん　つよく　なりたいものだな$"
 
 SevenIsland_Text_IslandSign::
-	.string "SEVEN ISLAND\n"
-	.string "Quest Island of Infinity$"
+	.string "ここは　７のしま\nおわりなく　はてしなき　もとめじま$"
 
 SevenIsland_Text_IslandsMadeInSevenDays::
-	.string "These islands are called the SEVII\n"
-	.string "ISLANDS because there are seven.\p"
-	.string "…Or at least that's what the young\n"
-	.string "people believe.\p"
-	.string "The truth is, these islands are so\n"
-	.string "named because they are said to\l"
-	.string "have been made in seven days.$"
+	.string "しまが　７つあるから\nナナシマと　よばれている‥\pと　さいきんの　わかいものは\nおもって　おるが\p７にちで　できた　しまだという\nいいつたえ　から\lこの　なまえが　ついたのじゃ$"
 
 SevenIsland_Text_IslandVirtuallyUntouched::
-	.string "This island has been left virtually\n"
-	.string "untouched in its natural state.\p"
-	.string "It could be a little difficult to\n"
-	.string "hike around because of that.$"
+	.string "この　しまは\nほぼ　しぜんの　かたちを\lのこして　あります\pだから　すこし\nあるきにくい　かも　しれませんね$"
 

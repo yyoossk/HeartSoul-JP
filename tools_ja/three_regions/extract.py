@@ -138,3 +138,6 @@ def run(rom,pret,table,mapfilter,out):
 if __name__=='__main__':
     if sys.argv[1]=='em':
         run('../roms/em/Pocket Monsters - Emerald (Japan).gba','pe',0x45e998,lambda m:True,'em_jp.json')
+    if sys.argv[1]=='fr':
+        sev=re.compile(r'(One|Two|Three|Four|Five|Six|Seven)Island|NavelRock|BirthIsland|TrainerTower|AlteringCave|PatternBush|DottedHole|LostCave|TanobyRuins|TanobyChambers|BerryForest|IcefallCave|MtEmber|RuinValley|SevaultCanyon|KindleRoad|TreasureBeach|CapeBrink|BondBridge|WaterLabyrinth|ResortGorgeous|WaterPath|GreenPath|OutcastIsland|MemorialPillar|ThreeIslandPort|Seagallop|RocketWarehouse|Route2[0-9]?$')
+        run('../roms/fr/Pocket Monsters - FireRed (Japan) (Rev 1).gba','pf',0x311f70,lambda m: bool(sev.search(m)) and not m.startswith('Route2'),'fr_jp.json')
