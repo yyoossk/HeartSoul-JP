@@ -281,7 +281,7 @@ const struct Tileset gTileset_Lab_Frlg =
     .callback = NULL,
 };
 
-#if !IS_FRLG && !IS_HNS
+#if !IS_FRLG // 3ちほうばん: hns でもエメラルドのタイルセットを使う
 
 const struct Tileset gTileset_Petalburg =
 {
@@ -844,7 +844,8 @@ const struct Tileset gTileset_UnionRoom =
     .callback = NULL,
 };
 
-#elif IS_FRLG
+#endif
+#if IS_FRLG
 
 // FRLG tilesets
 const struct Tileset gTileset_BuildingFrlg =

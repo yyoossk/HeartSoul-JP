@@ -729,7 +729,9 @@ void process_groups(string groups_filepath, vector<string> &map_filepaths, strin
         if (expected_game_ver == "firered")
             expected_game_ver = "frlg";
 
-        if (game_ver != expected_game_ver) {
+        // 3ちほうばん: hns ではエメラルド（ホウエン）のマップも組みこむ
+        bool ok = (game_ver == expected_game_ver) || (expected_game_ver == "hns" && game_ver == "emerald");
+        if (!ok) {
             invalid_maps.push_back(map_name);
         }
     }
@@ -758,6 +760,8 @@ bool layout_matches_version(const Json &layout) {
     string expected = version;
     if (expected == "firered")
         expected = "frlg";
+    if (expected == "hns" && game_ver == "emerald")
+        return true; // 3ちほうばん
     return game_ver == expected;
 }
 
