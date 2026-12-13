@@ -29,6 +29,11 @@
 ## 進み具合
 - 済：拡張フラグ（0x3000〜、2122こ）・拡張変数（0x4100〜、222こ）を SaveBlock3 へ（tools_ja/three_regions/gen_ext_ids.py、include/constants/vars_ext_hns.h）
 - 済：mapjson で hns にエメラルドのマップも組みこむ／エメラルドのタイルセット有効化 → ROM 30.69MB
+- 済：日本語化（tools_ja/three_regions/extract.py → em_jp.json / fr_jp.json → apply_jp.py）
+  - 日本版エメラルド（BPEJ）の地図表 0x45e998、日本版ファイアレッド Rev1（BPRJ）の地図表 0x311f70
+  - 日本版のスクリプトをたどった文章と、ソースの文章ラベルを、似ている度合いで対応付け → 並び順で残りを埋める
+  - ホウエン 3333/3533（残りはほぼバトルフロンティア）、ナナシマ 661/693 を反映済み
+  - 参照用に pret の pokeemerald・pokefirered を /home/claude/jpx/pe・pf に置いて使う（cmdtable 用）
 - 次：ホウエンへの入口（船）を作ってテストできるようにする → トレーナー・野生・回復場所・そらをとぶ
 - ビルド：ツールチェーンは xpack arm-none-eabi-gcc 14.2.1 を /opt/armgcc に展開、`PATH=/opt/armgcc/bin:$PATH make hns -j2`
 
