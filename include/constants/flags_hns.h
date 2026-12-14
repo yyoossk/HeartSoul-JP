@@ -1373,6 +1373,7 @@
 #define FLAG_HOENN_BADGE08_GET                      (EXT_FLAGS_START + 0xF07)
 #define FLAG_HOENN_GAME_CLEAR                       (EXT_FLAGS_START + 0xF08)
 #define FLAG_HOENN_IS_CHAMPION                      (EXT_FLAGS_START + 0xF09)
+#define FLAG_STRONGEST_CHAMPION                     (EXT_FLAGS_START + 0xF0A)
 
 // Emerald/FRLG stubs (unused in HnS, required by shared engine code)
 

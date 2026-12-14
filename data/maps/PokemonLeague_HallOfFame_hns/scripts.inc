@@ -24,6 +24,7 @@ PokemonLeague_HallOfFame_EventScript_Cutscene::
 	delay 40
 	setvar VAR_TEMP_1, 1
 	call PokemonLeague_HallOfFame_EventScript_SetFirstGameClearFlags
+	call StrongestChampion_EventScript_Check
 	setrespawn HEAL_LOCATION_NEW_BARK_TOWN_HNS
 	fadescreenspeed FADE_TO_BLACK, 24
 	special GameClear
@@ -47,6 +48,7 @@ PokemonLeague_HallOfFame_EventScript_CutsceneKantoChamp::
 	delay 40
 	setvar VAR_TEMP_1, 1
 	call PokemonLeague_HallOfFame_EventScript_SetGameClearFlags
+	call StrongestChampion_EventScript_Check
 	setrespawn HEAL_LOCATION_NEW_BARK_TOWN_HNS
 	fadescreenspeed FADE_TO_BLACK, 24
 	special GameClear

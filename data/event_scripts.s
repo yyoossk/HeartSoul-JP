@@ -1934,6 +1934,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 .if IS_HNS
 
 	.include "data/scripts/ferry_3regions.inc"
+	.include "data/scripts/strongest_champion.inc"
 
 @ HnS scripts
 	.include "data/maps/TestMap2_hns/scripts.inc"
