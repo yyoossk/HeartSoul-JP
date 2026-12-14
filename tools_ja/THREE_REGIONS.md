@@ -39,6 +39,9 @@
 - 済：ホウエンのトレーナー 854人を 864〜 へ（include/constants/opponents_ext_hns.h）。勝ち負けは TRAINER_FLAG_ID() で拡張フラグ（EXT_FLAGS_START+0x880〜）。名前は日本版エメラルドの表（0x2e595c - 265*0x20、1人 0x20 バイト、名前 +4）から
 - 済：HnS ではトレーナースライドの表を使わない（表が大きくなるため）
 - ROM 30.61MB
+- テスト：Journey-JP の tools_ja/harness（gbah・gba.py）を持ってきた。`sh tools_ja/harness/build.sh /home/claude/mgba` で gbah を作る。tools_ja/harness/play/cont_hns.py でステートから操作
+- 確認済み（2026-12-15）：新しいゲーム → 2階の時計 → ママ → ワカバの海辺の受付 → ホウエン → カイナ港に着く → カイナシティに出られる
+- ワカバの南は森なので、船の絵は置かない（受付の船乗りだけ）
 - 次：ナナシマを組みこむ（FRLG の人の見た目・タイル・フラグ）、町の地図・そらをとぶ、ホウエンのストーリーの調整、テスト（エミュレーターが必要）
 - 次：ホウエンへの入口（船）を作ってテストできるようにする → トレーナー・野生・回復場所・そらをとぶ
 - ビルド：ツールチェーンは xpack arm-none-eabi-gcc 14.2.1 を /opt/armgcc に展開、`PATH=/opt/armgcc/bin:$PATH make hns -j2`
