@@ -228,6 +228,9 @@ const union AnimCmd *const gAnims_Trainer[] ={
 
 #include "data/trainer_parties.h"
 
+#if IS_HNS
+#pragma GCC diagnostic ignored "-Woverride-init"
+#endif
 #if !TESTING
 const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 {
@@ -235,6 +238,8 @@ const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 #include "data/trainers_frlg.h"
 #elif IS_HNS
 #include "data/trainers_hns.h"
+// 3ちほうばん: ホウエンのトレーナー（番号は opponents_ext_hns.h で 864〜）
+#include "data/trainers.h"
 #else
 #include "data/trainers.h"
 #endif

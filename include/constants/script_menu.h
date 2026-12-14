@@ -186,6 +186,9 @@
 #define MULTI_BATTLE_MODE_HNS              175
 #define MULTI_FOSSIL_HNS                   176
 #define MULTI_GAME_CORNER_DOLLS2           177
+#define MULTI_FERRY_REGION                 178 // 3ちほうばん
+#define MULTI_FERRY_JOHTO                  179
+#define MULTI_FERRY_HOENN                  180
 
 #define MULTI_NONE 255
 

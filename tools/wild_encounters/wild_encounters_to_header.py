@@ -171,7 +171,10 @@ class WildEncounterAssembler:
             elif "_Hns" in shared_label or "_hns" in shared_label:
                 version = "POKEMON_HNS"
 
-            self.WriteLine(f"#ifdef {version}")
+            if version == "EMERALD" and label == "gWildMonHeaders":  # 3ちほうばん: hns でもホウエンの野生ポケモンを使う
+                self.WriteLine("#if defined(EMERALD) || defined(POKEMON_HNS)")
+            else:
+                self.WriteLine(f"#ifdef {version}")
 
             self.WriteLine("{", 1)
             self.WriteLine(f".mapGroup = {map_group},", 2)
@@ -245,7 +248,10 @@ class WildEncounterAssembler:
                     version = "LEAFGREEN"
                 elif "_Hns" in shared_label or "_hns" in shared_label:
                     version = "POKEMON_HNS"
-                self.WriteLine(f"#ifdef {version}")
+                if version == "EMERALD" and headers["label"] == "gWildMonHeaders":  # 3ちほうばん
+                    self.WriteLine("#if defined(EMERALD) || defined(POKEMON_HNS)")
+                else:
+                    self.WriteLine(f"#ifdef {version}")
                 for mon_type in self.config.mon_types:
                     if mon_type not in map_encounters:
                         headers["data"][shared_label][mon_type] = "NULL"

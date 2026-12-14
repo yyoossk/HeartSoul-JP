@@ -1313,3 +1313,12 @@ const u8 gText_Both[] = _("りょうほう");
 const u8 gText_GreenStone[] = _("みどりのいし");
 const u8 gText_RedStone[] = _("あかいいし");
 const u8 gText_BlueStone[] = _("あおいいし");
+
+// 3ちほうばん: れんらくせん
+const u8 gText_FerryJohto[] = _("ジョウト");
+const u8 gText_FerryKanto[] = _("カントー");
+const u8 gText_FerryHoenn[] = _("ホウエン");
+const u8 gText_FerryWakaba[] = _("ワカバ");
+const u8 gText_FerryOlivine[] = _("アサギ");
+const u8 gText_FerrySlateport[] = _("カイナ");
+const u8 gText_FerryLilycove[] = _("ミナモ");

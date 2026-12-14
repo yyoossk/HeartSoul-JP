@@ -56,12 +56,14 @@ static void SetTrainerSlideParameters(enum BattlerId battler, u32* firstId, u32*
 static bool32 IsSlideInitalizedOrPlayed(enum BattlerId battler, enum TrainerSlideType slideId);
 
 // Partner trainers must be added as TRAINER_PARTNER(PARTNER_XXXX)
+#if !IS_HNS // 3ちほうばん: HnS ではトレーナースライドを使わない（表が大きくなるため）
 static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_COUNT)][TRAINER_SLIDE_COUNT] =
 {
     [DIFFICULTY_NORMAL] =
     {
     },
 };
+#endif
 
 static const u8* const sFrontierTrainerSlides[DIFFICULTY_COUNT][FRONTIER_TRAINERS_COUNT][TRAINER_SLIDE_COUNT] =
 {
@@ -74,10 +76,12 @@ static const u8* const sFrontierTrainerSlides[DIFFICULTY_COUNT][FRONTIER_TRAINER
 #define TRAINER_LEAF_TEST   2
 #define PARTNER_STEVEN_TEST 1
 
+#if TESTING
 static const u8* const sTestTrainerSlides[DIFFICULTY_COUNT][MAX_TRAINERS_COUNT_EMERALD + PARTNER_COUNT][TRAINER_SLIDE_COUNT] =
 {
 #include "../test/battle/trainer_slides.h"
 };
+#endif
 
 static u32 BattlerHPPercentage(enum BattlerId battler, u32 operation, u32 threshold)
 {
@@ -144,7 +148,11 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
         return sFrontierTrainerSlides[difficulty][trainerId];
     else
+#if IS_HNS
+        return NULL;
+#else
         return sTrainerSlides[difficulty][trainerId];
+#endif
 #endif // TESTING
 }
 

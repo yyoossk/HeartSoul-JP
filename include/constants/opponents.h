@@ -872,8 +872,9 @@
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_FRLG
 #elif IS_HNS
-#define TRAINERS_COUNT                      TRAINERS_COUNT_HNS
-#define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_HNS
+#include "constants/opponents_ext_hns.h"
+#define TRAINERS_COUNT                      (EMERALD_TRAINERS_BASE_HNS + TRAINERS_COUNT_EMERALD)
+#define MAX_TRAINERS_COUNT                  (EMERALD_TRAINERS_BASE_HNS + MAX_TRAINERS_COUNT_EMERALD)
 #else
 #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD

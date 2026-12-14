@@ -2473,4 +2473,13 @@ extern const u8 gText_GreenStone[];
 extern const u8 gText_RedStone[];
 extern const u8 gText_BlueStone[];
 
+// 3ちほうばん: れんらくせん
+extern const u8 gText_FerryJohto[];
+extern const u8 gText_FerryKanto[];
+extern const u8 gText_FerryHoenn[];
+extern const u8 gText_FerryWakaba[];
+extern const u8 gText_FerryOlivine[];
+extern const u8 gText_FerrySlateport[];
+extern const u8 gText_FerryLilycove[];
+
 #endif // GUARD_STRINGS_H

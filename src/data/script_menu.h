@@ -1143,6 +1143,26 @@ static const struct MenuAction MultichoiceList_KurtsBalls[] =
     {gText_Exit},
 };
 
+// 3ちほうばん: れんらくせん
+static const struct MenuAction MultichoiceList_FerryRegion[] =
+{
+    {gText_FerryJohto},
+    {gText_FerryKanto},
+    {gText_FerryHoenn},
+    {gText_Exit},
+};
+static const struct MenuAction MultichoiceList_FerryJohto[] =
+{
+    {gText_FerryWakaba},
+    {gText_FerryOlivine},
+    {gText_Exit},
+};
+static const struct MenuAction MultichoiceList_FerryHoenn[] =
+{
+    {gText_FerrySlateport},
+    {gText_FerryLilycove},
+    {gText_Exit},
+};
 static const struct MenuAction MultichoiceList_OlivineHarbor[] =
 {
     {gText_Vermilion},   
@@ -1431,6 +1451,9 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_GOLDSILVER]                 = MULTICHOICE(MultichoiceList_GoldSilver),
     [MULTI_OLIVINE_HARBOR]              = MULTICHOICE(MultichoiceList_OlivineHarbor),
     [MULTI_VERMILION_HARBOR]              = MULTICHOICE(MultichoiceList_VermilionHarbor),
+    [MULTI_FERRY_REGION]                  = MULTICHOICE(MultichoiceList_FerryRegion),
+    [MULTI_FERRY_JOHTO]                   = MULTICHOICE(MultichoiceList_FerryJohto),
+    [MULTI_FERRY_HOENN]                   = MULTICHOICE(MultichoiceList_FerryHoenn),
     [MULTI_ELDERQUIIZ1]                 = MULTICHOICE(MultichoiceList_ElderQuiz1),
     [MULTI_ELDERQUIIZ2]                 = MULTICHOICE(MultichoiceList_ElderQuiz2),
     [MULTI_ELDERQUIIZ3]                 = MULTICHOICE(MultichoiceList_ElderQuiz3),

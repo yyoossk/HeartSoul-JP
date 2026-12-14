@@ -1220,6 +1220,8 @@
 // Trainer flags
 #define TRAINER_FLAGS_START                          0x500
 #define FLAG_TRAINER_FLAG_START                      TRAINER_FLAGS_START
+// 3ちほうばん: トレーナー番号 → フラグ（864〜 はホウエン：拡張フラグへ）
+#define TRAINER_FLAG_ID(id)                          ((id) >= 864 ? (EXT_TRAINER_FLAGS_START + (id) - 864) : (TRAINER_FLAGS_START + (id)))
 #define TRAINER_FLAGS_END                            0x85F
 // System flags
 #define SYS_FLAGS                                   0x860
@@ -1358,6 +1360,8 @@
 #define EXT_FLAGS_START                             0x3000
 #define NUM_EXT_FLAGS                               0xC00
 #define EXT_FLAGS_END                               (EXT_FLAGS_START + NUM_EXT_FLAGS - 1)
+// ホウエンのトレーナーの勝ち負け（トレーナー番号 864〜）
+#define EXT_TRAINER_FLAGS_START                     (EXT_FLAGS_START + 0x880)
 
 // Emerald/FRLG stubs (unused in HnS, required by shared engine code)
 
