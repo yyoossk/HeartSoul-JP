@@ -1562,6 +1562,21 @@ void LoadWallyZigzagoon(void)
     SetMonData(&gPlayerParty[0], MON_DATA_MOVE4, &monData);
 }
 
+#if IS_HNS
+// 3ちほうばん: オダマキけんきゅうじょで もらった ホウエンの ポケモンの なまえと ばしょ
+extern u16 GetHoennStarterPokemon(u16 chosenStarterId);
+void BufferHoennStarterInfo(void)
+{
+    StringCopy(gStringVar1, GetSpeciesName(GetHoennStarterPokemon(VarGet(VAR_HOENN_STARTER_MON))));
+    gSpecialVar_0x8004 = VarGet(VAR_HOENN_STARTER_SLOT_TMP);
+    gSpecialVar_Result = (gSpecialVar_0x8004 < PARTY_SIZE);
+}
+#else
+void BufferHoennStarterInfo(void)
+{
+}
+#endif
+
 bool8 IsStarterInParty(void)
 {
     u8 i;

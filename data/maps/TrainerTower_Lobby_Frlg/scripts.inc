@@ -235,7 +235,7 @@ TrainerTower_Lobby_Text_LikeToChallengeTrainers::
 	.string "トレーナーさんたちと\nしょうぶ　しますか？$"
 
 TrainerTower_Lobby_Text_StartClockGetSetGo::
-	.string "それでは　じかんを　はかりますので\nがんばってくださいね！\nいちについて‥‥‥‥‥‥‥\pようい‥‥\pドン！！$"
+	.string "それでは　じかんを　はかりますので\nがんばってくださいね！\lいちについて‥‥‥‥‥‥‥\pようい‥‥\pドン！！$"
 
 TrainerTower_Lobby_Text_PleaseVisitUsAgain::
 	.string "また　おこしくださいね！$"

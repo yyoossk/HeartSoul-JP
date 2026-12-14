@@ -39,7 +39,7 @@ RS_MysteryEventsHouse_EventScript_Door::
 	end
 
 RS_MysteryEventsHouse_Text_OldManGreeting:
-	.string "いぎlみくえんlみくあBネやく　ガぞく　？ネやく　　ガぞく　パノやく　　ハコおてルやくフいハコおミルやくフいそ　／lみくけういわしも　わかいころは\nポケモン　トレーナーとして\lせかいじゅうを　たび　していたのじゃ\pジジイとなった　いまでは\nわかい　トレーナーの　しょうぶを　みるのが\lゆいいつの　たのしみ　じゃ$"
+	.string "わしも　わかいころは\nポケモン　トレーナーとして\lせかいじゅうを　たび　していたのじゃ\pジジイとなった　いまでは\nわかい　トレーナーの　しょうぶを　みるのが\lゆいいつの　たのしみ　じゃ$"
 
 RS_MysteryEventsHouse_Text_DoorIsLocked:
 	.string "とびらには　かぎが　かかって　いるようだ！$"

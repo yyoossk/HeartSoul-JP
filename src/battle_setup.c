@@ -1245,8 +1245,15 @@ enum BattleTransition GetSpecialBattleTransition(enum BattleTransitionGroup id)
     return sBattleTransitionTable_BattleFrontier[var % ARRAY_COUNT(sBattleTransitionTable_BattleFrontier)];
 }
 
+#if IS_HNS
+extern bool8 gStarterChooseHoenn;
+#endif
+
 void ChooseStarter(void)
 {
+#if IS_HNS
+    gStarterChooseHoenn = TRUE; // 3ちほうばん: 101ばんどうろ（ホウエン）だけで つかう
+#endif
     SetMainCallback2(CB2_ChooseStarter);
     gMain.savedCallback = CB2_GiveStarter;
 }
@@ -1255,9 +1262,18 @@ static void CB2_GiveStarter(void)
 {
     u16 starterMon;
 
+#if IS_HNS
+    // 3ちほうばん: ジョウトの VAR_STARTER_MON を こわさない
+    *GetVarPointer(VAR_HOENN_STARTER_MON) = gSpecialVar_Result;
+    starterMon = GetStarterPokemon(gSpecialVar_Result);
+    gStarterChooseHoenn = FALSE;
+    gSpecialVar_Result = ScriptGiveMon(starterMon, 5, ITEM_NONE);
+    VarSet(VAR_HOENN_STARTER_SLOT_TMP, (gSpecialVar_Result == MON_GIVEN_TO_PARTY) ? CalculatePlayerPartyCount() - 1 : PARTY_SIZE);
+#else
     *GetVarPointer(VAR_STARTER_MON) = gSpecialVar_Result;
     starterMon = GetStarterPokemon(gSpecialVar_Result);
     ScriptGiveMon(starterMon, 5, ITEM_NONE);
+#endif
     ResetTasks();
     PlayBattleBGM();
     SetMainCallback2(CB2_StartFirstBattle);

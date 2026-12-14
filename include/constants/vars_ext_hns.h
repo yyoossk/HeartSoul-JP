@@ -496,4 +496,10 @@
 #undef VAR_RESORT_GORGEOUS_REWARD
 #define VAR_RESORT_GORGEOUS_REWARD (EXT_VARS_START + 0xF4)
 
+// 3ちほうばん: ホウエンで えらんだ さいしょの ポケモン（ジョウトの VAR_STARTER_MON とは べつ）
+#undef VAR_HOENN_STARTER_MON
+#define VAR_HOENN_STARTER_MON (EXT_VARS_START + 0xF5)
+// 3ちほうばん: ホウエンの さいしょの ポケモンが はいった てもちの ばしょ（6 = パソコン）
+#define VAR_HOENN_STARTER_SLOT_TMP (EXT_VARS_START + 0xF6)
+
 #endif

@@ -131,6 +131,24 @@ static const u16 sStarterMon[STARTER_MON_COUNT] =
     WATER_STARTER,
 };
 
+#if IS_HNS
+// 3ちほうばん: 101ばんどうろの オダマキの カバンは ホウエンの ポケモン
+static const u16 sHoennStarterMon[STARTER_MON_COUNT] =
+{
+    SPECIES_TREECKO,
+    SPECIES_TORCHIC,
+    SPECIES_MUDKIP,
+};
+EWRAM_DATA bool8 gStarterChooseHoenn = FALSE;
+
+u16 GetHoennStarterPokemon(u16 chosenStarterId)
+{
+    if (chosenStarterId >= STARTER_MON_COUNT)
+        chosenStarterId = 0;
+    return sHoennStarterMon[chosenStarterId];
+}
+#endif
+
 static const struct BgTemplate sBgTemplates[3] =
 {
     {
@@ -444,6 +462,11 @@ u16 GetStarterPokemon(u16 chosenStarterId)
 {
     if (chosenStarterId >= STARTER_MON_COUNT)
         chosenStarterId = 0;
+
+#if IS_HNS
+    if (gStarterChooseHoenn)
+        return sHoennStarterMon[chosenStarterId];
+#endif
 
     if (IsOneTypeChallengeActive())
     {

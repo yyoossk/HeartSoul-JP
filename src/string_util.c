@@ -1,4 +1,6 @@
 #include "global.h"
+#include "region_map.h"
+#include "overworld.h"
 #include "string_util.h"
 #include "text.h"
 #include "strings.h"
@@ -484,7 +486,8 @@ static const u8 *ExpandPlaceholder_RivalName(void)
     if (gSaveBlock1Ptr->rivalName[0] != EOS)
         return gSaveBlock1Ptr->rivalName;
 #elif IS_HNS
-    if (gSaveBlock2Ptr->rivalName[0] != EOS)
+    // 3ちほうばん: ホウエンでは ライバルは ハルカ／ユウキ
+    if (GetRegionMapType(gMapHeader.regionMapSectionId) != REGION_MAP_HOENN && gSaveBlock2Ptr->rivalName[0] != EOS)
         return gSaveBlock2Ptr->rivalName;
 #endif
 

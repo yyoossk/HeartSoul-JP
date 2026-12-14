@@ -256,5 +256,5 @@ EverGrandeCity_ChampionsRoom_Text_MayCongratulations:
 	.string "ハルカ『‥‥がーん！\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\pなーんてね　いいの　いいの！\nだって　そういう　きまり　だもんね！\p{PLAYER}{KUN}！\nほんとうに　おめでとう！！$"
 
 EverGrandeCity_ChampionsRoom_Text_BrendanCongratulations:
-	.string "ユウキ『‥‥えーっ！\n‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\pま　しかたないか\nそういう　きまり　だもんな\p{PLAYER}！　よかったな\nおめでとう！！$"
+	.string "ユウキ『‥‥えーっ！\n‥‥　‥‥　‥‥\l‥‥　‥‥　‥‥\pま　しかたないか\nそういう　きまり　だもんな\p{PLAYER}！　よかったな\nおめでとう！！$"
 
