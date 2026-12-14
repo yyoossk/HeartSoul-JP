@@ -215,15 +215,7 @@ FourIsland_IcefallCave_Back_Text_LoreleiWellDeepFreezeYou::
 	.string "カンナ『いわない　なら\nこおりづけに　なるわよ‥！\pなかまを　いじめられて\nこの　わたしの　ラプラスも\lおこって　いるわ\pいきなさい！\nラプラス　れいとうビー‥$"
 
 FourIsland_IcefallCave_Back_Text_OkayRocketWareHouseFiveIsland::
-	.string "Wawaah! Okay!\n"
-	.string "I'll talk!\p"
-	.string "The POKéMON are in the ROCKET\n"
-	.string "WAREHOUSE on FIVE ISLAND.\p"
-	.string "There! I said it!\n"
-	.string "We'll be going now!\p"
-	.string "…But I doubt you'll ever make it\n"
-	.string "into the ROCKET WAREHOUSE!\p"
-	.string "Heheheheh!$"
+	.string "わあっ！　わかった！\nはなすよ！\pポケモンは　５のしまの\nロケットだん　そうこに　いる！\pほら　いったぞ！\nじゃあな！\p‥でも　そうこには\nぜったい　はいれないけどな！\pへへへへっ！$"
 
 FourIsland_IcefallCave_Back_Text_ThankYouThisIsAwful::
 	.string "{PLAYER}　ありがとう\nそれにしても‥\pあんな　ひどい　やつらが\nわたしの　うまれた　しまに\lはびこって　いた　なんて\lしらなかったわ‥$"

@@ -171,8 +171,7 @@ FiveIsland_ResortGorgeous_House_Text_OhHowDisappointing::
 	.string "あら‥\nざんねん　でしたわね$"
 
 FiveIsland_ResortGorgeous_House_Text_SelphyWishYouBestOfLuck::
-	.string "SELPHY: I wish you the best of\n"
-	.string "luck.$"
+	.string "セルフィ『あなたの　ごかつやくを\nおいのり　しておりますわ$"
 
 FiveIsland_ResortGorgeous_House_Text_LadySelphySmileHasBrillianceOfSun::
 	.string "しつじ『アキホさまの　ほほえみは\nたいようの　かがやきにも\lおとりません\pどうぞ　アキホさまを\nよろこばせて　あげて　ください$"

@@ -84,7 +84,7 @@ SevenIsland_SevaultCanyon_House_Text_ChanseyDanceJoinIn::
 	.string "おどって　おどって\nラッキーダンス！\pはい　おどって　おどって！$"
 
 SevenIsland_SevaultCanyon_House_Text_WouldYouLikeToDance::
-	.string "Would you like to dance?$"
+	.string "いっしょに　おどりませんか？$"
 
 SevenIsland_SevaultCanyon_House_Text_ComeOnDance::
 	.string "おどれよ！$"

@@ -254,10 +254,7 @@ SSTidalCorridor_Text_ScottBattleFrontierInvite:
 	.string "エニシダ『やあ　やあ　やあ\n{PLAYER}{KUN}　{PLAYER}{KUN}！\pわたしは　ようじが　あって\nもう　ふねを　おりるんだけど\lあえて　よかったよ！\pリーグチャンピオン　おめでとう！\nそんな　きみを　しょうたい　したい\lところが　ある！\pそれは‥‥　バトルフロンティア　だ！\pどんな　ところかって？\nとにかく　きてみれば　わかるよ\pこのふねの　せんちょうには\nはなしを　しておいた　から‥‥\lつぎから　ふねに　のるときは\lバトルフロンティアに　いける　はずだよ！\pじゃあね　{PLAYER}{KUN}\nバトルフロンティアで　まっているよ！$"
 
 SSTidal_Text_FastCurrentsHopeYouEnjoyVoyage:
-	.string "This ferry is built to plow through\n"
-	.string "fast-running currents.\p"
-	.string "We hope you enjoy your voyage with us.\n"
-	.string "Feel free to explore the ship.$"
+	.string "この　ふねは　はやい　しおの\nながれも　のりこえられるように\lつくられて　います\pふなたびを　おたのしみ　ください\nふねの　なかは　じゆうに　どうぞ$"
 
 SSTidal_Text_HopeYouEnjoyVoyage:
 	.string "それでは　れんらくせんに　よる\nふなたびを　おたのしみ　ください$"

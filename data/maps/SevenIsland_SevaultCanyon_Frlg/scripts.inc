@@ -18,7 +18,7 @@ SevenIsland_SevaultCanyon_Text_EvanIntro::
 	.string "どんなに　つよい　ポケモンを\nてに　いれても\lうまく　あつかえなきゃ\lぜんぜん　いみ　ないぜ！$"
 
 SevenIsland_SevaultCanyon_Text_EvanDefeat::
-	.string "You're a master at this.$"
+	.string "きみは　この　みちの\nたつじん　だね$"
 
 SevenIsland_SevaultCanyon_Text_EvanPostBattle::
 	.string "たまに　いるのさ\nもってる　ポケモンだけ　つよくて\lトレーナーは　さっぱりって　やつ\pポケモンを　そだてる　まえに\nじぶんが　せいちょう　しないとな$"

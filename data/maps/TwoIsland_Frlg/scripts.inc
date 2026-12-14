@@ -228,14 +228,7 @@ TwoIsland_Text_WelcomeToShopMerchandiseLimited::
 	.string "あっ　いらっしゃいませ！\pこの　おみせ\nはじめた　ばかり　なんです！\pまだまだ　しなが　すくない　けど\nどうぞ　これから　ごひいきに\lよろしく　おねがい　します！$"
 
 TwoIsland_Text_AddedMerchandiseForLostelle::
-	.string "I can't tell you how grateful I am\n"
-	.string "for your rescue of LOSTELLE.\p"
-	.string "Thanks to your feat, the people of\n"
-	.string "THREE ISLAND have changed their\l"
-	.string "attitudes about KANTO people.\p"
-	.string "And, I'm from KANTO, you see.\p"
-	.string "The people of THREE ISLAND\n"
-	.string "helped me add to my merchandise.$"
+	.string "リサを　たすけて　くれて\nほんとうに　ありがとう\pきみの　おかげで　３のしまの\nひとたちの　カントーの　ひとへの\lみかたも　かわったんだ\pわたしも　カントー　しゅっしん　でね\p３のしまの　ひとたちが\nしなものを　ふやす　てつだいを\lして　くれたんだよ$"
 
 TwoIsland_Text_HopeYouGiveItYourBest::
 	.string "ボクも　がんばって　いますから\n{PLAYER}さんも　がんばって！$"

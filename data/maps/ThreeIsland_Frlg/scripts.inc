@@ -401,7 +401,7 @@ ThreeIsland_Text_GetOffIslandNow::
 	.string "きみたちが　いると\nしまの　めいわく　なんだ！\lカントーに　かえって　くれよ！$"
 
 ThreeIsland_Text_WhosGonnaMakeMe::
-	.string "Who's gonna make me?$"
+	.string "だれが　どかせるって？$"
 
 ThreeIsland_Text_AreYouBossGoBackToKanto::
 	.string "きみが　ボスだな！\nいますぐ　カントーに　かえれ！$"
@@ -440,9 +440,7 @@ ThreeIsland_Text_Biker2Defeat::
 	.string "ふざけやがって$"
 
 ThreeIsland_Text_Biker2PostBattle::
-	.string "What's the matter with you,\n"
-	.string "getting all hot like that?\p"
-	.string "Totally uncool, man!$"
+	.string "なに　あつく　なってんだよ\pぜんぜん　イケてねえぞ！$"
 
 ThreeIsland_Text_Biker3Intro::
 	.string "せっかく　ボスを\nごしょうたい　したのに\lおまえの　せいで　だいなしだぜ！$"

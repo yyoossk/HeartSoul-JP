@@ -254,20 +254,5 @@ RustboroCity_PokemonSchool_Text_ScottStoneBadge:
 	.string "エニシダ『ん　それは‥‥\nストーンバッジ　だね\lなかなか　やるじゃ　ないか！\pだけど　できれば\nたたかっている　ところを　みたかったな\lリーグバッジ　だけでは　きみが\lどんな　トレーナー　なのかは\lよく　わからない　からね$"
 
 RustboroCity_PokemonSchool_Text_ScottMetAlreadyStoneBadge:
-	.string "Hello? Didn't we meet before?\n"
-	.string "I think back in PETALBURG CITY.\p"
-	.string "Let me introduce myself.\n"
-	.string "My name's SCOTT.\p"
-	.string "I've been traveling everywhere in\n"
-	.string "search of outstanding TRAINERS.\p"
-	.string "More specifically, I'm looking for\n"
-	.string "POKéMON battle experts.\p"
-	.string "Oh, what's that?\n"
-	.string "It's a STONE BADGE, isn't it?\p"
-	.string "That's pretty impressive, I'd say, for\n"
-	.string "a starting TRAINER like yourself.\p"
-	.string "But, you know, I would've loved to see\n"
-	.string "you in battle.\p"
-	.string "It's hard to tell what you're like as\n"
-	.string "a TRAINER from a LEAGUE BADGE.$"
+	.string "やあ　まえに　あったよね？\nたしか　トウカシティで\pじこしょうかい　させて　もらうよ\nぼくは　エニシダ\pすごい　トレーナーを　さがして\nあちこち　たびを　しているんだ\pくわしく　いうと　ポケモン\nバトルの　たつじんを　さがしてるのさ\pおや　それは？\nストーンバッジ　じゃないか！\pかけだしの　トレーナーにしては\nなかなか　やるね\pでも　きみの　バトルを\nみたかったなあ\pバッジだけじゃ　トレーナーの\nじつりょくは　わからないからね$"
 

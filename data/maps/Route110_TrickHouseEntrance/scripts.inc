@@ -725,14 +725,7 @@ Route110_TrickHouseEntrance_Text_TheyCallMeTrickMaster:
 	.string "わがはい　こそ！\pホウエンちほう　さいだいの\nなぞの　じんぶつ\lひと　よんで‥‥\pカラクリだいおう！\nわははは！　はじめまして！$"
 
 Route110_TrickHouseEntrance_Text_ComeToChallengeTrickHouse:
-	.string "You, you've come to challenge\n"
-	.string "my TRICK HOUSE, haven't you?\p"
-	.string "That's why you're here, isn't it?\n"
-	.string "Yes, it is!\p"
-	.string "Consider your challenge accepted!\p"
-	.string "Enter through the scroll there,\n"
-	.string "and let your challenge commence!\p"
-	.string "I shall be waiting in the back!$"
+	.string "きみ　きみ！\nからくりやしきに　ちょうせんしに\lきたんだろう？\pそうなんだろう？\nそうに　ちがいない！\pよし　ちょうせんを　うけよう！\pそこの　かけじくから　はいって\nちょうせん　かいし　だ！\pわたしは　おくで　まっているぞ！$"
 
 Route110_TrickHouseEntrance_Text_ItsAScroll:
 	.string "かけじくだ！$"

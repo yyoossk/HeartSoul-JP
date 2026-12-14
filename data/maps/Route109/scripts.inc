@@ -477,10 +477,7 @@ Route109_EventScript_Elijah::
 	end
 
 DewfordTown_Text_BrineyLandedInSlateportDeliverGoods:
-	.string "MR. BRINEY: Ahoy!\n"
-	.string "We've made land in SLATEPORT!\p"
-	.string "I suppose you're going to visit CAPT.\n"
-	.string "STERN and deliver the DEVON GOODS?$"
+	.string "ハギろうじん『おーい！\nカイナに　ついたぞ！\pクスノキかんちょうに\nデボンの　にもつを\lとどけに　いくんじゃろ？$"
 
 Route109_Text_BrineySailToDewfordQuestion:
 	.string "ハギ『にもつを　とどけないのかい？\pそれとも　ムロに　もどるのかね？$"
@@ -513,11 +510,7 @@ Route109_Text_YouCanHaveThis:
 	.string "ざんねん！\nバッグが　いっぱいだ‥‥$"
 
 Route109_Text_WereGoingToMakeBigCastle:
-	.string "We're going to get all the sand from\n"
-	.string "the beach and make a big castle!\p"
-	.string "And then we're going to be a king and\n"
-	.string "queen.\p"
-	.string "We'll let you be a servant.$"
+	.string "はまの　すなを　ぜんぶ　あつめて\nおおきな　おしろを　つくるの！\pそれで　おうさまと\nおうじょさまに　なるんだ\pきみは　けらいに\nしてあげるね$"
 
 Route109_Text_ZigzagoonPicksUpLitter:
 	.string "この　あたりの　うみは　きれいだがな\pそれでも　たまに　こうして　すてられた\nゴミを　ジグザグマに　あつめてもらうよ\pよごれた　みずは　あめと　なって\nかわに　ながれこみ　のみみずと　なる‥‥\pうみを　よごすと\nけっきょく　じぶんらが　こまるからの$"

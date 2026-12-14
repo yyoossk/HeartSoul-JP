@@ -384,8 +384,7 @@ MossdeepCity_SpaceCenter_2F_Text_Grunt7Defeat:
 	.string "オレたちが　ひとやすみ\nしておけば‥‥　よかった‥‥$"
 
 MossdeepCity_SpaceCenter_2F_Text_Grunt6PostBattle:
-	.string "Three of us here, and look at the sorry\n"
-	.string "mess we got ourselves into.$"
+	.string "３にんも　いて\nこの　ありさまかよ‥$"
 
 MossdeepCity_SpaceCenter_2F_Text_Grunt7PostBattle:
 	.string "３にんがかりで　まけると\nいつもの　３ばい　かっこわるいぜ！$"

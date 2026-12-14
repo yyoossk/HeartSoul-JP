@@ -119,16 +119,7 @@ VictoryRoad_1F_EventScript_Katelynn::
 	end
 
 VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore:
-	.string "WALLY: Hi! {PLAYER}!\p"
-	.string "I bet you're surprised to see me here!\p"
-	.string "I made it all the way here, and it's\n"
-	.string "all thanks to you!\p"
-	.string "{PLAYER}, losing to you that time\n"
-	.string "made me stronger!\p"
-	.string "But I'm not going to lose anymore!\p"
-	.string "I'm going to win! For the POKéMON who\n"
-	.string "gave me courage and strength!\p"
-	.string "Okay… Here I come!$"
+	.string "ミツル『あっ！　{PLAYER}さん！\pぼくが　ここに　いて\nびっくり　したでしょ？\pここまで　これたのも\nぜんぶ　{PLAYER}さんの　おかげです！\pあのとき　{PLAYER}さんに　まけて\nぼく　つよく　なれたんです！\pでも　もう　まけません！\pかちます！　ぼくに　ゆうきと\nちからを　くれた　ポケモンの　ために！\pいきますよ‥！$"
 
 VictoryRoad_1F_Text_WallyEntranceDefeat:
 	.string "うわぁ！\nやっぱり　{PLAYER}さんは　つよいよ！$"

@@ -256,19 +256,7 @@ MeteorFalls_1F_1R_Text_ArchieFarewell:
 	.string "アオギリ『{PLAYER}‥‥　おまえも\nマグマだんには　ようじん　するんだな\pでは　さらばだ！$"
 
 MeteorFalls_1F_1R_Text_MeetProfCozmo:
-	.string "I… I'm COZMO…\n"
-	.string "I'm a PROFESSOR…\p"
-	.string "TEAM MAGMA asked me to guide them\n"
-	.string "to METEOR FALLS…\p"
-	.string "But they tricked me.\n"
-	.string "They even took my METEORITE away…\p"
-	.string "And then another similar bunch,\n"
-	.string "TEAM AQUA showed up.\p"
-	.string "After that…\n"
-	.string "I don't understand any of it.\p"
-	.string "But that TEAM MAGMA…\p"
-	.string "What are they going to do with that\n"
-	.string "METEORITE at MT. CHIMNEY?$"
+	.string "わ‥　わたしは　ソライシ‥\nけんきゅうしゃ‥　です‥\pマグマだんに　りゅうせいのたきの\nあんないを　たのまれて‥\pだまされたんです\nいんせきも　とられて‥\pそのあと　にたような\nアクアだんも　あらわれて‥\pそれから‥\nなにが　なんだか‥\pでも　マグマだんは‥\pえんとつやまで　いんせきを\nどう　する　つもりなんだろう？$"
 
 MeteorFalls_1F_1R_Text_WhatsTeamMagmaDoingAtMtChimney:
 	.string "ソライシ『それにしても　マグマだんは\nいんせき　なんか　もっていって\lえんとつやまで\lなにする　つもり　なんだろう‥‥？$"

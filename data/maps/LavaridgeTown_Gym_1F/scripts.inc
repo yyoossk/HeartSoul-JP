@@ -232,8 +232,7 @@ LavaridgeTown_Gym_1F_Text_DaniellePostBattle:
 	.string "えーっと！\nじゃあ　しょうぶの　あいて　しますね！$"
 
 LavaridgeTown_Gym_B1F_Text_JaceIntro:
-	.string "Come on, get with it!\n"
-	.string "Let's go before my feelings cool!$"
+	.string "さあ　いくぞ！\nきもちが　さめない　うちに！$"
 
 LavaridgeTown_Gym_B1F_Text_JaceDefeat:
 	.string "あたしも　アスナさんと　いっしょに\nきれいで　つよい　トレーナーに　なるんだ！$"
@@ -245,7 +244,7 @@ LavaridgeTown_Gym_B1F_Text_JeffIntro:
 	.string "こんなに　あついのに\nおれの　こころが　さむい‥‥$"
 
 LavaridgeTown_Gym_B1F_Text_JeffDefeat:
-	.string "Something didn't go right.$"
+	.string "なにか　うまく\nいかなかった‥$"
 
 LavaridgeTown_Gym_B1F_Text_JeffPostBattle:
 	.string "いいもんね！　オレなんて\nたきびの　うえを　はだしで　はしれるぜ！\p‥‥　おまえは　まね　するなよ$"

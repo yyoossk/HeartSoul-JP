@@ -43,11 +43,7 @@ Route110_TrickHousePuzzle6_EventScript_Sebastian::
 	end
 
 Route110_TrickHousePuzzle6_Text_WroteSecretCodeLockOpened:
-	.string "{PLAYER} wrote down the secret code\n"
-	.string "on the door.\p"
-	.string "“TRICK MASTER is my life.”\n"
-	.string "… … … … … … … …\p"
-	.string "The lock clicked open!$"
+	.string "{PLAYER}は　とびらに\nあいことばを　かいた！\p『からくりだいおう　いきがい』\n‥　‥　‥　‥　‥　‥　‥　‥\pカチャッと　かぎが　あいた！$"
 
 Route110_TrickHousePuzzle6_Text_SophiaIntro:
 	.string "さいきん　へんな　やしきが　あるって\nきいたから　しらべに　きたのよ！$"

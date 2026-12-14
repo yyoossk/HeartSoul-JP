@@ -156,7 +156,7 @@ MtEmber_Exterior_Text_Grunt1Intro::
 	.string "ぬすみぎき　して\nいやがったな！$"
 
 MtEmber_Exterior_Text_Grunt1Defeat::
-	.string "Huh, what?$"
+	.string "え？　なに？$"
 
 MtEmber_Exterior_Text_Grunt1PostBattle::
 	.string "なんで　そこで\nかつんだよ$"
@@ -165,12 +165,10 @@ MtEmber_Exterior_Text_Grunt2Intro::
 	.string "おたからを　よこどり\nするき　だな！$"
 
 MtEmber_Exterior_Text_Grunt2Defeat::
-	.string "Wait!\n"
-	.string "But how?$"
+	.string "まて！\nどうして？$"
 
 MtEmber_Exterior_Text_Grunt2PostBattle::
-	.string "Develop amnesia conveniently and\n"
-	.string "forget everything you heard!$"
+	.string "きいた　ことは　つごうよく\nぜんぶ　わすれちまえ！$"
 
 MtEmber_Exterior_Text_WellRegroupDontStepInsideThere::
 	.string "くそー‥\nいちど　ひきあげるか\pオマエ！　この　おくに\nいきやがったら\lただじゃ　おかねえぞ！$"
@@ -188,8 +186,7 @@ MtEmber_Exterior_Text_BethIntro::
 	.string "かざんの　どうくつは\nどうやって　できるか　しってる？$"
 
 MtEmber_Exterior_Text_BethDefeat::
-	.string "Atchah!\n"
-	.string "You're shockingly good!$"
+	.string "あちっ！\nびっくりするほど　つよい！$"
 
 MtEmber_Exterior_Text_BethPostBattle::
 	.string "マグマの　ひょうめんが　かたまって\nなかの　あつい　マグマが\lながれだして　しまうと\lなかに　どうくつが　できるのよ$"

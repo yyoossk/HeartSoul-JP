@@ -81,8 +81,7 @@ SixIsland_PatternBush_Text_BethanyIntro::
 	.string "あなたは　どんな　ふうに\nポケモンを　そだてて　いるの？$"
 
 SixIsland_PatternBush_Text_BethanyDefeat::
-	.string "You raise your POKéMON with a\n"
-	.string "whole lot of love!$"
+	.string "あなたは　ポケモンを\nとっても　だいじに　そだてて　るのね！$"
 
 SixIsland_PatternBush_Text_BethanyPostBattle::
 	.string "あなたのママが\nあなたを　そだてた　ように\lあなたも　ポケモンを　そだてるのよ$"
@@ -91,8 +90,7 @@ SixIsland_PatternBush_Text_AllisonIntro::
 	.string "この　はやしで　ポケモンの\nしぜんほごを　おこなって　いるの$"
 
 SixIsland_PatternBush_Text_AllisonDefeat::
-	.string "Oh, for someone so young, you are\n"
-	.string "tremendous!$"
+	.string "まあ　わかいのに\nたいした　ものね！$"
 
 SixIsland_PatternBush_Text_AllisonPostBattle::
 	.string "ポケモンを　つかまえちゃ　ダメって\nわけでは　ないの\lつかまえたら　だいじに　そだててね$"
@@ -113,10 +111,7 @@ SixIsland_PatternBush_Text_JonahDefeat::
 	.string "いいよ！　まけるのも\nポケモンの　だいごみ　だもん$"
 
 SixIsland_PatternBush_Text_JonahPostBattle::
-	.string "By the way, “appeal” is a weird\n"
-	.string "word, if you think about it.\p"
-	.string "Like, is it like an orange peel?\n"
-	.string "Or like a ringing bell?$"
+	.string "ところで　アピールって\nへんな　ことば　だよね\pアピール‥　アップル‥\nなんか　にてない？$"
 
 SixIsland_PatternBush_Text_VanceIntro::
 	.string "うきゃ　うきゃ！\nむしポケモンが　いっぱい　だあ！$"
@@ -131,7 +126,7 @@ SixIsland_PatternBush_Text_NashIntro::
 	.string "ねえねえ！\nじめんに　へんな　もようが　あるよ$"
 
 SixIsland_PatternBush_Text_NashDefeat::
-	.string "Super awesome!$"
+	.string "すっげー！$"
 
 SixIsland_PatternBush_Text_NashPostBattle::
 	.string "じめんの　へんな　もよう‥\pじいちゃんの　きてる　ふくの\nガラに　にてるぞ‥$"

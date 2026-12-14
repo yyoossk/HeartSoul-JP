@@ -46,8 +46,7 @@ SixIsland_WaterPath_Text_DenisePostBattle::
 	.string "かれに　あえない　ときには\nかれから　もらった　ポケモンと\lいっしょに　いるの$"
 
 SixIsland_WaterPath_Text_EarlIntro::
-	.string "Tell me, where are the mountains\n"
-	.string "around these parts?$"
+	.string "なあ　この　あたりの\nやまって　どこに　あるんだ？$"
 
 SixIsland_WaterPath_Text_EarlDefeat::
 	.string "しょうぶ　してたら\nまた　みちを　わすれた！$"

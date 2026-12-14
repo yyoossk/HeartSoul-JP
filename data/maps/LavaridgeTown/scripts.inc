@@ -277,33 +277,13 @@ LavaridgeTown_Text_MayNiceBadgesTakeThis:
 	.string "ハルカ『{PLAYER}{KUN}！　ひさしぶり！\pあら？　あたしが　おんせんに\nはいったり　してる　あいだに\lフエンの　ジムバッジ　てに　いれたんだ！\pかなり　ポケモン　あつめてる　っていうか\nそだてて　いるんだね！\pじゃあ　これを　あげても\nだいじょうぶ　だよね$"
 
 LavaridgeTown_Text_MayExplainGoGogglesChallengeDad:
-	.string "MAY: With those GO-GOGGLES, you'll\n"
-	.string "have no trouble getting through the\l"
-	.string "desert near ROUTE 111.\p"
-	.string "But, wow, {PLAYER}{KUN}…\n"
-	.string "Challenging GYMS…\p"
-	.string "You're trying hard because you don't\n"
-	.string "want to lose to me, I bet!\p"
-	.string "{PLAYER}{KUN}, I think I should challenge\n"
-	.string "your dad in PETALBURG GYM.\p"
-	.string "See you again!$"
+	.string "ハルカ『その　ゴーゴーゴーグルが　あれば\n111ばんどうろの　さばくも\lへいきで　とおれるよ\pでも　すごいね　{PLAYER}{KUN}‥\nジムに　ちょうせん　なんて\pわたしに　まけたくなくて\nがんばってるんでしょ！\p{PLAYER}{KUN}‥　わたし\nトウカジムの　あなたの　おとうさんに\lちょうせん　しようと　おもうの\pまたね！$"
 
 LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
 	.string "ユウキ『{PLAYER}　ひさしぶり　だな\nちょうしは　どう？\pふうん‥‥\nバッジは　けっこう　あつめてるんだな\pじゃ\nこいつを　やろうかな？$"
 
 LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
-	.string "BRENDAN: Keep those with you if you're\n"
-	.string "planning on going into that desert near\l"
-	.string "ROUTE 111.\p"
-	.string "There should be some POKéMON that\n"
-	.string "are exclusively desert-dwellers.\l"
-	.string "You might look around for those.\p"
-	.string "As for me…\n"
-	.string "I'm considering challenging NORMAN,\l"
-	.string "the GYM LEADER of PETALBURG.\p"
-	.string "Unlike you, {PLAYER}, your dad looks like\n"
-	.string "he really is tough.\p"
-	.string "See you around!$"
+	.string "ユウキ『111ばんどうろの　さばくに\nいくなら　それ　もってけよ\pさばくにしか　いない\nポケモンも　いるはずだ\lさがして　みたら　どうだ？\pオレは‥\nトウカジムの　ジムリーダー\lセンリさんに　ちょうせん　するつもりさ\p{PLAYER}の　おとうさんは\nほんとに　つよそう　だからな\pじゃあな！$"
 
 LavaridgeTown_Text_HaveEggWillYouTakeIt:
 	.string "タマゴを　かえそうと　おもって\nすなぶろに　いれて　あたためていたが\lそれだけ　じゃあ　だめらしいの‥‥\pなんでも　げんきな　ポケモンと　いっしょに\nつれてあるいた　ほうが　いいそうな‥‥\pおまえさん　トレーナー　じゃろ？\nしかも　げんきな　ポケモンを　つれておる\pどうかね？\nタマゴを　かえして　みるかね？$"

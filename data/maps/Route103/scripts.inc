@@ -308,14 +308,7 @@ Route103_Text_BrendanDefeated:
 	.string "ふうん\n{PLAYER}って　つよいんだね$"
 
 Route103_Text_BrendanTimeToHeadBack:
-	.string "BRENDAN: I think I get it.\n"
-	.string "I think I know why my dad has his eye\l"
-	.string "out for you now.\p"
-	.string "Look, your POKéMON already likes you,\n"
-	.string "even though you just got it.\p"
-	.string "{PLAYER}, I get the feeling that you\n"
-	.string "could befriend any POKéMON with ease.\p"
-	.string "We should head back to the LAB.$"
+	.string "ユウキ『なるほどな\nオヤジが　おまえに　ちゅうもく\lしてる　わけが　わかったよ\pもらった　ばかりの　ポケモンが\nもう　おまえに　なついてる\p{PLAYER}は　どんな　ポケモンとも\nすぐ　なかよく　なれそうだな\pけんきゅうじょに　もどろうぜ$"
 
 Route103_Text_ShouldHaveBroughtPotion:
 	.string "ぼくの　ポケモン　もう　へろへろ‥‥\nキズぐすり　もってくれば　よかった‥‥$"

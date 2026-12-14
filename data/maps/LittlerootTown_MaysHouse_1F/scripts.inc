@@ -317,16 +317,7 @@ LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs2:
 	step_end
 
 RivalsHouse_1F_Text_OhYoureTheNewNeighbor:
-	.string "Oh, hello. And you are?\p"
-	.string "… … … … … … … … …\n"
-	.string "… … … … … … … … …\p"
-	.string "Oh, you're {PLAYER}{KUN}, our new next-door\n"
-	.string "neighbor! Hi!\p"
-	.string "We have a {STR_VAR_1} about the same\n"
-	.string "age as you.\p"
-	.string "Our {STR_VAR_1} was excited about making\n"
-	.string "a new friend.\p"
-	.string "Our {STR_VAR_1} is upstairs, I think.$"
+	.string "あら　こんにちは　あなたは？\p‥　‥　‥　‥　‥　‥　‥　‥　‥\n‥　‥　‥　‥　‥　‥　‥　‥　‥\pああ！　となりに　ひっこして　きた\n{PLAYER}{KUN}ね！　よろしく！\pうちにも　あなたと　おなじ\nくらいの　{STR_VAR_1}が　いるのよ\p{STR_VAR_1}も　あたらしい　ともだちが\nできるって　たのしみに　してたわ\p{STR_VAR_1}は　2かいに　いると　おもうわ$"
 
 RivalsHouse_1F_Text_LikeChildLikeFather:
 	.string "おとうさんも　あのこに　まけず\nポケモンに　むちゅう　なのよ\pけんきゅうじょに　いなければ\nきっと　どこかの　くさむらにでも\lもぐりに　いってるんじゃ　ないかしら‥‥$"
@@ -335,10 +326,7 @@ RivalsHouse_1F_Text_TooBusyToNoticeVisit:
 	.string "{RIVAL}ったら　せっかく　{PLAYER}{KUN}が\nごあいさつに　きてくれたって　いうのに\lポケモンに　むちゅう　みたいね$"
 
 RivalsHouse_1F_Text_WentOutToRoute103:
-	.string "Oh, {RIVAL} went out to ROUTE 103\n"
-	.string "just a little while ago.\p"
-	.string "Like father, like child.\n"
-	.string "{RIVAL} can't stay quietly at home.$"
+	.string "{RIVAL}なら　ついさっき\n103ばんどうろに　でかけたわよ\pおやに　にて\nいえで　じっと　していられないのね$"
 
 RivalsHouse_1F_Text_ShouldGoHomeEverySoOften:
 	.string "ポケモンと　いっしょに\nぼうけん　するのも　いいけど\pたまには　おうちに　かえって　おかあさんに\nげんきな　かおを　みせてあげてね！\pこころの　なかでは　きっと\n{PLAYER}{KUN}の　こと\lしんぱい　してる　はずだから‥‥$"
@@ -347,26 +335,7 @@ RivalsHouse_1F_Text_MayWhoAreYou:
 	.string "あら？　あなた‥‥だれ？\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\pあなたが　{PLAYER}{KUN}‥‥\nそうか　きょう　ひっこし　だったんだ‥‥\pあ　あたし　ハルカ！\nよ　よろしくね\pあたし‥‥\nせかいじゅうの　ポケモンと\lともだちに　なるのが　ゆめ　なの‥‥\pで　でね\nおとうさん‥‥　オダマキはかせ　から\l{PLAYER}{KUN}の　おはなし　きいて\pあたし　{PLAYER}{KUN}　とも\nおともだちに　なれたらなあ‥‥\lなんて　おもってたの‥‥\pあっ　あたしったら　{PLAYER}{KUN}と\nはじめて　おはなし　してるのに\lなに　いってんだろ‥‥\pてへへ‥‥\pあっ　いけない！\pあたし　おとうさんの　おてつだいで\nやせいの　ポケモン\lつかまえに　いくところ　だったんだ！\pでかける　したくを　するから\n{PLAYER}{KUN}　また　あとでね！$"
 
 RivalsHouse_1F_Text_BrendanWhoAreYou:
-	.string "Hey!\n"
-	.string "You…\p"
-	.string "Who are you?\p"
-	.string "Oh, you're {PLAYER}, aren't you?\n"
-	.string "Moved in next door, right?\p"
-	.string "I didn't know that you're a girl.\p"
-	.string "Dad, PROF. BIRCH, said that our new\n"
-	.string "next-door neighbor is a GYM LEADER's\l"
-	.string "kid, so I assumed you'd be a guy.\p"
-	.string "My name's BRENDAN.\n"
-	.string "So, hi, neighbor!\p"
-	.string "Huh? Hey, {PLAYER}, don't you have\n"
-	.string "a POKéMON?\p"
-	.string "Do you want me to go catch you one?\p"
-	.string "Aw, darn, I forgot…\p"
-	.string "I'm supposed to go help my dad catch\n"
-	.string "some wild POKéMON.\p"
-	.string "Some other time, okay?$"
+	.string "おっ！\nきみ‥\pだれ？\pあ　きみが　{PLAYER}か！\nとなりに　ひっこして　きた　ひと？\pおんなのこ　だったんだ\pオヤジ‥　オダマキはかせが\nとなりに　ジムリーダーの　こどもが\lくるって　いうから　おとこだと　おもってた\pオレ　ユウキ\nよろしくな！\pあれ？　{PLAYER}　ポケモン\nもって　ないの？\pオレが　つかまえて　きて　やろうか？\pあ　しまった　わすれてた‥\pオヤジの　フィールドワークを\nてつだう　ことに　なってたんだ\pまた　こんどな！$"
 
 RivalsHouse_1F_Text_DoYouHavePokemon:
-	.string "Hi, neighbor!\p"
-	.string "Do you already have your\n"
-	.string "own POKéMON?$"
+	.string "やあ　おとなりさん！\pもう　じぶんの　ポケモン\nもってるの？$"

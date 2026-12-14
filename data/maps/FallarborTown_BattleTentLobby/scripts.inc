@@ -310,19 +310,7 @@ FallarborTown_BattleTentLobby_Text_CameToCampOut:
 	.string "‥‥おおっ！\nどうぐが　いっぱいの　ようですな！\pどうぐを　せいりしてから\nまた　おこしくだされ！$"
 
 FallarborTown_BattleTentLobby_Text_ScottLookingForSomeone:
-	.string "SCOTT: Hi, {PLAYER}{KUN}!\n"
-	.string "So you came out to this BATTLE TENT!\p"
-	.string "The people in these parts tend to be\n"
-	.string "easygoing and laid-back.\p"
-	.string "But, you see, what I'm looking for are\n"
-	.string "people with…\p"
-	.string "How should I say this?\p"
-	.string "Someone bursting with the desire\n"
-	.string "and the drive to win.\p"
-	.string "If there were a TRAINER like that,\n"
-	.string "I'd immediately…\p"
-	.string "Whoops! Never mind!\n"
-	.string "Keep working at it!$"
+	.string "エニシダ『やあ　{PLAYER}{KUN}！\nバトルテントに　きてたんだね！\pこの　あたりの　ひとたちは\nのんびり　してる　ひとが　おおいけど\pぼくが　さがしているのは‥\pなんて　いえば　いいかな\pかちたいという　きもちが\nあふれている　ひと　なんだ\pそんな　トレーナーが　いたら\nすぐにでも‥\pおっと！　なんでもないよ！\nがんばってね！$"
 
 FallarborTown_BattleTentLobby_Text_ScottMakeChallenge:
 	.string "エニシダ『わたし　なんかに\nいつまでも　かまって　いないで\lさっそく　チャレンジ\lして　みたら　どうだい？$"

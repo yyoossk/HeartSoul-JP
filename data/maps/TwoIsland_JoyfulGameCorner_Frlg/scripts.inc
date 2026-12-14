@@ -219,8 +219,7 @@ TwoIsland_JoyfulGameCorner_Text_YouRescuedLostelle::
 	.string "マヨを　たすけて　くれたのかい\nありがとうな！\pマヨ　すまねえなあ\nとうちゃん　おまえが\lこわがってたの　しらなくて$"
 
 TwoIsland_JoyfulGameCorner_Text_LostelleItsOkayDaddy::
-	.string "LOSTELLE: It's okay, Daddy.\n"
-	.string "I got to be friends with {PLAYER}!$"
+	.string "リサ『だいじょうぶだよ　パパ\n{PLAYER}と　ともだちに　なったの！$"
 
 TwoIsland_JoyfulGameCorner_Text_ThisIsForMe::
 	.string "え　なんだい　それは\nわしに　くれるっての　かい？\pなんで　わしが　めずらしい　いしを\nすきだって　しってんだい\lうれしいねえ$"

@@ -672,19 +672,10 @@ LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon:
 	.string "オダマキ『せっかく　だから　{STR_VAR_1}に\nニックネームを　つけてみては　どうだい？$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival:
-	.string "PROF. BIRCH: If you work at POKéMON\n"
-	.string "and gain experience, I think you'll make\l"
-	.string "an extremely good TRAINER.\p"
-	.string "My kid, {RIVAL}, is also studying\n"
-	.string "POKéMON while helping me out.\p"
-	.string "{PLAYER}{KUN}, don't you think it might be\n"
-	.string "a good idea to go see {RIVAL}?$"
+	.string "オダマキ『ポケモンと　いっしょに\nけいけんを　つめば　きみは\lすばらしい　トレーナーに　なれるよ\pうちの　{RIVAL}も　てつだいを\nしながら　ポケモンを　しらべて　いるんだ\p{PLAYER}{KUN}　{RIVAL}に\nあいに　いって　みたら　どうかな？$"
 
 LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
-	.string "PROF. BIRCH: Great!\n"
-	.string "{RIVAL} should be happy, too.\p"
-	.string "Get {RIVAL} to teach you what it\n"
-	.string "means to be a TRAINER.$"
+	.string "オダマキ『よし！\n{RIVAL}も　よろこぶよ\p{RIVAL}に　トレーナーの\nいろはを　おそわると　いい$"
 
 LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay:
 	.string "オダマキ『そんなこと　いわずに\nあいに　いったら　どうだろう？$"
@@ -693,30 +684,13 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome:
 	.string "オダマキ『{RIVAL}　だったら\nいえに　かえってるんじゃ　ないのか？\pそれとも　また　どこかの　くさむらに\nもぐりこんで　いるのかも‥‥\pもしも　きみの　ポケモンが　キズついたら\nじぶんの　いえで　やすむと　いいぞ！$"
 
 LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex:
-	.string "PROF. BIRCH: Oh, hi, {PLAYER}{KUN}!\p"
-	.string "I heard you beat {RIVAL} on\n"
-	.string "your first try. That's excellent!\p"
-	.string "{RIVAL}'s been helping with my research\n"
-	.string "for a long time.\p"
-	.string "{RIVAL} has an extensive history as\n"
-	.string "a TRAINER already.\p"
-	.string "Here, {PLAYER}{KUN}, I ordered this for my\n"
-	.string "research, but I think you should have\l"
-	.string "this POKéDEX.$"
+	.string "オダマキ『やあ　{PLAYER}{KUN}！\pはじめての　しょうぶで\n{RIVAL}に　かったんだって？\lたいした　もんだ！\p{RIVAL}は　ずっと　まえから\nわたしの　けんきゅうを　てつだって\pトレーナーとしての\nけいけんも　ながいんだよ\pそうだ　{PLAYER}{KUN}　けんきゅうように\nとりよせた　ものだけど\lこの　ポケモンずかんを　あげよう$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex:
-	.string "{PLAYER} received the POKéDEX!$"
+	.string "{PLAYER}は\nポケモンずかんを　もらった！$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
-	.string "PROF. BIRCH: The POKéDEX is a high-tech\n"
-	.string "tool that automatically makes a record\l"
-	.string "of any POKéMON you meet or catch.\p"
-	.string "My kid, {RIVAL}, goes everywhere\n"
-	.string "with it.\p"
-	.string "Whenever my kid catches a rare POKéMON\n"
-	.string "and records its data in the POKéDEX,\l"
-	.string "why, {RIVAL} looks for me while I'm out\l"
-	.string "doing fieldwork, and shows me.$"
+	.string "オダマキ『ポケモンずかんは\nであったり　つかまえたり　した\lポケモンを　じどうで　きろく　する\lハイテクな　どうぐ　なんだ\pうちの　{RIVAL}も\nいつも　もちあるいて　いてね\pめずらしい　ポケモンを　つかまえて\nずかんに　きろく　すると\lフィールドワーク　ちゅうの　わたしを\lさがして　みせに　くるんだよ$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 	.string "オダマキ『きみの　ゆくてには\nたくさんの　ポケモンが　まっているよ！\pあー　はやく　フィールドワークに\nいきたく　なってきたぞ！$"
@@ -734,10 +708,7 @@ LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext:
 	.string "ハルカ『こんどは　どこまで\nポケモンを　さがしに　いこうかな？$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese:
-	.string "BRENDAN: Huh…\n"
-	.string "So you got a POKéDEX, too.\p"
-	.string "Well then, here.\n"
-	.string "I'll give you these.$"
+	.string "ユウキ『へえ‥\nおまえも　ずかん　もらったのか\pじゃあ　これ\nやるよ$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls:
 	.string "ユウキ『ポケモンが\nたくさん　いると　たのしいからな\pオレ　いろんな　ポケモン　さがすため\nいろんな　ところに　いくんだ\pそして　かっこいい　ポケモンが　いたら\nモンスターボールで　つかまえるんだ$"
@@ -836,18 +807,4 @@ LittlerootTown_ProfessorBirchsLab_Text_BrendanHaveYouGoneToBattleFrontier:
 	.string "ユウキ『やあ　{PLAYER}か！\nバトルフロンティア　って　ところには\lもう　いってみたか？$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
-	.string "… … … … … …\n"
-	.string "… … … … … Beep!\p"
-	.string "SCOTT: Hi, hi, {PLAYER}!\n"
-	.string "It's me, SCOTT.\p"
-	.string "I'm aboard the S.S. TIDAL now.\n"
-	.string "It feels great to be on the sea!\p"
-	.string "By the way…\p"
-	.string "There's this place that I'd like to\n"
-	.string "invite you to for a visit.\p"
-	.string "If you're interested, board a ferry\n"
-	.string "at either SLATEPORT or LILYCOVE.\p"
-	.string "I'll fill you in on the details when\n"
-	.string "we meet. I'll be waiting!\p"
-	.string "… … … … … …\n"
-	.string "… … … … … Click!$"
+	.string "‥　‥　‥　‥　‥　‥\n‥　‥　‥　‥　‥　プルルルル！\pエニシダ『やあ　やあ　{PLAYER}くん！\nぼくだよ　エニシダだよ\pいま　ふねに　のってるんだ\nうみの　うえは　きもちいいね！\pところで‥\pきみを　ぜひ　まねきたい\nばしょが　あるんだ\pきょうみが　あったら\nれんらくせんに　のって　ごらん\pくわしい　ことは　あったときに\nはなすよ　まってるからね！\p‥　‥　‥　‥　‥　‥\n‥　‥　‥　‥　‥　プツッ$"

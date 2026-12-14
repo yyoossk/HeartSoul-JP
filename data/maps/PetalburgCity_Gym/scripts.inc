@@ -1175,21 +1175,7 @@ PetalburgCity_Gym_Text_WallyThankYouBye:
 	.string "ミツル『おじさん\nおかりした　ポケモン　おかえし　します\p{PLAYER}さん　いっしょに　きてくれて\nどうも　ありがとう‥‥\pポケモンを　つかまえることが　できたのは\nふたりの　おかげです！\lつかまえた　ポケモン　たいせつに　しますね\p‥‥あ！　おかあさんが　まってるから\nぼくは　もう　いかなきゃ！\pじゃあね　{PLAYER}さん！$"
 
 PetalburgCity_Gym_Text_DadGoCollectBadges:
-	.string "DAD: Now…\p"
-	.string "{PLAYER}, if you want to become a\n"
-	.string "strong TRAINER, here's my advice.\p"
-	.string "Head for RUSTBORO CITY beyond this\n"
-	.string "town.\p"
-	.string "There, you should challenge\n"
-	.string "the GYM LEADER, ROXANNE.\p"
-	.string "After her, go on to other POKéMON\n"
-	.string "GYMS and defeat their LEADERS.\p"
-	.string "Collect BADGES from them,\n"
-	.string "understood?\p"
-	.string "Of course, I'm a GYM LEADER, too.\n"
-	.string "We'll battle one day, {PLAYER}.\p"
-	.string "But that's only after you become\n"
-	.string "stronger.$"
+	.string "センリ『さて‥\p{PLAYER}　つよい　トレーナーに\nなりたいなら　アドバイスだ\pこの　まちの　さきの\nカナズミシティに　いきなさい\pそこの　ジムリーダー\nツツジに　ちょうせん　するんだ\pそのあと　ほかの　ジムも\nまわって　リーダーに　かつんだ\pバッジを　あつめるんだぞ\nいいな？\pもちろん　わたしも　ジムリーダーだ\nいつか　たたかおう　{PLAYER}\pだが　それは　きみが\nもっと　つよく　なってからだ$"
 
 PetalburgCity_Gym_Text_NormanGoToRustboro:
 	.string "パパ『ん？　カナズミの\nポケモンジムには　いかないのか？\pまだまだ　かけだしの　トレーナーと\nたたかっても　おもしろく　ないからな\p{PLAYER}には　もっと　つよくなって\nわたしの　まえに　あらわれて　ほしいんだ\pそうだな　ジムバッジを\n４つ　あつめられたら　そのときは\l{PLAYER}と　しょうぶ　しよう！$"
@@ -1210,12 +1196,7 @@ PetalburgCity_Gym_Text_ReceivedBalanceBadge:
 	.string "{PLAYER}は　パパから\nバランスバッジを　もらった！$"
 
 PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
-	.string "DAD: With that BADGE, the DEFENSE\n"
-	.string "of all your POKéMON will increase.\p"
-	.string "POKéMON that know the HM move SURF\n"
-	.string "will be able to travel over water.\p"
-	.string "This is my gift to you. {PLAYER}, I'm\n"
-	.string "sure you can use it correctly.$"
+	.string "センリ『その　バッジが　あれば\nポケモンの　ぼうぎょが　あがる\pそれから　ひでんわざ　なみのりを\nおぼえた　ポケモンで　うみを　わたれる\pこれは　わたしからの　おくりものだ\n{PLAYER}なら　ただしく　つかえるはずだ$"
 
 PetalburgCity_Gym_Text_ExplainFacade:
 	.string "パパ『わざマシン４２は　からげんき\pどくや　まひ　やけどに　なると\nわざの　いりょくが　ばいに　なる！\pピンチを　チャンスに\nかえることが　できるかも　しれないな$"

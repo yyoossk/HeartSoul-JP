@@ -138,7 +138,7 @@ SkyPillar_Outside_EventScript_ClosedDoor::
 	end
 
 SkyPillar_Outside_Text_DoorIsClosed:
-	.string "The door is closed.$"
+	.string "とびらは　しまっている$"
 
 SkyPillar_Outside_Text_OpenedDoorToSkyPillar:
 	.string "ミクリ『やっ　ごめん　ごめん！\pあんまり　あわてた　ものだから\nきみを　おいてきて　しまったよ！\pしまっていた　そらのはしらの　とびらは\nわたしが　あけて　おいた\p{PLAYER}{KUN}　さあ　いこう！$"

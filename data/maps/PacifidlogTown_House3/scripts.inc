@@ -31,13 +31,7 @@ PacifidlogTown_House3_EventScript_Girl::
 	end
 
 PacifidlogTown_House3_Text_WillingToTradeIt:
-	.string "Check out this {STR_VAR_2}!\p"
-	.string "It's the {STR_VAR_2} that I caught\n"
-	.string "yesterday to celebrate my birthday!\p"
-	.string "Oh, I can see that you want it!\n"
-	.string "After all, it's priceless!\p"
-	.string "I'll tell you what. I might be willing\n"
-	.string "to trade it for a {STR_VAR_1}.$"
+	.string "みてよ　この　{STR_VAR_2}！\pわたしの　たんじょうびの\nおいわいに　きのう　つかまえた\l{STR_VAR_2}　なんだ！\pあ　ほしそうな　かお　してるね？\nなんたって　かちが　あるもんね！\pそうだなあ‥\n{STR_VAR_1}と　なら\lこうかん　しても　いいかな$"
 
 PacifidlogTown_House3_Text_ItsSubtlyDifferentThankYou:
 	.string "おっ　これが　{STR_VAR_1}　かあー！\nやっぱ　{STR_VAR_2}　とは\lいろいろ　にている　ようで\lびみょうに　ちがうなあ！\pサンキュ！$"

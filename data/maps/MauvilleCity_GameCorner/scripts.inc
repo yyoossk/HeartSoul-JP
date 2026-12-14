@@ -990,8 +990,7 @@ MauvilleCity_GameCorner_Text_NotEnoughCoins:
 
 @ Unused
 MauvilleCity_GameCorner_Text_NoRoomForPlacingDecor:
-	.string "There isn't any room available for\n"
-	.string "placing {STR_VAR_1}.$"
+	.string "{STR_VAR_1}を　おく\nばしょが　もう　ないよ$"
 
 MauvilleCity_GameCorner_Text_OhIsThatSo:
 	.string "あら　そうなの？\nコインを　ためてから\lまた　きてね$"
@@ -1004,7 +1003,7 @@ MauvilleCity_GameCorner_Text_HereYouGo:
 
 @ Unused
 MauvilleCity_GameCorner_Text_CantCarryAnyMore:
-	.string "Oh, you can't carry any more than that.$"
+	.string "あら　それいじょうは\nもてないみたいね$"
 
 MauvilleCity_GameCorner_Text_GotTwoOfSameDollWantOne:
 	.string "まちがえて　おなじ　ドールを\nふたつ　もらっちゃったの\pひとつ　いる？$"

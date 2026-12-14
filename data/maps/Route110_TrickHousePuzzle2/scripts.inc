@@ -100,11 +100,7 @@ Route110_TrickHousePuzzle2_EventScript_Georgia::
 	end
 
 Route110_TrickHousePuzzle2_Text_WroteSecretCodeLockOpened:
-	.string "{PLAYER} wrote down the secret code\n"
-	.string "on the door.\p"
-	.string "“TRICK MASTER is smart.”\n"
-	.string "… … … … … … … …\p"
-	.string "The lock clicked open!$"
+	.string "{PLAYER}は　とびらに\nあいことばを　かいた！\p『からくりだいおう　あたまいい』\n‥　‥　‥　‥　‥　‥　‥　‥\pカチャッと　かぎが　あいた！$"
 
 Route110_TrickHousePuzzle2_Text_TedIntro:
 	.string "どの　スイッチで\nどの　あなが　ふさがるんだ？$"

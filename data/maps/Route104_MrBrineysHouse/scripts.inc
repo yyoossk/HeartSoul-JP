@@ -98,19 +98,7 @@ Route104_MrBrineysHouse_Text_WaitUpPeeko:
 	.string "ハギ『こらこら！\nまて　まて　ピーコちゃん！$"
 
 Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford:
-	.string "Hm? You're {PLAYER}{KUN}!\n"
-	.string "You saved my darling PEEKO!\l"
-	.string "We owe so much to you!\p"
-	.string "What's that?\n"
-	.string "You want to sail with me?\p"
-	.string "Hmhm…\p"
-	.string "You have a LETTER bound for DEWFORD\n"
-	.string "and a package for SLATEPORT, then?\p"
-	.string "Quite the busy life you must lead!\p"
-	.string "But, certainly, what you're asking is\n"
-	.string "no problem at all.\p"
-	.string "You've come to the right man!\n"
-	.string "We'll set sail for DEWFORD.$"
+	.string "ん？　{PLAYER}{KUN}　じゃないか！\nかわいい　ピーコちゃんを\lたすけて　くれた　おんじんじゃ！\pなに？\nわしの　ふねに　のりたいと？\pふむふむ‥\pムロに　とどける　てがみと\nカイナに　とどける　にもつが　あると？\pいそがしい　ことじゃのう！\pもちろん　おやすい　ごようじゃ！\pまかせて　おけ！\nムロへ　しゅっこう　じゃ！$"
 
 Route104_MrBrineysHouse_Text_SetSailForDewford:
 	.string "ハギ『ムロタウン　か\pよっしゃ！　いくぞ　ピーコちゃん！$"

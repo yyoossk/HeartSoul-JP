@@ -258,7 +258,7 @@ Route101_Movement_BirchApproachPlayer:
 	step_end
 
 Route101_Text_HelpMe:
-	.string "H-help me!$"
+	.string "た‥　たすけてくれー！$"
 
 Route101_Text_PleaseHelp:
 	.string "おーい！　そこの　きみ！\nたすけて　おくれーっ！！\pそこに　ある　カバンに\nモンスターボールが　はいってる！$"

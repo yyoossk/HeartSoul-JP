@@ -37,11 +37,7 @@ Route110_TrickHousePuzzle1_EventScript_Robin::
 	end
 
 Route110_TrickHousePuzzle1_Text_WroteSecretCodeLockOpened::
-	.string "{PLAYER} wrote down the secret code\n"
-	.string "on the door.\p"
-	.string "“TRICK MASTER is fabulous.”\n"
-	.string "… … … … … … … …\p"
-	.string "The lock clicked open!$"
+	.string "{PLAYER}は　とびらに\nあいことばを　かいた！\p『からくりだいおう　すばらしい』\n‥　‥　‥　‥　‥　‥　‥　‥\pカチャッと　かぎが　あいた！$"
 
 Route110_TrickHousePuzzle1_Text_SallyIntro:
 	.string "おぼえさせた　ばかりの　いあいぎりで\nきって　きって　きりまくりよ！$"
@@ -59,8 +55,7 @@ Route110_TrickHousePuzzle1_Text_EddieDefeat:
 	.string "おまけに　まけちゃった‥‥$"
 
 Route110_TrickHousePuzzle1_Text_EddiePostBattle:
-	.string "I lost my way, I lost a battle, and I'm\n"
-	.string "now even more lost… I can't get out…$"
+	.string "みちに　まよって　しょうぶに　まけて\nもっと　まよった‥　でられない‥$"
 
 Route110_TrickHousePuzzle1_Text_RobinIntro:
 	.string "カラクリだいおう　って\nなにもの　なのかしら？$"

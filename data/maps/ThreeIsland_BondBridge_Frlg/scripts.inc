@@ -40,7 +40,7 @@ ThreeIsland_BondBridge_Text_AlexisIntro::
 	.string "わーい　わーい！\nポケモンー！$"
 
 ThreeIsland_BondBridge_Text_AlexisDefeat::
-	.string "What happens now?$"
+	.string "これから　どうなるの？$"
 
 ThreeIsland_BondBridge_Text_AlexisPostBattle::
 	.string "あたし　いま\nかったの？　まけたの？$"

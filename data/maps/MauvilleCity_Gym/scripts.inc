@@ -266,8 +266,7 @@ MauvilleCity_Gym_Text_KirkIntro:
 	.string "しびれる　オレの　ハートが\nきみの　やぼうを　ふんさい　するっ！$"
 
 MauvilleCity_Gym_Text_KirkDefeat:
-	.string "That was plugged in, amped up,\n"
-	.string "over-driven electric, man!$"
+	.string "コンセント　さして　フルパワー\nビリビリ　しびれたぜ！$"
 
 MauvilleCity_Gym_Text_KirkPostBattle:
 	.string "ポケモンも　ロックも　ハートが　すべて\nいぇーい！$"

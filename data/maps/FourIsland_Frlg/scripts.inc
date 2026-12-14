@@ -170,25 +170,7 @@ FourIsland_Text_LoreleiMetLaprasAsChild::
 	.string "カンナちゃん\nかえって　いきよった\pいっしょに　いた　ラプラスは\nこどもの　ときに\lいてだきのどうくつで\lであった　ラプラス　じゃろう\pずっと　いっしょ　だったのかのう$"
 
 FourIsland_Text_RivalAlreadyGotEggBeSmellingYa::
-	.string "{RIVAL}: Hey!\n"
-	.string "{PLAYER}!\p"
-	.string "What are you doing here in the\n"
-	.string "SEVII ISLANDS?\p"
-	.string "You should quit copying me,\n"
-	.string "you know?\p"
-	.string "Anyways, I already got my POKéMON\n"
-	.string "EGG, so I'm done with this island.\p"
-	.string "Heh, I bet you don't even know\n"
-	.string "about POKéMON EGGS.\p"
-	.string "You'll never fill your NATIONAL\n"
-	.string "POKéDEX that way.\p"
-	.string "By the way, I saw someone we both\n"
-	.string "know on this island.\p"
-	.string "Why don't you go look around if\n"
-	.string "it makes you curious?\p"
-	.string "Me, I don't have the time to\n"
-	.string "waste.\p"
-	.string "Be smelling ya!$"
+	.string "{RIVAL}『おい！\n{PLAYER}！\pナナシマで　なに　してんだよ\pオレの　まね　ばっかり\nしてんじゃ　ねえよ\pまあ　オレは　もう　タマゴを\nもらったから　この　しまに　ようは　ない\pへっ　どうせ　おまえ\nタマゴの　ことも　しらないだろ\pそんなんじゃ　ぜんこくずかんは\nうまらないぜ\pそうそう　この　しまで\nおたがい　しってる　ひとを　みたぜ\pきに　なるなら　さがして　みな\pオレは　そんな　ひま　ないけどな\pじゃあな！$"
 
 FourIsland_Text_LoreleiHasLotsOfStuffedDolls::
 	.string "あ　みつかっちゃった\nカンナさん　には　ないしょね！\pカンナさんって　ぬいぐるみを\nいっぱい　もってるんだよ！\l４のしまに　かえって　くると\lぬいぐるみが　ふえていくの！$"
