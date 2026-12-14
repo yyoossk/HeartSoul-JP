@@ -291,7 +291,7 @@ MossdeepCity_SpaceCenter_1F_Text_RocketLaunchDemandsPerfection:
 	.string "ロケットを　はっしゃ　するには\n１パーセントの　ミスも　ゆるされない\p９９パーセント　だいじょうぶ　でも\n１パーセント　ダメなら\lすべてが　ダメになる　きびしい　ものだ\pそれでも　やりとげようと　するのは\nそこに　ロマンが　つまっている　からだな$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaHaveSightsOnSpaceCenter:
-	.string "マグマだんの　やつらが\nこの　うちゅうセンターを　ねらっている\pだが　そんなこと　ぐらいで\nロケットの　はっしゃを\lやめるわけには　いかないんだ！$"
+	.string "ロケットだんの　やつらが\nこの　うちゅうセンターを　ねらっている\pだが　そんなこと　ぐらいで\nロケットの　はっしゃを\lやめるわけには　いかないんだ！$"
 
 MossdeepCity_SpaceCenter_1F_Text_FoundThisYouCanHaveIt:
 	.string "かいがんを　さんぽ　していて\nこれを　みつけたんだけど\lぼくは　いらないから　きみに　あげる！$"
@@ -300,25 +300,25 @@ MossdeepCity_SpaceCenter_1F_Text_HoennFamousForMeteorShowers:
 	.string "むかしから　ホウエンちほうは\nいんせきの　おおい　ばしょ　として\lゆうめい　なんだよね$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaCantStealFuelTakeThis:
-	.string "マグマだんに　ロケットねんりょうを\nうばわれる　わけには　いかない！\pでも　かいがんで　みつけた　このいしは\nきみに　あげるよ！$"
+	.string "ロケットだんに　ロケットねんりょうを\nうばわれる　わけには　いかない！\pでも　かいがんで　みつけた　このいしは\nきみに　あげるよ！$"
 
 MossdeepCity_SpaceCenter_1F_Text_CantStrollOnBeachWithMagma:
-	.string "マグマだんを　おっぱらわなきゃ\nかいがんの　さんぽ　どころじゃないね！$"
+	.string "ロケットだんを　おっぱらわなきゃ\nかいがんの　さんぽ　どころじゃないね！$"
 
 MossdeepCity_SpaceCenter_1F_Text_DidPokemonComeFromSpace:
 	.string "ひとに　よっては\nポケモンは　うちゅうから　やってきた！\lって　いうよね！　ほんとう　かなー？$"
 
 MossdeepCity_SpaceCenter_1F_Text_AquaShouldBeatMagma:
-	.string "マグマだん　なんて\nアクアだんが　やっつければ　いいのよ！\pでも　そうすると　こんどは\nアクアだんが　おおきなかおを　するのよね$"
+	.string "ロケットだん　なんて\nだれかが　やっつけて　くれれば\lいいのにね‥‥$"
 
 MossdeepCity_SpaceCenter_1F_Text_RocketsBoggleMyMind:
 	.string "でっかい　てつの　かたまりが\nおおぞらを　つきぬけ\lうちゅうまで　とんで　いく‥‥\pたまげた　もん　だわい$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaWantsToSpoilMyDream:
-	.string "でっかい　てつの　かたまりが\nおおぞらを　つきぬけ\lうちゅうまで　とんで　いく‥‥\pそんな　わしのゆめを　ジャマする\nマグマだんめ！　ぬぬぬ　ゆるさん！$"
+	.string "でっかい　てつの　かたまりが\nおおぞらを　つきぬけ\lうちゅうまで　とんで　いく‥‥\pそんな　わしのゆめを　ジャマする\nロケットだんめ！　ぬぬぬ　ゆるさん！$"
 
 MossdeepCity_SpaceCenter_1F_Text_StevenMagmaCantBeAllowedToTakeFuel:
-	.string "ダイゴ『{PLAYER}{KUN}　そこにある\nよこくじょうは　もう　よんだかい？\pマグマだんは　このしまに　ある\nロケットねんりょうを　ねらっている！\pなにに　つかうのか　しらないけど\nかれらに　わたす　わけには　いかないよ！\pボクは　もうすこし　ここで\nみはって　いるから　きみは　まちでも\lけんぶつ　してきたら　どうかな$"
+	.string "ダイゴ『{PLAYER}{KUN}　そこにある\nよこくじょうは　もう　よんだかい？\pロケットだんは　このしまに　ある\nロケットねんりょうを　ねらっている！\pなにに　つかうのか　しらないけど\nかれらに　わたす　わけには　いかないよ！\pボクは　もうすこし　ここで\nみはって　いるから　きみは　まちでも\lけんぶつ　してきたら　どうかな$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt3Intro:
 	.string "やくそく　どおり　ロケットねんりょうを\nちょうだいしに　きたわよ！$"
@@ -345,16 +345,16 @@ MossdeepCity_SpaceCenter_1F_Text_Grunt4Defeat:
 	.string "コップいっぱいで　いいから\nねんりょう　くれない？$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt4PostBattle:
-	.string "ねんりょうの　つかいみち？\nそんなこと　オレは　しらん！\l２かいに　いる　リーダーに　きいてくれ！$"
+	.string "ねんりょうの　つかいみち？\nそんなこと　オレは　しらん！\l２かいに　いる　かんぶに　きいてくれ！$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt2Intro:
-	.string "リーダーから　だれも　ここを　とおすな\nって　いわれてるんだよ！$"
+	.string "かんぶから　だれも　ここを　とおすな\nって　いわれてるんだよ！$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt2Defeat:
 	.string "あっ　あっ　あっ$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt2PostBattle:
-	.string "リーダーには　オレが　さいごまで\nもちばを　はなれなかった　って\lいっといて　くれよ！$"
+	.string "かんぶには　オレが　さいごまで\nもちばを　はなれなかった　って\lいっといて　くれよ！$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaIntentToStealNotice:
-	.string "これは‥‥\nはんこう　よこくじょう？\p「うちゅうセンターの　みなさん\n　いかが　おすごしで　しょうか\p　ロケットの　ねんりょうは\n　まもなく　われわれが　いただきます\l　イヤだと　いっても　ムダなのでーす\p　もっと　りくちを！\n　　　　　　　　　　　　　　マグマだん$"
+	.string "これは‥‥\nはんこう　よこくじょう？\p「うちゅうセンターの　みなさん\n　いかが　おすごしで　しょうか\p　ロケットの　ねんりょうは\n　まもなく　われわれが　いただきます\l　イヤだと　いっても　ムダなのでーす\p　うちゅうも　われらの　もの！\n　　　　　　　　　　　　　　ロケットだん$"

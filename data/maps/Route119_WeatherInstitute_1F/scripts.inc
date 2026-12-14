@@ -99,7 +99,7 @@ Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather:
 	.string "この　けんきゅうじょの　２かいでは\nホウエンちほうの　てんきの\lうつりかわりを　しらべています\pさいきん　また　あちこちで\nいちじてきな　ひでりや　おおあめが\lかんそく　されている　ようですが‥‥$"
 
 Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo:
-	.string "やあ！\nあなたの　おかげで　たすかりましたよ！\lそれにしても‥‥\pアクアだんの　れんちゅうは\nなにを　するつもり　だったのでしょう？$"
+	.string "やあ！\nあなたの　おかげで　たすかりましたよ！\lそれにしても‥‥\pロケットだんの　れんちゅうは\nなにを　するつもり　だったのでしょう？$"
 
 Route119_WeatherInstitute_1F_Text_TakeRestInBed:
 	.string "ベッドが　ある‥‥\nやすんでいこう$"

@@ -325,7 +325,7 @@ MossdeepCity_Text_SpaceCenterLaunchingRockets:
 	.string "しまの　うちゅうセンター　では\nすんごい　ロケット　とばしとるのよ！$"
 
 MossdeepCity_Text_MossdeepTargetedByMagma:
-	.string "ふなのりの　なかまから　きいたんだけど\nミナモに　すみついていた　アクアだん\lだれかが　やっつけたんだってな！\pでも　こっちの　トクサネは\nマグマだんに　ねらわれてるんだよ‥‥\pあいつらが　なにをするき　なのかは\nうちゅうセンターに　いけば　わかるさ$"
+	.string "ふなのりの　なかまから　きいたんだけど\nミナモに　すみついていた　アクアだん\lだれかが　やっつけたんだってな！\pでも　こっちの　トクサネは\nロケットだんに　ねらわれてるんだよ‥‥\pあいつらが　なにをするき　なのかは\nうちゅうセンターに　いけば　わかるさ$"
 
 MossdeepCity_Text_FeelReliefOnLand:
 	.string "おれは　ふなのり　だから\nやっぱり　うみのほうが　だいじさ！\pでも　ひさしぶりに　りくに　あがると\nやっぱり　ホッと　するんだよな！$"

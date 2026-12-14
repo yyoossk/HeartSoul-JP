@@ -331,19 +331,19 @@ PetalburgWoods_Text_YouHaveToHelpMe:
 	.string "ひやー！\pきみ　ポケモントレーナー　だよね\nおじさんを　たすけてよぉ$"
 
 PetalburgWoods_Text_NoOneCrossesTeamAqua:
-	.string "‥‥ん？　なんだ　おまえ？\nそいつを　かばおう　ってのか？\pアクアだんの　じゃまを　する　やつは\nこどもでも　ようしゃ　しねえ！\lしょうぶ　しやがれ！$"
+	.string "‥‥ん？　なんだ　おまえ？\nそいつを　かばおう　ってのか？\pロケットだんの　じゃまを　する　やつは\nこどもでも　ようしゃ　しねえ！\lしょうぶ　しやがれ！$"
 
 PetalburgWoods_Text_YoureKiddingMe:
 	.string "‥‥つ　つよい　じゃねーか！$"
 
 PetalburgWoods_Text_YouveGotSomeNerve:
-	.string "むむむ‥‥　アクアだんの\nじゃまを　するとは　なんて　やつ！\lもう　いっかい　しょうぶ　しろ！\p‥‥と　いいたい　ところ　だが\nもう　てもちの　ポケモンは　いない\pそれに　カナズミ　シティにも　アクアだんが\nねらっている　ものが　あるからな！\pきょうは　これぐらいに　しといてやらぁ！$"
+	.string "むむむ‥‥　ロケットだんの\nじゃまを　するとは　なんて　やつ！\lもう　いっかい　しょうぶ　しろ！\p‥‥と　いいたい　ところ　だが\nもう　てもちの　ポケモンは　いない\pそれに　カナズミ　シティにも　ロケットだんが\nねらっている　ものが　あるからな！\pきょうは　これぐらいに　しといてやらぁ！$"
 
 PetalburgWoods_Text_ThatWasAwfullyClose:
 	.string "‥‥ふぅ\nあぶない　ところ　だった！\pきみの　おかげで　だいじな　しょるいを\nうばわれないで　すんだよ！\p‥‥そうだ！　おれいに\nスーパーボールを　あげちゃおう！$"
 
 PetalburgWoods_Text_TeamAquaAfterSomethingInRustboro:
-	.string "‥‥そういえば　さっき　アクアだんは\n「カナズミにも　ねらっている　ものがある」\lとか　いってたよね‥‥？$"
+	.string "‥‥そういえば　さっき　ロケットだんは\n「カナズミにも　ねらっている　ものがある」\lとか　いってたよね‥‥？$"
 
 PetalburgWoods_Text_ICantBeWastingTime:
 	.string "たいへんだ！！\nこうしちゃ　いられない！$"

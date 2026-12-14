@@ -1060,7 +1060,7 @@ RustboroCity_Text_WaitDontTakeMyGoods:
 	.string "まってぇー！\pその　にもつを　かえしてぇぇぇー！！$"
 
 RustboroCity_Text_HelpMeIWasRobbed:
-	.string "ああ　きみは！\pトウカのもりで　たすけてくれた\nすてきな　トレーナーじゃ　ないですか！\pおねがいです！\pアクアだんに　うばわれた\nデボンのにもつ　とりかえして　ください！\pあれが　ないと‥‥\nわたし　とても　こまるんです$"
+	.string "ああ　きみは！\pトウカのもりで　たすけてくれた\nすてきな　トレーナーじゃ　ないですか！\pおねがいです！\pロケットだんに　うばわれた\nデボンのにもつ　とりかえして　ください！\pあれが　ないと‥‥\nわたし　とても　こまるんです$"
 
 RustboroCity_Text_ShadyCharacterTookOffTowardsTunnel:
 	.string "さっきの　あやしい　やつは\nむこうの　トンネルの　ほうに\lにげていったと　おもうのですよ$"

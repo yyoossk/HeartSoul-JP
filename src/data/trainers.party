@@ -224,14 +224,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_PETALBURG_WOODS ===
 Name: したっぱ
-Class: Team Aqua
-Pic: Aqua Grunt M
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
 Gender: Male
-Music: Aqua
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
-Poochyena
+Rattata
 Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -315,23 +315,23 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_RUSTURF_TUNNEL ===
 Name: したっぱ
-Class: Team Aqua
-Pic: Aqua Grunt M
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
 Gender: Male
-Music: Aqua
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
-Poochyena
+Rattata
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_1 ===
 Name: したっぱ
-Class: Team Aqua
-Pic: Aqua Grunt M
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
 Gender: Male
-Music: Aqua
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
@@ -339,37 +339,37 @@ Zubat
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Poochyena
+Rattata
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_2 ===
 Name: したっぱ
-Class: Team Aqua
-Pic: Aqua Grunt M
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
 Gender: Male
-Music: Aqua
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
-Poochyena
+Rattata
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Carvanha
+Grimer
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_3 ===
 Name: したっぱ
-Class: Team Aqua
-Pic: Aqua Grunt M
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
 Gender: Male
-Music: Aqua
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
-Poochyena
+Rattata
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -377,7 +377,7 @@ Zubat
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Carvanha
+Grimer
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -413,14 +413,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_1 ===
 Name: したっぱ
-Class: Team Magma
-Pic: Magma Grunt M
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
 Gender: Male
-Music: Magma
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
-Numel
+Koffing
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -469,14 +469,14 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_4 ===
 Name: したっぱ
-Class: Team Aqua
-Pic: Aqua Grunt F
+Class: Team Rocket Hns
+Pic: Rocket Grunt F Hns
 Gender: Female
-Music: Aqua
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
-Carvanha
+Grimer
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -555,19 +555,20 @@ Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_SHELLY_WEATHER_INSTITUTE ===
-Name: イズミ
-Class: Aqua Admin
-Pic: Aqua Admin F
+Name: アテナ
+Class: Rocket Admin Hns
+Pic: Ariana Hns
 Gender: Female
-Music: Aqua
+Music: Rocket
+Mugshot: Dark Red
 Double Battle: No
 AI: Basic Trainer
 
-Carvanha
+Arbok
 Level: 28
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-Mightyena
+Murkrow
 Level: 28
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
@@ -2155,22 +2156,22 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_2 ===
 Name: したっぱ
-Class: Team Magma
-Pic: Magma Grunt M
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
 Gender: Male
-Music: Magma
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
-Mightyena
+Raticate
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Mightyena
+Raticate
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Numel
+Koffing
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -9363,19 +9364,20 @@ Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TABITHA_MOSSDEEP ===
-Name: ホムラ
-Class: Magma Admin
-Pic: Magma Admin
+Name: ランス
+Class: Rocket Admin Hns
+Pic: Proton Hns
 Gender: Male
-Music: Magma
+Music: Rocket
+Mugshot: Dark Red
 Double Battle: No
 AI: Check Bad Move
 
-Camerupt
+Weezing
 Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Mightyena
+Raticate
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -10762,10 +10764,10 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_3 ===
 Name: したっぱ
-Class: Team Magma
-Pic: Magma Grunt F
+Class: Team Rocket Hns
+Pic: Rocket Grunt F Hns
 Gender: Female
-Music: Magma
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
@@ -10773,29 +10775,29 @@ Zubat
 Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Poochyena
+Rattata
 Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_4 ===
 Name: したっぱ
-Class: Team Magma
-Pic: Magma Grunt M
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
 Gender: Male
-Music: Magma
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
-Baltoy
+Ekans
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_5 ===
 Name: したっぱ
-Class: Team Magma
-Pic: Magma Grunt M
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
 Gender: Male
-Music: Magma
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
@@ -10805,27 +10807,27 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_6 ===
 Name: したっぱ
-Class: Team Magma
-Pic: Magma Grunt M
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
 Gender: Male
-Music: Magma
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
-Mightyena
+Raticate
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_7 ===
 Name: したっぱ
-Class: Team Magma
-Pic: Magma Grunt M
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
 Gender: Male
-Music: Magma
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
-Baltoy
+Ekans
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -10908,10 +10910,10 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_5 ===
 Name: したっぱ
-Class: Team Aqua
-Pic: Aqua Grunt F
+Class: Team Rocket Hns
+Pic: Rocket Grunt F Hns
 Gender: Female
-Music: Aqua
+Music: Rocket
 Double Battle: No
 AI: Check Bad Move
 
@@ -10919,7 +10921,7 @@ Zubat
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Poochyena
+Rattata
 Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
@@ -13527,15 +13529,16 @@ Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MAXIE_MOSSDEEP ===
-Name: マツブサ
-Class: Magma Leader
-Pic: Magma Leader Maxie
+Name: ラムダ
+Class: Rocket Admin Hns
+Pic: Petrel Hns
 Gender: Male
-Music: Magma
+Music: Rocket
+Mugshot: Dark Red
 Double Battle: No
 AI: Basic Trainer
 
-Mightyena
+Raticate
 Level: 42
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
@@ -13543,7 +13546,7 @@ Crobat
 Level: 43
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
-Camerupt
+Weezing
 Level: 44
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 

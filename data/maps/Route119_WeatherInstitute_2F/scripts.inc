@@ -210,16 +210,16 @@ Route119_WeatherInstitute_2F_Text_Grunt2Defeat:
 	.string "こんな　こどもに　じゃま　されるのか！？$"
 
 Route119_WeatherInstitute_2F_Text_Grunt2PostBattle:
-	.string "ここで　うみだされた　ポケモンが\nもし　てんきを　じゆうに　あやつれるなら\lぜったい　アクアだんに　ひつよう　だぜ！$"
+	.string "ここで　うみだされた　ポケモンが\nもし　てんきを　じゆうに　あやつれるなら\lぜったい　ロケットだんに　ひつよう　だぜ！$"
 
 Route119_WeatherInstitute_2F_Text_Grunt3Intro:
-	.string "おれたち　アクアだん！\nめずらしい　ものが　ある　ところなら\lどこにでも　あらわれる！$"
+	.string "おれたち　ロケットだん！\nめずらしい　ものが　ある　ところなら\lどこにでも　あらわれる！$"
 
 Route119_WeatherInstitute_2F_Text_Grunt3Defeat:
 	.string "こいつは　まいった！$"
 
 Route119_WeatherInstitute_2F_Text_Grunt3PostBattle:
-	.string "アクアだんの　りそうを　しらないくせに\nじゃま　するんじゃ　ないよ！$"
+	.string "ロケットだんの　りそうを　しらないくせに\nじゃま　するんじゃ　ないよ！$"
 
 Route119_WeatherInstitute_2F_Text_Grunt5Intro:
 	.string "あなたも　てんきに　かんけいのある\nポケモンを　さがしに　きたの？\pだめよ！\nあたしたちが　さきに　いただくんだから！$"
@@ -231,19 +231,19 @@ Route119_WeatherInstitute_2F_Text_Grunt5PostBattle:
 	.string "ふん　いいさ！\pあたしたちが　ほんとうに　ほしいのは\nもっと　ほかに‥‥　イヒヒヒ$"
 
 Route119_WeatherInstitute_2F_Text_ShellyIntro:
-	.string "オーッホッホ！\pわれわれ　アクアだんの\nじゃまを　しようと　いうの！？\pもう　こわいものしらず　といおうか\nただの　おろかものと　いおうか‥‥\pかわいすぎて　にくらしく　なっちゃう！\nやっつけて　あげるわね！$"
+	.string "あら　ぼうや‥‥\pわたしたち　ロケットだんの\nじゃまを　しようと　いうの？\pこわいものしらず　なのか\nただの　おろかもの　なのか‥‥\pいいわ　すこし　おしおき\nして　あげる！$"
 
 Route119_WeatherInstitute_2F_Text_ShellyDefeat:
-	.string "オーッホッホ！\nつよくて　にくらしく　なっちゃうわ！$"
+	.string "‥‥やるじゃない\nにくらしい　こね！$"
 
 Route119_WeatherInstitute_2F_Text_ShellyPostBattle:
-	.string "マグマだん　だけでも　めざわり　なのに\nあなた　どうして　わたしたちの　まわりを\lチョロチョロ　かぎまわって　いるの！$"
+	.string "どうして　あなたは　わたしたち\nロケットだんの　まわりを\lチョロチョロ　かぎまわって　いるのかしら$"
 
 Route119_WeatherInstitute_2F_Text_TeamMagmaJustPassedBy:
-	.string "たいへんです！\pたったいま　マグマだんの　れんちゅうが\nてんきけんきゅうじょを　つうかして\lおくりびやま　ほうめんに\lむかって　いきました！$"
+	.string "アテナさま！　たいへんです！\pほんぶから　すぐに　もどれと\nれんらくが　はいりました！$"
 
 Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre:
-	.string "なんですって！\pえーい　こうしちゃ　いられない\nわれわれも　おくりびやまに　いそぐわよ！\pオーッホッホ！\nマグマだんめ　まってなさーい！$"
+	.string "なんですって！\pしかたないわね‥‥\nここは　ひきあげるわよ！\pぼうや　つぎは　こうは\nいかないから　おぼえて　おきなさい！$"
 
 Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon:
 	.string "ありがとうよ\nきみの　おかげで　たすかったよ\pおれいと　いっては　なんだが\nこの　ポケモンを　もらって　おくれ$"
