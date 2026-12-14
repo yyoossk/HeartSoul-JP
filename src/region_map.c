@@ -97,6 +97,10 @@ static void RegionMap_SetBG2XAndBG2Y(s16 x, s16 y);
 static void InitMapBasedOnPlayerLocation(void);
 static void RegionMap_InitializeStateBasedOnSSTidalLocation(void);
 static u8 GetMapsecType(mapsec_u16_t mapSecId);
+#if IS_HNS
+static bool32 IsHoennMapSec3(u32 mapSecId);
+static bool32 IsSeviiMapSec3(u32 mapSecId);
+#endif
 static mapsec_u16_t CorrectSpecialMapSecId_Internal(mapsec_u16_t mapSecId);
 static mapsec_u16_t GetTerraOrMarineCaveMapSecId(void);
 static void GetMarineCaveCoords(u16 *x, u16 *y);
@@ -284,6 +288,8 @@ const struct RegionMapLocation *GetActiveRegionMapEntries(void)
 {
 #if IS_HNS
     const struct RegionMapLocation *entries;
+    if (IsHoennMapSec3(gMapHeader.regionMapSectionId) || IsSeviiMapSec3(gMapHeader.regionMapSectionId))
+        return gRegionMapEntries; // 3ちほうばん
     if (FlagGet(FLAG_VISITED_KANTO))
         entries = sRegionMapEntries_Johto;
     else
@@ -1734,9 +1740,32 @@ void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y)
     }
 }
 
+#if IS_HNS
+// 3ちほうばん: ホウエン・ナナシマの地名か
+static bool32 IsHoennMapSec3(u32 mapSecId)
+{
+    return (mapSecId >= HOENN3_MAPSEC_START && mapSecId <= HOENN3_MAPSEC_END) || mapSecId == MAPSEC_LILYCOVE_CITY;
+}
+static bool32 IsSeviiMapSec3(u32 mapSecId)
+{
+    return mapSecId >= SEVII3_MAPSEC_START && mapSecId <= SEVII3_MAPSEC_END;
+}
+#endif
+
 enum RegionMapType GetRegionMapType(u32 mapSecId)
 {
 #if IS_HNS
+    if (IsHoennMapSec3(mapSecId))
+        return REGION_MAP_HOENN;
+    if (IsSeviiMapSec3(mapSecId))
+    {
+        switch (GetKantoSubregion(mapSecId))
+        {
+        case KANTO_SUBREGION_SEVII45: return REGION_MAP_SEVII45;
+        case KANTO_SUBREGION_SEVII67: return REGION_MAP_SEVII67;
+        default:                      return REGION_MAP_SEVII123;
+        }
+    }
     if (FlagGet(FLAG_VISITED_KANTO))
         return REGION_MAP_JK;
     return REGION_MAP_JOHTO;
@@ -1773,6 +1802,14 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     x -= MAPCURSOR_X_MIN;
 
 #if IS_HNS
+    switch (GetRegionMapType(gMapHeader.regionMapSectionId)) // 3ちほうばん
+    {
+    case REGION_MAP_HOENN:    return sRegionMap_MapSectionLayout[y][x];
+    case REGION_MAP_SEVII123: return sRegionMapSections_Sevii123[y][x];
+    case REGION_MAP_SEVII45:  return sRegionMapSections_Sevii45[y][x];
+    case REGION_MAP_SEVII67:  return sRegionMapSections_Sevii67[y][x];
+    default: break;
+    }
     if (FlagGet(FLAG_VISITED_KANTO))
         return sRegionMapSections_JK[y][x];
     return sRegionMapSections_Johto[y][x];
@@ -2014,7 +2051,7 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     {
     case MAPSEC_NONE:
         return MAPSECTYPE_NONE;
-#if !IS_HNS
+#if 1 // 3ちほうばん: hns でもホウエンの町へ そらをとぶ
     case MAPSEC_LITTLEROOT_TOWN:
         return FlagGet(FLAG_VISITED_LITTLEROOT_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_OLDALE_TOWN:
@@ -2152,7 +2189,7 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     case MAPSEC_ROUTE_4:
         return FlagGet(FLAG_VISITED_ROUTE4) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
 #endif
-#if !IS_HNS
+#if 1 // 3ちほうばん: hns でもナナシマへ そらをとぶ
     case MAPSEC_ONE_ISLAND:
         return FlagGet(FLAG_WORLD_MAP_ONE_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_TWO_ISLAND:
@@ -2167,6 +2204,8 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
         return FlagGet(FLAG_WORLD_MAP_SEVEN_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_SIX_ISLAND:
         return FlagGet(FLAG_WORLD_MAP_SIX_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+#endif
+#if !IS_HNS
     case MAPSEC_ROUTE_4_POKECENTER:
         return FlagGet(FLAG_WORLD_MAP_ROUTE4_POKEMON_CENTER_1F) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_ROUTE_10_POKECENTER:

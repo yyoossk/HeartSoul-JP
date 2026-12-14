@@ -6,7 +6,8 @@
       "x": 4,
       "y": 11,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_OLDALE_TOWN",
@@ -14,7 +15,8 @@
       "x": 4,
       "y": 9,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_DEWFORD_TOWN",
@@ -22,7 +24,8 @@
       "x": 2,
       "y": 14,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_LAVARIDGE_TOWN",
@@ -30,7 +33,8 @@
       "x": 5,
       "y": 3,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_FALLARBOR_TOWN",
@@ -38,7 +42,8 @@
       "x": 3,
       "y": 0,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_VERDANTURF_TOWN",
@@ -46,7 +51,8 @@
       "x": 4,
       "y": 6,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_PACIFIDLOG_TOWN",
@@ -54,7 +60,8 @@
       "x": 17,
       "y": 10,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_PETALBURG_CITY",
@@ -62,7 +69,8 @@
       "x": 1,
       "y": 9,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_SLATEPORT_CITY",
@@ -70,7 +78,8 @@
       "x": 8,
       "y": 10,
       "width": 1,
-      "height": 2
+      "height": 2,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_MAUVILLE_CITY",
@@ -78,7 +87,8 @@
       "x": 8,
       "y": 6,
       "width": 2,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_RUSTBORO_CITY",
@@ -86,7 +96,8 @@
       "x": 0,
       "y": 5,
       "width": 1,
-      "height": 2
+      "height": 2,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_FORTREE_CITY",
@@ -94,7 +105,8 @@
       "x": 12,
       "y": 0,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_LILYCOVE_CITY",
@@ -111,7 +123,8 @@
       "x": 24,
       "y": 5,
       "width": 2,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_SOOTOPOLIS_CITY",
@@ -119,7 +132,8 @@
       "x": 21,
       "y": 7,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_EVER_GRANDE_CITY",
@@ -127,7 +141,8 @@
       "x": 27,
       "y": 8,
       "width": 1,
-      "height": 2
+      "height": 2,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_101",
@@ -135,7 +150,8 @@
       "x": 4,
       "y": 10,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_102",
@@ -143,7 +159,8 @@
       "x": 2,
       "y": 9,
       "width": 2,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_103",
@@ -151,7 +168,8 @@
       "x": 4,
       "y": 8,
       "width": 4,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_104",
@@ -159,7 +177,8 @@
       "x": 0,
       "y": 7,
       "width": 1,
-      "height": 3
+      "height": 3,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_105",
@@ -167,7 +186,8 @@
       "x": 0,
       "y": 10,
       "width": 1,
-      "height": 3
+      "height": 3,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_106",
@@ -175,7 +195,8 @@
       "x": 0,
       "y": 13,
       "width": 2,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_107",
@@ -183,7 +204,8 @@
       "x": 3,
       "y": 14,
       "width": 3,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_108",
@@ -191,7 +213,8 @@
       "x": 6,
       "y": 14,
       "width": 2,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_109",
@@ -199,7 +222,8 @@
       "x": 8,
       "y": 12,
       "width": 1,
-      "height": 3
+      "height": 3,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_110",
@@ -207,7 +231,8 @@
       "x": 8,
       "y": 7,
       "width": 1,
-      "height": 3
+      "height": 3,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_111",
@@ -215,7 +240,8 @@
       "x": 8,
       "y": 0,
       "width": 1,
-      "height": 6
+      "height": 6,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_112",
@@ -223,7 +249,8 @@
       "x": 6,
       "y": 3,
       "width": 2,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_113",
@@ -231,7 +258,8 @@
       "x": 4,
       "y": 0,
       "width": 4,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_114",
@@ -239,7 +267,8 @@
       "x": 1,
       "y": 0,
       "width": 2,
-      "height": 3
+      "height": 3,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_115",
@@ -247,7 +276,8 @@
       "x": 0,
       "y": 2,
       "width": 1,
-      "height": 3
+      "height": 3,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_116",
@@ -255,7 +285,8 @@
       "x": 1,
       "y": 5,
       "width": 4,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_117",
@@ -263,7 +294,8 @@
       "x": 5,
       "y": 6,
       "width": 3,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_118",
@@ -271,7 +303,8 @@
       "x": 10,
       "y": 6,
       "width": 2,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_119",
@@ -279,7 +312,8 @@
       "x": 11,
       "y": 0,
       "width": 1,
-      "height": 6
+      "height": 6,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_120",
@@ -287,7 +321,8 @@
       "x": 13,
       "y": 0,
       "width": 1,
-      "height": 4
+      "height": 4,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_121",
@@ -295,7 +330,8 @@
       "x": 14,
       "y": 3,
       "width": 4,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_122",
@@ -303,7 +339,8 @@
       "x": 16,
       "y": 4,
       "width": 1,
-      "height": 2
+      "height": 2,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_123",
@@ -311,7 +348,8 @@
       "x": 12,
       "y": 6,
       "width": 5,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_124",
@@ -319,7 +357,8 @@
       "x": 20,
       "y": 3,
       "width": 4,
-      "height": 3
+      "height": 3,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_125",
@@ -327,7 +366,8 @@
       "x": 24,
       "y": 3,
       "width": 2,
-      "height": 2
+      "height": 2,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_126",
@@ -335,7 +375,8 @@
       "x": 20,
       "y": 6,
       "width": 3,
-      "height": 3
+      "height": 3,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_127",
@@ -343,7 +384,8 @@
       "x": 23,
       "y": 6,
       "width": 3,
-      "height": 3
+      "height": 3,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_128",
@@ -351,7 +393,8 @@
       "x": 23,
       "y": 9,
       "width": 4,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_129",
@@ -359,7 +402,8 @@
       "x": 24,
       "y": 10,
       "width": 2,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_130",
@@ -367,7 +411,8 @@
       "x": 21,
       "y": 10,
       "width": 3,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_131",
@@ -375,7 +420,8 @@
       "x": 18,
       "y": 10,
       "width": 3,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_132",
@@ -383,7 +429,8 @@
       "x": 15,
       "y": 10,
       "width": 2,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_133",
@@ -391,7 +438,8 @@
       "x": 12,
       "y": 10,
       "width": 3,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ROUTE_134",
@@ -399,7 +447,8 @@
       "x": 9,
       "y": 10,
       "width": 3,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_UNDERWATER_124",
@@ -407,7 +456,8 @@
       "x": 20,
       "y": 3,
       "width": 4,
-      "height": 3
+      "height": 3,
+      "hns3_alias": "MAPSEC_ROUTE_124"
     },
     {
       "id": "MAPSEC_UNDERWATER_126",
@@ -415,7 +465,8 @@
       "x": 20,
       "y": 6,
       "width": 3,
-      "height": 3
+      "height": 3,
+      "hns3_alias": "MAPSEC_ROUTE_126"
     },
     {
       "id": "MAPSEC_UNDERWATER_127",
@@ -423,7 +474,8 @@
       "x": 23,
       "y": 6,
       "width": 3,
-      "height": 3
+      "height": 3,
+      "hns3_alias": "MAPSEC_ROUTE_127"
     },
     {
       "id": "MAPSEC_UNDERWATER_128",
@@ -431,7 +483,8 @@
       "x": 23,
       "y": 9,
       "width": 4,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_ROUTE_128"
     },
     {
       "id": "MAPSEC_UNDERWATER_SOOTOPOLIS",
@@ -439,7 +492,8 @@
       "x": 21,
       "y": 7,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_SOOTOPOLIS_CITY"
     },
     {
       "id": "MAPSEC_GRANITE_CAVE",
@@ -447,7 +501,8 @@
       "x": 1,
       "y": 13,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_MT_CHIMNEY",
@@ -455,7 +510,8 @@
       "x": 6,
       "y": 2,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_SAFARI_ZONE",
@@ -481,7 +537,8 @@
       "x": 0,
       "y": 8,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_RUSTURF_TUNNEL",
@@ -489,7 +546,8 @@
       "x": 2,
       "y": 5,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ABANDONED_SHIP",
@@ -506,7 +564,8 @@
       "x": 8,
       "y": 7,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_METEOR_FALLS",
@@ -514,7 +573,8 @@
       "x": 0,
       "y": 3,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_METEOR_FALLS2",
@@ -522,7 +582,8 @@
       "x": 1,
       "y": 2,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_METEOR_FALLS"
     },
     {
       "id": "MAPSEC_MT_PYRE",
@@ -530,7 +591,8 @@
       "x": 16,
       "y": 4,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_AQUA_HIDEOUT_OLD",
@@ -538,7 +600,8 @@
       "x": 19,
       "y": 3,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_AQUA_HIDEOUT"
     },
     {
       "id": "MAPSEC_SHOAL_CAVE",
@@ -546,7 +609,8 @@
       "x": 24,
       "y": 4,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_SEAFLOOR_CAVERN",
@@ -554,7 +618,8 @@
       "x": 24,
       "y": 9,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_UNDERWATER_SEAFLOOR_CAVERN",
@@ -562,7 +627,8 @@
       "x": 24,
       "y": 9,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_SEAFLOOR_CAVERN"
     },
     {
       "id": "MAPSEC_VICTORY_ROAD",
@@ -579,7 +645,8 @@
       "x": 17,
       "y": 10,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_CAVE_OF_ORIGIN",
@@ -587,7 +654,8 @@
       "x": 21,
       "y": 7,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_SOUTHERN_ISLAND",
@@ -604,7 +672,8 @@
       "x": 6,
       "y": 3,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_FIERY_PATH2",
@@ -612,7 +681,8 @@
       "x": 7,
       "y": 3,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_FIERY_PATH"
     },
     {
       "id": "MAPSEC_JAGGED_PASS",
@@ -620,7 +690,8 @@
       "x": 6,
       "y": 3,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_JAGGED_PASS2",
@@ -628,7 +699,8 @@
       "x": 7,
       "y": 2,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_JAGGED_PASS"
     },
     {
       "id": "MAPSEC_SEALED_CHAMBER",
@@ -636,7 +708,8 @@
       "x": 11,
       "y": 10,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_UNDERWATER_SEALED_CHAMBER",
@@ -644,7 +717,8 @@
       "x": 11,
       "y": 10,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_SEALED_CHAMBER"
     },
     {
       "id": "MAPSEC_SCORCHED_SLAB",
@@ -652,7 +726,8 @@
       "x": 13,
       "y": 0,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ISLAND_CAVE",
@@ -660,7 +735,8 @@
       "x": 0,
       "y": 10,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_DESERT_RUINS",
@@ -668,7 +744,8 @@
       "x": 8,
       "y": 3,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ANCIENT_TOMB",
@@ -676,11 +753,13 @@
       "x": 13,
       "y": 2,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_INSIDE_OF_TRUCK",
-      "name": "トラックのなか"
+      "name": "トラックのなか",
+      "hns3_alias": "MAPSEC_LITTLEROOT_TOWN"
     },
     {
       "id": "MAPSEC_SKY_PILLAR",
@@ -688,11 +767,13 @@
       "x": 19,
       "y": 10,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_SECRET_BASE",
-      "name": "ひみつきち"
+      "name": "ひみつきち",
+      "hns3_alias": "MAPSEC_ROUTE_119"
     },
     {
       "id": "MAPSEC_DYNAMIC"
@@ -1186,7 +1267,8 @@
       "x": 1,
       "y": 8,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_TWO_ISLAND",
@@ -1194,7 +1276,8 @@
       "x": 9,
       "y": 9,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_THREE_ISLAND",
@@ -1202,7 +1285,8 @@
       "x": 18,
       "y": 12,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_FOUR_ISLAND",
@@ -1210,7 +1294,8 @@
       "x": 3,
       "y": 4,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_FIVE_ISLAND",
@@ -1218,7 +1303,8 @@
       "x": 16,
       "y": 11,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_SEVEN_ISLAND",
@@ -1226,7 +1312,8 @@
       "x": 5,
       "y": 8,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_SIX_ISLAND",
@@ -1234,7 +1321,8 @@
       "x": 17,
       "y": 5,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_KINDLE_ROAD",
@@ -1242,7 +1330,8 @@
       "x": 2,
       "y": 3,
       "width": 1,
-      "height": 6
+      "height": 6,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_TREASURE_BEACH",
@@ -1250,7 +1339,8 @@
       "x": 1,
       "y": 9,
       "width": 1,
-      "height": 2
+      "height": 2,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_CAPE_BRINK",
@@ -1258,7 +1348,8 @@
       "x": 9,
       "y": 7,
       "width": 1,
-      "height": 2
+      "height": 2,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_BOND_BRIDGE",
@@ -1266,7 +1357,8 @@
       "x": 13,
       "y": 12,
       "width": 4,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_THREE_ISLE_PORT",
@@ -1274,7 +1366,8 @@
       "x": 18,
       "y": 13,
       "width": 2,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_RESORT_GORGEOUS",
@@ -1282,7 +1375,8 @@
       "x": 16,
       "y": 9,
       "width": 3,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_WATER_LABYRINTH",
@@ -1290,7 +1384,8 @@
       "x": 14,
       "y": 10,
       "width": 3,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_FIVE_ISLE_MEADOW",
@@ -1298,7 +1393,8 @@
       "x": 17,
       "y": 10,
       "width": 1,
-      "height": 3
+      "height": 3,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_MEMORIAL_PILLAR",
@@ -1306,7 +1402,8 @@
       "x": 18,
       "y": 12,
       "width": 1,
-      "height": 3
+      "height": 3,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_OUTCAST_ISLAND",
@@ -1314,7 +1411,8 @@
       "x": 15,
       "y": 0,
       "width": 1,
-      "height": 3
+      "height": 3,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_GREEN_PATH",
@@ -1322,7 +1420,8 @@
       "x": 15,
       "y": 3,
       "width": 3,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_WATER_PATH",
@@ -1330,7 +1429,8 @@
       "x": 18,
       "y": 3,
       "width": 1,
-      "height": 5
+      "height": 5,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_RUIN_VALLEY",
@@ -1338,7 +1438,8 @@
       "x": 16,
       "y": 7,
       "width": 2,
-      "height": 2
+      "height": 2,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_TRAINER_TOWER",
@@ -1346,7 +1447,8 @@
       "x": 5,
       "y": 6,
       "width": 1,
-      "height": 2
+      "height": 2,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_CANYON_ENTRANCE",
@@ -1354,7 +1456,8 @@
       "x": 5,
       "y": 9,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_SEVAULT_CANYON",
@@ -1362,7 +1465,8 @@
       "x": 6,
       "y": 9,
       "width": 1,
-      "height": 3
+      "height": 3,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_TANOBY_RUINS",
@@ -1370,7 +1474,8 @@
       "x": 3,
       "y": 12,
       "width": 7,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_SEVII_ISLE_22",
@@ -1378,7 +1483,8 @@
       "x": 9,
       "y": 12,
       "width": 1,
-      "height": 3
+      "height": 3,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_SEVII_ISLE_23",
@@ -1386,7 +1492,8 @@
       "x": 3,
       "y": 14,
       "width": 6,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_SEVII_ISLE_24",
@@ -1394,7 +1501,8 @@
       "x": 2,
       "y": 12,
       "width": 1,
-      "height": 3
+      "height": 3,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_NAVEL_ROCK_FRLG",
@@ -1410,7 +1518,8 @@
       "x": 2,
       "y": 3,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_BERRY_FOREST",
@@ -1418,7 +1527,8 @@
       "x": 14,
       "y": 12,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_ICEFALL_CAVE",
@@ -1426,7 +1536,8 @@
       "x": 3,
       "y": 4,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_ROCKET_WAREHOUSE",
@@ -1434,7 +1545,8 @@
       "x": 17,
       "y": 11,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_TRAINER_TOWER_2",
@@ -1442,7 +1554,8 @@
       "x": 5,
       "y": 6,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_DOTTED_HOLE",
@@ -1450,7 +1563,8 @@
       "x": 16,
       "y": 8,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_LOST_CAVE",
@@ -1458,7 +1572,8 @@
       "x": 18,
       "y": 9,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_PATTERN_BUSH",
@@ -1466,7 +1581,8 @@
       "x": 17,
       "y": 3,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_ALTERING_CAVE_FRLG",
@@ -1474,7 +1590,8 @@
       "x": 15,
       "y": 0,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_TANOBY_CHAMBERS",
@@ -1482,7 +1599,8 @@
       "x": 9,
       "y": 12,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_THREE_ISLE_PATH",
@@ -1490,7 +1608,8 @@
       "x": 18,
       "y": 13,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_TANOBY_KEY",
@@ -1498,7 +1617,8 @@
       "x": 6,
       "y": 9,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_BIRTH_ISLAND_FRLG",
@@ -1514,7 +1634,8 @@
       "x": 9,
       "y": 12,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_TANOBY_CHAMBERS"
     },
     {
       "id": "MAPSEC_LIPTOO_CHAMBER",
@@ -1522,7 +1643,8 @@
       "x": 9,
       "y": 12,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_TANOBY_CHAMBERS"
     },
     {
       "id": "MAPSEC_WEEPTH_CHAMBER",
@@ -1530,7 +1652,8 @@
       "x": 9,
       "y": 12,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_TANOBY_CHAMBERS"
     },
     {
       "id": "MAPSEC_DILFORD_CHAMBER",
@@ -1538,7 +1661,8 @@
       "x": 9,
       "y": 12,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_TANOBY_CHAMBERS"
     },
     {
       "id": "MAPSEC_SCUFIB_CHAMBER",
@@ -1546,7 +1670,8 @@
       "x": 9,
       "y": 12,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_TANOBY_CHAMBERS"
     },
     {
       "id": "MAPSEC_RIXY_CHAMBER",
@@ -1554,7 +1679,8 @@
       "x": 9,
       "y": 12,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_TANOBY_CHAMBERS"
     },
     {
       "id": "MAPSEC_VIAPOIS_CHAMBER",
@@ -1562,11 +1688,13 @@
       "x": 9,
       "y": 12,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_TANOBY_CHAMBERS"
     },
     {
       "id": "MAPSEC_EMBER_SPA",
-      "name": "ともしびおんせん"
+      "name": "ともしびおんせん",
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_SPECIAL_AREA",
@@ -1578,7 +1706,8 @@
       "x": 19,
       "y": 3,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_MAGMA_HIDEOUT",
@@ -1586,7 +1715,8 @@
       "x": 6,
       "y": 3,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_MIRAGE_TOWER",
@@ -1594,7 +1724,8 @@
       "x": 8,
       "y": 2,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_BIRTH_ISLAND",
@@ -1612,19 +1743,23 @@
       "x": 22,
       "y": 12,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_MARINE_CAVE",
-      "name": "かいていのほらあな"
+      "name": "かいていのほらあな",
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_UNDERWATER_MARINE_CAVE",
-      "name": "かいてい"
+      "name": "かいてい",
+      "hns3_alias": "MAPSEC_MARINE_CAVE"
     },
     {
       "id": "MAPSEC_TERRA_CAVE",
-      "name": "だいちのほらあな"
+      "name": "だいちのほらあな",
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_UNDERWATER_105",
@@ -1632,7 +1767,8 @@
       "x": 0,
       "y": 10,
       "width": 1,
-      "height": 3
+      "height": 3,
+      "hns3_alias": "MAPSEC_ROUTE_105"
     },
     {
       "id": "MAPSEC_UNDERWATER_125",
@@ -1640,7 +1776,8 @@
       "x": 24,
       "y": 3,
       "width": 2,
-      "height": 2
+      "height": 2,
+      "hns3_alias": "MAPSEC_ROUTE_125"
     },
     {
       "id": "MAPSEC_UNDERWATER_129",
@@ -1648,7 +1785,8 @@
       "x": 24,
       "y": 10,
       "width": 2,
-      "height": 1
+      "height": 1,
+      "hns3_alias": "MAPSEC_ROUTE_129"
     },
     {
       "id": "MAPSEC_DESERT_UNDERPASS",
@@ -1656,7 +1794,8 @@
       "x": 2,
       "y": 0,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_ALTERING_CAVE",
@@ -1664,7 +1803,8 @@
       "x": 6,
       "y": 8,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_NAVEL_ROCK",

@@ -8,7 +8,7 @@
 
 enum {
 ## for map_section in map_sections
-{% if existsIn(map_section, "in_hns") %}{% else %}
+{% if existsIn(map_section, "in_hns") %}{% else if existsIn(map_section, "in_hns3") %}{% else if existsIn(map_section, "hns3_alias") %}{% else %}
     {{ map_section.id }} = 0,
 {% endif %}
 ## endfor
@@ -20,9 +20,33 @@ enum {
     {{ map_section.id }},
 {% endif %}
 ## endfor
+// 3ちほうばん: ホウエン
+## for map_section in map_sections
+{% if existsIn(map_section, "in_hns3") %}{% if map_section.in_hns3 == "hoenn" %}
+    {{ map_section.id }},
+{% endif %}{% endif %}
+## endfor
+// 3ちほうばん: ナナシマ
+## for map_section in map_sections
+{% if existsIn(map_section, "in_hns3") %}{% if map_section.in_hns3 == "sevii" %}
+    {{ map_section.id }},
+{% endif %}{% endif %}
+## endfor
     MAPSEC_NONE,
     MAPSEC_COUNT,
 };
+
+// 3ちほうばん: べつの なまえ（水中など）
+## for map_section in map_sections
+{% if existsIn(map_section, "hns3_alias") %}
+#define {{ map_section.id }} {{ map_section.hns3_alias }}
+{% endif %}
+## endfor
+
+#define HOENN3_MAPSEC_START MAPSEC_LITTLEROOT_TOWN
+#define HOENN3_MAPSEC_END   MAPSEC_ALTERING_CAVE
+#define SEVII3_MAPSEC_START MAPSEC_ONE_ISLAND
+#define SEVII3_MAPSEC_END   (MAPSEC_NONE - 1)
 
 #define KANTO_MAPSEC_START  MAPSEC_PALLET_TOWN
 #define KANTO_MAPSEC_END    MAPSEC_POWER_PLANT
