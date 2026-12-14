@@ -34,6 +34,12 @@
   - 日本版のスクリプトをたどった文章と、ソースの文章ラベルを、似ている度合いで対応付け → 並び順で残りを埋める
   - ホウエン 3333/3533（残りはほぼバトルフロンティア）、ナナシマ 661/693 を反映済み
   - 参照用に pret の pokeemerald・pokefirered を /home/claude/jpx/pe・pf に置いて使う（cmdtable 用）
+- 済：れんらくせん（data/scripts/ferry_3regions.inc）。ワカバの海辺（船乗り 11,24・ハギ老人の船）、アサギ港（16,13）、クチバ港（16,6）、カイナ・ミナモの港（受付の人をおきかえ）。行き先は 地方→港 の2段メニュー（MULTI_FERRY_*）。条件なしで最初から乗れる
+- 済：ホウエンの野生ポケモン（wild_encounters_to_header.py で gWildMonHeaders のエメラルド分を hns でも有効）
+- 済：ホウエンのトレーナー 854人を 864〜 へ（include/constants/opponents_ext_hns.h）。勝ち負けは TRAINER_FLAG_ID() で拡張フラグ（EXT_FLAGS_START+0x880〜）。名前は日本版エメラルドの表（0x2e595c - 265*0x20、1人 0x20 バイト、名前 +4）から
+- 済：HnS ではトレーナースライドの表を使わない（表が大きくなるため）
+- ROM 30.61MB
+- 次：ナナシマを組みこむ（FRLG の人の見た目・タイル・フラグ）、町の地図・そらをとぶ、ホウエンのストーリーの調整、テスト（エミュレーターが必要）
 - 次：ホウエンへの入口（船）を作ってテストできるようにする → トレーナー・野生・回復場所・そらをとぶ
 - ビルド：ツールチェーンは xpack arm-none-eabi-gcc 14.2.1 を /opt/armgcc に展開、`PATH=/opt/armgcc/bin:$PATH make hns -j2`
 
