@@ -83,6 +83,7 @@ static EWRAM_DATA struct {
     u8 tileBuffer[0x1c0];
     u8 nameBuffer[0x26]; // never read
     bool8 choseFlyLocation;
+    bool8 switchRegion;
 } *sFlyMap = NULL;
 
 static bool32 sDrawFlyDestTextWindow;
@@ -118,6 +119,19 @@ static u32 RegionLinkMapSec(u32 mapSecId)
 #else
 #define RegionLinkMapSec(x) (x)
 #endif
+#if IS_HNS
+// 3ちほうばん: そらをとぶ の ちずで L・R を おすと ほかの ちほうを みられる
+static EWRAM_DATA u8 sFlyMapShownType = 0; // 0: いまの ちほう、ほかは type+1
+static bool32 InitMapForShownRegion(void);
+static enum RegionMapType GetShownRegionMapType(void)
+{
+    if (sFlyMapShownType != 0)
+        return sFlyMapShownType - 1;
+    return GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId));
+}
+#else
+#define GetShownRegionMapType() GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId))
+#endif
 static mapsec_u16_t CorrectSpecialMapSecId_Internal(mapsec_u16_t mapSecId);
 static mapsec_u16_t GetTerraOrMarineCaveMapSecId(void);
 static void GetMarineCaveCoords(u16 *x, u16 *y);
@@ -142,6 +156,9 @@ static void SpriteCB_FlyDestIcon(struct Sprite *sprite);
 static void CB_FadeInFlyMap(void);
 static void CB_HandleFlyMapInput(void);
 static void CB_ExitFlyMap(void);
+#if IS_HNS
+static void TrySwitchFlyMapRegion(s32 dir);
+#endif
 
 static const u16 sRegionMapCursorPal[] = INCBIN_U16("graphics/pokenav/region_map/cursor.gbapal");
 static const u32 sRegionMapCursorSmallGfxLZ[] = INCBIN_U32("graphics/pokenav/region_map/cursor_small.4bpp.smol");
@@ -305,7 +322,7 @@ const struct RegionMapLocation *GetActiveRegionMapEntries(void)
 {
 #if IS_HNS
     const struct RegionMapLocation *entries;
-    if (IsHoennMapSec3(RegionLinkMapSec(gMapHeader.regionMapSectionId)) || IsSeviiMapSec3(RegionLinkMapSec(gMapHeader.regionMapSectionId)))
+    if (GetShownRegionMapType() != REGION_MAP_JK && GetShownRegionMapType() != REGION_MAP_JOHTO)
         return gRegionMapEntries; // 3ちほうばん
     if (FlagGet(FLAG_VISITED_KANTO))
         entries = sRegionMapEntries_Johto;
@@ -1088,14 +1105,14 @@ bool8 LoadRegionMapGfx(void)
     switch (sRegionMap->initStep)
     {
     case 0:
-        regionMapType = GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId));
+        regionMapType = GetShownRegionMapType();
         if (sRegionMap->bgManaged)
             DecompressAndCopyTileDataToVram(sRegionMap->bgNum, gRegionMapInfos[regionMapType].regionMapGfx, 0, 0, 0);
         else
             DecompressDataWithHeaderVram(gRegionMapInfos[regionMapType].regionMapGfx, (u16 *)BG_CHAR_ADDR(2));
         break;
     case 1:
-        regionMapType = GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId));
+        regionMapType = GetShownRegionMapType();
         if (sRegionMap->bgManaged)
         {
             if (!FreeTempTileDataBuffersIfPossible())
@@ -1107,7 +1124,7 @@ bool8 LoadRegionMapGfx(void)
         }
         break;
     case 2:
-        regionMapType = GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId));
+        regionMapType = GetShownRegionMapType();
         if (!FreeTempTileDataBuffersIfPossible())
             LoadPalette(gRegionMapInfos[regionMapType].regionMapPalette, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
         break;
@@ -1814,7 +1831,7 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     x -= MAPCURSOR_X_MIN;
 
 #if IS_HNS
-    switch (GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId))) // 3ちほうばん
+    switch (GetShownRegionMapType()) // 3ちほうばん
     {
     case REGION_MAP_HOENN:    return sRegionMap_MapSectionLayout[y][x];
     case REGION_MAP_SEVII123: return sRegionMapSections_Sevii123[y][x];
@@ -1859,6 +1876,10 @@ static void InitMapBasedOnPlayerLocation(void)
     u16 xOnMap;
     struct WarpData *warp;
 
+#if IS_HNS
+    if (InitMapForShownRegion())
+        return;
+#endif
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SS_TIDAL_CORRIDOR)
         && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SS_TIDAL_CORRIDOR)
             || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SS_TIDAL_LOWER_DECK)
@@ -2696,7 +2717,7 @@ void CB2_OpenFlyMap(void)
         SetGpuReg(REG_OFFSET_BG2HOFS, 0);
         SetGpuReg(REG_OFFSET_BG3HOFS, 0);
         SetGpuReg(REG_OFFSET_BG3VOFS, 0);
-        sFlyMap = Alloc(sizeof(*sFlyMap));
+        sFlyMap = AllocZeroed(sizeof(*sFlyMap));
         if (sFlyMap == NULL)
         {
             SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
@@ -2729,6 +2750,14 @@ void CB2_OpenFlyMap(void)
         InitRegionMap(&sFlyMap->regionMap, FALSE);
         CreateRegionMapCursor(TAG_CURSOR, TAG_CURSOR);
         CreateRegionMapPlayerIcon(TAG_PLAYER_ICON, TAG_PLAYER_ICON);
+#if IS_HNS
+        if (sFlyMapShownType != 0 && sFlyMap->regionMap.playerIconSprite != NULL
+         && sFlyMapShownType - 1 != GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId)))
+        {
+            sFlyMap->regionMap.playerIconSprite->invisible = TRUE;
+            sFlyMap->regionMap.playerIconSprite->callback = SpriteCallbackDummy;
+        }
+#endif
         sFlyMap->mapSecId = sFlyMap->regionMap.mapSecId;
         StringFill(sFlyMap->nameBuffer, CHAR_SPACE, MAP_NAME_LENGTH);
         sDrawFlyDestTextWindow = TRUE;
@@ -3109,6 +3138,38 @@ static const struct FlyLocation sFlyLocations[] =
 #endif
 };
 
+#if IS_HNS
+static bool32 InitMapForShownRegion(void)
+{
+    if (sFlyMapShownType == 0 || sFlyMapShownType - 1 == GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId)))
+        return FALSE;
+    {
+        // ほかの ちほうを みている: いったことの ある まちに カーソル
+        u32 k, first = MAPSEC_NONE;
+        sRegionMap->mapSecId = MAPSEC_NONE;
+        for (k = 0; k < ARRAY_COUNT(sFlyLocations); k++)
+        {
+            if (sFlyLocations[k].regionMapType != sFlyMapShownType - 1)
+                continue;
+            if (first == MAPSEC_NONE)
+                first = sFlyLocations[k].mapsec;
+            if (FlagGet(sFlyLocations[k].flag))
+            {
+                sRegionMap->mapSecId = sFlyLocations[k].mapsec;
+                break;
+            }
+        }
+        if (sRegionMap->mapSecId == MAPSEC_NONE)
+            sRegionMap->mapSecId = first;
+        sRegionMap->playerIsInCave = FALSE;
+        sRegionMap->cursorPosX = GetActiveRegionMapEntries()[sRegionMap->mapSecId].x + MAPCURSOR_X_MIN;
+        sRegionMap->cursorPosY = GetActiveRegionMapEntries()[sRegionMap->mapSecId].y + MAPCURSOR_Y_MIN;
+        return TRUE;
+    }
+}
+#endif
+
+
 
 // Sprite data for SpriteCB_FlyDestIcon
 #define sIconMapSec   data[0]
@@ -3147,7 +3208,7 @@ static bool32 UseBlueFlyDestIcon(u32 mapSecId)
 
 static void CreateFlyDestIcons(void)
 {
-    enum RegionMapType regionMapType = GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId));
+    enum RegionMapType regionMapType = GetShownRegionMapType();
     u32 i;
     u16 x;
     u16 y;
@@ -3201,6 +3262,10 @@ static void TryCreateRedOutlineFlyDestIcons(void)
     mapsec_u16_t mapSecId;
     u8 spriteId;
 
+#if IS_HNS
+    if (GetShownRegionMapType() != REGION_MAP_JK && GetShownRegionMapType() != REGION_MAP_JOHTO)
+        return; // 3ちほうばん: ジョウト・カントーの ちずだけ
+#endif
     for (i = 0; sRedOutlineFlyDestinations[i][1] != MAPSEC_NONE; i++)
     {
         if (FlagGet(sRedOutlineFlyDestinations[i][0]))
@@ -3285,9 +3350,62 @@ static void CB_HandleFlyMapInput(void)
             sFlyMap->choseFlyLocation = FALSE;
             SetFlyMapCallback(CB_ExitFlyMap);
             break;
+#if IS_HNS
+        case MAP_INPUT_R_BUTTON:
+            TrySwitchFlyMapRegion(1);
+            break;
+        default:
+            break;
+        }
+        if (sFlyMap->state == 0 && JOY_NEW(L_BUTTON))
+            TrySwitchFlyMapRegion(-1);
+#else
+        }
+#endif
+    }
+}
+
+#if IS_HNS
+static bool32 CanShowRegionOnFlyMap(enum RegionMapType type)
+{
+    u32 i;
+    if (type == GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId)))
+        return TRUE;
+    for (i = 0; i < ARRAY_COUNT(sFlyLocations); i++)
+    {
+        if (sFlyLocations[i].regionMapType == type && FlagGet(sFlyLocations[i].flag))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static void TrySwitchFlyMapRegion(s32 dir)
+{
+    static const u8 sOrder[] = {REGION_MAP_JK, REGION_MAP_HOENN, REGION_MAP_SEVII123, REGION_MAP_SEVII45, REGION_MAP_SEVII67};
+    s32 i, cur = 0, n = ARRAY_COUNT(sOrder);
+    enum RegionMapType shown = GetShownRegionMapType();
+    if (shown == REGION_MAP_JOHTO)
+        shown = REGION_MAP_JK;
+    for (i = 0; i < n; i++)
+        if (sOrder[i] == shown)
+            cur = i;
+    for (i = 1; i < n; i++)
+    {
+        enum RegionMapType t = sOrder[(cur + dir * i + n * n) % n];
+        if (t == REGION_MAP_JK && !FlagGet(FLAG_VISITED_KANTO))
+            t = REGION_MAP_JOHTO;
+        if (CanShowRegionOnFlyMap(t))
+        {
+            m4aSongNumStart(SE_SELECT, FlagGet(FLAG_SYS_GBS_ENABLED));
+            sFlyMapShownType = t + 1;
+            sFlyMap->switchRegion = TRUE;
+            sFlyMap->choseFlyLocation = FALSE;
+            SetFlyMapCallback(CB_ExitFlyMap);
+            return;
         }
     }
 }
+#endif
 
 static void CB_ExitFlyMap(void)
 {
@@ -3301,6 +3419,17 @@ static void CB_ExitFlyMap(void)
         if (!UpdatePaletteFade())
         {
             FreeRegionMapIconResources();
+#if IS_HNS
+            if (sFlyMap->switchRegion)
+            {
+                TRY_FREE_AND_SET_NULL(sFlyMap);
+                FreeAllWindowBuffers();
+                gMain.state = 0;
+                SetMainCallback2(CB2_OpenFlyMap);
+                return;
+            }
+            sFlyMapShownType = 0;
+#endif
             if (sFlyMap->choseFlyLocation)
             {
                 struct RegionMap* tempRegionMap = &sFlyMap->regionMap;
@@ -3336,7 +3465,12 @@ u32 FilterFlyDestination(struct RegionMap* regionMap)
 #else
         return HEAL_LOCATION_BATTLE_FRONTIER_OUTSIDE_EAST;
 #endif
-#if !IS_HNS
+#if IS_HNS
+    case MAPSEC_LITTLEROOT_TOWN: // 3ちほうばん: いえの なか（2かい）ではなく そと に
+        return HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE;
+    case MAPSEC_EVER_GRANDE_CITY:
+        return (FlagGet(FLAG_LANDMARK_POKEMON_LEAGUE) && regionMap->posWithinMapSec == 0 ? HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE : HEAL_LOCATION_EVER_GRANDE_CITY);
+#else
     case MAPSEC_LITTLEROOT_TOWN:
         return (gSaveBlock2Ptr->playerGender == MALE ? HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE : HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE);
     case MAPSEC_EVER_GRANDE_CITY:
