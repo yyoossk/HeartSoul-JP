@@ -101,8 +101,6 @@ PokemonTower_2F_Movement_RivalExitDown::
 	step_end
 
 PokemonTower_2F_Text_RivalIntro::
-	.string "　ヅぱのくア　　うシう。あ　　か♀にくうシうーあ　　か♀にくうシう・あ　　か♀にくうぽあ　ゼ♂にくア　　うぽあ　ブ♂にくア　　うたててたたたたぃ\n"
-	.string "ててたたたたたぃ\n"
 	.string "{RIVAL}“おう！　{PLAYER}！\n"
 	.string "こんな　ところへ\l"
 	.string "なにしに　きたんだよ？\l"

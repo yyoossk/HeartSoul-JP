@@ -235,16 +235,12 @@ PalletTown_RivalsHouse_Text_LookingNiceInNoTime::
 	.string "けづくろい　しましょうね！$"
 
 PalletTown_RivalsHouse_Text_ThereYouGoAllDone::
-#ifdef BUGFIX @ The localizers missed what should be a textcolor change in the localizations.
-	.string "{COLOR DARK_GRAY}{STR_VAR_1} looks dreamily content…\p"
-	.string "{COLOR RED}DAISY: There you go! All done.\n"
-#else @ In the JP games, gender-based text used a different font instead of different colors.
-	.string "{FONT_NORMAL}{STR_VAR_1} looks dreamily content…\p"
-	.string "{FONT_FEMALE}DAISY: There you go! All done.\n"
-#endif
-	.string "See? Doesn't it look nice?\p"
-	.string "Giggle…\n"
-	.string "It's such a cute POKéMON.$"
+	.string "{STR_VAR_1}は\n"
+	.string "うっとり　している‥\p"
+	.string "ナナミ“はい　できあがり！\n"
+	.string "ほら　きれいに　なったでしょ？\p"
+	.string "うふふ‥\n"
+	.string "とっても　かわいい　ポケモンね$"
 
 PalletTown_RivalsHouse_Text_CantGroomAnEgg::
 	.string "んー…\n"
