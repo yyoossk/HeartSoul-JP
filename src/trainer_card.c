@@ -66,6 +66,9 @@ struct TrainerCardData
     bool8 unused_F;
     bool8 hasTrades;
     u8 badgeCount[NUM_BADGES];
+#if IS_HNS
+    u8 hoennBadgeCount[8]; // 3ちほうばん
+#endif
     u8 easyChatProfile[TRAINER_CARD_PROFILE_LENGTH][13];
     u8 textPlayersCard[70];
     u8 textHofTime[70];
@@ -89,7 +92,11 @@ struct TrainerCardData
     u16 frontTilemap[600];
     u16 backTilemap[600];
     u16 bgTilemap[600];
+#if IS_HNS
+    u8 badgeTiles[0x80 * NUM_BADGES + 0x400]; // 3ちほうばん: うしろに ホウエンの バッジ
+#else
     u8 badgeTiles[0x80 * NUM_BADGES];
+#endif
     u8 stickerTiles[0x200];
     u8 cardTiles[0x2300];
     u16 cardTilemapBuffer[0x1000];
@@ -607,6 +614,7 @@ static bool8 LoadCardGfx(void)
     case 3:
 #if IS_HNS
         DecompressDataWithHeaderWram(sHnsTrainerCardBadgesCombined_Gfx, sData->badgeTiles);
+        DecompressDataWithHeaderWram(sHoennTrainerCardBadges_Gfx, sData->badgeTiles + 0x80 * NUM_BADGES);
 #else
         if (sData->cardType != CARD_TYPE_FRLG)
             DecompressDataWithHeaderWram(sHoennTrainerCardBadges_Gfx, sData->badgeTiles);
@@ -919,6 +927,14 @@ static void SetDataFromTrainerCard(void)
         if (FlagGet(badgeFlag))
             sData->badgeCount[i]++;
     }
+#if IS_HNS
+    memset(sData->hoennBadgeCount, 0, sizeof(sData->hoennBadgeCount));
+    for (i = 0; i < 8; i++)
+    {
+        if (FlagGet(FLAG_HOENN_BADGE01_GET + i))
+            sData->hoennBadgeCount[i]++;
+    }
+#endif
 }
 
 static void InitGpuRegs(void)
@@ -1668,6 +1684,17 @@ static void DrawExtraBadgesOnBack(void)
             FillBgTilemapBufferRect(3, tileNum + 1,  x + 1, 11, 1, 1, palNum);
             FillBgTilemapBufferRect(3, tileNum + 16, x,     12, 1, 1, palNum);
             FillBgTilemapBufferRect(3, tileNum + 17, x + 1, 12, 1, 1, palNum);
+        }
+    }
+    // 3ちほうばん: ホウエンの バッジ（エメラルドの え）を その した に
+    for (i = 0, x = 4, tileNum = 192 + 64; i < 8; i++, tileNum += 2, x += 3)
+    {
+        if (sData->hoennBadgeCount[i])
+        {
+            FillBgTilemapBufferRect(3, tileNum,      x,     14, 1, 1, 3);
+            FillBgTilemapBufferRect(3, tileNum + 1,  x + 1, 14, 1, 1, 3);
+            FillBgTilemapBufferRect(3, tileNum + 16, x,     15, 1, 1, 3);
+            FillBgTilemapBufferRect(3, tileNum + 17, x + 1, 15, 1, 1, 3);
         }
     }
     CopyBgTilemapBufferToVram(3);
