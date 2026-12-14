@@ -1,4 +1,5 @@
 #include "global.h"
+#include "region_map.h"
 #include "malloc.h"
 #include "decompress.h"
 #include "bg.h"
@@ -379,6 +380,8 @@ static const struct WindowTemplate sOptionDescWindowTemplate =
 #if IS_HNS
 static const u8 *const sHnSMapPageDescriptionJohto = COMPOUND_STRING("ジョウトちほうの　マップを　みる");
 static const u8 *const sHnSMapPageDescriptionJohtoKanto = COMPOUND_STRING("ぜんたいの　マップを　みる");
+static const u8 *const sHnSMapPageDescriptionHoenn = COMPOUND_STRING("ホウエンちほうの　マップを　みる");
+static const u8 *const sHnSMapPageDescriptionSevii = COMPOUND_STRING("ナナシマの　マップを　みる");
 #endif
 
 static const u8 *const sPageDescriptions[] =
@@ -1354,7 +1357,23 @@ static void PrintCurrentOptionDescription(void)
     const u8 *desc;
 #if IS_HNS
     if (menuItem == POKENAV_MENUITEM_MAP)
-        desc = FlagGet(FLAG_VISITED_KANTO) ? sHnSMapPageDescriptionJohtoKanto : sHnSMapPageDescriptionJohto;
+    {
+        // 3ちほうばん: いる ちほうに あわせる
+        switch (GetRegionMapType(gMapHeader.regionMapSectionId))
+        {
+        case REGION_MAP_HOENN:
+            desc = sHnSMapPageDescriptionHoenn;
+            break;
+        case REGION_MAP_SEVII123:
+        case REGION_MAP_SEVII45:
+        case REGION_MAP_SEVII67:
+            desc = sHnSMapPageDescriptionSevii;
+            break;
+        default:
+            desc = FlagGet(FLAG_VISITED_KANTO) ? sHnSMapPageDescriptionJohtoKanto : sHnSMapPageDescriptionJohto;
+            break;
+        }
+    }
     else
 #endif
         desc = sPageDescriptions[menuItem];
