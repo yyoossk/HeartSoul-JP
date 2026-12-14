@@ -165,7 +165,7 @@ static bool32 Kj_FirstKanto(void)
 #if IS_HNS
 // Johto-only map coordinates (before FLAG_VISITED_KANTO is set).
 // The auto-generated gRegionMapEntries has JK combined coordinates.
-static const struct RegionMapLocation sRegionMapEntries_Johto[] = {
+static const struct RegionMapLocation sRegionMapEntries_Johto[MAPSEC_NONE] = { // HnS JP: MAPSEC_NONE まで（ない ばしょは 0。まえは みじかくて、そとの メモリを よんで とまった）
     [MAPSEC_VIOLET_CITY]       = { 7,  5,  1, 1, COMPOUND_STRING("キキョウシティ") },
     [MAPSEC_AZALEA_TOWN]       = { 6,  12, 1, 1, COMPOUND_STRING("ヒワダタウン") },
     [MAPSEC_GOLDENROD_CITY]    = { 5,  7,  1, 2, COMPOUND_STRING("コガネシティ") },
@@ -302,6 +302,26 @@ const struct RegionMapLocation *GetActiveRegionMapEntries(void)
 #else
     return gRegionMapEntries;
 #endif
+}
+
+// HnS JP: ばしょの なまえ。いまの ちずの ひょうに なまえが ない ばしょ（1しゅうめの カントーで であった
+// ポケモンの「であった ばしょ」など）は、ほかの ひょうの なまえを つかう（NULL を よむと とまるため）
+const u8 *GetRegionMapSecName(mapsec_u16_t mapSecId)
+{
+    const u8 *name = NULL;
+
+    if (mapSecId >= MAPSEC_NONE)
+        return gText_EmptyString2;
+    name = GetActiveRegionMapEntries()[mapSecId].name;
+#if IS_HNS
+    if (name == NULL)
+        name = sKjKantoEntries[mapSecId].name;
+#endif
+    if (name == NULL)
+        name = gRegionMapEntries[mapSecId].name;
+    if (name == NULL)
+        name = gText_EmptyString2;
+    return name;
 }
 
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
@@ -2571,7 +2591,7 @@ u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
     }
     else if (regionMapId < MAPSEC_NONE)
     {
-        str = StringCopy(dest, GetActiveRegionMapEntries()[regionMapId].name);
+        str = StringCopy(dest, GetRegionMapSecName(regionMapId));
     }
     else
     {

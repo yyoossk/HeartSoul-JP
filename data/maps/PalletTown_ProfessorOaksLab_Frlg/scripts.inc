@@ -1084,10 +1084,39 @@ PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice::
 	copyvar VAR_STARTER_MON, PLAYER_STARTER_NUM @ KJ: いろちがいの プレビューを えらんだ ポケモンで きめる
 	showmonpic PLAYER_STARTER_SPECIES, 10, 3
 	textcolor NPC_TEXT_COLOR_MALE
-	goto_if_eq PLAYER_STARTER_NUM, 0, PalletTown_ProfessorOaksLab_EventScript_ConfirmBulbasaur
-	goto_if_eq PLAYER_STARTER_NUM, 1, PalletTown_ProfessorOaksLab_EventScript_ConfirmSquirtle
-	goto_if_eq PLAYER_STARTER_NUM, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmCharmander
+	@ KJ: ランダム・タイプしばりで　ちがう　ポケモンに　なった　ときは　その　なまえで　きく
+	bufferspeciesname STR_VAR_1, PLAYER_STARTER_SPECIES
+	goto_if_eq PLAYER_STARTER_NUM, 0, PalletTown_ProfessorOaksLab_EventScript_KjCheckBulbasaur
+	goto_if_eq PLAYER_STARTER_NUM, 1, PalletTown_ProfessorOaksLab_EventScript_KjCheckSquirtle
+	goto_if_eq PLAYER_STARTER_NUM, 2, PalletTown_ProfessorOaksLab_EventScript_KjCheckCharmander
 	end
+
+PalletTown_ProfessorOaksLab_EventScript_KjCheckBulbasaur::
+	goto_if_ne PLAYER_STARTER_SPECIES, SPECIES_BULBASAUR, PalletTown_ProfessorOaksLab_EventScript_KjConfirmOther
+	goto PalletTown_ProfessorOaksLab_EventScript_ConfirmBulbasaur
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_KjCheckSquirtle::
+	goto_if_ne PLAYER_STARTER_SPECIES, SPECIES_SQUIRTLE, PalletTown_ProfessorOaksLab_EventScript_KjConfirmOther
+	goto PalletTown_ProfessorOaksLab_EventScript_ConfirmSquirtle
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_KjCheckCharmander::
+	goto_if_ne PLAYER_STARTER_SPECIES, SPECIES_CHARMANDER, PalletTown_ProfessorOaksLab_EventScript_KjConfirmOther
+	goto PalletTown_ProfessorOaksLab_EventScript_ConfirmCharmander
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_KjConfirmOther::
+	msgbox PalletTown_ProfessorOaksLab_Text_KjOakChoosingOther, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PalletTown_ProfessorOaksLab_EventScript_ChoseStarter
+	goto_if_eq VAR_RESULT, NO, PalletTown_ProfessorOaksLab_EventScript_DeclinedStarter
+	end
+
+PalletTown_ProfessorOaksLab_Text_KjOakChoosingOther::
+	.string "ほう！　{STR_VAR_1}が　いいか！\n"
+	.string "じっくり　そだてると　いいぞ！\p"
+	.string "{PLAYER}は\n"
+	.string "{STR_VAR_1}に　するんじゃな？$"
 
 PalletTown_ProfessorOaksLab_EventScript_ConfirmBulbasaur::
 	msgbox PalletTown_ProfessorOaksLab_Text_OakChoosingBulbasaur, MSGBOX_YESNO

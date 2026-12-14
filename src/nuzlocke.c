@@ -15,6 +15,7 @@
 #include "constants/pokedex.h"
 #include "battle.h"
 #include "bug_contest.h"
+#include "kj.h"
 
 EWRAM_DATA u8 NuzlockeIsCaptureBlocked = FALSE;
 EWRAM_DATA u8 NuzlockeIsSpeciesClauseActive = FALSE;
@@ -24,7 +25,7 @@ EWRAM_DATA u8 OneTypeChallengeCaptureBlocked = FALSE;
 // Only locations with wild encounters should be listed.
 // Egg hatching counts as an encounter in the hatching zone.
 // Special/gift Pokemon do NOT consume the zone's encounter.
-static const u8 sNuzlockeLUT[] =
+static const u8 sNuzlockeLUT[MAPSEC_COUNT] =
 {
 #if IS_HNS
     // Kanto Routes
@@ -149,6 +150,17 @@ static const u8 sNuzlockeLUT[] =
     [MAPSEC_ROUTE_50] = 0x6D,
     [MAPSEC_NEW_SINJOH] = 0x6E,
     [MAPSEC_SINJOH_RUINS] = 0x6F,
+    // ソウルフレイム: 1しゅうめの　カントー（ファイアレッドの　ちず）だけに　ある　ばしょ
+    // （まえは　ここに　なくて、0（1ばんどうろ）や　ひょうの　そとの　あたいに　なって　いた）
+    [MAPSEC_POWER_PLANT]        = 0x70,
+    [MAPSEC_KANTO_VICTORY_ROAD] = 0x71,
+    [MAPSEC_POKEMON_MANSION]    = 0x72,
+    [MAPSEC_KANTO_SAFARI_ZONE]  = 0x73,
+    [MAPSEC_POKEMON_TOWER]      = 0x74,
+    [MAPSEC_S_S_ANNE]           = 0x75,
+    [MAPSEC_SILPH_CO]           = 0x76,
+    [MAPSEC_UNDERGROUND_PATH]   = 0x77,
+    [MAPSEC_UNDERGROUND_PATH_2] = 0x77,
     // Max bit index: 0x6F (112 bits). nuzlockeEncounterFlags[16] supports up to 0x7F (128 bits).
     // If you exceed 0x7F, grow nuzlockeEncounterFlags in include/global.h.
 
@@ -273,13 +285,27 @@ bool8 IsNuzlockeCaptureSuspended(void)
     return FlagGet(FLAG_SYS_SAFARI_MODE) || GetBugContestFlag();
 }
 
+// ナズロックが　はじまって　いるか。ジョウトでは　ウツギはかせの　イベントで　FLAG_START_NUZLOCKE が　たつ。
+// ソウルフレイムの　1しゅうめの　カントーでは　オーキドはかせに　ずかんを　もらった　とき（ボールを　もらう）から
+// （まえは　カントーで　FLAG_START_NUZLOCKE が　たたず、ナズロックが　うごいて　いなかった）
+static bool8 HasNuzlockeStarted(void)
+{
+    if (FlagGet(FLAG_START_NUZLOCKE))
+        return TRUE;
+#if IS_HNS
+    if (KJ_IsFirstKanto() && FlagGet(FLAG_SYS_POKEDEX_GET))
+        return TRUE;
+#endif
+    return FALSE;
+}
+
 bool8 IsNuzlockeActive(void)
 {
     struct ChallengeSettings *cs = &gSaveBlock3Ptr->challengeSettings;
 
     if (!FlagGet(FLAG_SYS_POKEMON_GET))
         return FALSE;
-    if (!FlagGet(FLAG_START_NUZLOCKE))
+    if (!HasNuzlockeStarted())
         return FALSE;
     if (FlagGet(FLAG_END_NUZLOCKE))
         return FALSE;
@@ -293,7 +319,7 @@ bool8 IsNuzlockeEasyActive(void)
 
     if (!FlagGet(FLAG_SYS_POKEMON_GET))
         return FALSE;
-    if (!FlagGet(FLAG_START_NUZLOCKE))
+    if (!HasNuzlockeStarted())
         return FALSE;
     if (FlagGet(FLAG_END_NUZLOCKE))
         return FALSE;
@@ -315,6 +341,8 @@ bool8 IsNuzlockeNicknamingActive(void)
 
 u8 NuzlockeFlagSet(u16 mapsec)
 {
+    if (mapsec >= MAPSEC_COUNT)
+        return 0;
     u16 id = sNuzlockeLUT[mapsec];
     u8 *ptr = &gSaveBlock3Ptr->challengeSettings.nuzlockeEncounterFlags[id / 8];
 
@@ -324,6 +352,8 @@ u8 NuzlockeFlagSet(u16 mapsec)
 
 u8 NuzlockeFlagClear(u16 mapsec)
 {
+    if (mapsec >= MAPSEC_COUNT)
+        return 0;
     u16 id = sNuzlockeLUT[mapsec];
     u8 *ptr = &gSaveBlock3Ptr->challengeSettings.nuzlockeEncounterFlags[id / 8];
 
@@ -333,6 +363,8 @@ u8 NuzlockeFlagClear(u16 mapsec)
 
 u8 NuzlockeFlagGet(u16 mapsec)
 {
+    if (mapsec >= MAPSEC_COUNT)
+        return 0;
     u16 id = sNuzlockeLUT[mapsec];
     u8 *ptr = &gSaveBlock3Ptr->challengeSettings.nuzlockeEncounterFlags[id / 8];
 
