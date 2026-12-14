@@ -3,7 +3,7 @@
   "name": "RegionLink_Route119_Other",
   "layout": "LAYOUT_DIGLETTS_CAVE_ENTRANCE_NORTH_HNS",
   "music": "MUS_HG_UNION_CAVE",
-  "region_map_section": "MAPSEC_ROUTE_27",
+  "region_map_section": "MAPSEC_REGION_LINK_119_OTHER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",

@@ -37,11 +37,11 @@ class T:
         """(tx,ty) は マップの ざひょう。そこへ いって final の むきへ 1ぽ。マップが かわったら おわり"""
         L0 = s.loc(); bad = set()
         for _ in range(maxsteps):
-            if s.loc() != L0: s.g.run(200); return True
+            if s.loc() != L0: s.g.run(70); s.shot(tag + 'pop'); s.g.run(130); return True
             w, h, gr = s.grid(); x, y = s.pos(); X, Y = tx + 7, ty + 7
             if (x, y) == (X, Y):
                 s.step(final, 24); s.g.run(120)
-                if s.loc() != L0: s.g.run(200); return True
+                if s.loc() != L0: s.g.run(70); s.shot(tag + 'pop'); s.g.run(130); return True
                 s.shot(tag + 'stuck'); return False
             prev = {(x, y): None}; q = collections.deque([(x, y)])
             while q:

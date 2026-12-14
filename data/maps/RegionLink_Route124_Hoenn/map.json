@@ -3,7 +3,7 @@
   "name": "RegionLink_Route124_Hoenn",
   "layout": "LAYOUT_CAVE_OF_ORIGIN_ENTRANCE",
   "music": "MUS_CAVE_OF_ORIGIN",
-  "region_map_section": "MAPSEC_ROUTE_124",
+  "region_map_section": "MAPSEC_REGION_LINK_124_HOENN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",

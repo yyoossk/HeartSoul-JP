@@ -10,14 +10,14 @@ LAY = {l['id']: l for l in json.load(open('data/layouts/layouts.json'))['layouts
 # (なまえ, ホウエンの みち, (x,y), [(dx,dy,mt)...], ホウエン へや layout, (exit), (おく),
 #            むこうの みち, (x,y), [(dx,dy,mt)...], むこう へや layout, mapsec ホウエン, mapsec むこう)
 LINKS = [
-    ('Route113', 'Route113', (95, 7), [(0, -1, 0x9f), (0, 0, 0xa7)], 'LAYOUT_TERRA_CAVE_ENTRANCE', (8, 18), (14, 1),
-     'Route32_hns', (19, 30), [(0, 0, 0xa9)], 'LAYOUT_DIGLETTS_CAVE_ENTRANCE_SOUTH_HNS', 'MAPSEC_ROUTE_113', 'MAPSEC_ROUTE_32', 'REGION_JOHTO'),
-    ('Route119', 'Route119', (31, 33), [(0, -1, 0x9f), (0, 0, 0xa7)], 'LAYOUT_SKY_PILLAR_ENTRANCE', (6, 16), (14, 4),
-     'Route27_hns', (103, 20), [(0, 0, 0xa9)], 'LAYOUT_DIGLETTS_CAVE_ENTRANCE_NORTH_HNS', 'MAPSEC_ROUTE_119', 'MAPSEC_ROUTE_27', 'REGION_JOHTO'),
-    ('Route115', 'Route115', (26, 9), [(0, -1, 0x259), (0, 0, 0x261)], 'LAYOUT_ARTISAN_CAVE_1F', (10, 17), (6, 5),
-     'Route41_hns', (47, 74), [(0, 0, 0x368)], 'LAYOUT_DIGLETTS_CAVE_ENTRANCE_NORTH_HNS', 'MAPSEC_ROUTE_115', 'MAPSEC_ROUTE_41', 'REGION_JOHTO'),
-    ('Route124', 'Route124', (28, 11), [(0, -1, 0x9f), (0, 0, 0xa7)], 'LAYOUT_CAVE_OF_ORIGIN_ENTRANCE', (9, 20), (9, 5),
-     'CinnabarIsland_hns', (38, 32), [(0, 0, 0xa9)], 'LAYOUT_DIGLETTS_CAVE_ENTRANCE_SOUTH_HNS', 'MAPSEC_ROUTE_124', 'MAPSEC_CINNABAR_ISLAND', 'REGION_KANTO'),
+    ('Route113', 'Route113', (95, 7), [(0, 0, 0xa7)], 'LAYOUT_TERRA_CAVE_ENTRANCE', (8, 18), (14, 1),
+     'Route32_hns', (19, 30), [(0, 0, 0xa9)], 'LAYOUT_DIGLETTS_CAVE_ENTRANCE_SOUTH_HNS', 'MAPSEC_REGION_LINK_113_HOENN', 'MAPSEC_REGION_LINK_113_OTHER', 'REGION_JOHTO'),
+    ('Route119', 'Route119', (31, 33), [(0, 0, 0xa7)], 'LAYOUT_SKY_PILLAR_ENTRANCE', (6, 16), (14, 4),
+     'Route27_hns', (103, 20), [(0, 0, 0xa9)], 'LAYOUT_DIGLETTS_CAVE_ENTRANCE_NORTH_HNS', 'MAPSEC_REGION_LINK_119_HOENN', 'MAPSEC_REGION_LINK_119_OTHER', 'REGION_JOHTO'),
+    ('Route115', 'Route115', (26, 9), [(0, 0, 0x261)], 'LAYOUT_ARTISAN_CAVE_1F', (10, 17), (6, 5),
+     'Route41_hns', (47, 74), [(0, 0, 0x368)], 'LAYOUT_DIGLETTS_CAVE_ENTRANCE_NORTH_HNS', 'MAPSEC_REGION_LINK_115_HOENN', 'MAPSEC_REGION_LINK_115_OTHER', 'REGION_JOHTO'),
+    ('Route124', 'Route124', (28, 11), [(0, 0, 0xa7)], 'LAYOUT_CAVE_OF_ORIGIN_ENTRANCE', (9, 20), (9, 5),
+     'CinnabarIsland_hns', (38, 32), [(0, 0, 0xa9)], 'LAYOUT_DIGLETTS_CAVE_ENTRANCE_SOUTH_HNS', 'MAPSEC_REGION_LINK_124_HOENN', 'MAPSEC_REGION_LINK_124_OTHER', 'REGION_KANTO'),
 ]
 GROUP = 'gMapGroup_RegionLinks_Hns'
 

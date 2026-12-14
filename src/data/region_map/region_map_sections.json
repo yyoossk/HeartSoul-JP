@@ -773,7 +773,7 @@
     {
       "id": "MAPSEC_SECRET_BASE",
       "name": "ひみつきち",
-      "hns3_alias": "MAPSEC_ROUTE_119"
+      "in_hns3": "hoenn"
     },
     {
       "id": "MAPSEC_DYNAMIC"
@@ -1869,6 +1869,86 @@
       "width": 1,
       "height": 1,
       "in_hns": true
+    },
+    {
+      "id": "MAPSEC_REGION_LINK_113_HOENN",
+      "name": "はいかぶりのあな",
+      "in_hns3": "link",
+      "link_route": "MAPSEC_ROUTE_113",
+      "x": 4,
+      "y": 0,
+      "width": 4,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_REGION_LINK_119_HOENN",
+      "name": "あまおとのどうくつ",
+      "in_hns3": "link",
+      "link_route": "MAPSEC_ROUTE_119",
+      "x": 11,
+      "y": 0,
+      "width": 1,
+      "height": 6
+    },
+    {
+      "id": "MAPSEC_REGION_LINK_115_HOENN",
+      "name": "うずしおのどうくつ",
+      "in_hns3": "link",
+      "link_route": "MAPSEC_ROUTE_115",
+      "x": 0,
+      "y": 2,
+      "width": 1,
+      "height": 3
+    },
+    {
+      "id": "MAPSEC_REGION_LINK_124_HOENN",
+      "name": "うみなりのどうくつ",
+      "in_hns3": "link",
+      "link_route": "MAPSEC_ROUTE_124",
+      "x": 20,
+      "y": 3,
+      "width": 4,
+      "height": 3
+    },
+    {
+      "id": "MAPSEC_REGION_LINK_113_OTHER",
+      "name": "はいかぶりのあな",
+      "in_hns3": "link",
+      "link_route": "MAPSEC_ROUTE_32",
+      "x": 12,
+      "y": 5,
+      "width": 1,
+      "height": 6
+    },
+    {
+      "id": "MAPSEC_REGION_LINK_119_OTHER",
+      "name": "あまおとのどうくつ",
+      "in_hns3": "link",
+      "link_route": "MAPSEC_ROUTE_27",
+      "x": 20,
+      "y": 10,
+      "width": 4,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_REGION_LINK_115_OTHER",
+      "name": "うずしおのどうくつ",
+      "in_hns3": "link",
+      "link_route": "MAPSEC_ROUTE_41",
+      "x": 5,
+      "y": 9,
+      "width": 1,
+      "height": 3
+    },
+    {
+      "id": "MAPSEC_REGION_LINK_124_OTHER",
+      "name": "うみなりのどうくつ",
+      "in_hns3": "link",
+      "link_route": "MAPSEC_CINNABAR_ISLAND",
+      "x": 4,
+      "y": 14,
+      "width": 1,
+      "height": 1
     }
   ],
   "hns_map_sections": [

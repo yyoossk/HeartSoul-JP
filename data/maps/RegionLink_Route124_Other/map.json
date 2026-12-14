@@ -3,7 +3,7 @@
   "name": "RegionLink_Route124_Other",
   "layout": "LAYOUT_DIGLETTS_CAVE_ENTRANCE_SOUTH_HNS",
   "music": "MUS_HG_UNION_CAVE",
-  "region_map_section": "MAPSEC_CINNABAR_ISLAND",
+  "region_map_section": "MAPSEC_REGION_LINK_124_OTHER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",

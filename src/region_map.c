@@ -101,6 +101,26 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId);
 static bool32 IsHoennMapSec3(u32 mapSecId);
 static bool32 IsSeviiMapSec3(u32 mapSecId);
 #endif
+#if IS_HNS
+// 3ちほうばん: ちほうを つなぐ どうくつ は、ちずの うえでは その そとの みち として あつかう
+static u32 RegionLinkMapSec(u32 mapSecId)
+{
+    switch (mapSecId)
+    {
+    case MAPSEC_REGION_LINK_113_HOENN: return MAPSEC_ROUTE_113;
+    case MAPSEC_REGION_LINK_119_HOENN: return MAPSEC_ROUTE_119;
+    case MAPSEC_REGION_LINK_115_HOENN: return MAPSEC_ROUTE_115;
+    case MAPSEC_REGION_LINK_124_HOENN: return MAPSEC_ROUTE_124;
+    case MAPSEC_REGION_LINK_113_OTHER: return MAPSEC_ROUTE_32;
+    case MAPSEC_REGION_LINK_119_OTHER: return MAPSEC_ROUTE_27;
+    case MAPSEC_REGION_LINK_115_OTHER: return MAPSEC_ROUTE_41;
+    case MAPSEC_REGION_LINK_124_OTHER: return MAPSEC_CINNABAR_ISLAND;
+    }
+    return mapSecId;
+}
+#else
+#define RegionLinkMapSec(x) (x)
+#endif
 static mapsec_u16_t CorrectSpecialMapSecId_Internal(mapsec_u16_t mapSecId);
 static mapsec_u16_t GetTerraOrMarineCaveMapSecId(void);
 static void GetMarineCaveCoords(u16 *x, u16 *y);
@@ -288,7 +308,7 @@ const struct RegionMapLocation *GetActiveRegionMapEntries(void)
 {
 #if IS_HNS
     const struct RegionMapLocation *entries;
-    if (IsHoennMapSec3(gMapHeader.regionMapSectionId) || IsSeviiMapSec3(gMapHeader.regionMapSectionId))
+    if (IsHoennMapSec3(RegionLinkMapSec(gMapHeader.regionMapSectionId)) || IsSeviiMapSec3(RegionLinkMapSec(gMapHeader.regionMapSectionId)))
         return gRegionMapEntries; // 3ちほうばん
     if (FlagGet(FLAG_VISITED_KANTO))
         entries = sRegionMapEntries_Johto;
@@ -303,26 +323,20 @@ const struct RegionMapLocation *GetActiveRegionMapEntries(void)
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
 {
 #if IS_HNS
-    {MAPSEC_UNDERWATER_105,             MAPSEC_ROUTE_30},
-    #ifdef BUGFIX
-    {MAPSEC_UNDERWATER_125,             MAPSEC_UNION_CAVE},
-    #else
-    {MAPSEC_UNDERWATER_125,             MAPSEC_CLIFF_CAVE},
-    #endif
-    {MAPSEC_UNDERWATER_129,             MAPSEC_CLIFF_CAVE},
-    {MAPSEC_UNDERWATER_SEAFLOOR_CAVERN, MAPSEC_WHIRL_ISLANDS},
+    {MAPSEC_ABANDONED_SHIP,             MAPSEC_ROUTE_33},   // ハート＆ソウル
+    // 3ちほうばん: ホウエンの ばしょは エメラルドと おなじ
+    {MAPSEC_UNDERWATER_SEAFLOOR_CAVERN, MAPSEC_ROUTE_128},
     {MAPSEC_AQUA_HIDEOUT,               MAPSEC_LILYCOVE_CITY},
-    {MAPSEC_AQUA_HIDEOUT_OLD,           MAPSEC_LILYCOVE_CITY},
-    {MAPSEC_MAGMA_HIDEOUT,              MAPSEC_ROUTE_37},
-    {MAPSEC_UNDERWATER_SEALED_CHAMBER,  MAPSEC_TOHJO_FALLS},
-    {MAPSEC_JAGGED_PASS,                MAPSEC_ROUTE_37},
-    {MAPSEC_MT_PYRE,                    MAPSEC_ROUTE_47},
-    {MAPSEC_SKY_PILLAR,                 MAPSEC_LAKE_OF_RAGE},
-    {MAPSEC_MIRAGE_TOWER,               MAPSEC_ROUTE_36},
-    {MAPSEC_DESERT_UNDERPASS,           MAPSEC_ROUTE_39},
-    {MAPSEC_ALTERING_CAVE,              MAPSEC_ROUTE_28},
-    {MAPSEC_ARTISAN_CAVE,               MAPSEC_ROUTE_28},
-    {MAPSEC_ABANDONED_SHIP,             MAPSEC_ROUTE_33},
+    {MAPSEC_MAGMA_HIDEOUT,              MAPSEC_ROUTE_112},
+    {MAPSEC_UNDERWATER_SEALED_CHAMBER,  MAPSEC_ROUTE_134},
+    {MAPSEC_PETALBURG_WOODS,            MAPSEC_ROUTE_104},
+    {MAPSEC_JAGGED_PASS,                MAPSEC_ROUTE_112},
+    {MAPSEC_MT_PYRE,                    MAPSEC_ROUTE_122},
+    {MAPSEC_SKY_PILLAR,                 MAPSEC_ROUTE_131},
+    {MAPSEC_MIRAGE_TOWER,               MAPSEC_ROUTE_111},
+    {MAPSEC_DESERT_UNDERPASS,           MAPSEC_ROUTE_114},
+    {MAPSEC_ALTERING_CAVE,              MAPSEC_ROUTE_103},
+    {MAPSEC_ARTISAN_CAVE,               MAPSEC_ROUTE_103},
 #else
     {MAPSEC_UNDERWATER_105,             MAPSEC_ROUTE_105},
     {MAPSEC_UNDERWATER_124,             MAPSEC_ROUTE_124},
@@ -1077,14 +1091,14 @@ bool8 LoadRegionMapGfx(void)
     switch (sRegionMap->initStep)
     {
     case 0:
-        regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
+        regionMapType = GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId));
         if (sRegionMap->bgManaged)
             DecompressAndCopyTileDataToVram(sRegionMap->bgNum, gRegionMapInfos[regionMapType].regionMapGfx, 0, 0, 0);
         else
             DecompressDataWithHeaderVram(gRegionMapInfos[regionMapType].regionMapGfx, (u16 *)BG_CHAR_ADDR(2));
         break;
     case 1:
-        regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
+        regionMapType = GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId));
         if (sRegionMap->bgManaged)
         {
             if (!FreeTempTileDataBuffersIfPossible())
@@ -1096,7 +1110,7 @@ bool8 LoadRegionMapGfx(void)
         }
         break;
     case 2:
-        regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
+        regionMapType = GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId));
         if (!FreeTempTileDataBuffersIfPossible())
             LoadPalette(gRegionMapInfos[regionMapType].regionMapPalette, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
         break;
@@ -1208,7 +1222,7 @@ void CreateRegionMapRoamerIcons(void)
         if (!roamer->active || roamer->species == SPECIES_NONE)
             continue;
         GetRoamerLocation(i, &mapGroup, &mapNum);
-        mapSec = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId;
+        mapSec = RegionLinkMapSec(Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId);
         if (mapSec >= MAPSEC_NONE)
             continue;
         entry = &GetActiveRegionMapEntries()[mapSec];
@@ -1755,6 +1769,7 @@ static bool32 IsSeviiMapSec3(u32 mapSecId)
 enum RegionMapType GetRegionMapType(u32 mapSecId)
 {
 #if IS_HNS
+    mapSecId = RegionLinkMapSec(mapSecId);
     if (IsHoennMapSec3(mapSecId))
         return REGION_MAP_HOENN;
     if (IsSeviiMapSec3(mapSecId))
@@ -1802,7 +1817,7 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     x -= MAPCURSOR_X_MIN;
 
 #if IS_HNS
-    switch (GetRegionMapType(gMapHeader.regionMapSectionId)) // 3ちほうばん
+    switch (GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId))) // 3ちほうばん
     {
     case REGION_MAP_HOENN:    return sRegionMap_MapSectionLayout[y][x];
     case REGION_MAP_SEVII123: return sRegionMapSections_Sevii123[y][x];
@@ -1817,7 +1832,7 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     switch (GetCurrentRegion())
     {
     case REGION_KANTO:
-        switch (GetKantoSubregion(gMapHeader.regionMapSectionId))
+        switch (GetKantoSubregion(RegionLinkMapSec(gMapHeader.regionMapSectionId)))
         {
         case KANTO_SUBREGION_SEVII123:
                 return sRegionMapSections_Sevii123[y][x];
@@ -1864,7 +1879,7 @@ static void InitMapBasedOnPlayerLocation(void)
     case MAP_TYPE_ROUTE:
     case MAP_TYPE_UNDERWATER:
     case MAP_TYPE_OCEAN_ROUTE:
-        sRegionMap->mapSecId = gMapHeader.regionMapSectionId;
+        sRegionMap->mapSecId = RegionLinkMapSec(gMapHeader.regionMapSectionId);
         sRegionMap->playerIsInCave = FALSE;
         mapWidth = gMapHeader.mapLayout->width;
         mapHeight = gMapHeader.mapLayout->height;
@@ -1878,7 +1893,7 @@ static void InitMapBasedOnPlayerLocation(void)
         if (gMapHeader.allowEscaping)
         {
             mapHeader = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->escapeWarp.mapGroup, gSaveBlock1Ptr->escapeWarp.mapNum);
-            sRegionMap->mapSecId = mapHeader->regionMapSectionId;
+            sRegionMap->mapSecId = RegionLinkMapSec(mapHeader->regionMapSectionId);
             sRegionMap->playerIsInCave = TRUE;
             mapWidth = mapHeader->mapLayout->width;
             mapHeight = mapHeader->mapLayout->height;
@@ -1887,7 +1902,7 @@ static void InitMapBasedOnPlayerLocation(void)
         }
         else
         {
-            sRegionMap->mapSecId = gMapHeader.regionMapSectionId;
+            sRegionMap->mapSecId = RegionLinkMapSec(gMapHeader.regionMapSectionId);
             sRegionMap->playerIsInCave = TRUE;
             mapWidth = 1;
             mapHeight = 1;
@@ -1897,7 +1912,7 @@ static void InitMapBasedOnPlayerLocation(void)
         break;
     case MAP_TYPE_SECRET_BASE:
         mapHeader = Overworld_GetMapHeaderByGroupAndId((u16)gSaveBlock1Ptr->dynamicWarp.mapGroup, (u16)gSaveBlock1Ptr->dynamicWarp.mapNum);
-        sRegionMap->mapSecId = mapHeader->regionMapSectionId;
+        sRegionMap->mapSecId = RegionLinkMapSec(mapHeader->regionMapSectionId);
         sRegionMap->playerIsInCave = TRUE;
         mapWidth = mapHeader->mapLayout->width;
         mapHeight = mapHeader->mapLayout->height;
@@ -1905,7 +1920,7 @@ static void InitMapBasedOnPlayerLocation(void)
         y = gSaveBlock1Ptr->dynamicWarp.y;
         break;
     case MAP_TYPE_INDOOR:
-        sRegionMap->mapSecId = gMapHeader.regionMapSectionId;
+        sRegionMap->mapSecId = RegionLinkMapSec(gMapHeader.regionMapSectionId);
         if (sRegionMap->mapSecId != MAPSEC_DYNAMIC)
         {
             warp = &gSaveBlock1Ptr->escapeWarp;
@@ -1915,7 +1930,7 @@ static void InitMapBasedOnPlayerLocation(void)
         {
             warp = &gSaveBlock1Ptr->dynamicWarp;
             mapHeader = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum);
-            sRegionMap->mapSecId = mapHeader->regionMapSectionId;
+            sRegionMap->mapSecId = RegionLinkMapSec(mapHeader->regionMapSectionId);
         }
 
         if (IsPlayerInAquaHideout(sRegionMap->mapSecId))
@@ -2024,7 +2039,7 @@ static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
     case SS_TIDAL_LOCATION_CURRENTS:
         mapHeader = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum);
 
-        sRegionMap->mapSecId = mapHeader->regionMapSectionId;
+        sRegionMap->mapSecId = RegionLinkMapSec(mapHeader->regionMapSectionId);
         dimensionScale = mapHeader->mapLayout->width / GetActiveRegionMapEntries()[sRegionMap->mapSecId].width;
         if (dimensionScale == 0)
             dimensionScale = 1;
@@ -2448,7 +2463,7 @@ void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag)
     struct SpritePalette palette = {sRegionMapPlayerIcon_BrendanPal, paletteTag};
     struct SpriteTemplate template = {tileTag, paletteTag, &sRegionMapPlayerIconOam, sRegionMapPlayerIconAnimTable, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy};
 
-    if (IsEventIslandMapSecId(gMapHeader.regionMapSectionId))
+    if (IsEventIslandMapSecId(RegionLinkMapSec(gMapHeader.regionMapSectionId)))
     {
         sRegionMap->playerIconSprite = NULL;
         return;
@@ -3135,7 +3150,7 @@ static bool32 UseBlueFlyDestIcon(u32 mapSecId)
 
 static void CreateFlyDestIcons(void)
 {
-    enum RegionMapType regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
+    enum RegionMapType regionMapType = GetRegionMapType(RegionLinkMapSec(gMapHeader.regionMapSectionId));
     u32 i;
     u16 x;
     u16 y;

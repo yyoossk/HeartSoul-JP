@@ -72,6 +72,7 @@ const struct RegionMapLocation gRegionMapEntries[] = {
 
 const struct RegionMapLocation gRegionMapEntries[] = {
 ## for map_section in map_sections
+{% if existsIn(map_section, "in_hns3") and map_section.in_hns3 == "link" %}{% else %}
     [{{ map_section.id }}] = {
 {% if existsIn(map_section, "x") %}
         .x = {{ map_section.x }},
@@ -99,6 +100,7 @@ const struct RegionMapLocation gRegionMapEntries[] = {
         .name = (const u8[])_(""),
 {% endif %}
     },
+{% endif %}
 ## endfor
 };
 

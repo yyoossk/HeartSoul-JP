@@ -32,6 +32,12 @@ enum {
     {{ map_section.id }},
 {% endif %}{% endif %}
 ## endfor
+// 3ちほうばん: ちほうを つなぐ どうくつ（ホウエンがわ 4つ → むこうがわ 4つ）
+## for map_section in map_sections
+{% if existsIn(map_section, "in_hns3") %}{% if map_section.in_hns3 == "link" %}
+    {{ map_section.id }},
+{% endif %}{% endif %}
+## endfor
     MAPSEC_NONE,
     MAPSEC_COUNT,
 };
@@ -46,7 +52,11 @@ enum {
 #define HOENN3_MAPSEC_START MAPSEC_LITTLEROOT_TOWN
 #define HOENN3_MAPSEC_END   MAPSEC_ALTERING_CAVE
 #define SEVII3_MAPSEC_START MAPSEC_ONE_ISLAND
-#define SEVII3_MAPSEC_END   (MAPSEC_NONE - 1)
+#define SEVII3_MAPSEC_END   (MAPSEC_REGION_LINK_113_HOENN - 1)
+#define LINK3_HOENN_START   MAPSEC_REGION_LINK_113_HOENN
+#define LINK3_HOENN_END     MAPSEC_REGION_LINK_124_HOENN
+#define LINK3_OTHER_START   MAPSEC_REGION_LINK_113_OTHER
+#define LINK3_OTHER_END     MAPSEC_REGION_LINK_124_OTHER
 
 #define KANTO_MAPSEC_START  MAPSEC_PALLET_TOWN
 #define KANTO_MAPSEC_END    MAPSEC_POWER_PLANT
@@ -72,7 +82,9 @@ enum {
 
 enum {
 ## for map_section in map_sections
+{% if existsIn(map_section, "in_hns3") and map_section.in_hns3 == "link" %}{% else %}
     {{ map_section.id }},
+{% endif %}
 ## endfor
     MAPSEC_NONE,
     MAPSEC_COUNT
