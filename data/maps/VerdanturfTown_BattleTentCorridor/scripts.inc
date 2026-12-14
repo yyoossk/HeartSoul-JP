@@ -47,13 +47,13 @@ VerdanturfTown_ContestHall_Text_WhichContestYouEntering:
 
 @ Unused
 VerdanturfTown_ContestHall_Text_RaisedMonToBeCute:
-	.string "わたし　ポケモンを\nかわいく　そだてたの\pそしたら　かわいさで\nコンテストに　でられるんだって！\pだいじに　そだてて\nほんとに　よかった‥$"
+	.string "ポケモンが　かわいく　なるように\nそだてて　いたんだけど\pコンテストって　かわいらしさも\nきそう　ことが　できるのね！\pだいじに　そだてて　よかった‥‥$"
 
 @ Unused
 VerdanturfTown_ContestHall_Text_MyMonRules:
-	.string "おれの　ポケモンは　さいこう！\pかっこよくて　たくましくて\nうつくしくて　かわいくて　かしこい！\pこうなったら　ぜんぶの\nコンテストで　ゆうしょう　するぜ$"
+	.string "おれの　ポケモン‥‥\pそりゃあ　もう　かっこよくて\nたくましくて　うつくしくて\lかわいくて　かしこいんだけど　さ\pこうなったら　ぜんぶの　コンテストで\nかたっぱし　から　ゆうしょう　ねらうか！$"
 
 @ Unused
 VerdanturfTown_ContestHall_Text_NormalRankStage:
-	.string "ポケモンコンテスト\nノーマルランク　かいじょう！$"
+	.string "ポケモン　コンテスト\nノーマルランク　ステージ！$"
 

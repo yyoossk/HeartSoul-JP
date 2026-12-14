@@ -672,10 +672,10 @@ LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon:
 	.string "オダマキ『せっかく　だから　{STR_VAR_1}に\nニックネームを　つけてみては　どうだい？$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival:
-	.string "オダマキ『ポケモンと　いっしょに\nけいけんを　つめば　きみは\lすばらしい　トレーナーに　なれるよ\pうちの　{RIVAL}も　てつだいを\nしながら　ポケモンを　しらべて　いるんだ\p{PLAYER}{KUN}　{RIVAL}に\nあいに　いって　みたら　どうかな？$"
+	.string "オダマキ『これから　さらに\nけいけんを　つんで　いけば\lいい　トレーナーに　なれそうだ！\pちょうど　うちの　{RIVAL}も\nわたしを　てつだい　ながら\lポケモンの　ちょうさを　しているんだ\p{PLAYER}{KUN}　いちど\nあいに　いったら　どうだろう？$"
 
 LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
-	.string "オダマキ『よし！\n{RIVAL}も　よろこぶよ\p{RIVAL}に　トレーナーの\nいろはを　おそわると　いい$"
+	.string "オダマキ『そうか！\nそれは　{RIVAL}も　よろこぶぞ！\pトレーナーが　どんな　ものか\nおしえてもらうと　いいぞ！$"
 
 LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay:
 	.string "オダマキ『そんなこと　いわずに\nあいに　いったら　どうだろう？$"
@@ -684,13 +684,13 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome:
 	.string "オダマキ『{RIVAL}　だったら\nいえに　かえってるんじゃ　ないのか？\pそれとも　また　どこかの　くさむらに\nもぐりこんで　いるのかも‥‥\pもしも　きみの　ポケモンが　キズついたら\nじぶんの　いえで　やすむと　いいぞ！$"
 
 LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex:
-	.string "オダマキ『やあ　{PLAYER}{KUN}！\pはじめての　しょうぶで\n{RIVAL}に　かったんだって？\lたいした　もんだ！\p{RIVAL}は　ずっと　まえから\nわたしの　けんきゅうを　てつだって\pトレーナーとしての\nけいけんも　ながいんだよ\pそうだ　{PLAYER}{KUN}　けんきゅうように\nとりよせた　ものだけど\lこの　ポケモンずかんを　あげよう$"
+	.string "オダマキ『おっ　{PLAYER}{KUN}！\pはじめてで　{RIVAL}に\nかつ　だなんて　すごいじゃないか！\p{RIVAL}は　かなり　まえから\nわたしの　けんきゅうを　てつだっていて\lトレーナーれきは　けっこう　ながいんだよ！\pうむ！　{PLAYER}{KUN}　にも\nけんきゅうの　ために　とりよせた\lこの　ポケモンずかんを　あげよう！$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex:
 	.string "{PLAYER}は\nポケモンずかんを　もらった！$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
-	.string "オダマキ『ポケモンずかんは\nであったり　つかまえたり　した\lポケモンを　じどうで　きろく　する\lハイテクな　どうぐ　なんだ\pうちの　{RIVAL}も\nいつも　もちあるいて　いてね\pめずらしい　ポケモンを　つかまえて\nずかんに　きろく　すると\lフィールドワーク　ちゅうの　わたしを\lさがして　みせに　くるんだよ$"
+	.string "オダマキ『その　ポケモンずかんは\nきみが　であった　ポケモンを\pじどうてきに　きろく　していってくれる\nハイテクな　どうぐ　なんだ！\p{RIVAL}も　その　ずかんを　もっていて\nあちこちに　あそびに　いくんだな\pで　めずらしい　ポケモンを　つかまえて\nずかんに　きろく　できるとだね\pフィールドワークを　している　わたしを\nさがしだしては　みせて　くれるんだよ！$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 	.string "オダマキ『きみの　ゆくてには\nたくさんの　ポケモンが　まっているよ！\pあー　はやく　フィールドワークに\nいきたく　なってきたぞ！$"
@@ -708,7 +708,7 @@ LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext:
 	.string "ハルカ『こんどは　どこまで\nポケモンを　さがしに　いこうかな？$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese:
-	.string "ユウキ『へえ‥\nおまえも　ずかん　もらったのか\pじゃあ　これ\nやるよ$"
+	.string "ユウキ『ふうん　{PLAYER}も\nポケモンずかん　もらったのか\pじゃあ　オレは　これ　やるよ$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls:
 	.string "ユウキ『ポケモンが\nたくさん　いると　たのしいからな\pオレ　いろんな　ポケモン　さがすため\nいろんな　ところに　いくんだ\pそして　かっこいい　ポケモンが　いたら\nモンスターボールで　つかまえるんだ$"
@@ -807,4 +807,4 @@ LittlerootTown_ProfessorBirchsLab_Text_BrendanHaveYouGoneToBattleFrontier:
 	.string "ユウキ『やあ　{PLAYER}か！\nバトルフロンティア　って　ところには\lもう　いってみたか？$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
-	.string "‥　‥　‥　‥　‥　‥\n‥　‥　‥　‥　‥　プルルルル！\pエニシダ『やあ　やあ　{PLAYER}くん！\nぼくだよ　エニシダだよ\pいま　ふねに　のってるんだ\nうみの　うえは　きもちいいね！\pところで‥\pきみを　ぜひ　まねきたい\nばしょが　あるんだ\pきょうみが　あったら\nれんらくせんに　のって　ごらん\pくわしい　ことは　あったときに\nはなすよ　まってるからね！\p‥　‥　‥　‥　‥　‥\n‥　‥　‥　‥　‥　プツッ$"
+	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥　ピッ！\pエニシダ『やあやあ　{PLAYER}{KUN}！\nわたしだよ　エニシダだよ！\pいま　タイドリップごうに　のってるんだけど\nやっぱり　うみは　きもちが　いいねえー\pところで‥‥\pきみを　しょうたい　したい　ばしょが\nあるんだけど　どうだい？\pもし　きょうみが　あるなら\nカイナか　ミナモの　ふねのりばから\lふねに　のっておくれ！\pくわしいことは　あったときに　おしえよう\nじゃあな　まってるぞ！\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥　ツー$"

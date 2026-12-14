@@ -126,7 +126,7 @@ SixIsland_WaterPath_Text_DeniseRematchIntro::
 	.string "あーあ　わたしの　かれ\nきょうも　いそがしいん　だって！$"
 
 SixIsland_WaterPath_Text_EarlRematchIntro::
-	.string "なあ　おしえてくれよ\nこの　あたりの　やまは　どこだ？$"
+	.string "やまは　どこだ　やまは？$"
 
 SixIsland_WaterPath_Text_MiuRematchIntro::
 	.string "ミウ『ポケモンさん\nまたまた　でばん　だよー！$"

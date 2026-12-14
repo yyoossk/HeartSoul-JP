@@ -55,7 +55,7 @@ Route110_TrickHousePuzzle1_Text_EddieDefeat:
 	.string "おまけに　まけちゃった‥‥$"
 
 Route110_TrickHousePuzzle1_Text_EddiePostBattle:
-	.string "みちに　まよって　しょうぶに　まけて\nもっと　まよった‥　でられない‥$"
+	.string "さらに　まよっちゃった‥‥\nでられない‥‥$"
 
 Route110_TrickHousePuzzle1_Text_RobinIntro:
 	.string "カラクリだいおう　って\nなにもの　なのかしら？$"

@@ -46,13 +46,13 @@ FallarborTown_ContestHall_Text_DoAllRightInPreliminary:
 
 @ Unused
 FallarborTown_ContestHall_Text_MonAllTheseRibbons:
-	.string "みて！\nわたしの　ポケモン\lこんなに　リボンを　とったの！\pあなたの　ポケモンは　リボン\nもってる？　ポケギアで　みられるよ$"
+	.string "みて！　わたしの　ポケモン\nこんなに　リボンが　いっぱい！\pあなたの　ポケモンは　リボン　もらった？\nもらって　いれば　ポケナビで　みられるわよ！$"
 
 @ Unused
 FallarborTown_ContestHall_Text_CantWinEverywhere:
-	.string "ジムリーダーにも　かてない‥\pコンテストでも　かてない‥\pあちこち　いったけど\nぜんぶ　むだ　だった‥$"
+	.string "ジムリーダーにも　かてない‥‥\pコンテストでも　かてない‥‥\pあっちのまち　こっちのまちを\nいったり　きたり　だよ‥‥$"
 
 @ Unused
 FallarborTown_ContestHall_Text_SuperRankStage:
-	.string "ポケモンコンテスト\nスーパーランク　かいじょう！$"
+	.string "ポケモン　コンテスト\nスーパーランク　ステージ！$"
 

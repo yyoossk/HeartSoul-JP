@@ -98,7 +98,7 @@ Route104_MrBrineysHouse_Text_WaitUpPeeko:
 	.string "ハギ『こらこら！\nまて　まて　ピーコちゃん！$"
 
 Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford:
-	.string "ん？　{PLAYER}{KUN}　じゃないか！\nかわいい　ピーコちゃんを\lたすけて　くれた　おんじんじゃ！\pなに？\nわしの　ふねに　のりたいと？\pふむふむ‥\pムロに　とどける　てがみと\nカイナに　とどける　にもつが　あると？\pいそがしい　ことじゃのう！\pもちろん　おやすい　ごようじゃ！\pまかせて　おけ！\nムロへ　しゅっこう　じゃ！$"
+	.string "おや？　きみは　たしか　ピーコちゃんを\nたすけて　くれた　{PLAYER}{KUN}！\lそのせつは　せわに　なったのう！\p‥‥なぬ？　ふねに　のりたい　とな？\pふむふむ？\nムロに　てがみを　とどけて\lカイナへ　にもつを　とどける‥‥\lなんだか　いそがしいのう　きみは\pじゃが　それくらい　おやすい　ごようだ！\nわしに　まかせて　おきなさい！\lでは　まず　ムロに　むかうとするか！$"
 
 Route104_MrBrineysHouse_Text_SetSailForDewford:
 	.string "ハギ『ムロタウン　か\pよっしゃ！　いくぞ　ピーコちゃん！$"

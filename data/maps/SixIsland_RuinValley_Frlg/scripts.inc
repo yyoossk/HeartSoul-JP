@@ -69,7 +69,7 @@ SixIsland_RuinValley_Text_StanlyPostBattle::
 	.string "きみも　いちにち　いっかいは\nこのよの　ひみつに　ついて\lかんがえて　みたまえ$"
 
 SixIsland_RuinValley_Text_FosterIntro::
-	.string "きみは　なにを　もとめて\nここに　きたんだい？$"
+	.string "きみは　なにしに　ここへ？$"
 
 SixIsland_RuinValley_Text_FosterDefeat::
 	.string "ひさしぶりの　しょうぶで\nカンが　くるっとる$"

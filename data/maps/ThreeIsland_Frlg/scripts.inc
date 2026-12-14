@@ -440,7 +440,7 @@ ThreeIsland_Text_Biker2Defeat::
 	.string "ふざけやがって$"
 
 ThreeIsland_Text_Biker2PostBattle::
-	.string "なに　あつく　なってんだよ\pぜんぜん　イケてねえぞ！$"
+	.string "マジん　なっちゃって\nダセーん　だよ！$"
 
 ThreeIsland_Text_Biker3Intro::
 	.string "せっかく　ボスを\nごしょうたい　したのに\lおまえの　せいで　だいなしだぜ！$"

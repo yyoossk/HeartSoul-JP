@@ -416,7 +416,7 @@ LilycoveCity_Text_MayNotRaisingPokemon:
 	.string "ハルカ『えー　なんで？\n{PLAYER}{KUN}　ポケモン　そだててないの？\pそれじゃあ　トレーナーとして\nまだまだ　ね！$"
 
 LilycoveCity_Text_MayBattleMe:
-	.string "ハルカ『ねえ　しょうぶ　しようよ！\nきみの　ポケモン　みせて！$"
+	.string "ハルカ『しょうぶ　してあげるから\n{PLAYER}{KUN}の　ポケモン　みせてよ！$"
 
 LilycoveCity_Text_MayWontBeBeaten:
 	.string "ハルカ『あたしの　そだてた　ポケモンが\n{PLAYER}{KUN}の　ポケモンに\lまけるわけ　ないんだから！$"

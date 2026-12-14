@@ -81,7 +81,7 @@ SixIsland_PatternBush_Text_BethanyIntro::
 	.string "あなたは　どんな　ふうに\nポケモンを　そだてて　いるの？$"
 
 SixIsland_PatternBush_Text_BethanyDefeat::
-	.string "あなたは　ポケモンを\nとっても　だいじに　そだてて　るのね！$"
+	.string "あいじょう　たっぷりね！$"
 
 SixIsland_PatternBush_Text_BethanyPostBattle::
 	.string "あなたのママが\nあなたを　そだてた　ように\lあなたも　ポケモンを　そだてるのよ$"
@@ -90,7 +90,7 @@ SixIsland_PatternBush_Text_AllisonIntro::
 	.string "この　はやしで　ポケモンの\nしぜんほごを　おこなって　いるの$"
 
 SixIsland_PatternBush_Text_AllisonDefeat::
-	.string "まあ　わかいのに\nたいした　ものね！$"
+	.string "わかいのに　すごいのねえ$"
 
 SixIsland_PatternBush_Text_AllisonPostBattle::
 	.string "ポケモンを　つかまえちゃ　ダメって\nわけでは　ないの\lつかまえたら　だいじに　そだててね$"
@@ -111,7 +111,7 @@ SixIsland_PatternBush_Text_JonahDefeat::
 	.string "いいよ！　まけるのも\nポケモンの　だいごみ　だもん$"
 
 SixIsland_PatternBush_Text_JonahPostBattle::
-	.string "ところで　アピールって\nへんな　ことば　だよね\pアピール‥　アップル‥\nなんか　にてない？$"
+	.string "ところでさ\nだいごみ　って　なんだろ？\lでかいゴミの　ことかな？$"
 
 SixIsland_PatternBush_Text_VanceIntro::
 	.string "うきゃ　うきゃ！\nむしポケモンが　いっぱい　だあ！$"
@@ -126,7 +126,7 @@ SixIsland_PatternBush_Text_NashIntro::
 	.string "ねえねえ！\nじめんに　へんな　もようが　あるよ$"
 
 SixIsland_PatternBush_Text_NashDefeat::
-	.string "すっげー！$"
+	.string "すげー！$"
 
 SixIsland_PatternBush_Text_NashPostBattle::
 	.string "じめんの　へんな　もよう‥\pじいちゃんの　きてる　ふくの\nガラに　にてるぞ‥$"

@@ -228,7 +228,7 @@ TwoIsland_Text_WelcomeToShopMerchandiseLimited::
 	.string "あっ　いらっしゃいませ！\pこの　おみせ\nはじめた　ばかり　なんです！\pまだまだ　しなが　すくない　けど\nどうぞ　これから　ごひいきに\lよろしく　おねがい　します！$"
 
 TwoIsland_Text_AddedMerchandiseForLostelle::
-	.string "リサを　たすけて　くれて\nほんとうに　ありがとう\pきみの　おかげで　３のしまの\nひとたちの　カントーの　ひとへの\lみかたも　かわったんだ\pわたしも　カントー　しゅっしん　でね\p３のしまの　ひとたちが\nしなものを　ふやす　てつだいを\lして　くれたんだよ$"
+	.string "{PLAYER}さんが　マヨちゃんを\nたすけた　おかげで\l３のしまの　みなさんが\l「カントーもんを　みなおした」って\lしいれを　てつだって　くれたんです\pすこし　しょうひんが　ふえました！$"
 
 TwoIsland_Text_HopeYouGiveItYourBest::
 	.string "ボクも　がんばって　いますから\n{PLAYER}さんも　がんばって！$"

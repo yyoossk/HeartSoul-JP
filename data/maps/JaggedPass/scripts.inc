@@ -214,7 +214,7 @@ JaggedPass_Text_JulioIntro:
 	.string "じてんしゃで　いっきに\nおりて　くると　こわいぃぃ！$"
 
 JaggedPass_Text_JulioDefeat:
-	.string "からだが　ばらばらに\nなりそうだ‥$"
+	.string "ガッタガタ$"
 
 JaggedPass_Text_JulioPostBattle:
 	.string "じてんしゃが　おもいっきり\nバウンド　して　おしりが　イタイ‥‥$"

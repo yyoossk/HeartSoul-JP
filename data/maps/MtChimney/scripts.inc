@@ -695,7 +695,7 @@ MtChimney_Text_ShirleyIntro:
 	.string "おんせんに　はいったら\nちょうし　バッチリ　なのよね！\lぜったい　かてるわ！$"
 
 MtChimney_Text_ShirleyDefeat:
-	.string "ひゃっ！\nみずが　ひえて　きちゃった$"
+	.string "うーん　ゆざめ　しちゃう$"
 
 MtChimney_Text_ShirleyPostBattle:
 	.string "もういちど　おんせんに　はいらなきゃ！\nあなたも　いっしょに　はいる？\pなんてねっ！$"

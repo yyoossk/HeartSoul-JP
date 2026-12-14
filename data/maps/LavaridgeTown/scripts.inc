@@ -277,13 +277,13 @@ LavaridgeTown_Text_MayNiceBadgesTakeThis:
 	.string "ハルカ『{PLAYER}{KUN}！　ひさしぶり！\pあら？　あたしが　おんせんに\nはいったり　してる　あいだに\lフエンの　ジムバッジ　てに　いれたんだ！\pかなり　ポケモン　あつめてる　っていうか\nそだてて　いるんだね！\pじゃあ　これを　あげても\nだいじょうぶ　だよね$"
 
 LavaridgeTown_Text_MayExplainGoGogglesChallengeDad:
-	.string "ハルカ『その　ゴーゴーゴーグルが　あれば\n111ばんどうろの　さばくも\lへいきで　とおれるよ\pでも　すごいね　{PLAYER}{KUN}‥\nジムに　ちょうせん　なんて\pわたしに　まけたくなくて\nがんばってるんでしょ！\p{PLAYER}{KUN}‥　わたし\nトウカジムの　あなたの　おとうさんに\lちょうせん　しようと　おもうの\pまたね！$"
+	.string "ハルカ『その　ゴーゴーゴーグルが　あると\n１１１ばん　どうろの　さばくにも\lはいれるように　なるんだよ！\pそれにしても　{PLAYER}{KUN}\nポケモンジムに　ちょうせん　だなんて‥‥\pあたしに　まけたくない　からって\nがんばって　いるのね！\pじゃあ　あたし　トウカで　{PLAYER}{KUN}の\nおとうさんに　ちょうせん　しようかな？\p{PLAYER}{KUN}　じゃあ　またね！$"
 
 LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
 	.string "ユウキ『{PLAYER}　ひさしぶり　だな\nちょうしは　どう？\pふうん‥‥\nバッジは　けっこう　あつめてるんだな\pじゃ\nこいつを　やろうかな？$"
 
 LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
-	.string "ユウキ『111ばんどうろの　さばくに\nいくなら　それ　もってけよ\pさばくにしか　いない\nポケモンも　いるはずだ\lさがして　みたら　どうだ？\pオレは‥\nトウカジムの　ジムリーダー\lセンリさんに　ちょうせん　するつもりさ\p{PLAYER}の　おとうさんは\nほんとに　つよそう　だからな\pじゃあな！$"
+	.string "ユウキ『それを　もっていれば\n１１１ばん　どうろの　さばくに　はいれるよ\pさばくにしか　いない\nポケモンも　いるはず　だから\lよかったら　いけば‥‥？\pオレは‥‥\nトウカの　ジムリーダー　センリさんに\lちょうせん　してみようかな‥‥\p{PLAYER}の　とうさん\n{PLAYER}と　ちがって　つよそうだからな\pじゃな！$"
 
 LavaridgeTown_Text_HaveEggWillYouTakeIt:
 	.string "タマゴを　かえそうと　おもって\nすなぶろに　いれて　あたためていたが\lそれだけ　じゃあ　だめらしいの‥‥\pなんでも　げんきな　ポケモンと　いっしょに\nつれてあるいた　ほうが　いいそうな‥‥\pおまえさん　トレーナー　じゃろ？\nしかも　げんきな　ポケモンを　つれておる\pどうかね？\nタマゴを　かえして　みるかね？$"

@@ -602,7 +602,7 @@ OneIsland_PokemonCenter_1F_Text_CelioPleaseTakeThis::
 	.string "ニシキ『{PLAYER}さん\n２のしまに　いかれる　なら\lこれを　さしあげます$"
 
 OneIsland_PokemonCenter_1F_Text_PassLetsYouTravelBetweenIslands::
-	.string "この　しまの　あいだを　むすぶ\nふねの　パス　なんだ\pそれが　あれば\n１のしま　２のしま　３のしまを\lいききできるよ\pそうだ　これも　あげよう$"
+	.string "２のしまと　３のしまに\nふねで　いける　パスポートです\pそれと　これもどうぞ！$"
 
 OneIsland_PokemonCenter_1F_Text_ReceivedExtraPageForTownMap::
 	.string "{PLAYER}は　タウンマップの\nあたらしいページを　もらった！$"

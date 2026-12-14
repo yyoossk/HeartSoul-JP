@@ -69,7 +69,7 @@ ThreeIsland_BerryForest_Text_ThankYouHaveThis::
 	.string "こわかったよー！　ありがと‥\pマヨ　きのみを\nとりに　きてたんだよ\lこれ　あげる！$"
 
 ThreeIsland_BerryForest_Text_LetsGoHome::
-	.string "おなまえ　なあに？\pリサ　こわいの‥\nパパの　おうちまで　いっしょに\lいって　くれる？\pわーい！\nおうちに　かえろう！$"
+	.string "{PLAYER}は　だれ？\pマヨ　こわいから\nとうちゃんの　ところまで\lいっしょに　かえってもいい？\pじゃ　かえろ！$"
 
 ThreeIsland_BerryForest_Text_BerryPouchIsFull::
 	.string "あれっ　きのみぶくろ　いっぱい！\nじゃ　コレ　いらないねえ$"

@@ -725,7 +725,7 @@ Route110_TrickHouseEntrance_Text_TheyCallMeTrickMaster:
 	.string "わがはい　こそ！\pホウエンちほう　さいだいの\nなぞの　じんぶつ\lひと　よんで‥‥\pカラクリだいおう！\nわははは！　はじめまして！$"
 
 Route110_TrickHouseEntrance_Text_ComeToChallengeTrickHouse:
-	.string "きみ　きみ！\nからくりやしきに　ちょうせんしに\lきたんだろう？\pそうなんだろう？\nそうに　ちがいない！\pよし　ちょうせんを　うけよう！\pそこの　かけじくから　はいって\nちょうせん　かいし　だ！\pわたしは　おくで　まっているぞ！$"
+	.string "あんた　わがはいの　カラクリやしきに\nちょうせんしに　きたって\lわけだろう　そうだろう！\lよしっ　ちょうせんを　みとめよう！\pそこの　かけじくから　はいって\nちょうせん　するがいい！\lわがはいは　おくの　へやで　まってるぞ！$"
 
 Route110_TrickHouseEntrance_Text_ItsAScroll:
 	.string "かけじくだ！$"

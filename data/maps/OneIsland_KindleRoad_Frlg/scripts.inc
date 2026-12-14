@@ -34,7 +34,7 @@ OneIsland_KindleRoad_Text_FinnDefeat::
 	.string "きみ　つよいなあ‥$"
 
 OneIsland_KindleRoad_Text_FinnPostBattle::
-	.string "この　あたりの　そらは\nほんとうに　ひろいなあ$"
+	.string "そらが　ひろいなあ‥$"
 
 OneIsland_KindleRoad_Text_GarrettIntro::
 	.string "およぎ　つかれて　ひとやすみ‥\nと　おもったら　しょうぶかい！$"
@@ -94,7 +94,7 @@ OneIsland_KindleRoad_Text_BryceIntro::
 	.string "しぜんの　なかで\nたべる　ごはんは　うまいぞ！$"
 
 OneIsland_KindleRoad_Text_BryceDefeat::
-	.string "あーあ　ふっとんだ！$"
+	.string "あーあ$"
 
 OneIsland_KindleRoad_Text_BrycePostBattle::
 	.string "かざんの　おおい　ちほうの\nみずは　うまいぞ！$"

@@ -68,7 +68,7 @@ FiveIsland_Meadow_Text_Rocket1Intro::
 	.string "ここは　たちいり　きんし\nはいって　くんな！$"
 
 FiveIsland_Meadow_Text_Rocket1Defeat::
-	.string "うそだろ　おい$"
+	.string "ほんとかよ$"
 
 FiveIsland_Meadow_Text_Rocket1PostBattle::
 	.string "おまえ　かんけい　ないだろ\nかえれよ！$"
@@ -86,7 +86,7 @@ FiveIsland_Meadow_Text_Rocket3Intro::
 	.string "この　さきに\nいっても　ムダよ！$"
 
 FiveIsland_Meadow_Text_Rocket3Defeat::
-	.string "ああ　ムカつく！$"
+	.string "あたま　きたわ$"
 
 FiveIsland_Meadow_Text_Rocket3PostBattle::
 	.string "どうせ　パスワードを\nしらなきゃ　はいれないわよ$"

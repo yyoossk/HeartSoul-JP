@@ -90,7 +90,7 @@ Route119_WeatherInstitute_1F_Text_EveryoneWentUpstairs:
 	.string "ぼくが　ベッドで　ねてる　あいだに\nみんな　２かいに　いっちゃったよ$"
 
 Route119_WeatherInstitute_1F_Text_WowYoureStrong:
-	.string "うわあ　ほんとに　つよいね！\pぼくも　きみみたいな\nポケモントレーナーに　なりたいなあ！$"
+	.string "{PLAYER}　つよいんだね！\pぼくも　{PLAYER}　みたいな\nポケモントレーナーに　なりたいや！$"
 
 Route119_WeatherInstitute_1F_Text_ProfStudyingRain:
 	.string "はかせは　あめが　だいすき　なのです\pですが　あめが　ふりつづくと\nこまってしまう　ひとも　いるわけです\pそこで　はかせは\nこの　あめを　なにかに　つかえないか\lけんきゅう　なさっているのです$"

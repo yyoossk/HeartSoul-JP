@@ -303,7 +303,7 @@ DewfordTown_Hall_Text_AllegedTrendNotAuthentic:
 	.string "いや　きみの　みた\n「{STR_VAR_1}」は\lほんもの　じゃないね！\pほんものは　もっと\nキレが　あるというか\lうつくしい　というか‥‥\pまあ　とにかく\nもっと　すごいんだよ！$"
 
 DewfordTown_Hall_Text_ComposedTrendThemeSong:
-	.string "ねえ　きいて！\n『{STR_VAR_1}』の　テーマソングを\lつくったんだ\p『{STR_VAR_1}』は\nいま　すっごく　はやってるからね\pじゃあ　うたうよ！\n‥　‥\pおお！\n{STR_VAR_1}！\pすてきな\n{STR_VAR_1}！$"
+	.string "ぼく　さいきん　はやってる\n「{STR_VAR_1}」の\lテーマ　きょくを　かんがえたんだ\lきいてくれよ！\p‥‥\pおー！\n{STR_VAR_1}　ー！\pすばらしい\n{STR_VAR_1}　ーー！！$"
 
 DewfordTown_Hall_Text_WorkOnYourSinging:
 	.string "‥‥\pきみは\n「{STR_VAR_1}」　よりも\pうたの　べんきょうを\nしたほうが　いいね$"

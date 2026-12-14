@@ -308,7 +308,7 @@ Route103_Text_BrendanDefeated:
 	.string "ふうん\n{PLAYER}って　つよいんだね$"
 
 Route103_Text_BrendanTimeToHeadBack:
-	.string "ユウキ『なるほどな\nオヤジが　おまえに　ちゅうもく\lしてる　わけが　わかったよ\pもらった　ばかりの　ポケモンが\nもう　おまえに　なついてる\p{PLAYER}は　どんな　ポケモンとも\nすぐ　なかよく　なれそうだな\pけんきゅうじょに　もどろうぜ$"
+	.string "ユウキ『とうさんが\n{PLAYER}の　ことを　ちゅうもく　するのも\lわかったような　きが　する‥‥\pもらって　すぐの　ポケモンが\nもう　なついているよ\p{PLAYER}なら　どんな　ポケモンとでも\nなかよく　なれるかも　しれないな\pじゃ\nけんきゅうじょに　もどろうか$"
 
 Route103_Text_ShouldHaveBroughtPotion:
 	.string "ぼくの　ポケモン　もう　へろへろ‥‥\nキズぐすり　もってくれば　よかった‥‥$"

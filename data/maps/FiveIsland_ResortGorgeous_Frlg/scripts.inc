@@ -83,7 +83,7 @@ FiveIsland_ResortGorgeous_Text_GillianIntro::
 	.string "おにわに　ポケモン　せんようの\nプールを　つくろうかしら‥？$"
 
 FiveIsland_ResortGorgeous_Text_GillianDefeat::
-	.string "まあ　なんて　こと！$"
+	.string "まあ　すごい！$"
 
 FiveIsland_ResortGorgeous_Text_GillianPostBattle::
 	.string "プールも　いいけど\nサンルームも　いいわねえ‥$"

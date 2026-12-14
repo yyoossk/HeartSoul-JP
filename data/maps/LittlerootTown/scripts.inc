@@ -935,10 +935,10 @@ LittlerootTown_Text_DangerousIfYouDontHavePokemon:
 	.string "じぶんの　ポケモンを　もってないと\nあぶないの！$"
 
 LittlerootTown_Text_CanYouGoSeeWhatsHappening:
-	.string "あ　あの！\pそとに　こわい　ポケモンが　いるの！\nなきごえが　きこえるの！\pみに　いきたいけど\nわたし　ポケモン　もってないし‥\pかわりに　なにが　おきてるか\nみてきて　くれない？$"
+	.string "ねえ　ねえ！\pいま　まちの　そとから\nこわーい　ポケモンの　こえが　きこえたよ！\pなにが　おこってるのか　みにいきたいけど\nわたし　ポケモン　もってないし‥‥\p{PLAYER}\nわたしの　かわりに　みてきて　くれる？$"
 
 LittlerootTown_Text_YouSavedBirch:
-	.string "オダマキはかせを\nたすけて　くれたのね！\lよかった！$"
+	.string "{PLAYER}の　おかげで\nはかせ　たすかった！　よかったー$"
 
 LittlerootTown_Text_GoodLuckCatchingPokemon:
 	.string "ポケモンを　つかまえに　いくの？\nがんばってね！$"

@@ -113,7 +113,7 @@ LilycoveCity_CoveLilyMotel_2F_Text_NeverLeaveWithoutGameBoy:
 	.string "いつ　どこで　たいせんや　しょうぶを\nいどまれるか　わからないからな\lゲームボーイ　アドバンスは　てばなせないよ！$"
 
 LilycoveCity_CoveLilyMotel_2F_Text_SnoozingPreferBattles:
-	.string "エニシダ『‥　‥　‥　‥　‥\n‥　‥　‥　‥　‥　ぐうぐう‥\p‥　‥　‥　‥　‥　はっ？！\nごめん　ごめん！　いねむり　してた！\pポケモンコンテストって　いうのを\nみに　きたんだけど\pたしかに　おもしろいけど‥\pぼくは　やっぱり　バトルと\nつよい　トレーナーが　すきなんだ\pまあ　ぼくの　このみ　だけどね\p{PLAYER}{KUN}は　ジムも　コンテストも\nバトルテントも　ぜんぶ\lたのしんで　ほしいな！$"
+	.string "エニシダ『‥‥　‥‥\n‥‥　‥‥　‥‥ズ\p‥‥　‥‥　‥‥！\nあ　ああ　{PLAYER}{KUN}\lごめんごめん　ひるね　してたんだ\pポケモンコンテスト　ってのが\nどんな　ものか　みに　きたんだ\lなかなか　おもしろそう　だけど‥‥\pまあ　わたしは　やっぱり\nじゅんすいに　たたかって　つよい\lトレーナーが　すき　だけどね\pうん　{PLAYER}{KUN}は\nジムに　コンテストに　バトルテント\lなんでも　たのしんで　くれよ！$"
 
 LilycoveCity_CoveLilyMotel_2F_Text_ContestsDoTakeStrategy:
 	.string "エニシダ『コンテストに　かつための\nせんりゃくを　ねるのも\lつよい　トレーナーに　なるための\lほうほうの　ひとつでは　あるね$"
