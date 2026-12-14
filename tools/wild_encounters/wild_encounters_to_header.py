@@ -171,7 +171,10 @@ class WildEncounterAssembler:
             elif "_Hns" in shared_label or "_hns" in shared_label:
                 version = "POKEMON_HNS"
 
-            if version == "EMERALD" and label == "gWildMonHeaders":  # 3ちほうばん: hns でもホウエンの野生ポケモンを使う
+            SEVII = ("OneIsland", "TwoIsland", "ThreeIsland", "FourIsland", "FiveIsland", "SixIsland", "SevenIsland", "MtEmber", "TrainerTower")
+            if version == "FIRERED" and label == "gWildMonHeaders" and any(x in shared_label for x in SEVII):  # 3ちほうばん: ナナシマ
+                self.WriteLine("#if defined(FIRERED) || defined(POKEMON_HNS)")
+            elif version == "EMERALD" and label == "gWildMonHeaders":  # 3ちほうばん: hns でもホウエンの野生ポケモンを使う
                 self.WriteLine("#if defined(EMERALD) || defined(POKEMON_HNS)")
             else:
                 self.WriteLine(f"#ifdef {version}")
@@ -248,7 +251,10 @@ class WildEncounterAssembler:
                     version = "LEAFGREEN"
                 elif "_Hns" in shared_label or "_hns" in shared_label:
                     version = "POKEMON_HNS"
-                if version == "EMERALD" and headers["label"] == "gWildMonHeaders":  # 3ちほうばん
+                SEVII = ("OneIsland", "TwoIsland", "ThreeIsland", "FourIsland", "FiveIsland", "SixIsland", "SevenIsland", "MtEmber", "TrainerTower")
+                if version == "FIRERED" and headers["label"] == "gWildMonHeaders" and any(x in shared_label for x in SEVII):  # 3ちほうばん: ナナシマ
+                    self.WriteLine("#if defined(FIRERED) || defined(POKEMON_HNS)")
+                elif version == "EMERALD" and headers["label"] == "gWildMonHeaders":  # 3ちほうばん
                     self.WriteLine("#if defined(EMERALD) || defined(POKEMON_HNS)")
                 else:
                     self.WriteLine(f"#ifdef {version}")

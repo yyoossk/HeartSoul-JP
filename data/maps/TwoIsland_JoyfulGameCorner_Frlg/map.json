@@ -20,7 +20,7 @@
     {
       "local_id": "LOCALID_JOYFUL_GAME_CORNER_DADDY",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_BALDING_MAN_HNS",
       "x": 5,
       "y": 5,
       "elevation": 1,
@@ -35,7 +35,7 @@
     {
       "local_id": "LOCALID_JOYFUL_GAME_CORNER_BIKER",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BIKER",
+      "graphics_id": "OBJ_EVENT_GFX_BIKER_HNS",
       "x": 5,
       "y": 8,
       "elevation": 3,
@@ -50,7 +50,7 @@
     {
       "local_id": "LOCALID_JOYFUL_GAME_CORNER_LOSTELLE",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_HNS",
       "x": 6,
       "y": 5,
       "elevation": 1,
@@ -64,7 +64,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_HNS",
       "x": 4,
       "y": 2,
       "elevation": 3,

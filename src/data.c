@@ -240,6 +240,7 @@ const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 #include "data/trainers_hns.h"
 // 3ちほうばん: ホウエンのトレーナー（番号は opponents_ext_hns.h で 864〜）
 #include "data/trainers.h"
+#include "data/trainers_sevii.h" // 3ちほうばん: ナナシマ
 #else
 #include "data/trainers.h"
 #endif

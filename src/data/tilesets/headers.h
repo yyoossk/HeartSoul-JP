@@ -845,7 +845,7 @@ const struct Tileset gTileset_UnionRoom =
 };
 
 #endif
-#if IS_FRLG
+#if IS_FRLG || IS_HNS // 3ちほうばん: hns でもナナシマのタイルセットを使う
 
 // FRLG tilesets
 const struct Tileset gTileset_BuildingFrlg =
@@ -1541,7 +1541,8 @@ const struct Tileset gTileset_HallOfFame =
     .callback = NULL,
 };
 
-#elif IS_HNS
+#endif
+#if IS_HNS
 
 
 // HnS tilesets

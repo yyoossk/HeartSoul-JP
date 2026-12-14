@@ -20,7 +20,7 @@
     {
       "local_id": "LOCALID_PROSPECTOR",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN_HNS",
       "x": 23,
       "y": 2,
       "elevation": 3,

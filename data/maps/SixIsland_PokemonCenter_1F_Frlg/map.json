@@ -20,7 +20,7 @@
     {
       "local_id": "LOCALID_SIX_ISLAND_NURSE",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_NURSE_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_NURSE_HNS",
       "x": 7,
       "y": 2,
       "elevation": 3,
@@ -35,7 +35,7 @@
     {
       "local_id": "LOCALID_SIX_ISLAND_RIVAL",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLUE",
+      "graphics_id": "OBJ_EVENT_GFX_BLUE_HNS",
       "x": 5,
       "y": 5,
       "elevation": 3,
@@ -49,7 +49,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_HIKER_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER_HNS",
       "x": 13,
       "y": 3,
       "elevation": 3,
@@ -63,7 +63,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_2",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_2_HNS",
       "x": 12,
       "y": 5,
       "elevation": 3,

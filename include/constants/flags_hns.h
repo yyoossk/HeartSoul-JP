@@ -1358,7 +1358,7 @@
 
 // 3ちほうばん: エメラルド・FRLG のフラグは SaveBlock3 の拡張領域に置く
 #define EXT_FLAGS_START                             0x3000
-#define NUM_EXT_FLAGS                               0xC00
+#define NUM_EXT_FLAGS                               0x1000
 #define EXT_FLAGS_END                               (EXT_FLAGS_START + NUM_EXT_FLAGS - 1)
 // ホウエンのトレーナーの勝ち負け（トレーナー番号 864〜）
 #define EXT_TRAINER_FLAGS_START                     (EXT_FLAGS_START + 0x880)

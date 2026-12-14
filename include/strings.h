@@ -2482,4 +2482,13 @@ extern const u8 gText_FerryOlivine[];
 extern const u8 gText_FerrySlateport[];
 extern const u8 gText_FerryLilycove[];
 
+extern const u8 gText_FerrySevii[];
+extern const u8 gText_FerryIsland1[];
+extern const u8 gText_FerryIsland2[];
+extern const u8 gText_FerryIsland3[];
+extern const u8 gText_FerryIsland4[];
+extern const u8 gText_FerryIsland5[];
+extern const u8 gText_FerryIsland6[];
+extern const u8 gText_FerryIsland7[];
+
 #endif // GUARD_STRINGS_H

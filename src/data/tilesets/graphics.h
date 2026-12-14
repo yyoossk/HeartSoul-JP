@@ -1657,7 +1657,7 @@ const u16 gTilesetPalettes_Lab_Frlg[][16] =
     INCBIN_U16("data/tilesets/secondary/lab_frlg/palettes/15.gbapal"),
 };
 
-#if IS_FRLG
+#if IS_FRLG || IS_HNS // 3ちほうばん: hns でもナナシマのタイルセットを使う
 
 const u32 gTilesetTiles_MtEmber[] = INCBIN_U32("data/tilesets/secondary/mt_ember_frlg/tiles.4bpp.fastSmol");
 
@@ -3047,7 +3047,8 @@ const u16 ALIGNED(4) gTilesetPalettes_General_Frlg[][16] =
 
 const u32 gTilesetTiles_General_Frlg[] = INCBIN_U32("data/tilesets/primary/general_frlg/tiles.4bpp.smol");
 
-#elif IS_HNS
+#endif
+#if IS_HNS
 
 
 const u32 gTilesetTiles_General_Hns[] = INCBIN_U32("data/tilesets/primary/general_hns/tiles.4bpp.fastSmol");

@@ -20,7 +20,7 @@
     {
       "local_id": "LOCALID_RESORT_GORGEOUS_HOUSE_SELPHY",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2_HNS",
       "x": 4,
       "y": 4,
       "elevation": 3,
@@ -35,7 +35,7 @@
     {
       "local_id": "LOCALID_RESORT_GORGEOUS_HOUSE_BUTLER",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN_FRLG",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN_HNS",
       "x": 6,
       "y": 2,
       "elevation": 3,

@@ -4,7 +4,8 @@
 using std::cout; using std::endl;
 
 #include <string>
-using std::string;
+#include <set>
+using std::string; using std::set;
 
 #include <vector>
 using std::vector;
@@ -26,6 +27,8 @@ using std::numeric_limits;
 
 #include "json11.h"
 using json11::Json;
+
+static bool hns_extra(const string &name); // 3ちほうばん
 
 #include <regex>
 
@@ -730,7 +733,8 @@ void process_groups(string groups_filepath, vector<string> &map_filepaths, strin
             expected_game_ver = "frlg";
 
         // 3ちほうばん: hns ではエメラルド（ホウエン）のマップも組みこむ
-        bool ok = (game_ver == expected_game_ver) || (expected_game_ver == "hns" && game_ver == "emerald");
+        bool ok = (game_ver == expected_game_ver) || (expected_game_ver == "hns" && game_ver == "emerald")
+               || (expected_game_ver == "hns" && game_ver == "frlg" && hns_extra(map_name));
         if (!ok) {
             invalid_maps.push_back(map_name);
         }
@@ -753,6 +757,22 @@ void process_groups(string groups_filepath, vector<string> &map_filepaths, strin
     write_text_file(output_c + sep + "map_groups.h", map_header_text);
 }
 
+// 3ちほうばん: hns に くみこむ FRLG のマップ・レイアウト（data/maps/hns_extra.txt）
+static bool hns_extra(const string &name) {
+    static set<string> names;
+    static bool loaded = false;
+    if (!loaded) {
+        loaded = true;
+        ifstream f("data/maps/hns_extra.txt");
+        string line;
+        while (getline(f, line)) {
+            while (!line.empty() && (line.back() == '\r' || line.back() == ' ')) line.pop_back();
+            if (!line.empty() && line[0] != '#') names.insert(line);
+        }
+    }
+    return names.count(name) > 0;
+}
+
 bool layout_matches_version(const Json &layout) {
     string game_ver = json_to_string(layout, "game_version", true);
     if (game_ver.empty())
@@ -762,6 +782,8 @@ bool layout_matches_version(const Json &layout) {
         expected = "frlg";
     if (expected == "hns" && game_ver == "emerald")
         return true; // 3ちほうばん
+    if (expected == "hns" && game_ver == "frlg" && hns_extra(json_to_string(layout, "id")))
+        return true; // 3ちほうばん: ナナシマ
     return game_ver == expected;
 }
 

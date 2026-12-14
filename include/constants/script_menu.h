@@ -189,6 +189,7 @@
 #define MULTI_FERRY_REGION                 178 // 3ちほうばん
 #define MULTI_FERRY_JOHTO                  179
 #define MULTI_FERRY_HOENN                  180
+#define MULTI_FERRY_SEVII                  181
 
 #define MULTI_NONE 255
 
