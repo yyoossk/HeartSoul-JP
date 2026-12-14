@@ -198,6 +198,13 @@
       "elevation": 0,
       "dest_map": "MAP_CINNABAR_ISLAND_POKEMON_CENTER_HNS",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 38,
+      "y": 32,
+      "elevation": 0,
+      "dest_map": "MAP_REGION_LINK_ROUTE124_OTHER",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

@@ -42,7 +42,8 @@ class GBA:
     def wlog(self, path): self.cmd('wlog', path)
     def pc(self): return int(self.cmd('reg', 15), 16)
 
-    def read(self, a, n, tmp='/tmp/_gbadump.bin'):
+    def read(self, a, n, tmp=None):
+        tmp = tmp or '/tmp/_gbadump_%d.bin' % os.getpid()
         self.cmd('dump', '%X' % a, '%X' % n, tmp)
         return open(tmp, 'rb').read()
 

@@ -308,6 +308,13 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE27_HOUSE_HNS",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 103,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_REGION_LINK_ROUTE119_OTHER",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [
