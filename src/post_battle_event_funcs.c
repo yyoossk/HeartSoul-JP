@@ -9,6 +9,7 @@
 #include "script_pokemon_util.h"
 #include "tv.h"
 #include "constants/heal_locations.h"
+#include "constants/region_map_sections.h"
 
 int GameClear(void)
 {
@@ -21,6 +22,16 @@ int GameClear(void)
 
     HealPlayerParty();
 
+#if IS_HNS
+    // 3ちほうばん: ホウエン（サイユウ）の殿堂入りは HnS のクリアとは別に記録する
+    bool32 hoennClear = (gMapHeader.regionMapSectionId == MAPSEC_EVER_GRANDE_CITY);
+    if (hoennClear)
+    {
+        gHasHallOfFameRecords = FlagGet(FLAG_SYS_GAME_CLEAR) || FlagGet(FLAG_HOENN_GAME_CLEAR);
+        FlagSet(FLAG_HOENN_GAME_CLEAR);
+    }
+    else
+#endif
     if (FlagGet(FLAG_SYS_GAME_CLEAR) == TRUE)
     {
         gHasHallOfFameRecords = TRUE;
@@ -36,6 +47,11 @@ int GameClear(void)
 
     SetContinueGameWarpStatus();
 
+#if IS_HNS
+    if (hoennClear)
+        SetContinueGameWarpToHealLocation(HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE);
+    else
+#endif
     if (IS_HNS)
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_NEW_BARK_TOWN_HNS);
     else if (gSaveBlock2Ptr->playerGender == MALE)

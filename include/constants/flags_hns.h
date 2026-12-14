@@ -1362,6 +1362,17 @@
 #define EXT_FLAGS_END                               (EXT_FLAGS_START + NUM_EXT_FLAGS - 1)
 // ホウエンのトレーナーの勝ち負け（トレーナー番号 864〜）
 #define EXT_TRAINER_FLAGS_START                     (EXT_FLAGS_START + 0x880)
+// 3ちほうばん: ホウエンの すすみぐあい（HnS の バッジ・クリアと わける）
+#define FLAG_HOENN_BADGE01_GET                      (EXT_FLAGS_START + 0xF00)
+#define FLAG_HOENN_BADGE02_GET                      (EXT_FLAGS_START + 0xF01)
+#define FLAG_HOENN_BADGE03_GET                      (EXT_FLAGS_START + 0xF02)
+#define FLAG_HOENN_BADGE04_GET                      (EXT_FLAGS_START + 0xF03)
+#define FLAG_HOENN_BADGE05_GET                      (EXT_FLAGS_START + 0xF04)
+#define FLAG_HOENN_BADGE06_GET                      (EXT_FLAGS_START + 0xF05)
+#define FLAG_HOENN_BADGE07_GET                      (EXT_FLAGS_START + 0xF06)
+#define FLAG_HOENN_BADGE08_GET                      (EXT_FLAGS_START + 0xF07)
+#define FLAG_HOENN_GAME_CLEAR                       (EXT_FLAGS_START + 0xF08)
+#define FLAG_HOENN_IS_CHAMPION                      (EXT_FLAGS_START + 0xF09)
 
 // Emerald/FRLG stubs (unused in HnS, required by shared engine code)
 
