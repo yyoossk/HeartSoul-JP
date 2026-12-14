@@ -76,17 +76,22 @@ for hr, jr in LINKS:
     if len(sys.argv) > 2 and hr not in sys.argv[2:]: continue
     t = T(sys.argv[1])
     H = 'RegionLink_%s_Hoenn' % hr; J = 'RegionLink_%s_Other' % hr
-    hj = json.load(open(ROOT + '/data/maps/%s/map.json' % H)); jj = json.load(open(ROOT + '/data/maps/%s/map.json' % J))
+    hj = json.load(open(ROOT + '/data/maps/%s/map.json' % H))
+    jp = ROOT + '/data/maps/%s/map.json' % J
+    jj = json.load(open(jp)) if os.path.exists(jp) else None
     hrj = json.load(open(ROOT + '/data/maps/%s/map.json' % hr)); jrj = json.load(open(ROOT + '/data/maps/%s/map.json' % jr))
-    hw = int(hj['warp_events'][0]['dest_warp_id']); jw = int(jj['warp_events'][1]['dest_warp_id'])
+    hw = int(hj['warp_events'][0]['dest_warp_id'])
+    jw = int((jj or hj)['warp_events'][1]['dest_warp_id'])
     he = hrj['warp_events'][hw]; je = jrj['warp_events'][jw]
     t.warp(hrj['id'], hw); t.shot(hr); print(hr, 'start', t.loc(), t.pos())
     ok = t.goto(he['x'], he['y'], 'up', hr); t.shot(hr); print(' in hoenn room', ok, t.loc(), t.pos())
-    w1 = hj['warp_events'][1]; ok = t.goto(w1['x'], w1['y'], 'down' if 'SKY_PILLAR' in hj['layout'] else 'up', hr); t.shot(hr); print(' in other room', ok, t.loc(), t.pos())
-    w2 = jj['warp_events'][1]; ok = t.goto(w2['x'], w2['y'], 'down', hr); t.g.run(100); t.shot(hr); print(' out', ok, t.loc(), t.pos(), 'want', LAYID(jrj['layout']))
-    # かえり
-    ok = t.goto(je['x'], je['y'], 'up', hr); t.shot(hr); print(' back in other room', ok, t.loc())
-    w0 = jj['warp_events'][0]; ok = t.goto(w0['x'], w0['y'], 'up', hr); t.shot(hr); print(' back in hoenn room', ok, t.loc())
+    w1 = hj['warp_events'][1]; ok = t.goto(w1['x'], w1['y'], 'down' if 'SKY_PILLAR' in hj['layout'] else 'up', hr); t.shot(hr); print(' next', ok, t.loc(), t.pos())
+    if jj:
+        w2 = jj['warp_events'][1]; ok = t.goto(w2['x'], w2['y'], 'down', hr); t.g.run(100); t.shot(hr); print(' out', ok, t.loc())
+    print(' now', t.loc(), 'want', LAYID(jrj['layout']))
+    ok = t.goto(je['x'], je['y'], 'up', hr); t.shot(hr); print(' back in', ok, t.loc())
+    if jj:
+        w0 = jj['warp_events'][0]; ok = t.goto(w0['x'], w0['y'], 'up', hr); t.shot(hr); print(' back in hoenn room', ok, t.loc())
     w0 = hj['warp_events'][0]; ok = t.goto(w0['x'], w0['y'], 'down', hr); t.g.run(100); t.shot(hr); print(' back out', ok, t.loc(), 'want', LAYID(hrj['layout']))
     im = Image.new('RGB', (240 * 4, 160 * ((len(t.shots) + 3) // 4)))
     for i, f in enumerate(t.shots): im.paste(Image.open(f), (240 * (i % 4), 160 * (i // 4)))

@@ -1911,26 +1911,6 @@
       "height": 3
     },
     {
-      "id": "MAPSEC_REGION_LINK_113_OTHER",
-      "name": "はいかぶりのあな",
-      "in_hns3": "link",
-      "link_route": "MAPSEC_ROUTE_32",
-      "x": 12,
-      "y": 5,
-      "width": 1,
-      "height": 6
-    },
-    {
-      "id": "MAPSEC_REGION_LINK_119_OTHER",
-      "name": "あまおとのどうくつ",
-      "in_hns3": "link",
-      "link_route": "MAPSEC_ROUTE_27",
-      "x": 20,
-      "y": 10,
-      "width": 4,
-      "height": 1
-    },
-    {
       "id": "MAPSEC_REGION_LINK_115_OTHER",
       "name": "うずしおのどうくつ",
       "in_hns3": "link",
@@ -1939,16 +1919,6 @@
       "y": 9,
       "width": 1,
       "height": 3
-    },
-    {
-      "id": "MAPSEC_REGION_LINK_124_OTHER",
-      "name": "うみなりのどうくつ",
-      "in_hns3": "link",
-      "link_route": "MAPSEC_CINNABAR_ISLAND",
-      "x": 4,
-      "y": 14,
-      "width": 1,
-      "height": 1
     }
   ],
   "hns_map_sections": [

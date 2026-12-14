@@ -26,8 +26,8 @@
       "x": 14,
       "y": 4,
       "elevation": 0,
-      "dest_map": "MAP_REGION_LINK_ROUTE119_OTHER",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ROUTE27_HNS",
+      "dest_warp_id": "3"
     }
   ],
   "coord_events": [],

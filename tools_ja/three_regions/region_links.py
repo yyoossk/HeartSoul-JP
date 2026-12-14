@@ -11,13 +11,13 @@ LAY = {l['id']: l for l in json.load(open('data/layouts/layouts.json'))['layouts
 #            むこうの みち, (x,y), [(dx,dy,mt)...], むこう へや layout, mapsec ホウエン, mapsec むこう)
 LINKS = [
     ('Route113', 'Route113', (95, 7), [(0, 0, 0xa7)], 'LAYOUT_TERRA_CAVE_ENTRANCE', (8, 18), (14, 1),
-     'Route32_hns', (19, 30), [(0, 0, 0xa9)], 'LAYOUT_DIGLETTS_CAVE_ENTRANCE_SOUTH_HNS', 'MAPSEC_REGION_LINK_113_HOENN', 'MAPSEC_REGION_LINK_113_OTHER', 'REGION_JOHTO'),
+     'Route32_hns', (19, 30), [(0, 0, 0xa9)], None, 'MAPSEC_REGION_LINK_113_HOENN', None, 'REGION_JOHTO'),
     ('Route119', 'Route119', (31, 33), [(0, 0, 0xa7)], 'LAYOUT_SKY_PILLAR_ENTRANCE', (6, 16), (14, 4),
-     'Route27_hns', (103, 20), [(0, 0, 0xa9)], 'LAYOUT_DIGLETTS_CAVE_ENTRANCE_NORTH_HNS', 'MAPSEC_REGION_LINK_119_HOENN', 'MAPSEC_REGION_LINK_119_OTHER', 'REGION_JOHTO'),
+     'Route27_hns', (103, 20), [(0, 0, 0xa9)], None, 'MAPSEC_REGION_LINK_119_HOENN', None, 'REGION_JOHTO'),
     ('Route115', 'Route115', (26, 9), [(0, 0, 0x261)], 'LAYOUT_ARTISAN_CAVE_1F', (10, 17), (6, 5),
      'Route41_hns', (47, 74), [(0, 0, 0x368)], 'LAYOUT_DIGLETTS_CAVE_ENTRANCE_NORTH_HNS', 'MAPSEC_REGION_LINK_115_HOENN', 'MAPSEC_REGION_LINK_115_OTHER', 'REGION_JOHTO'),
     ('Route124', 'Route124', (28, 11), [(0, 0, 0xa7)], 'LAYOUT_CAVE_OF_ORIGIN_ENTRANCE', (9, 20), (9, 5),
-     'CinnabarIsland_hns', (38, 32), [(0, 0, 0xa9)], 'LAYOUT_DIGLETTS_CAVE_ENTRANCE_SOUTH_HNS', 'MAPSEC_REGION_LINK_124_HOENN', 'MAPSEC_REGION_LINK_124_OTHER', 'REGION_KANTO'),
+     'CinnabarIsland_hns', (38, 32), [(0, 0, 0xa9)], None, 'MAPSEC_REGION_LINK_124_HOENN', None, 'REGION_KANTO'),
 ]
 GROUP = 'gMapGroup_RegionLinks_Hns'
 
@@ -66,17 +66,23 @@ for (nm, hr, (hx, hy), hed, hlay, hexit, hback, jr, (jx, jy), jed, jlay, hsec, j
     setblocks(json.load(open('data/maps/%s/map.json' % hr))['layout'], hx, hy, hed)
     setblocks(json.load(open('data/maps/%s/map.json' % jr))['layout'], jx, jy, jed)
     hw = addwarp(hr, hx, hy, mapid(H), 0)
-    jw = addwarp(jr, jx, jy, mapid(J), 1)
+    jid = json.load(open('data/maps/%s/map.json' % jr))['id']
+    ladder = jlay is not None
+    jw = addwarp(jr, jx, jy, mapid(J) if ladder else mapid(H), 1)
     mkmap(H, hlay, 'MUS_CAVE_OF_ORIGIN', hsec, 'REGION_HOENN',
-          [(hexit[0], hexit[1], json.load(open('data/maps/%s/map.json' % hr))['id'], hw), (hback[0], hback[1], mapid(J), 0)])
-    mkmap(J, jlay, 'MUS_HG_UNION_CAVE', jsec, jreg,
-          [(4, 3, mapid(H), 1), (3, 5, json.load(open('data/maps/%s/map.json' % jr))['id'], jw)])
-    for m in (H, J):
+          [(hexit[0], hexit[1], json.load(open('data/maps/%s/map.json' % hr))['id'], hw),
+           (hback[0], hback[1], mapid(J) if ladder else jid, 0 if ladder else jw)])
+    if ladder:
+        mkmap(J, jlay, 'MUS_HG_UNION_CAVE', jsec, jreg, [(4, 3, mapid(H), 1), (3, 5, jid, jw)])
+    elif os.path.isdir('data/maps/' + J):
+        import shutil; shutil.rmtree('data/maps/' + J)
+    for m in ((H, J) if ladder else (H,)):
         if m not in g[GROUP]: g[GROUP].append(m)
         inc.append('\t.include "data/maps/%s/scripts.inc"\n' % m)
+    if not ladder and J in g[GROUP]: g[GROUP].remove(J)
 json.dump(g, open('data/maps/map_groups.json', 'w'), indent=2); open('data/maps/map_groups.json', 'a').write('\n')
 s = open('data/event_scripts.s').read()
 anchor = '\t.include "data/scripts/sevii_common.inc"\n'
-if 'RegionLink_' not in s:
-    s = s.replace(anchor, anchor + ''.join(inc)); open('data/event_scripts.s', 'w').write(s)
+s = re.sub(r'\t\.include "data/maps/RegionLink_[^"]*"\n', '', s)
+s = s.replace(anchor, anchor + ''.join(inc)); open('data/event_scripts.s', 'w').write(s)
 print('ok')

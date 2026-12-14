@@ -1817,12 +1817,9 @@
   ],
   "gMapGroup_RegionLinks_Hns": [
     "RegionLink_Route113_Hoenn",
-    "RegionLink_Route113_Other",
     "RegionLink_Route119_Hoenn",
-    "RegionLink_Route119_Other",
     "RegionLink_Route115_Hoenn",
     "RegionLink_Route115_Other",
-    "RegionLink_Route124_Hoenn",
-    "RegionLink_Route124_Other"
+    "RegionLink_Route124_Hoenn"
   ]
 }

@@ -745,13 +745,10 @@ gStdScripts_End::
 	.include "data/text/trainers_sevii.inc"
 	.include "data/scripts/sevii_common.inc"
 	.include "data/maps/RegionLink_Route113_Hoenn/scripts.inc"
-	.include "data/maps/RegionLink_Route113_Other/scripts.inc"
 	.include "data/maps/RegionLink_Route119_Hoenn/scripts.inc"
-	.include "data/maps/RegionLink_Route119_Other/scripts.inc"
 	.include "data/maps/RegionLink_Route115_Hoenn/scripts.inc"
 	.include "data/maps/RegionLink_Route115_Other/scripts.inc"
 	.include "data/maps/RegionLink_Route124_Hoenn/scripts.inc"
-	.include "data/maps/RegionLink_Route124_Other/scripts.inc"
 .endif
 
 .if IS_FRLG
