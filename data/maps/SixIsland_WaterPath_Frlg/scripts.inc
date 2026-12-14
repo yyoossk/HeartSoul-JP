@@ -31,7 +31,7 @@ SixIsland_WaterPath_Text_SamirIntro::
 	.string "かいパンやろうは\nもう　みあきたって？\lそんな　こと　いうなよお　$"
 
 SixIsland_WaterPath_Text_SamirDefeat::
-	.string "Oh, no, no, no.$"
+	.string "あららん$"
 
 SixIsland_WaterPath_Text_SamirPostBattle::
 	.string "かいパンやろうの\nおめい　へんじょう　ならず‥$"

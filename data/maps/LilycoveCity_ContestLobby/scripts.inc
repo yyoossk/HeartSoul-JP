@@ -996,7 +996,7 @@ LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum:
 	.string "そ　そうか！\nじゃ　いますぐ　もっていって　みるよ\lタイトルも　つけて　おくからね！\pこれが　きにいられて\nかざって　もらえて　いるか　どうか\lきみも　こんど　みに　いってね！\lじゃ　ありがとう！$"
 
 LilycoveCity_ContestLobby_Text_TakeMementoOfPainting:
-	.string "そっか　しかたないね\nそれじゃ　これは　ぼくの\lいえに　かざります\pつぎ　がんばると　するか‥‥\nじゃあな$"
+	.string "‥‥あ　そうだ\pポケモンを　かかせて　もらった　きねんに\nこれを　うけとってよ！$"
 
 LilycoveCity_ContestLobby_Text_ReceivedARibbon:
 	.string "{PLAYER}は　リボンを　もらった！$"
@@ -1008,13 +1008,13 @@ LilycoveCity_ContestLobby_Text_OkaySeeYou:
 	.string "それじゃね！$"
 
 LilycoveCity_ContestLobby_Text_TakeHomeButIdLikeToTakeToMuseum:
-	.string "そ　そうか！\nじゃ　いますぐ　もっていって　みるよ\lタイトルも　つけて　おくからね！\pこれが　きにいられて\nかざって　もらえて　いるか　どうか\lきみも　こんど　みに　いってね！\lじゃ　ありがとう！$"
-
-LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs:
 	.string "うーん‥‥　じゃあ　これは\nぼくが　もってかえると　するか‥‥\pでも　やっぱり　もっていきたいな‥‥\nいいだろ？$"
 
+LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs:
+	.string "そっか　しかたないね\nそれじゃ　これは　ぼくの\lいえに　かざります\pつぎ　がんばると　するか‥‥\nじゃあな$"
+
 LilycoveCity_ContestLobby_Text_MasterRankHereICome:
-	.string "コンテストでの　ゆうしょう\nおめでとう　ございます！\pしょうひんは　こちらで　おあずかり\nして　ありますよ！　さあ　どうぞ！$"
+	.string "いっ　いよいよ\nマスターランクに　でるぞ‥‥\pおれの　ポケモンちゃんが\nこのよで　いちばん\lかわいいって　ことを\lしょうめいする　ときが　きたんだ‥‥\lうへへへへ$"
 
 LilycoveCity_ContestLobby_Text_WholeVarietyOfPokemonHere:
 	.string "ここに　くれば\nポケモンを　たくさん　みられるから\lさんぽコースに　してるの！$"

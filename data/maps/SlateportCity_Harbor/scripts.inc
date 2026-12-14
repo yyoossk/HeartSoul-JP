@@ -450,7 +450,7 @@ SlateportCity_Harbor_Text_TradeForDeepSeaScale:
 	.string "クスノキ『しんかいのウロコに　するんだね？$"
 
 SlateportCity_Harbor_Text_WhichOneDoYouWant:
-	.string "ざんねん！\nバッグが　いっぱいだ‥‥$"
+	.string "クスノキ『どっちに　するんだい？$"
 
 SlateportCity_Harbor_Text_HandedScannerToStern:
 	.string "{PLAYER}は　クスノキかんちょうに\nたんちきを　わたした！$"

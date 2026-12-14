@@ -102,8 +102,7 @@ Text_WelcomeWantToHealPkmn_Frlg::
 	.string "POKéMON back to perfect health?$"
 
 Text_TakeYourPkmnForFewSeconds_Frlg::
-	.string "Okay, I'll take your POKéMON for a\n"
-	.string "few seconds.$"
+	.string "では　ポケモンを\nすこしの　あいだ　おあずかり　しますね！$"
 
 Text_WeHopeToSeeYouAgain_Frlg::
 	.string "We hope to see you again!$"

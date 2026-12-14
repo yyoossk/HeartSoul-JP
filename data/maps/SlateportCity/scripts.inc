@@ -1001,10 +1001,10 @@ SlateportCity_Text_IllReadSignForYou:
 	.string "おまえ　このカンバンが　よみたいのか？\nなら　オレが　かわりに　よんでやらぁ！$"
 
 SlateportCity_Text_SaysSomethingLikeSeaIsEndless:
-	.string "おまえ　このカンバンが　よみたいのか？\nなら　オレが　かわりに　よんでやらぁ！$"
+	.string "えーと‥‥\p『てしない　それは　の　の』\p‥‥って　かいて　あるぜ！$"
 
 SlateportCity_Text_ShouldveBroughtMyGameBoy:
-	.string "えーと‥‥\p『てしない　それは　の　の』\p‥‥って　かいて　あるぜ！$"
+	.string "ぶつぶつぶつ‥‥\pゲームボーイが　あれば\nぎょうれつも　たいくつ　しないぜ\pぶつぶつぶつ‥‥$"
 
 SlateportCity_Text_HotSpringsAfterOperation:
 	.string "このさくせんが　おわったら\nおんせんに　つれていって　やる！\pって　リーダーが　いってたんだ\nたのしみ　だなぁ‥‥$"

@@ -57,7 +57,7 @@ SixIsland_RuinValley_Text_SeveralDotsOnTheDoor::
 	.string "よくみると\nとびらに　いくつかの　てんが‥？$"
 
 SixIsland_RuinValley_Text_DoorIsOpen::
-	.string "おあおくゆす$"
+	.string "とびらが　ひらいている！$"
 
 SixIsland_RuinValley_Text_StanlyIntro::
 	.string "この　せかい　には\nひみつが　いっぱい　ありそうだ！$"

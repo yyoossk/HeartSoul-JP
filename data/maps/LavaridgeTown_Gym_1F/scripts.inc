@@ -211,10 +211,10 @@ LavaridgeTown_Gym_B1F_Text_KeeganDefeat:
 	.string "ひあそびは　けがのもと　だったか‥‥$"
 
 LavaridgeTown_Gym_B1F_Text_KeeganPostBattle:
-	.string "さすがに　つかれてきた　ようだね\nすなブロで　ひとやすみ　したいだろう？\pだが　きりょくを　たもつ　ことも\nトレーナーに　ひつような　さいのう　だよ$"
+	.string "きみの　ちからは　ほんものだ‥‥\nでも　リーダー　アスナさんは　つよいよ！\pあまく　みていると　おおやけど　するぜ！$"
 
 LavaridgeTown_Gym_1F_Text_GeraldIntro:
-	.string "ひあそびは　けがのもと　だったか‥‥$"
+	.string "おまえの　ポケモン\n２００どの　あつさに　たえられるかよ！？$"
 
 LavaridgeTown_Gym_1F_Text_GeraldDefeat:
 	.string "もえかたが　たりなかったか‥‥$"
@@ -229,22 +229,22 @@ LavaridgeTown_Gym_1F_Text_DanielleDefeat:
 	.string "なんて　つよいの！？$"
 
 LavaridgeTown_Gym_1F_Text_DaniellePostBattle:
-	.string "えーっと！\nじゃあ　しょうぶの　あいて　しますね！$"
-
-LavaridgeTown_Gym_B1F_Text_JaceIntro:
-	.string "さあ　いくぞ！\nきもちが　さめない　うちに！$"
-
-LavaridgeTown_Gym_B1F_Text_JaceDefeat:
 	.string "あたしも　アスナさんと　いっしょに\nきれいで　つよい　トレーナーに　なるんだ！$"
 
-LavaridgeTown_Gym_B1F_Text_JacePostBattle:
+LavaridgeTown_Gym_B1F_Text_JaceIntro:
 	.string "ほら　ほらっ！\nきもちが　さめない　うちに　いくぜっ！$"
 
-LavaridgeTown_Gym_B1F_Text_JeffIntro:
+LavaridgeTown_Gym_B1F_Text_JaceDefeat:
 	.string "こんなに　あついのに\nおれの　こころが　さむい‥‥$"
 
+LavaridgeTown_Gym_B1F_Text_JacePostBattle:
+	.string "そのくらい　とうしを　もやして　いれば\nもしかしたら　リーダーにも　かてるかもな$"
+
+LavaridgeTown_Gym_B1F_Text_JeffIntro:
+	.string "みよ　この　もえさかる　ほのおを！\nオレの　しょうりを　よげんして　いるのだ！$"
+
 LavaridgeTown_Gym_B1F_Text_JeffDefeat:
-	.string "なにか　うまく\nいかなかった‥$"
+	.string "おかしいなあ$"
 
 LavaridgeTown_Gym_B1F_Text_JeffPostBattle:
 	.string "いいもんね！　オレなんて\nたきびの　うえを　はだしで　はしれるぜ！\p‥‥　おまえは　まね　するなよ$"
@@ -256,7 +256,7 @@ LavaridgeTown_Gym_B1F_Text_EliDefeat:
 	.string "あれよ　あれよと　いうまに\nまけちまった　わけでして$"
 
 LavaridgeTown_Gym_B1F_Text_EliPostBattle:
-	.string "やまの　なかでも　とくに\nかざんが　だいすき　でして‥‥$"
+	.string "アスナさんの　つよさに　ほれて\nわしは　ここに　いるわけ　でして‥‥\lへへへへ$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryIntro:
 	.string "ようこそ　‥‥じゃなくて\pよくぞ　ここまで　きた　ものだな！\pわたしは　ここの　ジムリーダーを\nつとめさせて　いただく　‥‥じゃなくて\pジムリーダーを　まかされた　アスナだ！\pくう‥‥\nジムリーダーに　なりたて　だからって\lゆだん　など　しないことだ！\pおじいちゃん　ゆずりの　さいのうと\nこのとちで　みがきあげた　ホットな　わざ\lあなたに　みせてやる！$"

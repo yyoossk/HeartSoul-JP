@@ -332,10 +332,10 @@ VerdanturfTown_BattleTentLobby_Text_GentleMonsScaryIfAngry:
 	.string "でもでも　ぼくの　おねえちゃん　って\nふだんは　とっても　おとなしい　けど\lおこると　すっごーーーく　こわーーーいよ！\pだから　おとなしい　ポケモン　だって\nおこったら　きっと　こわーーーいよ！！$"
 
 VerdanturfTown_BattleTentLobby_Text_AttractionRunsDeep:
-	.string "バトルテント\nシダケかいじょうへ　ようこそ\pここでは　トレーナーの\nしんらいの　こころを　ためしておる$"
+	.string "あたしの　ポケモンへの　きもち‥‥\nそれは　まさに　メロメロなのよ‥‥\pあら　へんなところ　みられちゃった\pまあ　いいわ\nあなたの　ポケモンに\lこの　わざマシンは　いかが？$"
 
 VerdanturfTown_BattleTentLobby_Text_AttractionMutual:
-	.string "３にんぬき　たっせい　とは‥‥\pおぬしと　ポケモンの　こころの　きずなは\nまことの　ようじゃな‥‥$"
+	.string "ポケモンの　あたしへの　きもちも‥‥\nやっぱり　メロメロに　ちがいないわ！\pだって　あたしの　おもう　とおりに\nたたかって　くれるもの！$"
 
 VerdanturfTown_BattleTentLobby_Text_TaughtWhatKindsOfMoves:
 	.string "きみの　ポケモンには\nどんなわざを　もたせて　いるんだい？\pやっぱり　じぶんを　かいふくしたり\nぼうぎょを　あげたり　するわざが　あると\lゆうり　だと　おもうんだよ$"

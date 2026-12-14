@@ -398,10 +398,10 @@ ThreeIsland_Text_BossIsOnHisWay::
 	.string "っせーな！\nもうすぐ　ボスが　くんだよ！\pそしたら　このへんを　バイクで\nかっこよく　とばしてる　とこ\lてめーらにも　みせて　やるよ！$"
 
 ThreeIsland_Text_GetOffIslandNow::
-	.string "きみたちが　いると\nしまの　めいわく　なんだ！\lカントーに　かえって　くれよ！$"
+	.string "ふっ　ふざけるな！\nすぐに　しまから　でていけ！$"
 
 ThreeIsland_Text_WhosGonnaMakeMe::
-	.string "だれが　どかせるって？$"
+	.string "やだね！$"
 
 ThreeIsland_Text_AreYouBossGoBackToKanto::
 	.string "きみが　ボスだな！\nいますぐ　カントーに　かえれ！$"
@@ -410,28 +410,28 @@ ThreeIsland_Text_JustGotHerePal::
 	.string "はァ？\pなんで　きた　とたんに\nそんな　ことを　いわれなきゃ\lなんねーん　だよ！$"
 
 ThreeIsland_Text_FollowersRaisingHavoc::
-	.string "はァ？\pなんで　きた　とたんに\nそんな　ことを　いわれなきゃ\lなんねーん　だよ！$"
-
-ThreeIsland_Text_OughtToBeThankingUs::
 	.string "きみの　こぶんたちが　まいにち\nバイクで　のりまわして‥\pしまの　みんなが\nどれだけ　めいわく　してるのか\lわからない　のか？$"
 
+ThreeIsland_Text_OughtToBeThankingUs::
+	.string "ぜんぜん　わかんねーな！\pこんな　なんにもない　しまに\nあそびに　きて　やったんだ\lありがたく　おもって　ほしいぜ\pどうしても　かえって　ほしけりゃ\nかかって　こいよ！$"
+
 ThreeIsland_Text_YouCowardsToughInPack::
-	.string "きみたちが　いると\nしまの　めいわく　なんだ！\lカントーに　かえって　くれよ！$"
+	.string "くッ‥\nそんな　おおぜいで　ひきょうだぞ$"
 
 ThreeIsland_Text_WannaMakeSomethingOfYourStaring::
-	.string "っせーな！\nもうすぐ　ボスが　くんだよ！\pそしたら　このへんを　バイクで\nかっこよく　とばしてる　とこ\lてめーらにも　みせて　やるよ！$"
+	.string "なんだ　おめーは\nさっきから　ジロジロ　みやがって\pやんのか　コラァ！$"
 
 ThreeIsland_Text_ThatsSmart::
 	.string "かんけー　ねー　やつは\nひっこんでな！$"
 
 ThreeIsland_Text_Biker1Intro::
-	.string "ふっ　ふざけるな！\nすぐに　しまから　でていけ！$"
+	.string "いい　どきょうじゃ　ねーか\nまけたら　こづかい　よこせよ！$"
 
 ThreeIsland_Text_Biker1Defeat::
 	.string "うわ　なんだ　このガキ！$"
 
 ThreeIsland_Text_Biker1PostBattle::
-	.string "あ‥\nバッグが　いっぱいだよ$"
+	.string "ちきしょう‥　ナメんなよ！$"
 
 ThreeIsland_Text_Biker2Intro::
 	.string "おまえ　カントーの　やつなのか？\nじゃ　こっちの　みかただろ！$"
@@ -446,19 +446,19 @@ ThreeIsland_Text_Biker3Intro::
 	.string "せっかく　ボスを\nごしょうたい　したのに\lおまえの　せいで　だいなしだぜ！$"
 
 ThreeIsland_Text_Biker3Defeat::
-	.string "… … …   … … …$"
+	.string "‥‥‥　‥‥‥$"
 
 ThreeIsland_Text_Biker3PostBattle::
 	.string "ボス　このガキ\nなんとか　して　くださいよ！$"
 
 ThreeIsland_Text_PaxtonIntro::
-	.string "ぜんぜん　わかんねーな！\pこんな　なんにもない　しまに\nあそびに　きて　やったんだ\lありがたく　おもって　ほしいぜ\pどうしても　かえって　ほしけりゃ\nかかって　こいよ！$"
+	.string "さっきから　だまって　みてりゃ‥\nおまえは　なんなんだよ\lあいつらの　オトモダチか？\pじゃ　あいつらの　かわりに\nしょうぶって　ことで　いいな！$"
 
 ThreeIsland_Text_PaxtonDefeat::
 	.string "わかったよ\nでてけば　いいんだろ！\pこんな　つまんない　しま\nよろこんで　でてって　やるぜ！$"
 
 ThreeIsland_Text_PaxtonPostBattle::
-	.string "くッ‥\nそんな　おおぜいで　ひきょうだぞ$"
+	.string "ふん　おまえは　ここで\nあいつらと　なかよく　やってろよ！$"
 
 ThreeIsland_Text_ThankYouOhYourMonGotHurt::
 	.string "ありがとう！\nあいつら　には　こまってたんだ\pあなたの　ポケモンが\nきずついちゃったね$"

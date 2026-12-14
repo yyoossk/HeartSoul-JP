@@ -862,7 +862,7 @@ Route110_Text_HeardYouInstallMatchCall:
 	.string "そうか！\nきみたちは　べつこうどう　なんだね\pまあ　それは　いいとして‥‥\nそうそう！　きみの　ポケナビに\lエントリーコールが　セットされたって？\pならば　わたしも　とうろく　しておこう！\pそうすれば　きみと　はなれていても\nいつでも　ポケモンずかんの　ひょうかを\lしてあげられる　からね！\p‥‥　‥‥　‥‥$"
 
 Route110_Text_RegisteredBirchInPokenav:
-	.string "あっちゃー！\nおもってたより　つよいよ！$"
+	.string "オダマキはかせを\nポケナビに　とうろく　した！$"
 
 Route110_Text_KeepAnEyeOutForRival:
 	.string "オダマキ『{PLAYER}{KUN}‥‥\p{RIVAL}のこと　よろしく　たのむよ\n‥‥　‥‥　‥‥\pじゃあ　わたしは　これで　しつれいする\nまたな　{PLAYER}{KUN}！$"

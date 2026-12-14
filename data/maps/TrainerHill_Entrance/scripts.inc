@@ -288,13 +288,13 @@ TrainerHill_Entrance_Pokemart_Expanded:
 	pokemartlistend
 
 TrainerHill_Entrance_Text_StillGettingReady:
-	.string "はじめて　ごりようになる\nトレーナーさん　ですね\pごりように　なるまえに　レポートを\nおかきくださいませ$"
+	.string "ここは　さまざまな　トレーナーさんとの\nタッグバトルが　たのしめる\lトレーナーヒル　です\pもうしわけ　ございません\nただいま　じゅんびちゅう　です\lまた　あとで　おこしください！$"
 
 TrainerHill_Entrance_Text_WelcomeToTrainerHill:
 	.string "ようこそ　いらっしゃいました！\pここは　さまざまな　トレーナーさんとの\nタッグバトルが　たのしめる\lトレーナーヒルです！$"
 
 TrainerHill_Entrance_Text_SaveGameBeforeEnter:
-	.string "ただいま　あつまっている\nトレーナーさんは　‥‥\pすべての　へやに　トレーナーさんが\nあつまっている　みたいですね！$"
+	.string "はじめて　ごりようになる\nトレーナーさん　ですね\pごりように　なるまえに　レポートを\nおかきくださいませ$"
 
 TrainerHill_Entrance_Text_TrainersUpToFloorX:
 	.string "ただいま　あつまっている\nトレーナーさんは　‥‥\p{STR_VAR_1}かい　までの　ようですね$"
@@ -359,17 +359,13 @@ TrainerHill_Entrance_Text_WhatSortOfTrainersAreAhead:
 	.string "どんな　くみあわせの　トレーナーが\nまっているのか！\pどんな　やつがきても\nおれが　たおしてみせるぜ！$"
 
 TrainerHill_Entrance_Text_CantWaitToTestTheWaters:
-	.string "あそこに　タイムボードが\nあるでしょ？\pわたしは　ともだちと　どっちがはやく\nいちばん　うえまで　いけるか\lタイムを　きそってるのよ！$"
+	.string "この　トレーナーヒルには\nあちこちから　つよい　トレーナーが\lあつまって　くるんだって\pうでだめし　するのが　たのしみだ！\pじゃまする　やつは\nみんな　けちらして　やるぜ！$"
 
 TrainerHill_Entrance_Text_FriendsTryingToReachTimeBoardTop:
 	.string "あそこに　タイムボードが\nあるでしょ？\pわたしは　ともだちと　どっちがはやく\nいちばん　うえまで　いけるか\lタイムを　きそってるのよ！$"
 
 TrainerHill_Entrance_Text_DoYouKnowWhenTheyOpen:
-	.string "Do you know when they're opening\n"
-	.string "this place up?\p"
-	.string "I'm waiting here to be the first\n"
-	.string "challenger ever!$"
+	.string "ここ　いつ　オープン　するのか\nしってる？\pぼく　いちばん　さいしょの\nちょうせんしゃに　なろうと　おもって\lまってるんだ！$"
 
 TrainerHill_Elevator_Text_ReturnToReception:
-	.string "Would you like to return to\n"
-	.string "the reception counter?$"
+	.string "うけつけに　もどりますか？$"

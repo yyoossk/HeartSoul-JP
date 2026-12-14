@@ -240,13 +240,13 @@ Route119_WeatherInstitute_2F_Text_ShellyPostBattle:
 	.string "マグマだん　だけでも　めざわり　なのに\nあなた　どうして　わたしたちの　まわりを\lチョロチョロ　かぎまわって　いるの！$"
 
 Route119_WeatherInstitute_2F_Text_TeamMagmaJustPassedBy:
-	.string "なんですって！\pえーい　こうしちゃ　いられない\nわれわれも　おくりびやまに　いそぐわよ！\pオーッホッホ！\nマグマだんめ　まってなさーい！$"
+	.string "たいへんです！\pたったいま　マグマだんの　れんちゅうが\nてんきけんきゅうじょを　つうかして\lおくりびやま　ほうめんに\lむかって　いきました！$"
 
 Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre:
-	.string "ありがとうよ\nきみの　おかげで　たすかったよ\pおれいと　いっては　なんだが\nこの　ポケモンを　もらって　おくれ$"
+	.string "なんですって！\pえーい　こうしちゃ　いられない\nわれわれも　おくりびやまに　いそぐわよ！\pオーッホッホ！\nマグマだんめ　まってなさーい！$"
 
 Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon:
-	.string "ポケモンを　もちきれません！\pボックスも　いっぱいで\nてんそう　できません！$"
+	.string "ありがとうよ\nきみの　おかげで　たすかったよ\pおれいと　いっては　なんだが\nこの　ポケモンを　もらって　おくれ$"
 
 @ Unused
 Route119_WeatherInstitute_2F_Text_NoRoomForPokemon:

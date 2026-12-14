@@ -229,7 +229,7 @@ SlateportCity_OceanicMuseum_1F_Text_PleaseEnjoyYourself:
 	.string "ごゆっくり　どうぞ！$"
 
 SlateportCity_OceanicMuseum_1F_Text_NotEnoughMoney:
-	.string "‥‥あら　さっきの　だんたいさん？\nあなただけ　おくれちゃって　しかたないわね\lはやく　とおっちゃって！$"
+	.string "‥‥あら　おかねが　たりませんわ$"
 
 SlateportCity_OceanicMuseum_1F_Text_CatchUpWithYourGroup:
 	.string "‥‥あら　さっきの　だんたいさん？\nあなただけ　おくれちゃって　しかたないわね\lはやく　とおっちゃって！$"

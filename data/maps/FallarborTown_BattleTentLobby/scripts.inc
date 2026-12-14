@@ -307,10 +307,10 @@ FallarborTown_BattleTentLobby_Text_FallarborTentMyFavorite:
 	.string "バトルテントって　まちに　よって\nちょうせん　できる　ことが　ちがうでしょ？\lあたしは　だんぜん　ハジツゲの\lバトルテントが　すきなのよね！\pしんじてる　ポケモンたちと　かちぬくって\nすごく　かっこいいじゃない？$"
 
 FallarborTown_BattleTentLobby_Text_CameToCampOut:
-	.string "‥‥おおっ！\nどうぐが　いっぱいの　ようですな！\pどうぐを　せいりしてから\nまた　おこしくだされ！$"
+	.string "テントというから　キャンプ　しにきたら‥\pさいきんの　テント　というのは\nごうかな　もん　だなあ\lよし　ついでに　ちょうせん　してみるか？$"
 
 FallarborTown_BattleTentLobby_Text_ScottLookingForSomeone:
-	.string "エニシダ『やあ　{PLAYER}{KUN}！\nバトルテントに　きてたんだね！\pこの　あたりの　ひとたちは\nのんびり　してる　ひとが　おおいけど\pぼくが　さがしているのは‥\pなんて　いえば　いいかな\pかちたいという　きもちが\nあふれている　ひと　なんだ\pそんな　トレーナーが　いたら\nすぐにでも‥\pおっと！　なんでもないよ！\nがんばってね！$"
+	.string "エニシダ『やあ　{PLAYER}{KUN}\nきたんだね　バトルテントに！\pどうも　この　ちほうは\nノンビリ　した　ひとが　おおくてね\lもっと　こう‥‥\lかちたい　パワーの　ありまくりな\lひとを　わたしは　もとめて　いるんだよ！\lそういう　トレーナーが　いれば　すぐにでも\p‥‥って　いや　なんでもないよ\nじゃ　がんばってね！$"
 
 FallarborTown_BattleTentLobby_Text_ScottMakeChallenge:
 	.string "エニシダ『わたし　なんかに\nいつまでも　かまって　いないで\lさっそく　チャレンジ\lして　みたら　どうだい？$"

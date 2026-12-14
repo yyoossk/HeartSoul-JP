@@ -182,7 +182,7 @@ SootopolisCity_Gym_1F_Text_GymGuidePostVictory:
 	.string "ホウエンで　いちばん　つよいと　いわれる\nアダンに　かったのかあ！！\pよし！　きみの\nトレーナーカードを　みたまえ！\pすべての　バッジが　そろっているなら\nいよいよ　ポケモンリーグ　ちょうせんだ！$"
 
 SootopolisCity_Gym_1F_Text_JuanIntro:
-	.string "たははは！　ユー　アー　ウィナー！\nすなわち　わたくしの　まけです\pユーには　だれにも　まけない\nさいのうの　きらめきが　かんじられます！\pしかし　わたくしや　ミクリに　くらべると\nちょっと　はなやかさが　たりませんな！\pわたしの　ふくでも\nかして　あげましょうか？\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\pはっはっは　ジョークですよ！\nユーには　ふくの　かわりに\lこの　レインバッジを　さしあげましょう！$"
+	.string "ユーは　しっていますか？\pミクリに　ポケモンを　おしえたのは\nなにをかくそう　このアダン‥‥\lすなわち　わたくし　だということを\pいちどは　ジムリーダーから　みをひき\nこのジムも　かれに　まかせて　いましたが\lちょっとした　リーズン‥‥\lすなわち　りゆうが　できましてね\lもういちど　カムバック　したのです\p‥‥おっと\nおしゃべりは　これくらいにして\lそろそろ　しょうぶを　はじめましょう\pさあ　ぞんぶんに　ごらんなさい\nわたしと　ポケモンが　おりなす\lみずの　イリュージョンを！$"
 
 @ NOTE: This defeat text actually causes a buffer overflow. It's about 50 bytes too long for
 @ the gDisplayedStringBattle buffer that it's put into, and it stomps all over the gBattleTextBuffs

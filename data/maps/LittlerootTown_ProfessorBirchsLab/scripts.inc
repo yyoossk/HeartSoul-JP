@@ -744,7 +744,7 @@ LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone:
 	.string "オダマキ『ホイ　できたぞ！$"
 
 LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational:
-	.string "{PLAYER}は\nポケモンずかんを　もらった！$"
+	.string "{PLAYER}の　ポケモンずかんが\nぜんこくばんに　バージョンアップ　した！$"
 
 LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2:
 	.string "オダマキ『いいかい？\nチャンピオンに　なったから　といって\lポケモンの　みちに　おわりは　ないんだ\pまだ　あしを　ふみいれていない　くさむらは\nいつまでも　きみを　まっているよ！$"

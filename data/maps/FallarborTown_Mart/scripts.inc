@@ -49,7 +49,7 @@ FallarborTown_Mart_Text_DecidingSkittyEvolve:
 	.string "あたしの　エネコにね\nつきのいしを　つかってね‥‥\pしんか　させるか　どうか\nすっごい　まよってるのよぉ\pしんか　させると　つよくなるけど\nすがたかたち　かわっちゃうし‥‥$"
 
 FallarborTown_Mart_Text_Skitty:
-	.string "エネコ『ミャーオ？$"
+	.string "エネコ『みゃおう？$"
 
 FallarborTown_Mart_Text_SellNuggetIFound:
 	.string "ひろった　きんのたま‥‥\nやっぱり　うるしか　ないのかなあ？\lほかに　つかいみちも　ないからなあ‥‥$"

@@ -359,7 +359,7 @@ PlayersHouse_1F_Text_DadShouldStayLonger:
 	.string "ママ『パパったら\nひさしぶりに　かえって　きたのに\lポケモンの　はなし　ばっかり！\pもっと　ゆっくり　すれば　いいのにね！$"
 
 PlayersHouse_1F_Text_IsThatABreakingStory:
-	.string "インタビュアー『‥‥　いじょう\nトウカジムの　まえ　からでした！$"
+	.string "ママ『なにかの　ニュース　かしら？$"
 
 PlayersHouse_1F_Text_LatiEmergencyNewsFlash:
 	.string "りんじ　ニュース　です\pホウエンちほうの　かくちで\n‥‥いろの　ポケモンが　とんでいた\lという　じょうほうが　よせられています\pいまのところ　しょうたいは\nわかって　いない　ようです‥‥\pでは　ひきつづき\nえいがを　おたのしみ　ください$"

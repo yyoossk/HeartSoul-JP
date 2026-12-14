@@ -199,7 +199,7 @@ SevenIsland_House_Room2_Text_MatchEndedUpDraw::
 	.string "しょうぶは　ひきわけに　おわった！$"
 
 SevenIsland_House_Room1_Text_DrawWasIt::
-	.string "うむ\nざんねん　じゃったのう\pじゃが　しかし！\nその　くやしさこそが！\lおのれを　つよくする\lげんどうりょく　に　なるのじゃ！\pこの　くやしさを　わすれず\nしゅぎょうに　はげむのじゃー！$"
+	.string "ひきわけ　じゃったか！\pしかし！\pみどころの　ある\nじつに　ないようの　ふかい\pすばらしい\nたたかい　じゃったな！$"
 
 @ Unused
 SevenIsland_House_Room1_Text_StrVar1_2::

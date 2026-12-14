@@ -195,16 +195,16 @@ TwoIsland_JoyfulGameCorner_Text_PleaseHelpFindLostelle::
 	.string "ん　あんた！\nマヨの　ともだちかい？\pなあ　マヨを　みなかった　かい？\nどこへ　いっちまったんだか\lぜんぜん　こねえんだよ！\pマヨは　わしに　にて　かわいいから\nあぶないめに　あってたら‥‥！\pあんたさ！　わりいが\n３のしま　まで　いって\lみて　きて　くれよ！$"
 
 TwoIsland_JoyfulGameCorner_Text_IsThisOnlyThreeIsland::
-	.string "ん　あんた！\nマヨの　ともだちかい？\pなあ　マヨを　みなかった　かい？\nどこへ　いっちまったんだか\lぜんぜん　こねえんだよ！\pマヨは　わしに　にて　かわいいから\nあぶないめに　あってたら‥‥！\pあんたさ！　わりいが\n３のしま　まで　いって\lみて　きて　くれよ！$"
-
-TwoIsland_JoyfulGameCorner_Text_ThisIsTwoIslandMoveIt::
 	.string "なんだあ？\nこの　シケた　ゲームコーナーは？\pあいつら\nしまで　まってる　とかいって\lだれも　いねー　じゃねーか！\pオイ　おっさん！\n３のしまって　ここだけ　かよ？$"
 
-TwoIsland_JoyfulGameCorner_Text_TheseIslandsAreConfusing::
+TwoIsland_JoyfulGameCorner_Text_ThisIsTwoIslandMoveIt::
 	.string "ねぼけた　こと\nいってんじゃねえ　わかぞう！\lここは　２のしま　だよ！\pほら　バイクで\nはいって　くんなよ！$"
 
-TwoIsland_JoyfulGameCorner_Text_PunkScuffedUpMyFloor::
+TwoIsland_JoyfulGameCorner_Text_TheseIslandsAreConfusing::
 	.string "え‥\nあ　ああ　そうかよ\pちッ　わかりづれえ　しまだな$"
+
+TwoIsland_JoyfulGameCorner_Text_PunkScuffedUpMyFloor::
+	.string "あーあー　もう\nゆかが　よごれちまったよ$"
 
 TwoIsland_JoyfulGameCorner_Text_PleaseGoToThreeIsland::
 	.string "あんた！　わりいが\nはやいとこ　みてきて　くれよ！\lマヨに　なにか　あったら　わしは‥\pうちは　３のしまに　ある\nあかいやねの　いえだ\pマヨが　くるかも　しれんから\nこっちも　るすには　できねえんだ\lたのんだよ！$"
