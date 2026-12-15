@@ -240,7 +240,7 @@ static const struct MatchCallStructNPC sMomMatchCallHeader =
     .type = MC_TYPE_NPC,
     .mapSec = MAPSEC_NEW_BARK_TOWN,
     .flag = FLAG_KJ_JOHTO_STARTED, // 1しゅうめの　カントーでは　まだ　あって　いないので　でない
-    .desc = COMPOUND_STRING("おだやかで　やさしい"),
+    .desc = COMPOUND_STRING("やさしい"), // 「ヒビキのママ」は　ながいので　みじかく（はみでると　でんわの　がめんが　くずれる）
     .name = COMPOUND_STRING("ヒビキのママ"),
     .textData = sMomTextScripts
 };
