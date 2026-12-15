@@ -85,3 +85,13 @@ Extended Cut は ぜんぶの ちほうを エメラルドの タイルで つ�
   ハート＆ソウルの はじめかたでも たてる（EventScript_ResetAllMapFlagsHoennSevii3）。いままで うちゅうセンターの
   ダイゴなどが はじめから みえていた。
 - ためし: `tools_ja/harness/play/superteam_hns.py`（レベル100 の さいきょう チーム）
+
+## 2026-12-15 テストと なおし
+- ホウエンの はじまり: 101ばんどうろの オダマキの カバンは キモリ・アチャモ・ミズゴロウ（`gStarterChooseHoenn`）。
+  えらんだ ばんごうは `VAR_HOENN_STARTER_MON`（ジョウトの VAR_STARTER_MON と べつ）。てもちが いっぱいなら パソコンへ（`BufferHoennStarterInfo`）。
+- ホウエンの マップでは {RIVAL} が ハルカ／ユウキ（string_util.c）。
+- でんどういり（エメラルドの へや）で とまる バグ → field_effect.c で なおした。ずかんに ない ポケモンは「???」。
+- たたかいの とちゅうで でたらめな もじ（「あろ」）→ trainer_slide.c の NULL はいれつを よんでいた。
+- ためし: `play/gymtest_hns.py`（ジム）、`play/scen_hns.py`（warp/walk/a/bat/idle/pos/key/var/flag）、
+  `play/story_hns.sh`（101ばんどうろ〜けんきゅうじょ）、`play/sweep_hns.py`（ぜんぶの マップの しゃしん）。
+- 8ジム・してんのう4にん・チャンピオン〜エンディングまで とおった。ホウエン・ナナシマ 559マップの びょうがも みた。
