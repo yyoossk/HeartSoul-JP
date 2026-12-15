@@ -1126,7 +1126,7 @@ static void HallOfFame_PrintMonInfo(struct HallofFameMon *currMon, u8 unused1, u
     {
         stringPtr = StringCopy(text, gText_Number);
         dexNumber = SpeciesToPokedexNum(currMon->species);
-        if (dexNumber != 0xFFFF)
+        if (dexNumber != 0xFFFF && dexNumber != 0) // 3ちほうばん: ずかんに ない ポケモンは「???」
         {
             if (IsNationalPokedexEnabled())
             {

@@ -174,6 +174,11 @@ static bool32 DoesTrainerHaveSlideMessage(enum DifficultyLevel difficulty, u32 t
         return FALSE;
     }
 #else
+    // ハート＆ソウルでは ふつうの トレーナーの セリフ（はいれつ）が ない（NULL）。
+    // NULL[slideId] を よむと でたらめな もじ（「あろ」など）が でてしまう。
+    if (trainerSlides == NULL || trainerSlidesNormal == NULL)
+        return (trainerSlides != NULL && trainerSlides[slideId] != NULL)
+            || (trainerSlidesNormal != NULL && trainerSlidesNormal[slideId] != NULL);
     if (trainerSlides[slideId] == NULL)
         return (trainerSlidesNormal[slideId] != NULL);
     else
@@ -186,10 +191,12 @@ void SetTrainerSlideMessage(enum DifficultyLevel difficulty, u32 trainerId, u32 
     const u8* const *trainerSlides = GetTrainerSlideArray(difficulty, trainerId, slideId);
     const u8* const *trainerSlidesNormal = GetTrainerSlideArray(DIFFICULTY_NORMAL, trainerId, slideId);
 
-    if (trainerSlides[slideId] != NULL)
+    if (trainerSlides != NULL && trainerSlides[slideId] != NULL)
         gBattleStruct->trainerSlideMsg = trainerSlides[slideId];
-    else
+    else if (trainerSlidesNormal != NULL)
         gBattleStruct->trainerSlideMsg = trainerSlidesNormal[slideId];
+    else
+        gBattleStruct->trainerSlideMsg = NULL;
 }
 
 static bool32 ShouldRunTrainerSlidePlayerLandsFirstCriticalHit(enum BattlerId battler, enum TrainerSlideType slideId)
