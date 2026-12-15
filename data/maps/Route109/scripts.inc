@@ -510,7 +510,7 @@ Route109_Text_YouCanHaveThis:
 	.string "ざんねん！\nバッグが　いっぱいだ‥‥$"
 
 Route109_Text_WereGoingToMakeBigCastle:
-	.string "はまの　すなを　ぜんぶ　あつめて\nおおきな　おしろを　つくるの！\pそれで　おうさまと\nおうじょさまに　なるんだ\pきみは　けらいに\nしてあげるね$"
+	.string "すなはまの　すなを　ぜーんぶ　あつめて\nおっきな　おしろを　つくるの\pそれで　あたしたち\nおうさまと　おうじょさまに　なるの\p{PLAYER}は\nけらいに　してあげるね$"
 
 Route109_Text_ZigzagoonPicksUpLitter:
 	.string "この　あたりの　うみは　きれいだがな\pそれでも　たまに　こうして　すてられた\nゴミを　ジグザグマに　あつめてもらうよ\pよごれた　みずは　あめと　なって\nかわに　ながれこみ　のみみずと　なる‥‥\pうみを　よごすと\nけっきょく　じぶんらが　こまるからの$"

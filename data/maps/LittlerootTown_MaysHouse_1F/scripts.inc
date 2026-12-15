@@ -317,7 +317,7 @@ LittlerootTown_MaysHouse_1F_Movement_MayGoUpstairs2:
 	step_end
 
 RivalsHouse_1F_Text_OhYoureTheNewNeighbor:
-	.string "あら　こんにちは　あなたは？\p‥　‥　‥　‥　‥　‥　‥　‥　‥\n‥　‥　‥　‥　‥　‥　‥　‥　‥\pああ！　となりに　ひっこして　きた\n{PLAYER}{KUN}ね！　よろしく！\pうちにも　あなたと　おなじ\nくらいの　{STR_VAR_1}が　いるのよ\p{STR_VAR_1}も　あたらしい　ともだちが\nできるって　たのしみに　してたわ\p{STR_VAR_1}は　2かいに　いると　おもうわ$"
+	.string "えーと　どなた　かしら？\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\pそうか　あなたが　おとなりに\nひっこしてきた　{PLAYER}{KUN}　ね！\pうちにも　あなたと　おなじ　としごろの\n{STR_VAR_1}が　いるのよ！\p「あたらしい　おともだちが　できる！」\nなんて　いって\lとっても　たのしみに　してたの！$"
 
 RivalsHouse_1F_Text_LikeChildLikeFather:
 	.string "おとうさんも　あのこに　まけず\nポケモンに　むちゅう　なのよ\pけんきゅうじょに　いなければ\nきっと　どこかの　くさむらにでも\lもぐりに　いってるんじゃ　ないかしら‥‥$"
@@ -338,4 +338,4 @@ RivalsHouse_1F_Text_BrendanWhoAreYou:
 	.string "おまえ‥‥\pだれ？\pあっ　おまえが　となりに\nひっこして　きた　{PLAYER}か‥‥\pふうん\nおんなのこ　だったんだ‥‥\pとうさん‥‥　オダマキはかせ　から\nとなりに　ひっこして　くるのは\lジムリーダーの　こども　って　きいてたから\lかってに　おとこ　だと　おもってたよ\pオレは　ユウキ\nまあ　おとなりさんに　なったことだし\lこれから　よろしくな\pおや？　{PLAYER}は\nポケモン　もってないのか？\pよかったら　オレが\nつかまえてきて　やろうか？\pって　わすれてた‥‥\pオレ　とうさんの　てつだいで\nやせいの　ポケモン\lつかまえに　いく　ところ　だったんだ\pでかける　したくを　するから\n{PLAYER}　また　こんどな！$"
 
 RivalsHouse_1F_Text_DoYouHavePokemon:
-	.string "やあ　おとなりさん！\pもう　じぶんの　ポケモン\nもってるの？$"
+	.string "わーい　おとなりさんだ！\p{STR_VAR_1}は　もう\nじぶんの　ポケモン　もってるの？$"
