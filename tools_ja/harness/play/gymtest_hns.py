@@ -27,7 +27,7 @@ shot()
 inb = lambda: (g.r8(SYM['gMain'] + 0x439) >> 1) & 1
 g.hold(d.upper()); g.run(4); g.hold('none'); g.run(10)
 # かいわ → バトル → かいわ
-seq = ['UP', 'LEFT', 'A', 'UP', 'LEFT', 'A', 'A', 'A', 'A']
+seq = ['UP', 'LEFT', 'A', 'UP', 'LEFT', 'A', 'A', 'B', 'DOWN', 'A', 'A', 'B', 'A']
 k = 0; battled = False; quiet = 0
 g.press('A', 4, 30)
 while k < 1400:

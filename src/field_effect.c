@@ -1249,7 +1249,8 @@ static void HallOfFameRecordEffect_Init(struct Task *task)
     u8 taskId;
     task->tState++;
     task->tBallSpriteId = CreateGlowingPokeballsEffect(task->tNumMons, task->tFirstBallX, task->tFirstBallY, FALSE);
-    if (!IS_FRLG && !IS_HNS)
+    // 3ちほうばん: ホウエンの でんどういり（エメラルドの へや）は エメラルドの モニター
+    if (!IS_FRLG && (!IS_HNS || gMapHeader.mapLayout->layoutVersion == LAYOUT_VERSION_EMERALD))
     {
         taskId = FindTaskIdByFunc(Task_HallOfFameRecord);
         CreateHofMonitorSprite(taskId, 120, 24, FALSE);
@@ -1264,7 +1265,7 @@ static void HallOfFameRecordEffect_WaitForBallPlacement(struct Task *task)
 {
     if (gSprites[task->tBallSpriteId].sState > 1)
     {
-        if (IS_FRLG || IS_HNS)
+        if (IS_FRLG || (IS_HNS && gMapHeader.mapLayout->layoutVersion != LAYOUT_VERSION_EMERALD))
             CreateHofMonitorSpriteFrlg(120, 25);
         task->tStartHofFlash++;
         task->tState++;
@@ -1286,8 +1287,8 @@ static void HallOfFameRecordEffect_WaitForSoundAndEnd(struct Task *task)
         DestroySprite(&gSprites[task->tBallSpriteId]);
         if (IS_FRLG || IS_HNS)
             FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD_FRLG);
-        else
-            FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD);
+        if (!IS_FRLG)
+            FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD); // 3ちほうばん: ホウエンの でんどういりは こちらで まっている
         DestroyTask(FindTaskIdByFunc(Task_HallOfFameRecord));
     }
 }

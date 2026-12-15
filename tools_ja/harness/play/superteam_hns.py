@@ -16,7 +16,7 @@ SP = {}
 for l in open(R + '/include/constants/species.h'):
     m = re.match(r'#define (SPECIES_\w+)\s+(\d+)', l)
     if m: SP[m.group(1)] = int(m.group(2))
-TEAM = [('MEWTWO', ['AURA_SPHERE', 'PSYSTRIKE', 'ICE_BEAM', 'RECOVER']),
+TEAM = [('MEWTWO', ['SHADOW_BALL', 'PSYSTRIKE', 'ICE_BEAM', 'RECOVER']),
         ('RAYQUAZA', ['DRAGON_ASCENT', 'EXTREME_SPEED', 'EARTHQUAKE', 'FLY']),
         ('MEW', ['CUT', 'SURF', 'STRENGTH', 'FLASH']),
         ('LUGIA', ['ROCK_SMASH', 'WATERFALL', 'DIVE', 'AEROBLAST']),

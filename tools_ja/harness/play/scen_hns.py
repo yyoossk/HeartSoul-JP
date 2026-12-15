@@ -15,7 +15,7 @@ shots = []
 def shot():
     f = '/tmp/s/_c_%s_%03d.png' % (os.getpid(), len(shots)); g.shot(f); shots.append(f)
 inb = lambda: (g.r8(SYM['gMain'] + 0x439) >> 1) & 1
-seq = ['UP', 'LEFT', 'A', 'UP', 'LEFT', 'A', 'A', 'A', 'A']
+seq = ['UP', 'LEFT', 'A', 'UP', 'LEFT', 'A', 'A', 'B', 'DOWN', 'A', 'A', 'B', 'A']
 def idle(n=300):
     k = 0
     while k < n and not (g.r8(SYM['sGlobalScriptContextStatus']) == 2 and g.r8(SYM['sLockFieldControls']) == 0):
