@@ -60,7 +60,7 @@ MtPyre_3F_Text_GabriellePostBattle:
 	.string "いまはもう　いない　ポケモン\nいま　いっしょに　いる　ポケモン\pそれに\nこれから　であう　ポケモン‥‥\pすべて　たいせつな　ポケモン　なのよ\nおぼえて　おいて　くださいね$"
 
 MtPyre_3F_Text_GabrielleRegister:
-	.string "あなたの　ポケモンが　そだったら\nみてみたいわ‥‥\lさあ　ポケナビを　だして$"
+	.string "あなたの　ポケモンが　そだったら\nみてみたいわ‥‥\lさあ　ポケギアを　だして$"
 
 MtPyre_3F_Text_GabrielleRematchIntro:
 	.string "あら　あなたは‥‥\nそだてた　ポケモン　みせてくれるの？$"

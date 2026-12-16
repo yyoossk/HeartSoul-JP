@@ -503,10 +503,10 @@ MauvilleCity_Text_UncleVisitUsSometime:
 
 
 MauvilleCity_Text_WallyPokenavCall:
-	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥　ピッ！\pミツル『あっ　{PLAYER}さん！\nあのね　おじさんが　ぼくのために\lポケナビを　てにいれて　くれたんです！\pこれで　いつでも　{PLAYER}さんと\nれんらくが　とれますね！\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥　ツー$"
+	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥　ピッ！\pミツル『あっ　{PLAYER}さん！\nあのね　おじさんが　ぼくのために\lポケギアを　てにいれて　くれたんです！\pこれで　いつでも　{PLAYER}さんと\nれんらくが　とれますね！\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥　ツー$"
 
 MauvilleCity_Text_RegisteredWally:
-	.string "ミツルを\nポケナビに　とうろく　した！$"
+	.string "ミツルを\nポケギアに　とうろく　した！$"
 
 MauvilleCity_Text_ScottYouDidntHoldBack:
 	.string "エニシダ『へへ‥‥\nいまの　しょうぶ　みていたよ！\pきみは　あの　ミツルくん　とかいう\nしょうねんと　ともだち　なんだろう？\pそれなのに　てかげん　せずに　たたかい\nみごとに　うちまかした‥‥\pうん！　それでこそ　ほんとうの\nポケモン　しょうぶ　と　いうものだ！\pわたしは　そういう　トレーナーが\nだいすきだなー！\p‥‥　‥‥　‥‥\nこれからも　おうえん　しているよ！$"

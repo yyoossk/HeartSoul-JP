@@ -70,7 +70,7 @@ MeteorFalls_1F_2R_Text_NicolasPostBattle:
 	.string "まだまだ　みちは　ながく　けわしい\pオレと　オレの　ポケモンが\nいちばんに　なれるのは　いつだろう‥‥$"
 
 MeteorFalls_1F_2R_Text_NicolasRegister:
-	.string "きみの　つよさを　もっと　しりたい\nポケナビに　とうろく　させてくれ！$"
+	.string "きみの　つよさを　もっと　しりたい\nポケギアに　とうろく　させてくれ！$"
 
 MeteorFalls_1F_2R_Text_NicolasRematchIntro:
 	.string "あれから　いちばん　めざして\nかなり　じぶんたちを　きたえた‥‥\pどれほど　つよくなったか\nきみで　たしかめさせて　もらおうッ！$"

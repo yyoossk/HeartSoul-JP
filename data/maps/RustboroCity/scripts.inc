@@ -1075,10 +1075,10 @@ RustboroCity_Text_PleaseComeWithMe:
 	.string "きみ！　きみ！\nわたしに　ついてきて　ください！$"
 
 RustboroCity_Text_MayHiLetsRegister:
-	.string "ハルカ『あっ　{PLAYER}{KUN}！\pポケナビに　エントリーコールを\nつけて　もらったのね！\pじゃあ　あたしたち\nおたがいに　よびだせる　ように\lなまえを　とうろく　しておこうよ！\p‥‥　‥‥　‥‥$"
+	.string "ハルカ『あっ　{PLAYER}{KUN}！\pポケギアに　エントリーコールを\nつけて　もらったのね！\pじゃあ　あたしたち\nおたがいに　よびだせる　ように\lなまえを　とうろく　しておこうよ！\p‥‥　‥‥　‥‥$"
 
 RustboroCity_Text_RegisteredMay:
-	.string "ハルカを\nポケナビに　とうろく　した！$"
+	.string "ハルカを\nポケギアに　とうろく　した！$"
 
 RustboroCity_Text_MayPassedBrineyWantToBattle:
 	.string "ハルカ『そういえば　トウカのもりで\nハギろうじんと　すれちがったわ\pたぶん‥‥　はまべの　こやに\nもどるところ　だったんじゃ　ないかな！\pえーと‥‥　それより　{PLAYER}{KUN}の\nポケモンずかんの　ちょうしは　どう？\pあたしは　かなり　いい　かんじ！\nどう？　ちょっと　しょうぶ　してみる？$"
@@ -1099,10 +1099,10 @@ RustboroCity_Text_MayMrBrineyHint:
 	.string "ハルカ『そういえば　さっき　すれちがった\nハギろうじん　なんだけどね\p{PLAYER}{KUN}は　ひっこして　きたばかりで\nしらないかも　しれないけど\lむかしは　すっごい　ふなのり　だったのよ！$"
 
 RustboroCity_Text_BrendanHiLetsRegister:
-	.string "ユウキ『おっ　{PLAYER}！\pポケナビに　エントリーコールを\nつけて　もらったんだな！\pじゃあ　オレたち\nおたがいに　よびだせる　ように\lなまえを　とうろく　しておこうよ！\p‥‥　‥‥　‥‥$"
+	.string "ユウキ『おっ　{PLAYER}！\pポケギアに　エントリーコールを\nつけて　もらったんだな！\pじゃあ　オレたち\nおたがいに　よびだせる　ように\lなまえを　とうろく　しておこうよ！\p‥‥　‥‥　‥‥$"
 
 RustboroCity_Text_RegisteredBrendan:
-	.string "ユウキを\nポケナビに　とうろく　した！$"
+	.string "ユウキを\nポケギアに　とうろく　した！$"
 
 RustboroCity_Text_BrendanPassedBrineyWantToBattle:
 	.string "ユウキ『そういえば　{PLAYER}\pさっき　トウカのもりで\nハギろうじんと　すれちがったよ\pたぶん‥‥　はまべの　こやに\nもどるところ　だったんじゃ　ないかな！\pえーと‥‥　それより　{PLAYER}の\nポケモンずかんは　どう？\lちょっとは　ページ　うまったか？\pオレは　すごいよ！\nどうだ　ポケモン　しょうぶで\lそのせいかを　ためして　やろうか？$"
@@ -1144,13 +1144,13 @@ RustboroCity_Text_CuttersHouse:
 	.string "「いあいぎりオヤジの　いえ」$"
 
 RustboroCity_Text_DevelopedNewPokenavFeature:
-	.string "いま　ポケナビの　ついかきのうを\nかいはつ　していたのですが‥‥\pうまく　いきましたよ！\p{PLAYER}さん！\pしゃちょうに　いただいた　そのポケナビ\nちょっと　かしてくださいね！$"
+	.string "いま　ポケギアの　ついかきのうを\nかいはつ　していたのですが‥‥\pうまく　いきましたよ！\p{PLAYER}さん！\pしゃちょうに　いただいた　そのポケギア\nちょっと　かしてくださいね！$"
 
 RustboroCity_Text_AddedMatchCallPleaseCallMrStone:
-	.string "はい！　{PLAYER}さんの　ポケナビに\nエントリーコール　という　きのうを\lついか　しました！\pポケナビに　とうろく　されていれば\nとおく　はなれた　ところの　ひとと\lエントリーコールを　つうじて\lかいわが　できて　しまうんです！\p{PLAYER}さんの　ポケナビには\nうちの　ツワブキ　しゃちょうの　なまえが\lとうろく　してある　はずです\pためしに　ちょっと　しゃちょうを\nよびだして　みてください！$"
+	.string "はい！　{PLAYER}さんの　ポケギアに\nエントリーコール　という　きのうを\lついか　しました！\pポケギアに　とうろく　されていれば\nとおく　はなれた　ところの　ひとと\lエントリーコールを　つうじて\lかいわが　できて　しまうんです！\p{PLAYER}さんの　ポケギアには\nうちの　ツワブキ　しゃちょうの　なまえが\lとうろく　してある　はずです\pためしに　ちょっと　しゃちょうを\nよびだして　みてください！$"
 
 RustboroCity_Text_PleaseSelectPokenav:
-	.string "ポケナビを　えらんで　ください！$"
+	.string "ポケギアを　えらんで　ください！$"
 
 RustboroCity_Text_IdBetterGetBackToWork:
 	.string "‥‥では　わたしは　しごとに　もどります\p{PLAYER}さん　おきをつけて！$"

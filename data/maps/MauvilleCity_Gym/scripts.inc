@@ -323,7 +323,7 @@ MauvilleCity_Gym_Text_ExplainShockWave:
 	.string "その　わざマシン３４　には\nでんげきは　が　はいっておる！\pかならず　めいちゅう　する\nたのもしい　わざ　なんじゃよ！\p‥‥　‥‥　‥‥$"
 
 MauvilleCity_Gym_Text_RegisteredWattson:
-	.string "ジムリーダー　テッセンを\nポケナビに　とうろく　した！$"
+	.string "ジムリーダー　テッセンを\nポケギアに　とうろく　した！$"
 
 MauvilleCity_Gym_Text_WattsonPostBattle:
 	.string "みどころの　ある　わかものの　しゅつげん\nじつに　たのもしい　ことじゃ！$"

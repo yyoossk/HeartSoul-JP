@@ -358,7 +358,7 @@ DewfordTown_Gym_Text_ExplainBulkUp:
 	.string "その　わざマシン０８　には\nビルドアップが　はいっている！\pこうげきりょくと　ぼうぎょりょくを\nあげる　わざ　なのさ！\p‥‥　‥‥　‥‥$"
 
 DewfordTown_Gym_Text_RegisteredBrawly:
-	.string "ジムリーダー　トウキを\nポケナビに　とうろく　した！$"
+	.string "ジムリーダー　トウキを\nポケギアに　とうろく　した！$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
 	.string "キミの　さいのうは\nいつのひか　おおきな　なみと　なって\pポケモン　トレーナーたちの　あいだに\nおどろきの　あらしを　まきおこすだろう！$"

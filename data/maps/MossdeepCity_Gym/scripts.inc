@@ -499,7 +499,7 @@ MossdeepCity_Gym_Text_ExplainCalmMind:
 	.string "フウ『その　わざマシン０４には\nラン『めいそうが　はいってるヨ！\pフウ『ポケモンの　とくこうと\nラン『ポケモンの　とくぼうを\pフウ『たかめてくれる　わざ　なんだ！\nラン『エスパーポケモンに　ぴったりだヨ！\p‥‥　‥‥　‥‥$"
 
 MossdeepCity_Gym_Text_RegisteredTateAndLiza:
-	.string "ジムリーダー　フウとランを\nポケナビに　とうろく　した！$"
+	.string "ジムリーダー　フウとランを\nポケギアに　とうろく　した！$"
 
 MossdeepCity_Gym_Text_TateAndLizaPostBattle:
 	.string "フウ『きょうだいの　きずな　より\nきみと　ポケモンとの　きずなの　ほうが\lはるかに　つよかった　みたいだね‥‥\pラン『あなたなら　もっと　つよくなれる！\nたたかった　あたしたちには　わかるわ！$"

@@ -326,10 +326,10 @@ PlayersHouse_1F_Text_DontPushYourselfTooHard:
 	.string "あんまり　むりは　しないでね\nなにか　あれば　かえって　くればいいから\pじゃあ　がんばってね！$"
 
 PlayersHouse_1F_Text_IsThatAPokenav:
-	.string "ママ『なあに　それ？　ポケナビ？\nデボンの　ひとから　いただいたの？\pじゃあ　ママの　ことも\nとうろくして　もらっちゃおうかな！\p‥‥　‥‥　‥‥$"
+	.string "ママ『なあに　それ？　ポケギア？\nデボンの　ひとから　いただいたの？\pじゃあ　ママの　ことも\nとうろくして　もらっちゃおうかな！\p‥‥　‥‥　‥‥$"
 
 PlayersHouse_1F_Text_RegisteredMom:
-	.string "ママを\nポケナビに　とうろく　した！$"
+	.string "ママを\nポケギアに　とうろく　した！$"
 
 PlayersHouse_1F_Text_Vigoroth1:
 	.string "ふぎーっ$"

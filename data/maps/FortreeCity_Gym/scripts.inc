@@ -210,7 +210,7 @@ FortreeCity_Gym_Text_ExplainAerialAce:
 	.string "わざマシン４０の　なかみは\nつばめがえし！\pその　すばやさ‥‥\nどんな　ポケモンでも\lよけることは　できないでしょう！\p‥‥　‥‥　‥‥$"
 
 FortreeCity_Gym_Text_RegisteredWinona:
-	.string "ジムリーダー　ナギを\nポケナビに　とうろく　した！$"
+	.string "ジムリーダー　ナギを\nポケギアに　とうろく　した！$"
 
 FortreeCity_Gym_Text_WinonaPostBattle:
 	.string "あなたには　まけました　けど\pわたしは　これからも\nとりポケモンに　こだわって　いきます$"

@@ -46,7 +46,7 @@ FallarborTown_ContestHall_Text_DoAllRightInPreliminary:
 
 @ Unused
 FallarborTown_ContestHall_Text_MonAllTheseRibbons:
-	.string "みて！　わたしの　ポケモン\nこんなに　リボンが　いっぱい！\pあなたの　ポケモンは　リボン　もらった？\nもらって　いれば　ポケナビで　みられるわよ！$"
+	.string "みて！　わたしの　ポケモン\nこんなに　リボンが　いっぱい！\pあなたの　ポケモンは　リボン　もらった？\nもらって　いれば　ポケギアで　みられるわよ！$"
 
 @ Unused
 FallarborTown_ContestHall_Text_CantWinEverywhere:

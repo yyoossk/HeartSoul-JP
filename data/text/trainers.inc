@@ -8,10 +8,10 @@ Route102_Text_CalvinPostBattle:
 	.string "キミ　つよいなら　つよいって\nさいしょから　いって　くれよな！$"
 
 Route102_Text_CalvinRegister:
-	.string "ボク　あれから　がんばってるよ！\nこんど　たたかいたい　から\lポケナビ　とうろく　してよ！$"
+	.string "ボク　あれから　がんばってるよ！\nこんど　たたかいたい　から\lポケギア　とうろく　してよ！$"
 
 Route102_Text_CalvinRegisterShort:
-	.string "こんど　また　たたかいたい　から\nポケナビ　とうろく　してよ！$"
+	.string "こんど　また　たたかいたい　から\nポケギア　とうろく　してよ！$"
 
 Route102_Text_CalvinRematchIntro:
 	.string "キミに　まけてから　ひっしに\nポケモン　そだてたんだ！　もちろん\lボクの　ちょうせん　うけるよね！$"
@@ -229,10 +229,10 @@ Route104_Text_HaleyPostBattle:
 	.string "どっちに　しようか　まよってる　とき\nじぶんで　きめないで　たにんに　まかせると\lどっちに　なっても　こうかいするね‥‥$"
 
 Route104_Text_HaleyRegister1:
-	.string "あなた　つよいけど\nポケナビに　とうろく　しようかな‥‥\lやめとこうかな‥‥\pえーい！　とうろくしちゃえ！$"
+	.string "あなた　つよいけど\nポケギアに　とうろく　しようかな‥‥\lやめとこうかな‥‥\pえーい！　とうろくしちゃえ！$"
 
 Route104_Text_HaleyRegister2:
-	.string "あなた　つよいけど\nポケナビに　とうろく　しようかな‥‥\lやめとこうかな‥‥\pえーい！　とうろくしちゃえ！$"
+	.string "あなた　つよいけど\nポケギアに　とうろく　しようかな‥‥\lやめとこうかな‥‥\pえーい！　とうろくしちゃえ！$"
 
 Route104_Text_HaleyRematchIntro:
 	.string "あたしと　しょうぶ　してもらうわよ！$"
@@ -253,10 +253,10 @@ Route104_Text_WinstonPostBattle:
 	.string "おかねじゃ　かてない　ものが　ある‥‥\nそれが　ポケモンなんだね‥‥$"
 
 Route104_Text_WinstonRegister1:
-	.string "ん？　きみ　ポケナビを　てにいれたね！\pボクが　とうろくして　あげよう\nこの　おかねもちの　ボクがね$"
+	.string "ん？　きみ　ポケギアを　てにいれたね！\pボクが　とうろくして　あげよう\nこの　おかねもちの　ボクがね$"
 
 Route104_Text_WinstonRegister2:
-	.string "ん？　きみ　ポケナビを　てにいれたね！\pボクが　とうろくして　あげよう\nこの　おかねもちの　ボクがね$"
+	.string "ん？　きみ　ポケギアを　てにいれたね！\pボクが　とうろくして　あげよう\nこの　おかねもちの　ボクがね$"
 
 Route104_Text_WinstonRematchIntro:
 	.string "きみに　まけてから　いろいろ\nポケモンのこと　べんきょう　したんだ！$"
@@ -277,10 +277,10 @@ Route104_Text_CindyPostBattle:
 	.string "であいは　わかれの　はじまり‥‥\nまた　どこかで　おあいしましょう$"
 
 Route104_Text_CindyRegister1:
-	.string "あら‥‥　また　おあい　しましたわね\pこんなに　ごえんが　あるんですもの\nポケナビに　とうろく　して　くださいませ$"
+	.string "あら‥‥　また　おあい　しましたわね\pこんなに　ごえんが　あるんですもの\nポケギアに　とうろく　して　くださいませ$"
 
 Route104_Text_CindyRegister2:
-	.string "この　ごえんを　きねんして\nポケナビに　とうろく　して　くださいませ$"
+	.string "この　ごえんを　きねんして\nポケギアに　とうろく　して　くださいませ$"
 
 Route104_Text_CindyRematchIntro:
 	.string "また　おあい　しましたわね\nおてあわせ　おねがい　できるかしら$"
@@ -355,7 +355,7 @@ Route105_Text_AndresPostBattle:
 	.string "せかいじゅうの　うみには\nまだまだ　ひみつが　あるはずだ！\lぜんぶ　さがしまくるぞ！$"
 
 Route105_Text_AndresRegister:
-	.string "ん？　こんな　よわい　わしでも\nポケナビ　とうろくして　くれるのか？$"
+	.string "ん？　こんな　よわい　わしでも\nポケギア　とうろくして　くれるのか？$"
 
 Route105_Text_AndresRematchIntro:
 	.string "しょうぶは　よわいと　いっているのに‥‥\nわし　なんかで　いいのか？$"
@@ -550,7 +550,7 @@ Route108_Text_CoryPostBattle:
 	.string "おおごえで　さけべば\nスッキリ　するなあーっ！$"
 
 Route108_Text_CoryRegister:
-	.string "つよい　トレーナーも　だいすきだー！\nポケナビの　とうろくを　してくれー！$"
+	.string "つよい　トレーナーも　だいすきだー！\nポケギアの　とうろくを　してくれー！$"
 
 Route108_Text_CoryRematchIntro:
 	.string "かっても　まけても\nうみ　での　しょうぶが　だいすきだー！$"
@@ -947,7 +947,7 @@ Route111_Text_DustyPostBattle:
 	.string "いせきを　さがして　３０ねん！\pいや　もう　４０ねん　さがしているか？\nあれ　どうだったかな？$"
 
 Route111_Text_DustyRegister:
-	.string "つよい　ポケモンは　さがしてないけど\nなぜだか　ポケナビは　おきにいり　なんだ！$"
+	.string "つよい　ポケモンは　さがしてないけど\nなぜだか　ポケギアは　おきにいり　なんだ！$"
 
 Route111_Text_DustyRematchIntro:
 	.string "いせきを　さがして　３０ねん！\pいや　いせきを　さがして　４０ねん！\nそんな　わたしと　たたかうのかね？$"
@@ -1109,7 +1109,7 @@ Route112_Text_TrentPostBattle:
 	.string "なんじゅっキロも　ある　にもつを　せおって\nやまみちを　あるき　つづけるんだ\lからだが　じょうぶに　なるぞ！$"
 
 Route112_Text_TrentRegister:
-	.string "つった　あしが　いたい‥‥\nちょっと　オレの　リュックから\lほうたいを　だしてくれ\pって　ちがうよ　それは　ポケナビだろ！\nもういいよ　とうろく　するから$"
+	.string "つった　あしが　いたい‥‥\nちょっと　オレの　リュックから\lほうたいを　だしてくれ\pって　ちがうよ　それは　ポケギアだろ！\nもういいよ　とうろく　するから$"
 
 Route112_Text_TrentRematchIntro:
 	.string "やまのぼりで　きたえてるからな\nかなり　パワフルだぞ！$"
@@ -1184,7 +1184,7 @@ Route113_Text_MadelinePostBattle:
 	.string "とても　おつよいのね\nおねえさん　かんしん　しちゃったわ$"
 
 Route113_Text_MadelineRegister:
-	.string "ね　ちょっと　パラソルに　はいって\nポケナビを　とうろく　していって！$"
+	.string "ね　ちょっと　パラソルに　はいって\nポケギアを　とうろく　していって！$"
 
 Route113_Text_MadelineRematchIntro:
 	.string "おひさしぶりね\nよろしかったら　しょうぶ　しません？$"
@@ -1205,7 +1205,7 @@ Route113_Text_LaoPostBattle:
 	.string "もっと　かくれかたを　けんきゅう　しよう\nそれでは　しつれいするで　ござる$"
 
 Route113_Text_LaoRegister:
-	.string "やあ！　にんぽう\nポケナビ　とうろくのじゅつで　ござる！$"
+	.string "やあ！　にんぽう\nポケギア　とうろくのじゅつで　ござる！$"
 
 Route113_Text_LaoRematchIntro:
 	.string "はいの　なかから　ドロロロンッ！！\nしょうぶで　ござる！$"
@@ -1352,7 +1352,7 @@ Route114_Text_BerniePostBattle:
 	.string "ほんと　ひのようじん　だけは　おこたるな！\nひを　あまく　みるんじゃないぜ！$"
 
 Route114_Text_BernieRegister:
-	.string "もえあがった　きもちの　まま\nポケナビに　とうろく　しあおう！$"
+	.string "もえあがった　きもちの　まま\nポケギアに　とうろく　しあおう！$"
 
 Route114_Text_BernieRematchIntro:
 	.string "キャンプファイヤー　するとき\nはなびを　するとき\lみずを　ようい　するように　なったか！？$"
@@ -1604,10 +1604,10 @@ Route116_Text_JerryPostBattle:
 	.string "トレーナーズ　スクールで\nもういちど　べんきょう　しなおさなきゃ\lツツジさんに　おこられちゃうよ$"
 
 Route116_Text_JerryRegister1:
-	.string "ポケナビには　トレーナーが\nとうろく　できるん　だって\lトレーナーズ　スクールで　ならったんだ！\pよく　わからないから　やってみてよ！$"
+	.string "ポケギアには　トレーナーが\nとうろく　できるん　だって\lトレーナーズ　スクールで　ならったんだ！\pよく　わからないから　やってみてよ！$"
 
 Route116_Text_JerryRegister2:
-	.string "ポケナビには　トレーナーが\nとうろく　できるん　だって\lトレーナーズ　スクールで　ならったんだ！\pよく　わからないから　やってみてよ！$"
+	.string "ポケギアには　トレーナーが\nとうろく　できるん　だって\lトレーナーズ　スクールで　ならったんだ！\pよく　わからないから　やってみてよ！$"
 
 Route116_Text_JerryRematchIntro:
 	.string "あれから　トレーナーズ　スクールで\nまじめに　べんきょう　したからね\lこのまえ　みたいに　まけたりしないよ！$"
@@ -1628,10 +1628,10 @@ Route116_Text_KarenPostBattle:
 	.string "ああん！　これじゃ　ツツジさまのように\nエレガントな　トレーナーに　なれないわ！$"
 
 Route116_Text_KarenRegister1:
-	.string "あーっ　それ　ポケナビね！\nあたしも　もってるから　とうろくして！$"
+	.string "あーっ　それ　ポケギアね！\nあたしも　もってるから　とうろくして！$"
 
 Route116_Text_KarenRegister2:
-	.string "あーっ　それ　ポケナビね！\nあたしも　もってるから　とうろくして！$"
+	.string "あーっ　それ　ポケギアね！\nあたしも　もってるから　とうろくして！$"
 
 Route116_Text_KarenRematchIntro:
 	.string "あれから　ものすっごく　べんきょう　したの！\nその　せいか　みてもらうからね！$"
@@ -1859,7 +1859,7 @@ Route118_Text_RosePostBattle:
 	.string "はなも　ポケモンも\nいい　かおりの　ものが　だいすき！\lクサイにおいは‥‥　かんべんね$"
 
 Route118_Text_RoseRegister:
-	.string "あら　その　においは　ポケナビね\nぜひとも　とうろく　しあいましょう！$"
+	.string "あら　その　においは　ポケギアね\nぜひとも　とうろく　しあいましょう！$"
 
 Route118_Text_RoseRematchIntro:
 	.string "いい　かおりに　さそわれて\nいらしたのかしら？$"
@@ -2021,7 +2021,7 @@ Route119_Text_CatherinePostBattle:
 	.string "ずいぶん　みがるな　かっこう　だけど\nひつような　どうぐは　もってるし\lきりょく　たいりょく　じゅうぶんね！$"
 
 Route119_Text_CatherineRegister:
-	.string "トレーナーの　ひつじゅひん　ポケナビは\nちゃんと　もってる？\pあっ　もってるわね！　とうろくしましょ$"
+	.string "トレーナーの　ひつじゅひん　ポケギアは\nちゃんと　もってる？\pあっ　もってるわね！　とうろくしましょ$"
 
 Route119_Text_CatherineRematchIntro:
 	.string "ポケモンと　いっしょの　ぼうけんは\nうまく　いってるかしら？$"
@@ -2134,7 +2134,7 @@ Route120_Text_RobertPostBattle:
 	.string "どんどん　つよくなる　ポケモンは\nほんと　たよりに　なるよなー！$"
 
 Route120_Text_RobertRegister:
-	.string "キミって　きたい　できそうだなー！\nポケナビに　とうろく　しておきたい！$"
+	.string "キミって　きたい　できそうだなー！\nポケギアに　とうろく　しておきたい！$"
 
 Route120_Text_RobertRematchIntro:
 	.string "どんどん　つよくなる　ポケモンは\nほんと　たよりに　なるよなー！$"
@@ -2173,7 +2173,7 @@ Route120_Text_JeffreyPostBattle:
 	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\lがんばろう‥‥$"
 
 Route120_Text_JeffreyRegister:
-	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\lポケナビ　もってる‥‥？$"
+	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\lポケギア　もってる‥‥？$"
 
 Route120_Text_JeffreyRematchIntro:
 	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\lまた　しょうぶ　する‥‥？$"
@@ -2350,7 +2350,7 @@ Route121_Text_CristinPostBattle:
 	.string "こんなに　あっさり　まけるなんて‥‥\nつぎは　わたしが　かつから！$"
 
 Route121_Text_CristinRegister:
-	.string "くつじょく　てき　だわ！\nあなたの　こと　わすれないんだから‥‥\lポケナビを　かしなさい！$"
+	.string "くつじょく　てき　だわ！\nあなたの　こと　わすれないんだから‥‥\lポケギアを　かしなさい！$"
 
 Route121_Text_CristinRematchIntro:
 	.string "１にちに　１０にんずつ\nたおす　ことが　にっかよ！\lあなたが　その　１０にんめ！$"
@@ -2434,7 +2434,7 @@ Route123_Text_CameronPostBattle:
 	.string "サイキックとは　きもちの　つよさ\nきみには　まけないと　おもっていたのに‥‥$"
 
 Route123_Text_CameronRegister:
-	.string "ぼくには　わかる！\nぼくと　きみとは　また　しょうぶする！\lかてるか　わかんない　けど‥‥\pポケナビを　だして！$"
+	.string "ぼくには　わかる！\nぼくと　きみとは　また　しょうぶする！\lかてるか　わかんない　けど‥‥\pポケギアを　だして！$"
 
 Route123_Text_CameronRematchIntro:
 	.string "ぼくは　もう　だれにも　まけないと\nおもっているから　つよいよ！！$"
@@ -2592,7 +2592,7 @@ Route124_Text_SpencerDefeat:
 	.string "たたかいかたを　まよってしまった‥‥$"
 
 Route124_Text_SpencerPostBattle:
-	.string "うみで　まよってしまう　ひとは　おおい！\pそんな　ひとは　ポケナビで\nマップを　たしかめながら　すすむと　いい！$"
+	.string "うみで　まよってしまう　ひとは　おおい！\pそんな　ひとは　ポケギアで\nマップを　たしかめながら　すすむと　いい！$"
 
 Route124_Text_RolandIntro:
 	.string "むっ！　じぶんで　およがずに\nポケモンに　のっている‥‥\pなんて　うらやましいんだ！$"
@@ -2613,7 +2613,7 @@ Route124_Text_JennyPostBattle:
 	.string "うみを　およいでいると\nおそってくる　ポケモンと\lただ　みているだけの　ポケモンが　いるの\pポケモンにも　こせいが　あるのね！$"
 
 Route124_Text_JennyRegister:
-	.string "なんとなく　だけど\nポケナビ　とうろく　してもらおうかな‥‥$"
+	.string "なんとなく　だけど\nポケギア　とうろく　してもらおうかな‥‥$"
 
 Route124_Text_JennyRematchIntro:
 	.string "こうして　うみに　うかんでいると\nトレーナーが　いどんで　くるのよね！$"
@@ -2757,7 +2757,7 @@ Route125_Text_ErnestPostBattle:
 	.string "あさせのほらあな　は　じかんによって\nしおが　みちたり　ひいたり　するんだ！\pちなみに　みちしお　から　ひきしお　まで\nおよそ　６じかんだぞ！　しっていたか？$"
 
 Route125_Text_ErnestRegister:
-	.string "ポケナビ　とうろく　して　くれたら\nいいことを　おしえて　やるよ！$"
+	.string "ポケギア　とうろく　して　くれたら\nいいことを　おしえて　やるよ！$"
 
 Route125_Text_ErnestRematchIntro:
 	.string "おっと　ここで　あったが　１００ねんめ！\nとにかく　ポケモンしょうぶ　だっ！$"
@@ -2989,7 +2989,7 @@ Route128_Text_IsaiahPostBattle:
 	.string "まけつづけている　じんせい　ですが\nけっして　あきらめませんよ‥‥！$"
 
 Route128_Text_IsaiahRegister:
-	.string "こんな　ボク　ですけど\nいつかは　かてると　おもうんです\lポケナビの　とうろくを　してください‥‥！$"
+	.string "こんな　ボク　ですけど\nいつかは　かてると　おもうんです\lポケギアの　とうろくを　してください‥‥！$"
 
 Route128_Text_IsaiahRematchIntro:
 	.string "まだまだ　げんき　ですからね\nサイユウシティ　めざして　およぎますよ！$"

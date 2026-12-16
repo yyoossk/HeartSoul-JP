@@ -1142,10 +1142,10 @@ SlateportCity_Text_MaybeThisTrainer:
 	.string "エニシダ『うーむ　これは\nひょっとして　ひょっとすると‥‥$"
 
 SlateportCity_Text_LetsRegisterEachOther:
-	.string "エニシダ『‥‥よっし！\nきみとは　なかよく　なれそう　だから\lおたがい　ポケナビに\lなまえを　とうろく　しておこう！\p‥‥　‥‥　‥‥$"
+	.string "エニシダ『‥‥よっし！\nきみとは　なかよく　なれそう　だから\lおたがい　ポケギアに\lなまえを　とうろく　しておこう！\p‥‥　‥‥　‥‥$"
 
 SlateportCity_Text_RegisteredScott:
-	.string "エニシダ　という　ひとを\nポケナビに　とうろく　した！$"
+	.string "エニシダ　という　ひとを\nポケギアに　とうろく　した！$"
 
 SlateportCity_Text_KeepEyeOnTrainersBeSeeingYou:
 	.string "エニシダ『ホントは　きみに\nくっついて　いきたい　ところ　だけど\lほかのひとの　さいのうも　きになるし\pもうすこし　いろんな　まちを\nたずね　あるいて　みるよ！\pじゃあね　{PLAYER}{KUN}！$"

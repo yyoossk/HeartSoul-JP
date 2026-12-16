@@ -164,7 +164,7 @@ RustboroCity_Gym_Text_RoxanneRegisterCall:
 	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥　ピッ！\pツツジ『あっ　{PLAYER}さん　ですか？\nわたくし　カナズミの　ツツジです！\pトウキさんから　ききましたよぉ\nあなた　すごい　いきおいで\lかちすすんで　いるらしい　ですね！\pこちらも　まけっぱなしでは　いられません\nもういちど　ジムを　きたえなおして\lいつかまた　ちょうせんを　うけますよ！\pそのひが　くるのを\nどうぞ　まっていて　くださいね！\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥　ツー$"
 
 RustboroCity_Gym_Text_RegisteredRoxanne:
-	.string "ジムリーダー　ツツジを\nポケナビに　とうろく　した！$"
+	.string "ジムリーダー　ツツジを\nポケギアに　とうろく　した！$"
 
 RustboroCity_Gym_Text_RoxannePreRematch:
 	.string "ツツジ『また　おめにかかれましたね\nジムリーダーの　ツツジ　です\pあれから　おたがいに\nいくつもの　しょうぶを　けいけんし\lどれほど　つよく　なれたのか‥‥\pさあ　おてあわせ　ねがいます！$"

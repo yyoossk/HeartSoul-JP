@@ -1037,10 +1037,10 @@ Route104_Text_TrainerTipsDoubleBattles:
 	.string "おとくな　けいじばん！！\pホウエンちほう　には\nダブルバトルと　いって　２たい２の\lポケモンしょうぶを　いどんでくる\lトレーナーが　います！\pダブルバトルでは　ポケモンの　リストの\nひだりと　いちばん　うえにいる\lポケモンが　とびだして　たたかうので\lリストの　ならびには　ようちゅうい！$"
 
 Route104_Text_MayWeShouldRegister:
-	.string "ハルカ『あっ　{PLAYER}{KUN}！\pデボンコーポレーションで　ポケナビに\nエントリーコールを　つけて　もらったのね！\pじゃあ　あたしたちも\nおたがいに　よびだせる　ように\lなまえを　とうろく　しておこうよ！$"
+	.string "ハルカ『あっ　{PLAYER}{KUN}！\pデボンコーポレーションで　ポケギアに\nエントリーコールを　つけて　もらったのね！\pじゃあ　あたしたちも\nおたがいに　よびだせる　ように\lなまえを　とうろく　しておこうよ！$"
 
 Route104_Text_RegisteredMay:
-	.string "{PLAYER}は　ハルカを\nポケナビに　とうろく　した！$"
+	.string "{PLAYER}は　ハルカを\nポケギアに　とうろく　した！$"
 
 Route104_Text_MayHowsYourPokedex:
 	.string "ハルカ『ところで　{PLAYER}{KUN}の\nポケモンずかんの　ちょうしは　どう？$"
@@ -1064,10 +1064,10 @@ Route104_Text_MayPostBattle:
 	.string "ハルカ『けっこう　ポケモンの　あつかい\nうまく　なってきた　みたいね！\pでも　たたかわせる　だけじゃなくて\nそこの　ハギろうじん　みたいに\lポケモンと　なかよくする　っていうのも\lだいじなこと　なのよ！$"
 
 Route104_Text_BrendanWeShouldRegister:
-	.string "ユウキ『おっ　{PLAYER}！\pデボンコーポレーションで　ポケナビに\nエントリーコールを　つけて　もらったな！\pじゃあ　オレたち\nおたがいに　よびだせる　ように\lなまえを　とうろく　しておこうよ！$"
+	.string "ユウキ『おっ　{PLAYER}！\pデボンコーポレーションで　ポケギアに\nエントリーコールを　つけて　もらったな！\pじゃあ　オレたち\nおたがいに　よびだせる　ように\lなまえを　とうろく　しておこうよ！$"
 
 Route104_Text_RegisteredBrendan:
-	.string "{PLAYER}は　ユウキを\nポケナビに　とうろく　した！$"
+	.string "{PLAYER}は　ユウキを\nポケギアに　とうろく　した！$"
 
 Route104_Text_BrendanHowsYourPokedex:
 	.string "ユウキ『ところで　{PLAYER}の\nポケモンずかんは　どう？\lちょっとは　ページ　うまったか？$"

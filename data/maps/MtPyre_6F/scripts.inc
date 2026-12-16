@@ -37,7 +37,7 @@ MtPyre_6F_Text_ValeriePostBattle:
 	.string "ここに　ねむっている　ポケモンたちの\nちからが　はいって　くるのかもよ‥‥？$"
 
 MtPyre_6F_Text_ValerieRegister:
-	.string "ふふふふ　しょうぶには　まけたけど\nわたし‥‥　こんな　ことが　できるの‥‥\pあなたの　ポケナビに　いっさい　てを\nふれなくても‥‥　きえーいっ‥‥！$"
+	.string "ふふふふ　しょうぶには　まけたけど\nわたし‥‥　こんな　ことが　できるの‥‥\pあなたの　ポケギアに　いっさい　てを\nふれなくても‥‥　きえーいっ‥‥！$"
 
 MtPyre_6F_Text_ValerieRematchIntro:
 	.string "あなたの　うしろ‥‥\nなにが　いるの‥‥？$"

@@ -370,10 +370,10 @@ PetalburgWoods_Text_PeopleRespectYou:
 	.string "でかい　むしポケモン　もってると\nそれだけで　そんけー　されるだろ！？$"
 
 PetalburgWoods_Text_IWantRematch1:
-	.string "むしポケモン　そだったら　また　しょうぶだ！\nポケナビに　とうろく　するぞ$"
+	.string "むしポケモン　そだったら　また　しょうぶだ！\nポケギアに　とうろく　するぞ$"
 
 PetalburgWoods_Text_IWantRematch2:
-	.string "むしポケモン　そだったら　また　しょうぶだ！\nポケナビに　とうろく　するぞ$"
+	.string "むしポケモン　そだったら　また　しょうぶだ！\nポケギアに　とうろく　するぞ$"
 
 PetalburgWoods_Text_MyPokemonHaveGrown:
 	.string "ぼくの　むしポケモン　そだったぞ！\nこれで　また　にんきもの　だぜ！$"

@@ -86,10 +86,10 @@ GraniteCave_StevensRoom_Text_ThankYouTakeThis:
 	.string "ダイゴ『うん　ありがとう\pわざわざ　とどけて　くれたんだ\nなにか　おれいを　させてもらうよ\pそうだね\nこの　わざマシンを　あげよう\pはがねのつばさ　といって\nボクの　おきにいりの　わざ　だから$"
 
 GraniteCave_StevensRoom_Text_CouldBecomeChampionLetsRegister:
-	.string "ダイゴ『きみの　ポケモン\nなかなか　いい　かんじ　だね\pしゅぎょうを　つづければ\nいつかは　ポケモンリーグの\lチャンピオンに　だって　なれる\lボクは　そう　おもうな\pそうだ！\nせっかく　きみと　しりあえたんだ\lおたがい　ポケナビに\lなまえを　とうろく　しておこう！\p‥‥　‥‥　‥‥$"
+	.string "ダイゴ『きみの　ポケモン\nなかなか　いい　かんじ　だね\pしゅぎょうを　つづければ\nいつかは　ポケモンリーグの\lチャンピオンに　だって　なれる\lボクは　そう　おもうな\pそうだ！\nせっかく　きみと　しりあえたんだ\lおたがい　ポケギアに\lなまえを　とうろく　しておこう！\p‥‥　‥‥　‥‥$"
 
 GraniteCave_StevensRoom_Text_RegisteredSteven:
-	.string "ダイゴを\nポケナビに　とうろく　した！$"
+	.string "ダイゴを\nポケギアに　とうろく　した！$"
 
 GraniteCave_StevensRoom_Text_IveGotToHurryAlong:
 	.string "‥‥じゃあ\nボクは　さきを　いそぐから$"

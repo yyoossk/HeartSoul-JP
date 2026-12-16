@@ -274,7 +274,7 @@ LavaridgeTown_Gym_1F_Text_ExplainOverheat:
 	.string "わざマシン５０　には\nオーバーヒートが　はいってるよ！\pその　わざは　あいてに\nおおきな　ダメージを　あたえるんだ！\pだけど　とくこうが\nがくっと　さがっちゃう　から\lながい　しょうぶには　むかないかも\p‥‥　‥‥　‥‥$"
 
 LavaridgeTown_Gym_1F_Text_RegisteredFlannery:
-	.string "ジムリーダー　アスナを\nポケナビに　とうろく　した！$"
+	.string "ジムリーダー　アスナを\nポケギアに　とうろく　した！$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryPostBattle:
 	.string "あなたの　つよさ\nだれかを　おもいださせるの　よね‥‥\pそうだ！　トウカシティの　ジムリーダー\nセンリさんに　にているんだ！$"

@@ -187,7 +187,7 @@ JaggedPass_Text_EthanPostBattle:
 	.string "ぼくも　ダートじてんしゃ　もっていれば\nだんさを　とびこえて　いけるのにな$"
 
 JaggedPass_Text_EthanRegister:
-	.string "もうちょっと　デコボコに　なれたら\nこんどこそ　かつぞ！\lぼくを　ポケナビに　とうろく　しといてよ$"
+	.string "もうちょっと　デコボコに　なれたら\nこんどこそ　かつぞ！\lぼくを　ポケギアに　とうろく　しといてよ$"
 
 JaggedPass_Text_EthanRematchIntro:
 	.string "デコボコに　なれちゃったから\nちかごろだと　うたいながら　のぼるのさ！$"

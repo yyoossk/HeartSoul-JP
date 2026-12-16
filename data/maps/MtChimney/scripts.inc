@@ -710,7 +710,7 @@ MtChimney_Text_SawyerPostBattle:
 	.string "いまから　あつい　おねいさんたちを　つれて\nフエンおんせん　でも　いこうかな$"
 
 MtChimney_Text_SawyerRegister:
-	.string "あつい　トレーナーは　すきだなあ！\nポケナビに　とうろくしても　いいかい$"
+	.string "あつい　トレーナーは　すきだなあ！\nポケギアに　とうろくしても　いいかい$"
 
 MtChimney_Text_SawyerRematchIntro:
 	.string "あっつい　おねいさん　たちに\nかこまれて　しあわせな　おれは　まけんぜ！$"

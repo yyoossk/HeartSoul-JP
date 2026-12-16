@@ -281,7 +281,7 @@ RustboroCity_DevonCorp_2F_Text_IMadePokenav:
 	.string "ポケナビを　つくったのは　わたし！\pいやー　あんな　すごいモノを　つくれると\nかいはつしゃ　みょうりに　つきますね！$"
 
 RustboroCity_DevonCorp_2F_Text_WowThatsAPokenav:
-	.string "おお！　それは　ポケナビ！\pポケモンの　きもちを　しりたい\nという　しゃちょうの　アイデアを\lじつげん　したのです！\pくわしい　せつめいを　しましょうか？\p‥‥　いやいや\nそのうちに　わかるでしょう！\lどんどん　ポケナビを　つかってくださいね！$"
+	.string "おお！　それは　ポケギア！\pポケモンの　きもちを　しりたい\nという　しゃちょうの　アイデアを\lじつげん　したのです！\pくわしい　せつめいを　しましょうか？\p‥‥　いやいや\nそのうちに　わかるでしょう！\lどんどん　ポケギアを　つかってくださいね！$"
 
 RustboroCity_DevonCorp_2F_Text_DeviceToVisualizePokemonDreams:
 	.string "いま　ポケモンが　みている\nゆめを　うつしだす　どうぐを\lかいはつ　しているのですが‥‥\pなかなか　うまく　いかないね$"
@@ -315,7 +315,7 @@ RustboroCity_DevonCorp_2F_Text_TooManyPokemon:
 	.string "あー　ポケモン　いっぱいで\nもてないですね$"
 
 RustboroCity_DevonCorp_2F_Text_DevelopNewPokenavFeature:
-	.string "いま　ポケナビに　ついかする　きのうを\nかいはつ　しているのですが‥‥\pなかなか　うまく　いかないね$"
+	.string "いま　ポケギアに　ついかする　きのうを\nかいはつ　しているのですが‥‥\pなかなか　うまく　いかないね$"
 
 RustboroCity_DevonCorp_2F_Text_WhatToWorkOnNext:
 	.string "さーて　つぎは　どんな　そうちを\nかいはつ　しようかな‥‥\pうちの　かいしゃは　ひらめいた　アイデアを\nどんどん　じつげん　させて　くれるから\lけんきゅうしゃ　みょうりに　つきますよ！$"

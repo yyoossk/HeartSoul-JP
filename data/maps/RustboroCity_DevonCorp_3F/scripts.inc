@@ -199,13 +199,13 @@ RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor:
 	.string "わしが　デボン　コーポレーション\nしゃちょうの　ツワブキ　だ！\pきみの　ことは　さっき　きいたよ！\pなんでも　うちの　けんきゅういんを\n２ども　たすけてくれた　とか\p‥‥で　そんな　すごい　きみに\nたのみごとを　したいのだ！\pきみは　にもつを　とどけに\nカイナの　ぞうせんじょに　いくんだろう？\pその　とちゅうに\nムロタウンにも　よって　ほしいのだよ！\pいやー　ムロタウンに\nダイゴという　おとこが　いるはずでね\lちょいと　てがみを　とどけてほしいのだ！$"
 
 RustboroCity_DevonCorp_3F_Text_MrStoneWantYouToHaveThis:
-	.string "ツワブキ『もちろん　わしは\nすごーい　しゃちょうで　あるからな！\pただで　おねがいすると　いうような\nケチな　まねは　しないのだ！\pきみに　こいつを　プレゼントしよう！$"
+	.string "ツワブキ『もちろん　わしは\nすごーい　しゃちょうで　あるからな！\pただで　おねがいすると　いうような\nケチな　まねは　しないのだ！\pきみの　ポケギアに\nいいものを　いれて　あげよう！$"
 
 RustboroCity_DevonCorp_3F_Text_ReceivedPokenav:
-	.string "{PLAYER}は\nポケナビを　てにいれた！$"
+	.string "{PLAYER}の　ポケギアに\nホウエンの　マップが　はいった！$"
 
 RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp:
-	.string "ツワブキ『そいつは‥‥\pポケモン　ナビゲーター！\nりゃくして　ポケナビ　といってな\pぼうけんを　する　トレーナーの\nひつじゅひん　なのだよ！\pそいつで　ホウエンマップを　みれば\nムロや　カイナの　ばしょ　だって\lばっちり　わかると　いうものだ！\p‥‥さいきんは　アクアだの　マグマだの\nといった　あやしげな　れんちゅうが\lあちこちで　わるさを　してるらしい\pまずは　ひとやすみ　していきなさい！$"
+	.string "ツワブキ『きみの　ポケギアに\nホウエンの　マップを　いれて　おいたよ\pそいつで　ホウエンマップを　みれば\nムロや　カイナの　ばしょ　だって\lばっちり　わかると　いうものだ！\p‥‥さいきんは　あやしげな　れんちゅうが\nあちこちで　わるさを　してるらしい\pまずは　ひとやすみ　していきなさい！$"
 
 RustboroCity_DevonCorp_3F_Text_MrStoneGoWithCautionAndCare:
 	.string "ツワブキ『それでは　{PLAYER}{KUN}\nじゅうぶん　きをつけて　いくのだよ！$"

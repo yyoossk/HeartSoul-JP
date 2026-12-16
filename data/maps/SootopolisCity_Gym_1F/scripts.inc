@@ -201,7 +201,7 @@ SootopolisCity_Gym_1F_Text_ExplainWaterPulse:
 	.string "ユーに　わたした　その　わざマシン\nなかみは　みずのはどう\pつかうと　ときおり　ちょうおんぱで\nあいてを　こんらん　させるのです！\p‥‥　‥‥　‥‥$"
 
 SootopolisCity_Gym_1F_Text_RegisteredJuan:
-	.string "ジムリーダー　アダンを\nポケナビに　とうろく　した！$"
+	.string "ジムリーダー　アダンを\nポケギアに　とうろく　した！$"
 
 SootopolisCity_Gym_1F_Text_JuanPostBattle:
 	.string "ホウエンで　あつめられる\nすべての　ジムバッジを　てにいれた\lトレーナーが　いくべき　ばしょ\pそれが　ポケモンリーグ\pポケモンリーグに　いくならば\nホウエンちほうの　さいはて\lサイユウという　しまに　むかうのです$"
