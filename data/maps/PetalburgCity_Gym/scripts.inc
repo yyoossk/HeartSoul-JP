@@ -1175,7 +1175,7 @@ PetalburgCity_Gym_Text_WallyThankYouBye:
 	.string "ミツル『おじさん\nおかりした　ポケモン　おかえし　します\p{PLAYER}さん　いっしょに　きてくれて\nどうも　ありがとう‥‥\pポケモンを　つかまえることが　できたのは\nふたりの　おかげです！\lつかまえた　ポケモン　たいせつに　しますね\p‥‥あ！　おかあさんが　まってるから\nぼくは　もう　いかなきゃ！\pじゃあね　{PLAYER}さん！$"
 
 PetalburgCity_Gym_Text_DadGoCollectBadges:
-	.string "センリ『さて‥‥\p{PLAYER}{KUN}！　ホウエンでも\nつよく　なりたいのなら\lわたしの　アドバイスを　ききなさい\pまずは　この　さきにある\nカナズミシティに　いくんだ\pそこで　ツツジ　という　ジムリーダーと\nたたかうと　いい！\pそうやって　かくちの　ポケモンジムで\nジムリーダーを　たおして\lジムバッジを　あつめて　いくんだ\pもちろん　わたしも　ジムリーダーだ\nいずれ　{PLAYER}{KUN}と　しょうぶ　するだろう\pだが　それは　ホウエンの　ジムを\nもっと　まわってからの　はなし　だよ$"
+	.string "センリ『さて‥‥\p{PLAYER}{KUN}！　ホウエンでも\nつよく　なりたいのなら\lわたしの　アドバイスを　ききなさい\pまずは　この　さきにある\nカナズミシティに　いくんだ\pそこで　ツツジ　という　ジムリーダーと\nたたかうと　いい！\pそうやって　かくちの　ポケモンジムで\nジムリーダーを　たおして\lジムバッジを　あつめて　いくんだ\pもちろん　わたしも　ジムリーダーだ\nいずれ　{PLAYER}{KUN}と\lしょうぶ　するだろう\pだが　それは　ホウエンの　ジムを\nもっと　まわってからの　はなし　だよ$"
 
 PetalburgCity_Gym_Text_NormanGoToRustboro:
 	.string "センリ『ん？　カナズミの\nポケモンジムには　いかないのか？\pホウエンの　ジムを　まわらずに\nわたしと　たたかっても　つまらないぞ\p{PLAYER}{KUN}には　もっと　つよくなって\nわたしの　まえに　あらわれて　ほしいんだ\pそうだな　ジムバッジを\n４つ　あつめられたら　そのときは\l{PLAYER}{KUN}と　しょうぶ　しよう！$"
@@ -1187,7 +1187,7 @@ PetalburgCity_Gym_Text_YouHaveGottenStronger:
 	.string "センリ『ふむ‥‥\n{PLAYER}{KUN}は　つよくなって　いるな\pその　バッジの　かずを　みれば　わかるよ$"
 
 PetalburgCity_Gym_Text_NormanIntro:
-	.string "センリ『そうか‥‥\nジムバッジを　４つ　あつめたのか\pでは　やくそく　どおり\nポケモンしょうぶ　だな‥‥\p{PLAYER}{KUN}‥‥\pジョウトから　きた　トレーナーと\nこうして　しんけん　しょうぶ　できるのが\lうれしくて　たまらない！\pだが　しょうぶは　しょうぶ！\pわたしは　ジムリーダーとして\nぜんりょくを　つくす！\l{PLAYER}{KUN}も　ほんきで　かかってくるんだ！$"
+	.string "センリ『そうか‥‥\nジムバッジを　４つ　あつめたのか\pでは　やくそく　どおり\nポケモンしょうぶ　だな‥‥\p{PLAYER}{KUN}‥‥\pジョウトから　きた　トレーナーと\nこうして　しんけん　しょうぶ　できるのが\lうれしくて　たまらない！\pだが　しょうぶは　しょうぶ！\pわたしは　ジムリーダーとして\nぜんりょくを　つくす！\l{PLAYER}{KUN}も\lほんきで　かかってくるんだ！$"
 
 PetalburgCity_Gym_Text_NormanDefeat:
 	.string "‥‥！\pまさか‥‥\pまさか　{PLAYER}に‥‥\p{PLAYER}に　まける　とは‥‥\p‥‥わかった！　きまりは　きまりだ！\nこれを　わたそう$"
@@ -1196,7 +1196,7 @@ PetalburgCity_Gym_Text_ReceivedBalanceBadge:
 	.string "{PLAYER}は　センリから\nバランスバッジを　もらった！$"
 
 PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
-	.string "センリ『その　バランスバッジで\n{PLAYER}{KUN}の　ポケモンの\lぼうぎょりょくが　たかくなる\pひでんわざの　なみのり　を\nおぼえた　ポケモンが　いるなら\lみずのうえを　すすめるように　なる\pこれは　わたしからの　おくりもの\n{PLAYER}{KUN}なら　つかいこなせるだろう！$"
+	.string "センリ『その　バランスバッジで\n{PLAYER}{KUN}の　ポケモンの\lぼうぎょりょくが　たかくなる\pひでんわざの　なみのり　を\nおぼえた　ポケモンが　いるなら\lみずのうえを　すすめるように　なる\pこれは　わたしからの　おくりもの\n{PLAYER}{KUN}なら\lつかいこなせるだろう！$"
 
 PetalburgCity_Gym_Text_ExplainFacade:
 	.string "センリ『わざマシン４２は　からげんき\pどくや　まひ　やけどに　なると\nわざの　いりょくが　ばいに　なる！\pピンチを　チャンスに\nかえることが　できるかも　しれないな$"
@@ -1253,7 +1253,7 @@ PetalburgCity_Gym_Text_GeorgeDefeat:
 	.string "かいふく　しきれなかった‥‥\nすごい　こうげきりょく　だ‥‥$"
 
 PetalburgCity_Gym_Text_GeorgePostBattle:
-	.string "さすがは　ジョウトから　きた　トレーナー‥‥\pいや！　トレーナーの　さいのうは\nどりょくで　つちかわれる　もの‥‥\pきみに　まけたのは　ぼくの　どりょくが\nたりなかった　から　なんだ‥‥！\pさあ　つぎは　いちげきの　へや　だ！$"
+	.string "さすがは　ジョウトから\nきた　トレーナー‥‥\pいや！　トレーナーの　さいのうは\nどりょくで　つちかわれる　もの‥‥\pきみに　まけたのは　ぼくの　どりょくが\nたりなかった　から　なんだ‥‥！\pさあ　つぎは　いちげきの　へや　だ！$"
 
 PetalburgCity_Gym_Text_GeorgePostBadge:
 	.string "ポケモンジムで　しゅぎょうを　かさね\nいつかは　ジムリーダーに　なってみせるよ$"
