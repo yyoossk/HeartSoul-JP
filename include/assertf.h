@@ -67,7 +67,10 @@
 
 #define _ASSERTF_FMT(cond, fmt, ...) for (bool32 _recover = !(cond); _recover && (_ASSERTF_HANDLE("%s:%d: " fmt, __FILE__, __LINE__ __VA_OPT__(,) __VA_ARGS__), TRUE); _recover = FALSE)
 
-#if RELEASE
+// HnS JP: in player builds every assertf recovers silently instead of
+// stopping on the blue crash screen (e.g. "Out of sprite slots" when the
+// evolution sparkles briefly use up all 64 sprites).
+#if RELEASE || !TESTING
 #define _ASSERTF_HANDLE(...) (void)0
 #elif TESTING
 #include "test_result.h"
