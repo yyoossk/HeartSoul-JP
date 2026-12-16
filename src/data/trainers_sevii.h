@@ -10,13 +10,13 @@
     [DIFFICULTY_NORMAL][TRAINER_AROMA_LADY_MIAH] =
     {
 #line 5
-        .trainerName = _("したっぱ"),
+        .trainerName = _("ヒナコ"),
 #line 6
         .trainerClass = TRAINER_CLASS_AROMA_LADY_FRLG,
 #line 7
         .trainerPic = TRAINER_PIC_FRONT_AROMA_LADY_FRLG,
 #line 8
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 9
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
 #line 10
@@ -58,13 +58,13 @@
     [DIFFICULTY_NORMAL][TRAINER_AROMA_LADY_NIKKI] =
     {
 #line 24
-        .trainerName = _("シンゴ"),
+        .trainerName = _("シズエ"),
 #line 25
         .trainerClass = TRAINER_CLASS_AROMA_LADY_FRLG,
 #line 26
         .trainerPic = TRAINER_PIC_FRONT_AROMA_LADY_FRLG,
 #line 27
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 28
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
 #line 29
@@ -106,13 +106,13 @@
     [DIFFICULTY_NORMAL][TRAINER_AROMA_LADY_ROSE] =
     {
 #line 43
-        .trainerName = _("チヅル"),
+        .trainerName = _("ヤヨイ"),
 #line 44
         .trainerClass = TRAINER_CLASS_AROMA_LADY_FRLG,
 #line 45
         .trainerPic = TRAINER_PIC_FRONT_AROMA_LADY_FRLG,
 #line 46
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 47
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
 #line 48
@@ -154,13 +154,13 @@
     [DIFFICULTY_NORMAL][TRAINER_AROMA_LADY_VIOLET] =
     {
 #line 62
-        .trainerName = _("したっぱ"),
+        .trainerName = _("チヅル"),
 #line 63
         .trainerClass = TRAINER_CLASS_AROMA_LADY_FRLG,
 #line 64
         .trainerPic = TRAINER_PIC_FRONT_AROMA_LADY_FRLG,
 #line 65
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 66
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
 #line 67
@@ -214,7 +214,7 @@
     [DIFFICULTY_NORMAL][TRAINER_BIKER_GOON] =
     {
 #line 85
-        .trainerName = _("カツユキ"),
+        .trainerName = _("こぶん"),
 #line 86
         .trainerClass = TRAINER_CLASS_BIKER_FRLG,
 #line 87
@@ -276,7 +276,7 @@
     [DIFFICULTY_NORMAL][TRAINER_BIKER_GOON_2] =
     {
 #line 112
-        .trainerName = _("シゲオ"),
+        .trainerName = _("こぶん"),
 #line 113
         .trainerClass = TRAINER_CLASS_BIKER_FRLG,
 #line 114
@@ -319,7 +319,7 @@
     [DIFFICULTY_NORMAL][TRAINER_BIKER_GOON_3] =
     {
 #line 131
-        .trainerName = _("オーキド"),
+        .trainerName = _("こぶん"),
 #line 132
         .trainerClass = TRAINER_CLASS_BIKER_FRLG,
 #line 133
@@ -355,7 +355,7 @@
     [DIFFICULTY_NORMAL][TRAINER_BIRD_KEEPER_CHAZ] =
     {
 #line 146
-        .trainerName = _("ケイコ"),
+        .trainerName = _("ハルアキ"),
 #line 147
         .trainerClass = TRAINER_CLASS_BIRD_KEEPER_FRLG,
 #line 148
@@ -403,7 +403,7 @@
     [DIFFICULTY_NORMAL][TRAINER_BIRD_KEEPER_HAROLD] =
     {
 #line 165
-        .trainerName = _("カツミ"),
+        .trainerName = _("スミト"),
 #line 166
         .trainerClass = TRAINER_CLASS_BIRD_KEEPER_FRLG,
 #line 167
@@ -451,7 +451,7 @@
     [DIFFICULTY_NORMAL][TRAINER_BIRD_KEEPER_MILO] =
     {
 #line 184
-        .trainerName = _("カツオ"),
+        .trainerName = _("ショウヘイ"),
 #line 185
         .trainerClass = TRAINER_CLASS_BIRD_KEEPER_FRLG,
 #line 186
@@ -499,7 +499,7 @@
     [DIFFICULTY_NORMAL][TRAINER_BLACK_BELT_HUGH] =
     {
 #line 203
-        .trainerName = _("ヤスキ"),
+        .trainerName = _("タクミ"),
 #line 204
         .trainerClass = TRAINER_CLASS_BLACK_BELT_FRLG,
 #line 205
@@ -551,7 +551,7 @@
     [DIFFICULTY_NORMAL][TRAINER_BLACK_BELT_SHEA] =
     {
 #line 222
-        .trainerName = _("ユウリ"),
+        .trainerName = _("カツミ"),
 #line 223
         .trainerClass = TRAINER_CLASS_BLACK_BELT_FRLG,
 #line 224
@@ -603,7 +603,7 @@
     [DIFFICULTY_NORMAL][TRAINER_BUG_CATCHER_GARRET] =
     {
 #line 241
-        .trainerName = _("シノブ"),
+        .trainerName = _("ショウイチ"),
 #line 242
         .trainerClass = TRAINER_CLASS_BUG_CATCHER_FRLG,
 #line 243
@@ -639,7 +639,7 @@
     [DIFFICULTY_NORMAL][TRAINER_BUG_CATCHER_JONAH] =
     {
 #line 256
-        .trainerName = _("ノブアキ"),
+        .trainerName = _("ヨシノリ"),
 #line 257
         .trainerClass = TRAINER_CLASS_BUG_CATCHER_FRLG,
 #line 258
@@ -711,7 +711,7 @@
     [DIFFICULTY_NORMAL][TRAINER_BUG_CATCHER_VANCE] =
     {
 #line 283
-        .trainerName = _("モトフミ"),
+        .trainerName = _("アキヒロ"),
 #line 284
         .trainerClass = TRAINER_CLASS_BUG_CATCHER_FRLG,
 #line 285
@@ -759,7 +759,7 @@
     [DIFFICULTY_NORMAL][TRAINER_CAMPER_BRYCE] =
     {
 #line 302
-        .trainerName = _("リョウ"),
+        .trainerName = _("ノリユキ"),
 #line 303
         .trainerClass = TRAINER_CLASS_CAMPER_FRLG,
 #line 304
@@ -819,7 +819,7 @@
     [DIFFICULTY_NORMAL][TRAINER_CAMPER_RILEY] =
     {
 #line 325
-        .trainerName = _("マコト"),
+        .trainerName = _("タダヒロ"),
 #line 326
         .trainerClass = TRAINER_CLASS_CAMPER_FRLG,
 #line 327
@@ -867,7 +867,7 @@
     [DIFFICULTY_NORMAL][TRAINER_COOLTRAINER_LEROY] =
     {
 #line 344
-        .trainerName = _("ミウとミオ"),
+        .trainerName = _("マコト"),
 #line 345
         .trainerClass = TRAINER_CLASS_COOLTRAINER_FRLG,
 #line 346
@@ -988,13 +988,13 @@
     [DIFFICULTY_NORMAL][TRAINER_COOLTRAINER_MICHELLE] =
     {
 #line 396
-        .trainerName = _("トラオ"),
+        .trainerName = _("カズミ"),
 #line 397
         .trainerClass = TRAINER_CLASS_COOLTRAINER_FRLG,
 #line 398
         .trainerPic = TRAINER_PIC_FRONT_COOLTRAINER_F_FRLG,
 #line 399
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 400
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_COOL,
 #line 401
@@ -1109,7 +1109,7 @@
     [DIFFICULTY_NORMAL][TRAINER_COOL_COUPLE_LEX_NYA] =
     {
 #line 448
-        .trainerName = _("アキヒト"),
+        .trainerName = _("リキとユキ"),
 #line 449
         .trainerClass = TRAINER_CLASS_COOL_COUPLE_FRLG,
 #line 450
@@ -1173,7 +1173,7 @@
     [DIFFICULTY_NORMAL][TRAINER_CRUSH_GIRL_CYNDY] =
     {
 #line 476
-        .trainerName = _("スミト"),
+        .trainerName = _("ユリカ"),
 #line 477
         .trainerClass = TRAINER_CLASS_CRUSH_GIRL_FRLG,
 #line 478
@@ -1239,7 +1239,7 @@
     [DIFFICULTY_NORMAL][TRAINER_CRUSH_GIRL_JOCELYN] =
     {
 #line 499
-        .trainerName = _("ノブハル"),
+        .trainerName = _("シノブ"),
 #line 500
         .trainerClass = TRAINER_CLASS_CRUSH_GIRL_FRLG,
 #line 501
@@ -1291,7 +1291,7 @@
     [DIFFICULTY_NORMAL][TRAINER_CRUSH_GIRL_SHARON] =
     {
 #line 518
-        .trainerName = _("カツユキ"),
+        .trainerName = _("サイカ"),
 #line 519
         .trainerClass = TRAINER_CLASS_CRUSH_GIRL_FRLG,
 #line 520
@@ -1343,7 +1343,7 @@
     [DIFFICULTY_NORMAL][TRAINER_CRUSH_GIRL_TANYA] =
     {
 #line 537
-        .trainerName = _("リナとカナ"),
+        .trainerName = _("ケイコ"),
 #line 538
         .trainerClass = TRAINER_CLASS_CRUSH_GIRL_FRLG,
 #line 539
@@ -1395,7 +1395,7 @@
     [DIFFICULTY_NORMAL][TRAINER_CRUSH_KIN_MIK_KIA] =
     {
 #line 556
-        .trainerName = _("したっぱ"),
+        .trainerName = _("カズとサチ"),
 #line 557
         .trainerClass = TRAINER_CLASS_CRUSH_KIN_FRLG,
 #line 558
@@ -1447,7 +1447,7 @@
     [DIFFICULTY_NORMAL][TRAINER_CUE_BALL_PAXTON] =
     {
 #line 575
-        .trainerName = _("ノブアキ"),
+        .trainerName = _("ゴウゾウ"),
 #line 576
         .trainerClass = TRAINER_CLASS_CUE_BALL_FRLG,
 #line 577
@@ -1495,7 +1495,7 @@
     [DIFFICULTY_NORMAL][TRAINER_FISHERMAN_TOMMY] =
     {
 #line 594
-        .trainerName = _("マナブ"),
+        .trainerName = _("カツオ"),
 #line 595
         .trainerClass = TRAINER_CLASS_FISHERMAN_FRLG,
 #line 596
@@ -1579,7 +1579,7 @@
     [DIFFICULTY_NORMAL][TRAINER_FISHERMAN_TYLOR] =
     {
 #line 625
-        .trainerName = _("タクミ"),
+        .trainerName = _("ノブハル"),
 #line 626
         .trainerClass = TRAINER_CLASS_FISHERMAN_FRLG,
 #line 627
@@ -1627,7 +1627,7 @@
     [DIFFICULTY_NORMAL][TRAINER_GENTLEMAN_CLIFFORD] =
     {
 #line 644
-        .trainerName = _("レイ"),
+        .trainerName = _("ブラウン"),
 #line 645
         .trainerClass = TRAINER_CLASS_GENTLEMAN_FRLG,
 #line 646
@@ -1675,7 +1675,7 @@
     [DIFFICULTY_NORMAL][TRAINER_HIKER_DARYL] =
     {
 #line 663
-        .trainerName = _("タケフミ"),
+        .trainerName = _("ヒダカ"),
 #line 664
         .trainerClass = TRAINER_CLASS_HIKER_FRLG,
 #line 665
@@ -1711,7 +1711,7 @@
     [DIFFICULTY_NORMAL][TRAINER_HIKER_EARL] =
     {
 #line 678
-        .trainerName = _("ワカコ"),
+        .trainerName = _("トラオ"),
 #line 679
         .trainerClass = TRAINER_CLASS_HIKER_FRLG,
 #line 680
@@ -1859,7 +1859,7 @@
     [DIFFICULTY_NORMAL][TRAINER_JUGGLER_MASON] =
     {
 #line 740
-        .trainerName = _("ハルアキ"),
+        .trainerName = _("トーマ"),
 #line 741
         .trainerClass = TRAINER_CLASS_JUGGLER_FRLG,
 #line 742
@@ -1959,7 +1959,7 @@
     [DIFFICULTY_NORMAL][TRAINER_LADY_GILLIAN] =
     {
 #line 783
-        .trainerName = _("スミオ"),
+        .trainerName = _("ユキノ"),
 #line 784
         .trainerClass = TRAINER_CLASS_LADY_FRLG,
 #line 785
@@ -2027,7 +2027,7 @@
     [DIFFICULTY_NORMAL][TRAINER_LADY_JACKI] =
     {
 #line 807
-        .trainerName = _("エリ"),
+        .trainerName = _("シホミ"),
 #line 808
         .trainerClass = TRAINER_CLASS_LADY_FRLG,
 #line 809
@@ -2081,7 +2081,7 @@
     [DIFFICULTY_NORMAL][TRAINER_LADY_SELPHY] =
     {
 #line 827
-        .trainerName = _("マヤ"),
+        .trainerName = _("アキホ"),
 #line 828
         .trainerClass = TRAINER_CLASS_LADY_FRLG,
 #line 829
@@ -2149,13 +2149,13 @@
     [DIFFICULTY_NORMAL][TRAINER_LASS_DALIA] =
     {
 #line 855
-        .trainerName = _("ノリカ"),
+        .trainerName = _("ミホ"),
 #line 856
         .trainerClass = TRAINER_CLASS_LASS_FRLG,
 #line 857
         .trainerPic = TRAINER_PIC_FRONT_LASS_FRLG,
 #line 858
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 859
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
 #line 860
@@ -2221,13 +2221,13 @@
     [DIFFICULTY_NORMAL][TRAINER_LASS_JOANA] =
     {
 #line 882
-        .trainerName = _("ナツミ"),
+        .trainerName = _("マコ"),
 #line 883
         .trainerClass = TRAINER_CLASS_LASS_FRLG,
 #line 884
         .trainerPic = TRAINER_PIC_FRONT_LASS_FRLG,
 #line 885
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 886
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
 #line 887
@@ -2257,7 +2257,7 @@
     [DIFFICULTY_NORMAL][TRAINER_PAINTER_CELINA] =
     {
 #line 897
-        .trainerName = _("かんぶ"),
+        .trainerName = _("ワカコ"),
 #line 898
         .trainerClass = TRAINER_CLASS_PAINTER_FRLG,
 #line 899
@@ -2300,7 +2300,7 @@
     [DIFFICULTY_NORMAL][TRAINER_PAINTER_DAISY] =
     {
 #line 916
-        .trainerName = _("エリ"),
+        .trainerName = _("ミドリ"),
 #line 917
         .trainerClass = TRAINER_CLASS_PAINTER_FRLG,
 #line 918
@@ -2343,7 +2343,7 @@
     [DIFFICULTY_NORMAL][TRAINER_PAINTER_EDNA] =
     {
 #line 935
-        .trainerName = _("トシノブ"),
+        .trainerName = _("リリコ"),
 #line 936
         .trainerClass = TRAINER_CLASS_PAINTER_FRLG,
 #line 937
@@ -2386,7 +2386,7 @@
     [DIFFICULTY_NORMAL][TRAINER_PAINTER_RAYNA] =
     {
 #line 954
-        .trainerName = _("かんぶ"),
+        .trainerName = _("フジコ"),
 #line 955
         .trainerClass = TRAINER_CLASS_PAINTER_FRLG,
 #line 956
@@ -2429,13 +2429,13 @@
     [DIFFICULTY_NORMAL][TRAINER_PICNICKER_CLAIRE] =
     {
 #line 973
-        .trainerName = _("したっぱ"),
+        .trainerName = _("コウメ"),
 #line 974
         .trainerClass = TRAINER_CLASS_PICNICKER_FRLG,
 #line 975
         .trainerPic = TRAINER_PIC_FRONT_PICNICKER_FRLG,
 #line 976
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 977
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_GIRL,
 #line 978
@@ -2501,13 +2501,13 @@
     [DIFFICULTY_NORMAL][TRAINER_PICNICKER_MARCY] =
     {
 #line 1000
-        .trainerName = _("カズミ"),
+        .trainerName = _("トウコ"),
 #line 1001
         .trainerClass = TRAINER_CLASS_PICNICKER_FRLG,
 #line 1002
         .trainerPic = TRAINER_PIC_FRONT_PICNICKER_FRLG,
 #line 1003
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1004
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_GIRL,
 #line 1005
@@ -2561,7 +2561,7 @@
     [DIFFICULTY_NORMAL][TRAINER_PKMN_BREEDER_ALIZE] =
     {
 #line 1023
-        .trainerName = _("アミ"),
+        .trainerName = _("トシエ"),
 #line 1024
         .trainerClass = TRAINER_CLASS_PKMN_BREEDER_FRLG,
 #line 1025
@@ -2621,7 +2621,7 @@
     [DIFFICULTY_NORMAL][TRAINER_PKMN_BREEDER_ALLISON] =
     {
 #line 1046
-        .trainerName = _("ユリカ"),
+        .trainerName = _("チサト"),
 #line 1047
         .trainerClass = TRAINER_CLASS_PKMN_BREEDER_FRLG,
 #line 1048
@@ -2681,7 +2681,7 @@
     [DIFFICULTY_NORMAL][TRAINER_PKMN_BREEDER_BETHANY] =
     {
 #line 1069
-        .trainerName = _("トーマ"),
+        .trainerName = _("テイコ"),
 #line 1070
         .trainerClass = TRAINER_CLASS_PKMN_BREEDER_FRLG,
 #line 1071
@@ -2717,13 +2717,13 @@
     [DIFFICULTY_NORMAL][TRAINER_PKMN_RANGER_BETH] =
     {
 #line 1084
-        .trainerName = _("テルアキ"),
+        .trainerName = _("ノリカ"),
 #line 1085
         .trainerClass = TRAINER_CLASS_PKMN_RANGER_FRLG,
 #line 1086
         .trainerPic = TRAINER_PIC_FRONT_POKEMON_RANGER_F_FRLG,
 #line 1087
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1088
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_COOL,
 #line 1089
@@ -2779,7 +2779,7 @@
     [DIFFICULTY_NORMAL][TRAINER_PKMN_RANGER_JACKSON] =
     {
 #line 1108
-        .trainerName = _("ヤヨイ"),
+        .trainerName = _("マモル"),
 #line 1109
         .trainerClass = TRAINER_CLASS_PKMN_RANGER_FRLG,
 #line 1110
@@ -2862,13 +2862,13 @@
     [DIFFICULTY_NORMAL][TRAINER_PKMN_RANGER_KATELYN] =
     {
 #line 1144
-        .trainerName = _("マサミ"),
+        .trainerName = _("ナツミ"),
 #line 1145
         .trainerClass = TRAINER_CLASS_PKMN_RANGER_FRLG,
 #line 1146
         .trainerPic = TRAINER_PIC_FRONT_POKEMON_RANGER_F_FRLG,
 #line 1147
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1148
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_COOL,
 #line 1149
@@ -2907,7 +2907,7 @@
     [DIFFICULTY_NORMAL][TRAINER_PKMN_RANGER_LOGAN] =
     {
 #line 1164
-        .trainerName = _("ミカとマサ"),
+        .trainerName = _("ショウタ"),
 #line 1165
         .trainerClass = TRAINER_CLASS_PKMN_RANGER_FRLG,
 #line 1166
@@ -2971,13 +2971,13 @@
     [DIFFICULTY_NORMAL][TRAINER_PKMN_RANGER_MADELINE] =
     {
 #line 1192
-        .trainerName = _("シンゴ"),
+        .trainerName = _("マドカ"),
 #line 1193
         .trainerClass = TRAINER_CLASS_PKMN_RANGER_FRLG,
 #line 1194
         .trainerPic = TRAINER_PIC_FRONT_POKEMON_RANGER_F_FRLG,
 #line 1195
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1196
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_COOL,
 #line 1197
@@ -3035,7 +3035,7 @@
     [DIFFICULTY_NORMAL][TRAINER_PKMN_RANGER_NICOLAS] =
     {
 #line 1220
-        .trainerName = _("シンゴ"),
+        .trainerName = _("タケル"),
 #line 1221
         .trainerClass = TRAINER_CLASS_PKMN_RANGER_FRLG,
 #line 1222
@@ -3099,7 +3099,7 @@
     [DIFFICULTY_NORMAL][TRAINER_POKEMANIAC_HECTOR] =
     {
 #line 1248
-        .trainerName = _("ナツオ"),
+        .trainerName = _("トシノブ"),
 #line 1249
         .trainerClass = TRAINER_CLASS_POKEMANIAC_FRLG,
 #line 1250
@@ -3147,7 +3147,7 @@
     [DIFFICULTY_NORMAL][TRAINER_PSYCHIC_DARIO] =
     {
 #line 1267
-        .trainerName = _("したっぱ"),
+        .trainerName = _("レイ"),
 #line 1268
         .trainerClass = TRAINER_CLASS_PSYCHIC_FRLG,
 #line 1269
@@ -3190,13 +3190,13 @@
     [DIFFICULTY_NORMAL][TRAINER_PSYCHIC_JACLYN] =
     {
 #line 1286
-        .trainerName = _("ヒロト"),
+        .trainerName = _("マリコ"),
 #line 1287
         .trainerClass = TRAINER_CLASS_PSYCHIC_FRLG,
 #line 1288
         .trainerPic = TRAINER_PIC_FRONT_PSYCHIC_F_FRLG,
 #line 1289
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1290
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_INTENSE,
 #line 1291
@@ -3271,13 +3271,13 @@
     [DIFFICULTY_NORMAL][TRAINER_PSYCHIC_LAURA] =
     {
 #line 1321
-        .trainerName = _("ユウとタカ"),
+        .trainerName = _("ミサト"),
 #line 1322
         .trainerClass = TRAINER_CLASS_PSYCHIC_FRLG,
 #line 1323
         .trainerPic = TRAINER_PIC_FRONT_PSYCHIC_F_FRLG,
 #line 1324
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1325
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_INTENSE,
 #line 1326
@@ -3331,13 +3331,13 @@
     [DIFFICULTY_NORMAL][TRAINER_PSYCHIC_RODETTE] =
     {
 #line 1344
-        .trainerName = _("したっぱ"),
+        .trainerName = _("マヤ"),
 #line 1345
         .trainerClass = TRAINER_CLASS_PSYCHIC_FRLG,
 #line 1346
         .trainerPic = TRAINER_PIC_FRONT_PSYCHIC_F_FRLG,
 #line 1347
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1348
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_INTENSE,
 #line 1349
@@ -3412,7 +3412,7 @@
     [DIFFICULTY_NORMAL][TRAINER_RUIN_MANIAC_BENJAMIN] =
     {
 #line 1379
-        .trainerName = _("ヒダカ"),
+        .trainerName = _("ヒデアキ"),
 #line 1380
         .trainerClass = TRAINER_CLASS_RUIN_MANIAC_FRLG,
 #line 1381
@@ -3493,7 +3493,7 @@
     [DIFFICULTY_NORMAL][TRAINER_RUIN_MANIAC_BRANDON] =
     {
 #line 1414
-        .trainerName = _("キヨフミ"),
+        .trainerName = _("ミキオ"),
 #line 1415
         .trainerClass = TRAINER_CLASS_RUIN_MANIAC_FRLG,
 #line 1416
@@ -3529,7 +3529,7 @@
     [DIFFICULTY_NORMAL][TRAINER_RUIN_MANIAC_FOSTER] =
     {
 #line 1429
-        .trainerName = _("フジコ"),
+        .trainerName = _("アキヒト"),
 #line 1430
         .trainerClass = TRAINER_CLASS_RUIN_MANIAC_FRLG,
 #line 1431
@@ -3565,7 +3565,7 @@
     [DIFFICULTY_NORMAL][TRAINER_RUIN_MANIAC_LARRY] =
     {
 #line 1444
-        .trainerName = _("ユキノ"),
+        .trainerName = _("キヨフミ"),
 #line 1445
         .trainerClass = TRAINER_CLASS_RUIN_MANIAC_FRLG,
 #line 1446
@@ -3613,7 +3613,7 @@
     [DIFFICULTY_NORMAL][TRAINER_RUIN_MANIAC_LAWSON] =
     {
 #line 1463
-        .trainerName = _("ヒナコ"),
+        .trainerName = _("モリアキ"),
 #line 1464
         .trainerClass = TRAINER_CLASS_RUIN_MANIAC_FRLG,
 #line 1465
@@ -3673,7 +3673,7 @@
     [DIFFICULTY_NORMAL][TRAINER_RUIN_MANIAC_LAYTON] =
     {
 #line 1486
-        .trainerName = _("リキとユキ"),
+        .trainerName = _("フミアキ"),
 #line 1487
         .trainerClass = TRAINER_CLASS_RUIN_MANIAC_FRLG,
 #line 1488
@@ -3733,7 +3733,7 @@
     [DIFFICULTY_NORMAL][TRAINER_RUIN_MANIAC_STANLY] =
     {
 #line 1509
-        .trainerName = _("カツユキ"),
+        .trainerName = _("トキオ"),
 #line 1510
         .trainerClass = TRAINER_CLASS_RUIN_MANIAC_FRLG,
 #line 1511
@@ -3793,7 +3793,7 @@
     [DIFFICULTY_NORMAL][TRAINER_SCIENTIST_GIDEON] =
     {
 #line 1532
-        .trainerName = _("ミドリ"),
+        .trainerName = _("スミオ"),
 #line 1533
         .trainerClass = TRAINER_CLASS_SCIENTIST_FRLG,
 #line 1534
@@ -3912,7 +3912,7 @@
     [DIFFICULTY_NORMAL][TRAINER_SIS_AND_BRO_AVA_GEB] =
     {
 #line 1583
-        .trainerName = _("カズとサチ"),
+        .trainerName = _("ミカとマサ"),
 #line 1584
         .trainerClass = TRAINER_CLASS_SIS_AND_BRO_FRLG,
 #line 1585
@@ -3960,13 +3960,13 @@
     [DIFFICULTY_NORMAL][TRAINER_SWIMMER_FEMALE_ABIGAIL] =
     {
 #line 1602
-        .trainerName = _("こぶん"),
+        .trainerName = _("ショウコ"),
 #line 1603
         .trainerClass = TRAINER_CLASS_SWIMMER_F_FRLG,
 #line 1604
         .trainerPic = TRAINER_PIC_FRONT_SWIMMER_F_FRLG,
 #line 1605
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1606
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
 #line 1607
@@ -4020,13 +4020,13 @@
     [DIFFICULTY_NORMAL][TRAINER_SWIMMER_FEMALE_AMARA] =
     {
 #line 1625
-        .trainerName = _("こぶん"),
+        .trainerName = _("アキナ"),
 #line 1626
         .trainerClass = TRAINER_CLASS_SWIMMER_F_FRLG,
 #line 1627
         .trainerPic = TRAINER_PIC_FRONT_SWIMMER_F_FRLG,
 #line 1628
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1629
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
 #line 1630
@@ -4080,13 +4080,13 @@
     [DIFFICULTY_NORMAL][TRAINER_SWIMMER_FEMALE_DENISE] =
     {
 #line 1648
-        .trainerName = _("ユイとリコ"),
+        .trainerName = _("マサミ"),
 #line 1649
         .trainerClass = TRAINER_CLASS_SWIMMER_F_FRLG,
 #line 1650
         .trainerPic = TRAINER_PIC_FRONT_SWIMMER_F_FRLG,
 #line 1651
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1652
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
 #line 1653
@@ -4128,13 +4128,13 @@
     [DIFFICULTY_NORMAL][TRAINER_SWIMMER_FEMALE_MARIA] =
     {
 #line 1667
-        .trainerName = _("こぶん"),
+        .trainerName = _("サエコ"),
 #line 1668
         .trainerClass = TRAINER_CLASS_SWIMMER_F_FRLG,
 #line 1669
         .trainerPic = TRAINER_PIC_FRONT_SWIMMER_F_FRLG,
 #line 1670
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1671
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
 #line 1672
@@ -4176,13 +4176,13 @@
     [DIFFICULTY_NORMAL][TRAINER_SWIMMER_FEMALE_NICOLE] =
     {
 #line 1686
-        .trainerName = _("コウメ"),
+        .trainerName = _("ミズホ"),
 #line 1687
         .trainerClass = TRAINER_CLASS_SWIMMER_F_FRLG,
 #line 1688
         .trainerPic = TRAINER_PIC_FRONT_SWIMMER_F_FRLG,
 #line 1689
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1690
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
 #line 1691
@@ -4212,13 +4212,13 @@
     [DIFFICULTY_NORMAL][TRAINER_SWIMMER_FEMALE_TISHA] =
     {
 #line 1701
-        .trainerName = _("したっぱ"),
+        .trainerName = _("ユカリ"),
 #line 1702
         .trainerClass = TRAINER_CLASS_SWIMMER_F_FRLG,
 #line 1703
         .trainerPic = TRAINER_PIC_FRONT_SWIMMER_F_FRLG,
 #line 1704
-        .gender = TRAINER_GENDER_MALE,
+        .gender = TRAINER_GENDER_FEMALE,
 #line 1705
         .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
 #line 1706
@@ -4248,7 +4248,7 @@
     [DIFFICULTY_NORMAL][TRAINER_SWIMMER_MALE_FINN] =
     {
 #line 1716
-        .trainerName = _("ダミー"),
+        .trainerName = _("ソウタ"),
 #line 1717
         .trainerClass = TRAINER_CLASS_SWIMMER_M_FRLG,
 #line 1718
@@ -4284,7 +4284,7 @@
     [DIFFICULTY_NORMAL][TRAINER_SWIMMER_MALE_GARRETT] =
     {
 #line 1731
-        .trainerName = _("シュンスケ"),
+        .trainerName = _("トモユキ"),
 #line 1732
         .trainerClass = TRAINER_CLASS_SWIMMER_M_FRLG,
 #line 1733
@@ -4344,7 +4344,7 @@
     [DIFFICULTY_NORMAL][TRAINER_SWIMMER_MALE_MYMO] =
     {
 #line 1754
-        .trainerName = _("ノリユキ"),
+        .trainerName = _("マサル"),
 #line 1755
         .trainerClass = TRAINER_CLASS_SWIMMER_M_FRLG,
 #line 1756
@@ -4392,7 +4392,7 @@
     [DIFFICULTY_NORMAL][TRAINER_SWIMMER_MALE_SAMIR] =
     {
 #line 1773
-        .trainerName = _("ナナコ"),
+        .trainerName = _("テルアキ"),
 #line 1774
         .trainerClass = TRAINER_CLASS_SWIMMER_M_FRLG,
 #line 1775
@@ -4428,7 +4428,7 @@
     [DIFFICULTY_NORMAL][TRAINER_SWIMMER_MALE_TOBY] =
     {
 #line 1788
-        .trainerName = _("サエコ"),
+        .trainerName = _("ナツオ"),
 #line 1789
         .trainerClass = TRAINER_CLASS_SWIMMER_M_FRLG,
 #line 1790
@@ -4488,7 +4488,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TAMER_EVAN] =
     {
 #line 1811
-        .trainerName = _("マサル"),
+        .trainerName = _("ノブアキ"),
 #line 1812
         .trainerClass = TRAINER_CLASS_TAMER_FRLG,
 #line 1813
@@ -4548,7 +4548,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TEAM_ROCKET_ADMIN] =
     {
 #line 1834
-        .trainerName = _("トキオ"),
+        .trainerName = _("かんぶ"),
 #line 1835
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET_FRLG,
 #line 1836
@@ -4631,7 +4631,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TEAM_ROCKET_ADMIN_2] =
     {
 #line 1870
-        .trainerName = _("シホミ"),
+        .trainerName = _("かんぶ"),
 #line 1871
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET_FRLG,
 #line 1872
@@ -4714,7 +4714,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TEAM_ROCKET_GRUNT_42] =
     {
 #line 1906
-        .trainerName = _("ヒロト"),
+        .trainerName = _("したっぱ"),
 #line 1907
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET_FRLG,
 #line 1908
@@ -4762,7 +4762,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TEAM_ROCKET_GRUNT_43] =
     {
 #line 1925
-        .trainerName = _("サイカ"),
+        .trainerName = _("したっぱ"),
 #line 1926
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET_FRLG,
 #line 1927
@@ -4810,7 +4810,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TEAM_ROCKET_GRUNT_44] =
     {
 #line 1944
-        .trainerName = _("モモエ"),
+        .trainerName = _("したっぱ"),
 #line 1945
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET_FRLG,
 #line 1946
@@ -4882,7 +4882,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TEAM_ROCKET_GRUNT_45] =
     {
 #line 1971
-        .trainerName = _("トシエ"),
+        .trainerName = _("したっぱ"),
 #line 1972
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET_FRLG,
 #line 1973
@@ -4942,7 +4942,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TEAM_ROCKET_GRUNT_46] =
     {
 #line 1994
-        .trainerName = _("タケル"),
+        .trainerName = _("したっぱ"),
 #line 1995
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET_FRLG,
 #line 1996
@@ -5002,7 +5002,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TEAM_ROCKET_GRUNT_47] =
     {
 #line 2017
-        .trainerName = _("マドカ"),
+        .trainerName = _("したっぱ"),
 #line 2018
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET_FRLG,
 #line 2019
@@ -5062,7 +5062,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TEAM_ROCKET_GRUNT_48] =
     {
 #line 2040
-        .trainerName = _("シズエ"),
+        .trainerName = _("したっぱ"),
 #line 2041
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET_FRLG,
 #line 2042
@@ -5110,7 +5110,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TEAM_ROCKET_GRUNT_49] =
     {
 #line 2059
-        .trainerName = _("ショウコ"),
+        .trainerName = _("したっぱ"),
 #line 2060
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET_FRLG,
 #line 2061
@@ -5170,7 +5170,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TEAM_ROCKET_GRUNT_50] =
     {
 #line 2082
-        .trainerName = _("ソウタ"),
+        .trainerName = _("したっぱ"),
 #line 2083
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET_FRLG,
 #line 2084
@@ -5232,7 +5232,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TEAM_ROCKET_GRUNT_51] =
     {
 #line 2109
-        .trainerName = _("トモユキ"),
+        .trainerName = _("したっぱ"),
 #line 2110
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET_FRLG,
 #line 2111
@@ -5292,7 +5292,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TUBER_ALEXIS] =
     {
 #line 2132
-        .trainerName = _("したっぱ"),
+        .trainerName = _("ナナコ"),
 #line 2133
         .trainerClass = TRAINER_CLASS_TUBER_FRLG,
 #line 2134
@@ -5364,7 +5364,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TUBER_AMIRA] =
     {
 #line 2159
-        .trainerName = _("アミ"),
+        .trainerName = _("モモエ"),
 #line 2160
         .trainerClass = TRAINER_CLASS_TUBER_FRLG,
 #line 2161
@@ -5424,7 +5424,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TWINS_JOY_MEG] =
     {
 #line 2182
-        .trainerName = _("したっぱ"),
+        .trainerName = _("ユイとリコ"),
 #line 2183
         .trainerClass = TRAINER_CLASS_TWINS_FRLG,
 #line 2184
@@ -5472,7 +5472,7 @@
     [DIFFICULTY_NORMAL][TRAINER_TWINS_MIU_MIA] =
     {
 #line 2201
-        .trainerName = _("ユカリ"),
+        .trainerName = _("ミウとミオ"),
 #line 2202
         .trainerClass = TRAINER_CLASS_TWINS_FRLG,
 #line 2203
@@ -5520,7 +5520,7 @@
     [DIFFICULTY_NORMAL][TRAINER_YOUNGSTER_CORDELL] =
     {
 #line 2220
-        .trainerName = _("マモル"),
+        .trainerName = _("クニハル"),
 #line 2221
         .trainerClass = TRAINER_CLASS_YOUNGSTER_FRLG,
 #line 2222
@@ -5568,7 +5568,7 @@
     [DIFFICULTY_NORMAL][TRAINER_YOUNGSTER_DESTIN] =
     {
 #line 2239
-        .trainerName = _("アキナ"),
+        .trainerName = _("タケフミ"),
 #line 2240
         .trainerClass = TRAINER_CLASS_YOUNGSTER_FRLG,
 #line 2241
@@ -5616,7 +5616,7 @@
     [DIFFICULTY_NORMAL][TRAINER_YOUNGSTER_NASH] =
     {
 #line 2258
-        .trainerName = _("ショウタ"),
+        .trainerName = _("カズトシ"),
 #line 2259
         .trainerClass = TRAINER_CLASS_YOUNGSTER_FRLG,
 #line 2260
@@ -5676,7 +5676,7 @@
     [DIFFICULTY_NORMAL][TRAINER_YOUNG_COUPLE_EVE_JON] =
     {
 #line 2281
-        .trainerName = _("ショウヘイ"),
+        .trainerName = _("ユウとタカ"),
 #line 2282
         .trainerClass = TRAINER_CLASS_YOUNG_COUPLE_FRLG,
 #line 2283
@@ -5714,6 +5714,990 @@
             .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
 #line 2294
             .lvl = 50,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2297
+    [DIFFICULTY_NORMAL][TRAINER_FISHERMAN_BARNY] =
+    {
+#line 2298
+        .trainerName = _("カズヒコ"),
+#line 2299
+        .trainerClass = TRAINER_CLASS_FISHERMAN_FRLG,
+#line 2300
+        .trainerPic = TRAINER_PIC_FRONT_FISHERMAN_FRLG,
+#line 2301
+        .gender = TRAINER_GENDER_MALE,
+#line 2302
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_HIKER,
+#line 2303
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2304
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_FISHERMAN_FRLG,
+        .partySize = 3,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2306
+            .species = SPECIES_TENTACOOL,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2308
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2307
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2310
+            .species = SPECIES_STARYU,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2312
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2311
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2314
+            .species = SPECIES_SHELLDER,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2316
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2315
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2319
+    [DIFFICULTY_NORMAL][TRAINER_FISHERMAN_DALE] =
+    {
+#line 2320
+        .trainerName = _("タカフミ"),
+#line 2321
+        .trainerClass = TRAINER_CLASS_FISHERMAN_FRLG,
+#line 2322
+        .trainerPic = TRAINER_PIC_FRONT_FISHERMAN_FRLG,
+#line 2323
+        .gender = TRAINER_GENDER_MALE,
+#line 2324
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_HIKER,
+#line 2325
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2326
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_FISHERMAN_FRLG,
+        .partySize = 3,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2328
+            .species = SPECIES_GOLDEEN,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2330
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2329
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2332
+            .species = SPECIES_TENTACOOL,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2334
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2333
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2336
+            .species = SPECIES_GOLDEEN,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2338
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2337
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2341
+    [DIFFICULTY_NORMAL][TRAINER_GENTLEMAN_ARTHUR] =
+    {
+#line 2342
+        .trainerName = _("ケント"),
+#line 2343
+        .trainerClass = TRAINER_CLASS_GENTLEMAN_FRLG,
+#line 2344
+        .trainerPic = TRAINER_PIC_FRONT_GENTLEMAN_FRLG,
+#line 2345
+        .gender = TRAINER_GENDER_MALE,
+#line 2346
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_RICH,
+#line 2347
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2348
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_GENTLEMAN_FRLG,
+        .partySize = 2,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2350
+            .species = SPECIES_NIDORAN_M,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2352
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2351
+            .lvl = 19,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2354
+            .species = SPECIES_NIDORAN_F,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2356
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2355
+            .lvl = 19,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2359
+    [DIFFICULTY_NORMAL][TRAINER_GENTLEMAN_BROOKS] =
+    {
+#line 2360
+        .trainerName = _("スミス"),
+#line 2361
+        .trainerClass = TRAINER_CLASS_GENTLEMAN_FRLG,
+#line 2362
+        .trainerPic = TRAINER_PIC_FRONT_GENTLEMAN_FRLG,
+#line 2363
+        .gender = TRAINER_GENDER_MALE,
+#line 2364
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_RICH,
+#line 2365
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2366
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_GENTLEMAN_FRLG,
+        .partySize = 1,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2368
+            .species = SPECIES_PIKACHU,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2370
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2369
+            .lvl = 23,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2373
+    [DIFFICULTY_NORMAL][TRAINER_GENTLEMAN_LAMAR] =
+    {
+#line 2374
+        .trainerName = _("パーカー"),
+#line 2375
+        .trainerClass = TRAINER_CLASS_GENTLEMAN_FRLG,
+#line 2376
+        .trainerPic = TRAINER_PIC_FRONT_GENTLEMAN_FRLG,
+#line 2377
+        .gender = TRAINER_GENDER_MALE,
+#line 2378
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_RICH,
+#line 2379
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2380
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_GENTLEMAN_FRLG,
+        .partySize = 2,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2382
+            .species = SPECIES_GROWLITHE,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2384
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2383
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2386
+            .species = SPECIES_PONYTA,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2388
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2387
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2391
+    [DIFFICULTY_NORMAL][TRAINER_GENTLEMAN_THOMAS] =
+    {
+#line 2392
+        .trainerName = _("スコット"),
+#line 2393
+        .trainerClass = TRAINER_CLASS_GENTLEMAN_FRLG,
+#line 2394
+        .trainerPic = TRAINER_PIC_FRONT_GENTLEMAN_FRLG,
+#line 2395
+        .gender = TRAINER_GENDER_MALE,
+#line 2396
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_RICH,
+#line 2397
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2398
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_GENTLEMAN_FRLG,
+        .partySize = 2,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2400
+            .species = SPECIES_GROWLITHE,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2402
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2401
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2404
+            .species = SPECIES_GROWLITHE,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2406
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2405
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2409
+    [DIFFICULTY_NORMAL][TRAINER_LASS_ANN] =
+    {
+#line 2410
+        .trainerName = _("カヤ"),
+#line 2411
+        .trainerClass = TRAINER_CLASS_LASS_FRLG,
+#line 2412
+        .trainerPic = TRAINER_PIC_FRONT_LASS_FRLG,
+#line 2413
+        .gender = TRAINER_GENDER_FEMALE,
+#line 2414
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
+#line 2415
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2416
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_LASS_FRLG,
+        .partySize = 2,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2418
+            .species = SPECIES_PIDGEY,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2420
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2419
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2422
+            .species = SPECIES_NIDORAN_F,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2424
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2423
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2427
+    [DIFFICULTY_NORMAL][TRAINER_LASS_DAWN] =
+    {
+#line 2428
+        .trainerName = _("ユカ"),
+#line 2429
+        .trainerClass = TRAINER_CLASS_LASS_FRLG,
+#line 2430
+        .trainerPic = TRAINER_PIC_FRONT_LASS_FRLG,
+#line 2431
+        .gender = TRAINER_GENDER_FEMALE,
+#line 2432
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_FEMALE,
+#line 2433
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2434
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_LASS_FRLG,
+        .partySize = 2,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2436
+            .species = SPECIES_RATTATA,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2438
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2437
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2440
+            .species = SPECIES_PIKACHU,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2442
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2441
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2445
+    [DIFFICULTY_NORMAL][TRAINER_RIVAL_SS_ANNE_BULBASAUR] =
+    {
+#line 2446
+        .trainerName = _("グリーン"),
+#line 2447
+        .trainerClass = TRAINER_CLASS_RIVAL_LATE_FRLG,
+#line 2448
+        .trainerPic = TRAINER_PIC_FRONT_RIVAL_LATE_FRLG,
+#line 2449
+        .gender = TRAINER_GENDER_MALE,
+#line 2450
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE,
+#line 2451
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2452
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_RIVAL_LATE_FRLG,
+        .partySize = 4,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2454
+            .species = SPECIES_PIDGEOTTO,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2456
+            .iv = TRAINER_PARTY_IVS(6, 6, 6, 6, 6, 6),
+#line 2455
+            .lvl = 19,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2458
+            .species = SPECIES_RATICATE,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2460
+            .iv = TRAINER_PARTY_IVS(6, 6, 6, 6, 6, 6),
+#line 2459
+            .lvl = 16,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2462
+            .species = SPECIES_KADABRA,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2464
+            .iv = TRAINER_PARTY_IVS(6, 6, 6, 6, 6, 6),
+#line 2463
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2466
+            .species = SPECIES_IVYSAUR,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2468
+            .iv = TRAINER_PARTY_IVS(12, 12, 12, 12, 12, 12),
+#line 2467
+            .lvl = 20,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2471
+    [DIFFICULTY_NORMAL][TRAINER_RIVAL_SS_ANNE_CHARMANDER] =
+    {
+#line 2472
+        .trainerName = _("グリーン"),
+#line 2473
+        .trainerClass = TRAINER_CLASS_RIVAL_LATE_FRLG,
+#line 2474
+        .trainerPic = TRAINER_PIC_FRONT_RIVAL_LATE_FRLG,
+#line 2475
+        .gender = TRAINER_GENDER_MALE,
+#line 2476
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE,
+#line 2477
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2478
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_RIVAL_LATE_FRLG,
+        .partySize = 4,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2480
+            .species = SPECIES_PIDGEOTTO,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2482
+            .iv = TRAINER_PARTY_IVS(6, 6, 6, 6, 6, 6),
+#line 2481
+            .lvl = 19,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2484
+            .species = SPECIES_RATICATE,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2486
+            .iv = TRAINER_PARTY_IVS(6, 6, 6, 6, 6, 6),
+#line 2485
+            .lvl = 16,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2488
+            .species = SPECIES_KADABRA,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2490
+            .iv = TRAINER_PARTY_IVS(6, 6, 6, 6, 6, 6),
+#line 2489
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2492
+            .species = SPECIES_CHARMELEON,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2494
+            .iv = TRAINER_PARTY_IVS(12, 12, 12, 12, 12, 12),
+#line 2493
+            .lvl = 20,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2497
+    [DIFFICULTY_NORMAL][TRAINER_RIVAL_SS_ANNE_SQUIRTLE] =
+    {
+#line 2498
+        .trainerName = _("グリーン"),
+#line 2499
+        .trainerClass = TRAINER_CLASS_RIVAL_LATE_FRLG,
+#line 2500
+        .trainerPic = TRAINER_PIC_FRONT_RIVAL_LATE_FRLG,
+#line 2501
+        .gender = TRAINER_GENDER_MALE,
+#line 2502
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE,
+#line 2503
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2504
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_RIVAL_LATE_FRLG,
+        .partySize = 4,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2506
+            .species = SPECIES_PIDGEOTTO,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2508
+            .iv = TRAINER_PARTY_IVS(6, 6, 6, 6, 6, 6),
+#line 2507
+            .lvl = 19,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2510
+            .species = SPECIES_RATICATE,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2512
+            .iv = TRAINER_PARTY_IVS(6, 6, 6, 6, 6, 6),
+#line 2511
+            .lvl = 16,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2514
+            .species = SPECIES_KADABRA,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2516
+            .iv = TRAINER_PARTY_IVS(6, 6, 6, 6, 6, 6),
+#line 2515
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2518
+            .species = SPECIES_WARTORTLE,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2520
+            .iv = TRAINER_PARTY_IVS(12, 12, 12, 12, 12, 12),
+#line 2519
+            .lvl = 20,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2523
+    [DIFFICULTY_NORMAL][TRAINER_SAILOR_DUNCAN] =
+    {
+#line 2524
+        .trainerName = _("ヒデフミ"),
+#line 2525
+        .trainerClass = TRAINER_CLASS_SAILOR_FRLG,
+#line 2526
+        .trainerPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+#line 2527
+        .gender = TRAINER_GENDER_MALE,
+#line 2528
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE,
+#line 2529
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2530
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+        .partySize = 3,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2532
+            .species = SPECIES_HORSEA,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2534
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2533
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2536
+            .species = SPECIES_SHELLDER,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2538
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2537
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2540
+            .species = SPECIES_TENTACOOL,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2542
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2541
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2545
+    [DIFFICULTY_NORMAL][TRAINER_SAILOR_DYLAN] =
+    {
+#line 2546
+        .trainerName = _("ツヨシ"),
+#line 2547
+        .trainerClass = TRAINER_CLASS_SAILOR_FRLG,
+#line 2548
+        .trainerPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+#line 2549
+        .gender = TRAINER_GENDER_MALE,
+#line 2550
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE,
+#line 2551
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2552
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+        .partySize = 3,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2554
+            .species = SPECIES_HORSEA,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2556
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2555
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2558
+            .species = SPECIES_HORSEA,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2560
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2559
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2562
+            .species = SPECIES_HORSEA,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2564
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2563
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2567
+    [DIFFICULTY_NORMAL][TRAINER_SAILOR_EDMOND] =
+    {
+#line 2568
+        .trainerName = _("カツヤ"),
+#line 2569
+        .trainerClass = TRAINER_CLASS_SAILOR_FRLG,
+#line 2570
+        .trainerPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+#line 2571
+        .gender = TRAINER_GENDER_MALE,
+#line 2572
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE,
+#line 2573
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2574
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+        .partySize = 2,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2576
+            .species = SPECIES_MACHOP,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2578
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2577
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2580
+            .species = SPECIES_SHELLDER,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2582
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2581
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2585
+    [DIFFICULTY_NORMAL][TRAINER_SAILOR_HUEY] =
+    {
+#line 2586
+        .trainerName = _("タツロウ"),
+#line 2587
+        .trainerClass = TRAINER_CLASS_SAILOR_FRLG,
+#line 2588
+        .trainerPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+#line 2589
+        .gender = TRAINER_GENDER_MALE,
+#line 2590
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE,
+#line 2591
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2592
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+        .partySize = 2,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2594
+            .species = SPECIES_TENTACOOL,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2596
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2595
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2598
+            .species = SPECIES_STARYU,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2600
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2599
+            .lvl = 18,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2603
+    [DIFFICULTY_NORMAL][TRAINER_SAILOR_LEONARD] =
+    {
+#line 2604
+        .trainerName = _("ダイキ"),
+#line 2605
+        .trainerClass = TRAINER_CLASS_SAILOR_FRLG,
+#line 2606
+        .trainerPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+#line 2607
+        .gender = TRAINER_GENDER_MALE,
+#line 2608
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE,
+#line 2609
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2610
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+        .partySize = 1,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2612
+            .species = SPECIES_SHELLDER,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2614
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2613
+            .lvl = 21,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2617
+    [DIFFICULTY_NORMAL][TRAINER_SAILOR_PHILLIP] =
+    {
+#line 2618
+        .trainerName = _("ユウサク"),
+#line 2619
+        .trainerClass = TRAINER_CLASS_SAILOR_FRLG,
+#line 2620
+        .trainerPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+#line 2621
+        .gender = TRAINER_GENDER_MALE,
+#line 2622
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE,
+#line 2623
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2624
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+        .partySize = 1,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2626
+            .species = SPECIES_MACHOP,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2628
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2627
+            .lvl = 20,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2631
+    [DIFFICULTY_NORMAL][TRAINER_SAILOR_TREVOR] =
+    {
+#line 2632
+        .trainerName = _("サンジ"),
+#line 2633
+        .trainerClass = TRAINER_CLASS_SAILOR_FRLG,
+#line 2634
+        .trainerPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+#line 2635
+        .gender = TRAINER_GENDER_MALE,
+#line 2636
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE,
+#line 2637
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2638
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_SAILOR_FRLG,
+        .partySize = 2,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2640
+            .species = SPECIES_MACHOP,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2642
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2641
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+            {
+#line 2644
+            .species = SPECIES_TENTACOOL,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2646
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2645
+            .lvl = 17,
+            .ball = POKEBALL_COUNT,
+            .nature = NATURE_HARDY,
+            .dynamaxLevel = MAX_DYNAMAX_LEVEL,
+            },
+        },
+    },
+#line 2649
+    [DIFFICULTY_NORMAL][TRAINER_YOUNGSTER_TYLER] =
+    {
+#line 2650
+        .trainerName = _("マサノブ"),
+#line 2651
+        .trainerClass = TRAINER_CLASS_YOUNGSTER_FRLG,
+#line 2652
+        .trainerPic = TRAINER_PIC_FRONT_YOUNGSTER_FRLG,
+#line 2653
+        .gender = TRAINER_GENDER_MALE,
+#line 2654
+        .encounterMusic = TRAINER_ENCOUNTER_MUSIC_MALE,
+#line 2655
+        .battleType = TRAINER_BATTLE_TYPE_SINGLES,
+#line 2656
+        .aiFlags = AI_FLAG_CHECK_BAD_MOVE,
+#line 0
+        .trainerBackPic = TRAINER_PIC_FRONT_YOUNGSTER_FRLG,
+        .partySize = 1,
+        .party = (const struct TrainerMon[])
+        {
+            {
+#line 2658
+            .species = SPECIES_NIDORAN_M,
+            .gender = TRAINER_MON_RANDOM_GENDER,
+#line 2660
+            .iv = TRAINER_PARTY_IVS(0, 0, 0, 0, 0, 0),
+#line 2659
+            .lvl = 21,
             .ball = POKEBALL_COUNT,
             .nature = NATURE_HARDY,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,

@@ -19,7 +19,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "graphics_id": "OBJ_EVENT_GFX_COOK_HNS",
       "x": 1,
       "y": 5,
       "elevation": 3,
@@ -33,7 +33,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "graphics_id": "OBJ_EVENT_GFX_COOK_HNS",
       "x": 6,
       "y": 6,
       "elevation": 3,
@@ -47,7 +47,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "graphics_id": "OBJ_EVENT_GFX_COOK_HNS",
       "x": 10,
       "y": 4,
       "elevation": 3,
@@ -61,7 +61,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "graphics_id": "OBJ_EVENT_GFX_COOK_HNS",
       "x": 8,
       "y": 9,
       "elevation": 3,
@@ -75,7 +75,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "graphics_id": "OBJ_EVENT_GFX_COOK_HNS",
       "x": 14,
       "y": 5,
       "elevation": 3,
@@ -89,7 +89,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "graphics_id": "OBJ_EVENT_GFX_COOK_HNS",
       "x": 14,
       "y": 7,
       "elevation": 3,
@@ -103,7 +103,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CHEF",
+      "graphics_id": "OBJ_EVENT_GFX_COOK_HNS",
       "x": 14,
       "y": 9,
       "elevation": 3,

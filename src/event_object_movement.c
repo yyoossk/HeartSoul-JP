@@ -543,6 +543,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
 #endif // IS_FRLG
 #if IS_HNS
     {gObjectEventPal_BirthIslandStone_hns, OBJ_EVENT_PAL_TAG_BIRTH_ISLAND_STONE_HNS},
+    {gObjectEventPal_SSAnne,                OBJ_EVENT_PAL_TAG_SS_ANNE}, // 3ちほうばん: サントアンヌごう
     {gObjectEventPal_Bugsy_hns, OBJ_EVENT_PAL_TAG_BUGSY_HNS},
     {gObjectEventPal_Train_hns, OBJ_EVENT_PAL_TAG_TRAIN_HNS},
     {gObjectEventPal_Chuck_hns, OBJ_EVENT_PAL_TAG_CHUCK_HNS},

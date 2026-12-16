@@ -502,4 +502,8 @@
 // 3ちほうばん: ホウエンの さいしょの ポケモンが はいった てもちの ばしょ（6 = パソコン）
 #define VAR_HOENN_STARTER_SLOT_TMP (EXT_VARS_START + 0xF6)
 
+// 3ちほうばん: サントアンヌごう
+#undef VAR_MAP_SCENE_S_S_ANNE_2F_CORRIDOR
+#define VAR_MAP_SCENE_S_S_ANNE_2F_CORRIDOR (EXT_VARS_START + 0xF7)
+
 #endif

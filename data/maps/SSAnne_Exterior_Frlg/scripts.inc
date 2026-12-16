@@ -8,7 +8,9 @@ SSAnne_Exterior_OnTransition::
 	end
 
 SSAnne_Exterior_OnFrame::
+#if !IS_HNS
 	map_script_2 VAR_MAP_SCENE_VERMILION_CITY, 1, SSAnne_Exterior_ExitSSAnne
+#endif
 	.2byte 0
 
 SSAnne_Exterior_ExitSSAnne::
@@ -23,9 +25,11 @@ SSAnne_Exterior_ExitSSAnne::
 	removeobject LOCALID_SS_ANNE
 	applymovement LOCALID_PLAYER, SSAnne_Exterior_Movement_Exit
 	waitmovement 0
+#if !IS_HNS
 	setvar VAR_MAP_SCENE_VERMILION_CITY, 2
 	setvar VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER, 0
 	warp MAP_VERMILION_CITY, 23, 34
+#endif
 	waitstate
 	releaseall
 	end

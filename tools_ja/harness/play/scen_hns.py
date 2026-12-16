@@ -55,7 +55,7 @@ for c in sys.argv[3].split(';'):
         k = 0
         while inb() and k < 2000:
             g.press(seq[k % len(seq)], 4, 20)
-            if k % 60 == 0: shot()
+            if k % (int(p[1]) if len(p) > 1 else 60) == 0: shot()
             k += 1
         g.run(60); shot()
 if len(sys.argv) > 4: g.save_state(sys.argv[4])

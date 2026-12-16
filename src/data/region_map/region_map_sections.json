@@ -1141,7 +1141,8 @@
       "x": 14,
       "y": 9,
       "width": 1,
-      "height": 1
+      "height": 1,
+      "in_hns3": "sevii"
     },
     {
       "id": "MAPSEC_UNDERGROUND_PATH",

@@ -113,6 +113,7 @@ static u32 RegionLinkMapSec(u32 mapSecId)
     case MAPSEC_REGION_LINK_115_HOENN: return MAPSEC_ROUTE_115;
     case MAPSEC_REGION_LINK_124_HOENN: return MAPSEC_ROUTE_124;
     case MAPSEC_REGION_LINK_115_OTHER: return MAPSEC_ROUTE_41;
+    case MAPSEC_S_S_ANNE: return MAPSEC_TWO_ISLAND; // 3ちほうばん: 2のしまの おきに いる
     }
     return mapSecId;
 }
