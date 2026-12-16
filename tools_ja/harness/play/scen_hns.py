@@ -41,6 +41,9 @@ for c in sys.argv[3].split(';'):
         for i in range(int(p[1])): g.press('A', 4, 40); shot()
     elif p[0] == 'b':
         for i in range(int(p[1])): g.press('B', 4, 40); shot()
+    elif p[0] == 'key':
+        for i in range(int(p[2]) if len(p) > 2 else 1): g.press(p[1].upper(), 4, 20)
+        shot()
     elif p[0] == 'wait': g.run(int(p[1])); shot()
     elif p[0] == 'shot': shot()
     elif p[0] == 'pos':
