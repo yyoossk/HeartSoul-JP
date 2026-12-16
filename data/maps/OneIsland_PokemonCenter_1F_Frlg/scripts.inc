@@ -575,7 +575,7 @@ OneIsland_PokemonCenter_1F_Text_ThisIsMyBuddyCelio::
 	.string "{PLAYER}！　こいつが　ニシキ！\nがんばる　パソコンマニアや！$"
 
 OneIsland_PokemonCenter_1F_Text_PlayerIsRisingPokemonChamp::
-	.string "ニシキ！　こいつが　{PLAYER}！\nポケモンチャンピオン　こうほや！$"
+	.string "ニシキ！　こいつが　{PLAYER}！\nジョウトから　きた　すごうでの\lトレーナーや！$"
 
 OneIsland_PokemonCenter_1F_Text_PlayerIsReigningPokemonChamp::
 	.string "ニシキ！　こいつが　{PLAYER}！\nポケモンチャンピオンや！$"

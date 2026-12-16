@@ -281,6 +281,10 @@ LittlerootTown_EventScript_GoodLuck::
 	end
 
 LittlerootTown_EventScript_NeedPokemonTriggerLeft::
+#if IS_HNS
+	getpartysize
+	goto_if_ne VAR_RESULT, 0, Common_EventScript_NopReturn_End3R
+#endif
 	lockall
 	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinApproachPlayerLeft
 	waitmovement 0
@@ -339,6 +343,10 @@ LittlerootTown_Movement_PushPlayerBackFromRoute:
 	step_end
 
 LittlerootTown_EventScript_NeedPokemonTriggerRight::
+#if IS_HNS
+	getpartysize
+	goto_if_ne VAR_RESULT, 0, Common_EventScript_NopReturn_End3R
+#endif
 	lockall
 	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinApproachPlayerRight
 	waitmovement 0
@@ -958,3 +966,9 @@ LittlerootTown_Text_ProfBirchsHouse:
 LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "オダマキ『いやー　{PLAYER}{KUN}！\nそれにしても　みごと　だったね\pさいしょに　きみを　みたときから\nただもの　ではないと　おもったけど\lまさか　これほど　とはねえ\pそうそう！\nきみに　あげた　ポケモンずかん\lまだ　もってるよね？\pちょっと　はなしが　あるから\nいっしょに　けんきゅうじょまで　おいで$"
 
+
+#if IS_HNS
+@ 3ちほうばん: ポケモンを もっていれば ふたごの こは とめない
+Common_EventScript_NopReturn_End3R::
+	end
+#endif

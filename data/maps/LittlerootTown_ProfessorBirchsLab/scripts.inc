@@ -534,7 +534,11 @@ LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
 	setflag FLAG_ADVENTURE_STARTED
 	setvar VAR_OLDALE_TOWN_STATE, 1
 	setvar VAR_LITTLEROOT_RIVAL_STATE, 4
+#if IS_HNS
+	setvar VAR_LITTLEROOT_TOWN_STATE, 4 @ 3ちほうばん: ランニングシューズは もう ある
+#else
 	setvar VAR_LITTLEROOT_TOWN_STATE, 3
+#endif
 	releaseall
 	end
 
@@ -681,7 +685,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo:
 	.string "オダマキはかせは\nポケモンが　どこに　すんでいるのか\lぶんぷの　ちょうさを　なさっています\p{RIVAL}さんは　すきな　おとうさんの\nおてつだいを　なさって　いるのですよ$"
 
 LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon:
-	.string "オダマキ『‥‥さて　{PLAYER}{KUN}！\pきみのことは　おとうさん　から\nいつも　きかされていたよ！\pきみは　まだ　じぶんの　ポケモンを\nもったことが　ないんだって？\pそれにしては　さっきの　たたかいぶり\nなかなか　みごと　だったよ！\pやっぱり　きみには　おとうさんの\nちが　ながれて　いるんだな！\pそうそう！　たすけてくれた　おれいに\nさっきの　ポケモンは　わたしから\lきみへの　プレゼントに　しよう！\p{PLAYER}は\n{STR_VAR_1}を　もらった！$"
+	.string "オダマキ『‥‥さて　{PLAYER}{KUN}！\pきみのことは　ジョウトの\nウツギくんから　きかされていたよ！\pホウエンに　くるのは\nはじめて　なんだって？\pそれにしては　さっきの　たたかいぶり\nなかなか　みごと　だったよ！\pさすが　ウツギくんが\nみこんだ　トレーナー　だな！\pそうそう！　たすけてくれた　おれいに\nさっきの　ポケモンは　わたしから\lきみへの　プレゼントに　しよう！\p{PLAYER}は\n{STR_VAR_1}を　もらった！$"
 
 LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon:
 	.string "オダマキ『せっかく　だから　{STR_VAR_1}に\nニックネームを　つけてみては　どうだい？$"

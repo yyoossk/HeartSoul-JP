@@ -595,13 +595,13 @@ LilycoveCity_PokemonTrainerFanClub_Text_MyFavoriteTrainerIsBrawly:
 	.string "わたしの　いちばん　すきな\nトレーナーは　なんと　いっても\pムロの　ジムリーダー\nトウキさまよ！$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_YouveSurpassedYourFather:
-	.string "きみは　ついに　あらゆる　めんで\nきみの　おとうさんを　こえたな！\pこの　わしが　いって　いるんだから\nまちがいない！$"
+	.string "きみは　ついに　あらゆる　めんで\nセンリさんを　こえたな！\pこの　わしが　いって　いるんだから\nまちがいない！$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_YourFatherNeverGaveUpSoKeepOnBattling:
-	.string "きみの　おとうさんは　ピンチに　なっても\nあきらめずに　たたかって　いたよ‥‥\pわしは　しっているよ\pきみは　いくら　まけても　けっして\nあきらめない　という　ことを！\lだから　がんばってくれ！$"
+	.string "センリさんは　ピンチに　なっても\nあきらめずに　たたかって　いたよ‥‥\pわしは　しっているよ\pきみは　いくら　まけても　けっして\nあきらめない　という　ことを！\lだから　がんばってくれ！$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_LongWayToGoComparedToNorman:
-	.string "きみより　センリさんの　ほうが\nもっと　つよくて　かっこよく\lみごたえの　ある　たたかいを　していたぞ！\pいくら　きみが　つよいと\nいわれて　いても\pきみの　おとうさんに　くらべたら\nまだまだ　だな$"
+	.string "きみより　センリさんの　ほうが\nもっと　つよくて　かっこよく\lみごたえの　ある　たたかいを　していたぞ！\pいくら　きみが　つよいと\nいわれて　いても\pセンリさんに　くらべたら\nまだまだ　だな$"
 
 LilycoveCity_PokemonTrainerFanClub_Text_YouAndNormanAreDifferent:
 	.string "きみも　センリさんと　おなじ　ふんいき\nというか　はくりょくが　でてきたね\pしかし　センリさん　とは　けっていてきに\nちがう　ものが　ある！\p‥‥それは　わたしからは　いえない\nじぶんで　さがして　みるんだな$"

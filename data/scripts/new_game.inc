@@ -461,6 +461,35 @@ EventScript_ResetAllMapFlagsHnS::
 	end
 #endif
 
+#if IS_HNS
+@ 3ちほうばん: ミシロタウンは ひっこしの あとの ようす。しゅじんこうの いえは オダマキはかせが よういした いえ（ママは いない）
+EventScript_SetupLittlerootHoennSevii3::
+	setvar VAR_LITTLEROOT_INTRO_STATE, 7
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_BEDROOM_MOM
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM
+	setflag FLAG_HIDE_PLAYERS_HOUSE_DAD
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, EventScript_SetupLittlerootHoennSevii3_Female
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL
+	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 1
+	return
+
+EventScript_SetupLittlerootHoennSevii3_Female::
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL
+	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 1
+	return
+#endif
+
 #if IS_FRLG
 EventScript_ResetAllMapFlagsFrlg::
 	setflag FLAG_HIDE_OAK_IN_HIS_LAB
@@ -519,6 +548,7 @@ EventScript_ResetAllMapFlagsFrlg::
 #if IS_HNS
 @ 3ちほうばん: ホウエン（エメラルド）と ナナシマ（FRLG）で はじめは かくれている ひと・もの
 EventScript_ResetAllMapFlagsHoennSevii3::
+	call EventScript_SetupLittlerootHoennSevii3
 	setflag FLAG_HIDE_CONTEST_POKE_BALL
 	setflag FLAG_HIDE_ROUTE_111_VICTORIA_WINSTRATE
 	setflag FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE

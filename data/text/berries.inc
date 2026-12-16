@@ -1,5 +1,5 @@
 PetalburgCity_Gym_Text_GiveEnigmaBerry:
-	.string "パパ『やあ　{PLAYER}！\pめずらしい　きのみを　てに　いれたから\nプレゼント　するよ！$"
+	.string "センリ『やあ　{PLAYER}{KUN}！\pめずらしい　きのみを　てに　いれたから\nプレゼント　するよ！$"
 
 Route104_Text_PlantBerriesInSoilTakeThis:
 	.string "ふかふかの　つちに　はえている　きのみは\nじゆうに　とっても　よいのじゃが‥\p１つだけ　きのみを　おなじ　ばしょに　うめる\nそれが　れいぎと　いうものじゃ\pほれ　これを　わけてやろう$"

@@ -241,7 +241,7 @@ EverGrandeCity_ChampionsRoom_Text_BrendanYouveWon:
 	.string "ユウキ『{PLAYER}‥‥\pおまえ　ひょっとして\nチャンピオンに　かったのか？$"
 
 EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex:
-	.string "オダマキ『ほれみろ　{RIVAL}！\p{PLAYER}{KUN}なら　しんぱい　いらんと\nわたしが　いったとおり　だろう！\p‥‥　‥‥　‥‥\n{PLAYER}{KUN}　とうとう　やりとげたな\pきみが　トウカ　ジムの　おとうさんに\nかちぬいたと　きいた　ときに\lもしや‥‥　とは　おもったが\pまさか　ほんとうに　チャンピオンに\nなってしまうとは　な！\p‥‥おお　そうだ！\pきみの　ポケモンずかんは　どうなった？\nわたしに　みせて　ごらん！$"
+	.string "オダマキ『ほれみろ　{RIVAL}！\p{PLAYER}{KUN}なら　しんぱい　いらんと\nわたしが　いったとおり　だろう！\p‥‥　‥‥　‥‥\n{PLAYER}{KUN}　とうとう　やりとげたな\pきみが　トウカ　ジムの　センリに\nかちぬいたと　きいた　ときに\lもしや‥‥　とは　おもったが\pまさか　ほんとうに　チャンピオンに\nなってしまうとは　な！\p‥‥おお　そうだ！\pきみの　ポケモンずかんは　どうなった？\nわたしに　みせて　ごらん！$"
 
 EverGrandeCity_ChampionsRoom_Text_BirchCongratulations:
 	.string "オダマキ『とにかく　おめでとう！\pさあ　むねをはって　おくの　へやに\nいってくるが　いいよ！$"
