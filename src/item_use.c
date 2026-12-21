@@ -1,6 +1,10 @@
 #include "global.h"
 #include "kj.h"
 #include "item_use.h"
+#include "battle_setup.h"
+#include "constants/battle_setup.h"
+#include "constants/script_commands.h"
+#include "constants/trainer_types.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
@@ -1716,8 +1720,62 @@ static bool32 IsValidLocationForVsSeeker(void)
     return FALSE;
 }
 
+#if I_VS_SEEKER_CHARGING == 0
+// ソウルフレイム: バトルサーチャー。ファイアレッドと　おなじく　そとで　つかうと　がめんの　なかの　まえに　まけた
+// トレーナーが　もういちど　たたかって　くれる（まえは　つかえる　ばしょでも　オーキドの　ことばが　でて　つかえなかった）
+static const u8 sText_VsSeekerNoTrainers[] = _("バトルサーチャーに　はんのうする\nトレーナーは　ちかくに　いない！");
+static const u8 sText_VsSeekerFound[] = _("また　たたかいたい　トレーナーが\nいるようだ！");
+
+static void ItemUseOnFieldCB_SimpleVsSeeker(u8 taskId)
+{
+    u32 i, found = 0;
+    s16 px = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.x;
+    s16 py = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.y;
+
+    PlaySE(SE_PIN);
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *obj = &gObjectEvents[i];
+        const u8 *script;
+        TrainerBattleParameter *p;
+        u32 mode;
+
+        if (!obj->active || obj->isPlayer || obj->invisible || obj->trainerType == TRAINER_TYPE_NONE)
+            continue;
+        if (obj->currentCoords.x < px - 7 || obj->currentCoords.x > px + 7
+         || obj->currentCoords.y < py - 5 || obj->currentCoords.y > py + 5)
+            continue;
+        script = GetObjectEventScriptPointerByObjectEventId(i);
+        if (script == NULL || script[0] != SCR_OP_TRAINERBATTLE)
+            continue;
+        p = (TrainerBattleParameter *)(script + 1);
+        mode = p->params.mode;
+        // あとに　はなしや　どうぐを　くれる　トレーナー（CONTINUE_SCRIPT）は　もういちど　たたかわない
+        if (mode != TRAINER_BATTLE_SINGLE && mode != TRAINER_BATTLE_DOUBLE && mode != TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT)
+            continue;
+        if (!FlagGet(TRAINER_FLAG_ID(p->params.opponentA)))
+            continue;
+        FlagClear(TRAINER_FLAG_ID(p->params.opponentA));
+        ObjectEventClearHeldMovementIfActive(obj);
+        ObjectEventSetHeldMovement(obj, MOVEMENT_ACTION_EMOTE_DOUBLE_EXCL_MARK);
+        found++;
+    }
+    DisplayItemMessageOnField(taskId, found ? sText_VsSeekerFound : sText_VsSeekerNoTrainers, Task_CloseCantUseKeyItemMessage);
+}
+#endif
+
 void FieldUseFunc_VsSeeker(u8 taskId)
 {
+#if I_VS_SEEKER_CHARGING == 0
+    if (IsMapTypeOutdoors(gMapHeader.mapType))
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_SimpleVsSeeker;
+        SetUpItemUseOnFieldCallback(taskId);
+    }
+    else
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+    return;
+#endif
     if (IsValidLocationForVsSeeker())
     {
         sItemUseOnFieldCB = Task_InitVsSeekerAndCheckForTrainersOnScreen;

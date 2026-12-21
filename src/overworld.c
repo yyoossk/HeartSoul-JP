@@ -2024,7 +2024,7 @@ void CB2_WhiteOut(void)
     {
         FieldClearVBlankHBlankCallbacks();
         StopMapMusic();
-        if (gSaveBlock3Ptr->challengeSettings.tx_Challenges_NuzlockeHardcore && !FlagGet(FLAG_END_NUZLOCKE))
+        if (gSaveBlock3Ptr->challengeSettings.tx_Challenges_NuzlockeHardcore && !IsNuzlockeEnded())
         {
             ClearSaveData();
             DoSoftReset();

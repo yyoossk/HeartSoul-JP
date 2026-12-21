@@ -100,6 +100,14 @@ static u32 CB2_HandleMatchCallInput(struct Pokenav_MatchCallMenu *state)
 {
     int selection;
 
+    // ソウルフレイム: でんわに　だれも　とうろく　されて　いない　ときは　えらべない（Bで　もどる　だけ）
+    if (state->numRegistered == 0)
+    {
+        if (JOY_NEW(A_BUTTON))
+            PlaySE(SE_FAILURE);
+        goto checkB;
+    }
+
     if (JOY_REPEAT(DPAD_UP))
         return POKENAV_MC_FUNC_UP;
     if (JOY_REPEAT(DPAD_DOWN))
@@ -145,6 +153,7 @@ static u32 CB2_HandleMatchCallInput(struct Pokenav_MatchCallMenu *state)
         return POKENAV_MC_FUNC_SELECT;
     }
 
+checkB:
     if (JOY_NEW(B_BUTTON))
     {
         if (GetPokenavMode() != POKENAV_MODE_FORCE_CALL_READY)
@@ -369,6 +378,8 @@ struct PokenavMatchCallEntry *GetMatchCallList(void)
 mapsec_u16_t GetMatchCallMapSec(int index)
 {
     struct Pokenav_MatchCallMenu *state = GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+    if (index < 0 || index >= state->numRegistered)
+        return MAPSEC_NONE;
     return state->matchCallEntries[index].mapSec;
 }
 

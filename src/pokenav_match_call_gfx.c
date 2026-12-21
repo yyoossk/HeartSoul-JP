@@ -1070,7 +1070,9 @@ static void PrintMatchCallLocation(struct Pokenav_MatchCallGfx *gfx, int delta)
     int x;
     int index = PokenavList_GetSelectedIndex() + delta;
     mapsec_s32_t mapSec = GetMatchCallMapSec(index);
-    if (mapSec != MAPSEC_NONE)
+    if (GetNumberRegistered() == 0)
+        mapName[0] = EOS;  // ソウルフレイム: だれも　いない　ときは　ばしょを　ださない
+    else if (mapSec != MAPSEC_NONE)
         GetMapName(mapName, mapSec, 0);
     else
         StringCopy(mapName, gText_Unknown);

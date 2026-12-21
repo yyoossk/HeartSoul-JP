@@ -11976,11 +11976,7 @@ const struct ItemInfo gItemsInfo[] =
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
-    #if I_VS_SEEKER_CHARGING != 0
-        .fieldUseFunc = FieldUseFunc_VsSeeker,
-    #else
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-    #endif
+        .fieldUseFunc = FieldUseFunc_VsSeeker,  // ソウルフレイム: I_VS_SEEKER_CHARGING が　0 でも　かんたんな　バトルサーチャーで　つかえる
         .iconPic = gItemIcon_VsSeeker,
         .iconPalette = gItemIconPalette_VsSeeker,
     },

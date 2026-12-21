@@ -295,8 +295,26 @@ static bool8 HasNuzlockeStarted(void)
 #if IS_HNS
     if (KJ_IsFirstKanto() && FlagGet(FLAG_SYS_POKEDEX_GET))
         return TRUE;
+    // 3ねんごの　ジョウトは　ふねで　ついた　ときから（ウツギはかせの　イベントを　またない）
+    // （まえは　ジョウトで　ウツギはかせの　イベントまで　1どうろ　1ぴきが　うごいて　いなかった）
+    if (FlagGet(FLAG_KJ_JOHTO_STARTED))
+        return TRUE;
 #endif
     return FALSE;
+}
+
+// ナズロックが　おわったか（シロガネやまで　レッドに　かった　とき）。
+// ソウルフレイム: FLAG_END_NUZLOCKE だけ　たって　いて　レッドに　かって　いない　セーブが　あり（まえの　バージョンの　セーブ）、
+// ジョウトで　1どうろ　1ぴきが　うごかなかった。レッドに　かった　ときだけ　おわりに　する
+bool8 IsNuzlockeEnded(void)
+{
+    if (!FlagGet(FLAG_END_NUZLOCKE))
+        return FALSE;
+#if IS_HNS
+    if (KJ_IsFirstKanto() || !FlagGet(FLAG_DEFEATED_RED))
+        return FALSE;
+#endif
+    return TRUE;
 }
 
 bool8 IsNuzlockeActive(void)
@@ -307,7 +325,7 @@ bool8 IsNuzlockeActive(void)
         return FALSE;
     if (!HasNuzlockeStarted())
         return FALSE;
-    if (FlagGet(FLAG_END_NUZLOCKE))
+    if (IsNuzlockeEnded())
         return FALSE;
 
     return cs->tx_Challenges_Nuzlocke;
@@ -321,7 +339,7 @@ bool8 IsNuzlockeEasyActive(void)
         return FALSE;
     if (!HasNuzlockeStarted())
         return FALSE;
-    if (FlagGet(FLAG_END_NUZLOCKE))
+    if (IsNuzlockeEnded())
         return FALSE;
 
     return cs->tx_Nuzlocke_EasyMode && !cs->tx_Challenges_Nuzlocke;
@@ -333,7 +351,7 @@ bool8 IsNuzlockeNicknamingActive(void)
 
     if (!cs->tx_Challenges_Nuzlocke)
         return FALSE;
-    if (FlagGet(FLAG_END_NUZLOCKE))
+    if (IsNuzlockeEnded())
         return FALSE;
 
     return cs->tx_Nuzlocke_Nicknaming;

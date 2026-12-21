@@ -187,7 +187,9 @@ static void InitPokenavListWindow(struct PokenavListMenuWindow *listWindow)
 {
     FillWindowPixelBuffer(listWindow->windowId, PIXEL_FILL(1));
     PutWindowTilemap(listWindow->windowId);
-    CopyWindowToVram(listWindow->windowId, COPYWIN_MAP);
+    // ソウルフレイム: リストが　からっぽ（でんわに　だれも　いない）でも　まどの　え（タイル）を　おくる
+    // （まえは　なまえを　かく　ときに　しか　タイルを　おくらず、まえの　がめんの　えが　のこって　くずれて　いた）
+    CopyWindowToVram(listWindow->windowId, COPYWIN_FULL);
 }
 
 static void InitListItems(struct PokenavListWindowState *windowState, struct PokenavListSub *subPtr)

@@ -13,6 +13,8 @@ void KJ_StartJohto(void)
 #undef X
     // ナズロック：3ねんごの　ジョウトの　たびは　あたらしく　はじめる（カントーで　つかった　ばしょも　もういちど　つかまえられる）
     memset(gSaveBlock3Ptr->challengeSettings.nuzlockeEncounterFlags, 0, sizeof(gSaveBlock3Ptr->challengeSettings.nuzlockeEncounterFlags));
+    FlagClear(FLAG_END_NUZLOCKE);  // ジョウトの　たびは　あたらしい　ナズロック
+    FlagSet(FLAG_START_NUZLOCKE);
     FlagSet(FLAG_KJ_JOHTO_STARTED);
 }
 // 1しゅうめの　カントー（ジョウトへ　いく　まえ）は　ファイアレッドと　おなじに　する

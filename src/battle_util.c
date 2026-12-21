@@ -5733,6 +5733,22 @@ enum Obedience GetAttackerObedienceForAction(void)
 
     obedienceLevel = 10;
 
+#if IS_HNS
+    // ソウルフレイム: 1しゅうめの　カントーは　ファイアレッドと　おなじく　カントーの　バッジで　きめる
+    // （まえは　ジョウトの　バッジだけを　みて　いて、こうかんした　ポケモンが　Lv.11　いじょうで　いうことを　きかなかった）
+    if (KJ_IsFirstKanto())
+    {
+        if (FlagGet(FLAG_BADGE16_GET)) // グリーンバッジ
+            return OBEYS;
+        if (FlagGet(FLAG_BADGE10_GET)) // ブルーバッジ
+            obedienceLevel = 30;
+        if (FlagGet(FLAG_BADGE12_GET)) // レインボーバッジ
+            obedienceLevel = 50;
+        if (FlagGet(FLAG_BADGE14_GET)) // ゴールドバッジ
+            obedienceLevel = 70;
+    }
+#endif
+
     if (FlagGet(FLAG_BADGE01_GET)) // Stone Badge
         obedienceLevel = 20;
     if (FlagGet(FLAG_BADGE02_GET)) // Knuckle Badge

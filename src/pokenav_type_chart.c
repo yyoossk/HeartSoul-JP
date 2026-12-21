@@ -66,7 +66,9 @@ static const struct BgTemplate sTypeChartBgTemplates[] =
 {
     {
         .bg = 1,
-        .charBaseIndex = 3,
+        // ソウルフレイム: タイルは　charBase 2 へ（まえは　3 で、まどの　タイル 448こと　わくの　タイルが
+        // マップ（0x1F）と　かさなり、まわりの　わくが　くずれて　いた）
+        .charBaseIndex = 2,
         .mapBaseIndex = 0x1F,
         .screenSize = 0,
         .paletteMode = 0,
@@ -234,7 +236,7 @@ static u32 LoopedTask_OpenTypeChart(s32 state)
         ShowBg(0);
         ShowBg(1);
         HideBg(2);
-        ShowBg(3);
+        HideBg(3);  // BG3 は　BG1 と　おなじ　マップ（0x1F）を　つかうので　だすと　わくの　そとに　ゴミが　でる
         PokenavFadeScreen(POKENAV_FADE_FROM_BLACK);
         return LT_INC_AND_PAUSE;
     case 2:

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "bg.h"
 #include "event_data.h"
 #include "gpu_regs.h"
@@ -2372,7 +2373,17 @@ static u8 GetChallengesBadgeCount(void)
 {
     u16 i;
     u8 badgeCount = 0;
-    for (i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
+    u16 first = FLAG_BADGE01_GET;
+#if IS_HNS
+    // ソウルフレイム: 1しゅうめの　カントーは　カントーの　バッジ（BADGE09〜16）で　かぞえる
+    // （まえは　ジョウトの　バッジを　かぞえて　いて、てきの　こたいち・どりょくちが　あがらなかった）
+    // ジョウトは　ジョウトの　バッジ（BADGE01〜08）だけ（カントーの　8こで　はじめから　さいだいに　なって　いた）
+    if (KJ_IsFirstKanto())
+        first = FLAG_BADGE09_GET;
+    for (i = first; i < first + 8; i++)
+#else
+    for (i = first; i < first + NUM_BADGES; i++)
+#endif
     {
         if (FlagGet(i))
             badgeCount++;
