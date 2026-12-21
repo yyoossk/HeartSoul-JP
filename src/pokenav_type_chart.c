@@ -66,8 +66,10 @@ static const struct BgTemplate sTypeChartBgTemplates[] =
 {
     {
         .bg = 1,
-        .charBaseIndex = 3,
-        .mapBaseIndex = 0x1F,
+        // HnS JP: bg3（ドットの はいけい）の タイルと マップを こわさない ばしょ。
+        // まえは charBase 3／mapBase 0x1F で bg3 と かさなり、わくが みだれていた。
+        .charBaseIndex = 1,
+        .mapBaseIndex = 0x17,
         .screenSize = 0,
         .paletteMode = 0,
         .priority = 1,
