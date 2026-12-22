@@ -66,6 +66,21 @@ PokemonLeague_HallOfFame_EventScript_SetFirstGameClearFlags::
 	setvar VAR_LEAGUE_STATE, 1
 	setvar VAR_NEWBARK_TOWN_STATE, 6
 	setvar VAR_SSAQUA_STATE, 0
+	@ HnS JP: はじめての でんどういりでも、たおして しまった ルギア・ホウオウを もどす
+	call_if_eq VAR_COMPLETED_LUGIA, 3, PokemonLeague_HallOfFame_EventScript_RespawnLugia
+	call_if_eq VAR_COMPLETED_HO_OH, 3, PokemonLeague_HallOfFame_EventScript_RespawnHoOh
+	return
+
+PokemonLeague_HallOfFame_EventScript_RespawnLugia::
+	goto_if_set FLAG_CAUGHT_LUGIA, Common_EventScript_NopReturn
+	setvar VAR_COMPLETED_LUGIA, 4
+	clearflag FLAG_HIDE_LUGIA
+	return
+
+PokemonLeague_HallOfFame_EventScript_RespawnHoOh::
+	goto_if_set FLAG_CAUGHT_HO_OH, Common_EventScript_NopReturn
+	setvar VAR_COMPLETED_HO_OH, 4
+	clearflag FLAG_HIDE_HO_OH
 	return
 
 PokemonLeague_HallOfFame_EventScript_SetGameClearFlags::
