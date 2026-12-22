@@ -55,6 +55,7 @@ PokemonLeague_HallOfFame_EventScript_CutsceneKantoChamp::
 	end
 
 PokemonLeague_HallOfFame_EventScript_SetFirstGameClearFlags::
+	call_if_set FLAG_KJ_JOHTO_STARTED, PokemonLeague_HallOfFame_EventScript_KJRespawnLegends
 	setflag FLAG_HIDE_AZALEA_TOWN_SLOWPOKE
 	setflag FLAG_HIDE_SLOWPOKE_WELL_TAILLESS_SLOWPOKES
 	clearflag FLAG_HIDE_AZALEA_TOWN_TAILED_SLOWPOKES
@@ -184,3 +185,19 @@ PokemonLeague_HallOfFame_LanceText:
 PokemonLeague_HallOfFame_Rematch_LanceText:
 	.string "ワタル『ついこの　あいだ\nここで　きみを　ジョウトの\lチャンピオンと　して\lむかえた　ばかりだ\pそして　また　ここ\nさいこうの　トレーナーと\lポケモンを　たたえる\lせいなる　ばしょに　いる\pきょう　きみは　ジョウト\nだけで　なく　カントーでも\lわたしの　さいきょうの\lチームを　やぶった\pポケモンへの　おもいやりと\nしんらい‥　その　きずなが\lなんども　きみを\lしょうりへ　みちびいた\pねばりづよく　ゆるぎない\nけつい‥　それこそ　きみの\lトレーナーと　しての\lしんの　すがただ\pきみには　いだいな\nいや　さいこうの\lトレーナーの　うつわが　ある\p{PLAYER}くん　きみと　しんらい\nする　パートナーたちを\lふたたび　チャンピオンと\lして　きろく　しよう$"
 
+
+@ ソウルフレイム: カントーを　さきに　クリアして　いるので、ジョウトの　さいしょの　でんどういりで
+@ たおした（つかまえて　いない）ルギア・ホウオウが　また　あらわれる
+@ （まえは　2かいめの　でんどういりまで　あらわれず、8こめの　バッジの　あとに　たおした　ルギアが　ふっかつ　しなかった）
+PokemonLeague_HallOfFame_EventScript_KJRespawnLegends::
+	goto_if_set FLAG_CAUGHT_LUGIA, PokemonLeague_HallOfFame_EventScript_KJRespawnHoOh
+	goto_if_ne VAR_COMPLETED_LUGIA, 3, PokemonLeague_HallOfFame_EventScript_KJRespawnHoOh
+	setvar VAR_COMPLETED_LUGIA, 4
+	clearflag FLAG_HIDE_LUGIA
+PokemonLeague_HallOfFame_EventScript_KJRespawnHoOh::
+	goto_if_set FLAG_CAUGHT_HO_OH, PokemonLeague_HallOfFame_EventScript_KJRespawnEnd
+	goto_if_ne VAR_COMPLETED_HO_OH, 3, PokemonLeague_HallOfFame_EventScript_KJRespawnEnd
+	setvar VAR_COMPLETED_HO_OH, 4
+	clearflag FLAG_HIDE_HO_OH
+PokemonLeague_HallOfFame_EventScript_KJRespawnEnd::
+	return
