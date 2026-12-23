@@ -14,6 +14,9 @@ Route121_EventScript_SafariZoneSign::
 	end
 
 Route121_EventScript_AquaGruntsMoveOut::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	playbgm MUS_ENCOUNTER_AQUA, FALSE
 	applymovement LOCALID_ROUTE121_GRUNT_2, Common_Movement_WalkInPlaceRight

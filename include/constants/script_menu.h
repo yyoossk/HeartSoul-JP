@@ -190,6 +190,7 @@
 #define MULTI_FERRY_JOHTO                  179
 #define MULTI_FERRY_HOENN                  180
 #define MULTI_FERRY_SEVII                  181
+#define MULTI_FERRY_SHIP_HNS               182
 
 #define MULTI_NONE 255
 

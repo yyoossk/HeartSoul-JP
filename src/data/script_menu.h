@@ -1165,6 +1165,12 @@ static const struct MenuAction MultichoiceList_FerryHoenn[] =
     {gText_FerryLilycove},
     {gText_Exit},
 };
+static const struct MenuAction MultichoiceList_FerryShipHns[] =
+{
+    {gText_FerryRenrakusen},
+    {gText_FerrySSTidal},
+    {gText_Exit},
+};
 static const struct MenuAction MultichoiceList_FerrySevii[] =
 {
     {gText_FerryIsland1},
@@ -1468,6 +1474,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_FERRY_JOHTO]                   = MULTICHOICE(MultichoiceList_FerryJohto),
     [MULTI_FERRY_HOENN]                   = MULTICHOICE(MultichoiceList_FerryHoenn),
     [MULTI_FERRY_SEVII]                   = MULTICHOICE(MultichoiceList_FerrySevii),
+    [MULTI_FERRY_SHIP_HNS]                = MULTICHOICE(MultichoiceList_FerryShipHns),
     [MULTI_ELDERQUIIZ1]                 = MULTICHOICE(MultichoiceList_ElderQuiz1),
     [MULTI_ELDERQUIIZ2]                 = MULTICHOICE(MultichoiceList_ElderQuiz2),
     [MULTI_ELDERQUIIZ3]                 = MULTICHOICE(MultichoiceList_ElderQuiz3),

@@ -24,13 +24,27 @@ Ferry_EventScript_Slateport::
 	lock
 	faceplayer
 	setvar VAR_0x8008, 3
-	goto Ferry_EventScript_Main
+	@ ホウエンで でんどういり した あとは タイドリップごう（バトルフロンティアなど）にも のれる
+	goto_if_unset FLAG_HOENN_GAME_CLEAR, Ferry_EventScript_Main
+	msgbox Ferry_Text_WhichShip, MSGBOX_DEFAULT
+	multichoice 17, 6, MULTI_FERRY_SHIP_HNS, FALSE
+	goto_if_eq VAR_RESULT, 0, Ferry_EventScript_Main
+	goto_if_ne VAR_RESULT, 1, Ferry_EventScript_Cancel
+	release
+	goto SlateportCity_Harbor_EventScript_FerryAttendant
 
 Ferry_EventScript_Lilycove::
 	lock
 	faceplayer
 	setvar VAR_0x8008, 4
-	goto Ferry_EventScript_Main
+	@ ホウエンで でんどういり した あとは タイドリップごう（バトルフロンティアなど）にも のれる
+	goto_if_unset FLAG_HOENN_GAME_CLEAR, Ferry_EventScript_Main
+	msgbox Ferry_Text_WhichShip, MSGBOX_DEFAULT
+	multichoice 17, 6, MULTI_FERRY_SHIP_HNS, FALSE
+	goto_if_eq VAR_RESULT, 0, Ferry_EventScript_Main
+	goto_if_ne VAR_RESULT, 1, Ferry_EventScript_Cancel
+	release
+	goto LilycoveCity_Harbor_EventScript_FerryAttendant
 
 Ferry_EventScript_OneIsland::
 	lock
@@ -105,6 +119,8 @@ Ferry_EventScript_Kanto::
 	goto Ferry_EventScript_To2
 
 Ferry_EventScript_Hoenn::
+	@ ミシロで ずかんを もらうまでは ミシロ いき だけ
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Ferry_EventScript_HoennLittlerootOnly
 	message Ferry_Text_WhichPort
 	waitmessage
 	multichoice 21, 0, MULTI_FERRY_HOENN, FALSE
@@ -175,6 +191,10 @@ Ferry_EventScript_To10::
 Ferry_EventScript_To11::
 	setvar VAR_0x8009, 11
 	goto Ferry_EventScript_Go
+
+Ferry_EventScript_HoennLittlerootOnly::
+	msgbox Ferry_Text_HoennLittlerootOnly, MSGBOX_DEFAULT
+	goto Ferry_EventScript_To12
 
 Ferry_EventScript_To12::
 	setvar VAR_0x8009, 12
@@ -286,6 +306,12 @@ Ferry_EventScript_Cancel::
 	closemessage
 	release
 	end
+
+Ferry_Text_HoennLittlerootOnly:
+	.string "ホウエンへの　ふねは　いまは\nミシロ　いきだけ　です$"
+
+Ferry_Text_WhichShip:
+	.string "れんらくせんの　うけつけです！\nどちらの　ふねに　のりますか？$"
 
 Ferry_Text_Welcome:
 	.string "れんらくせんの　うけつけです！\pジョウト　カントー　ホウエン　ナナシマの\nみなとへ　ふねを　だしています$"

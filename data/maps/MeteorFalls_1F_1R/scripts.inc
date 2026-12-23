@@ -14,6 +14,9 @@ MeteorFalls_1F_1R_EventScript_OpenStevensCave::
 	return
 
 MeteorFalls_1F_1R_EventScript_MagmaStealsMeteoriteScene::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	playbgm MUS_ENCOUNTER_MAGMA, FALSE
 	applymovement LOCALID_PLAYER, Common_Movement_FaceDown

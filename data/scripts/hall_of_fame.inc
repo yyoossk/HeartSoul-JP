@@ -62,5 +62,17 @@ EverGrandeCity_HallOfFame_EventScript_ReadySSTicketFemaleHns:
 .endif
 
 EverGrandeCity_HallOfFame_EventScript_ReadyDexUpgradeEvent::
+.if IS_HNS
+	@ 3ちほうばん: ずかんが もう ぜんこくばん（ジョウト・カントーで もらった）なら オダマキの バージョンアップは しない
+	goto_if_set FLAG_SYS_NATIONAL_DEX, EverGrandeCity_HallOfFame_EventScript_SkipDexUpgradeHns
+.endif
 	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1
 	return
+
+.if IS_HNS
+EverGrandeCity_HallOfFame_EventScript_SkipDexUpgradeHns::
+	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2
+	setvar VAR_SCOTT_BF_CALL_STEP_COUNTER, 0
+	setflag FLAG_SCOTT_CALL_BATTLE_FRONTIER
+	return
+.endif

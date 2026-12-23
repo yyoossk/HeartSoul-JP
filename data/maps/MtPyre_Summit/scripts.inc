@@ -12,18 +12,27 @@ MtPyre_Summit_EventScript_SetArchieMaxiePositions::
 	end
 
 MtPyre_Summit_EventScript_TeamAquaTrigger0::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	setvar VAR_0x8008, 0
 	goto MtPyre_Summit_EventScript_TeamAquaExits
 	end
 
 MtPyre_Summit_EventScript_TeamAquaTrigger1::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	setvar VAR_0x8008, 1
 	goto MtPyre_Summit_EventScript_TeamAquaExits
 	end
 
 MtPyre_Summit_EventScript_TeamAquaTrigger2::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	setvar VAR_0x8008, 2
 	goto MtPyre_Summit_EventScript_TeamAquaExits

@@ -27,11 +27,17 @@ Route119_EventScript_MoveInstituteWorkersDownstairs::
 	return
 
 Route119_EventScript_RivalTrigger1::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	setvar VAR_TEMP_1, 1
 	goto Route119_EventScript_RivalEncounter
 	end
 
 Route119_EventScript_RivalTrigger2::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	setvar VAR_TEMP_1, 2
 	goto Route119_EventScript_RivalEncounter
 	end

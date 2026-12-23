@@ -235,24 +235,36 @@ PetalburgCity_EventScript_WallyHouseSign::
 	end
 
 PetalburgCity_EventScript_ShowGymToPlayer0::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	setvar VAR_0x8008, 0
 	goto PetalburgCity_EventScript_ShowGymToPlayer
 	end
 
 PetalburgCity_EventScript_ShowGymToPlayer1::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	setvar VAR_0x8008, 1
 	goto PetalburgCity_EventScript_ShowGymToPlayer
 	end
 
 PetalburgCity_EventScript_ShowGymToPlayer2::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	setvar VAR_0x8008, 2
 	goto PetalburgCity_EventScript_ShowGymToPlayer
 	end
 
 PetalburgCity_EventScript_ShowGymToPlayer3::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	setvar VAR_0x8008, 3
 	goto PetalburgCity_EventScript_ShowGymToPlayer
@@ -497,6 +509,9 @@ PetalburgCity_Movement_PlayerWalkToGym3:
 	step_end
 
 PetalburgCity_EventScript_Scott0::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	addobject LOCALID_PETALBURG_SCOTT
 	setvar VAR_0x8008, 0
@@ -505,6 +520,9 @@ PetalburgCity_EventScript_Scott0::
 	end
 
 PetalburgCity_EventScript_Scott1::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	addobject LOCALID_PETALBURG_SCOTT
 	setvar VAR_0x8008, 1
@@ -513,6 +531,9 @@ PetalburgCity_EventScript_Scott1::
 	end
 
 PetalburgCity_EventScript_Scott2::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	addobject LOCALID_PETALBURG_SCOTT
 	setvar VAR_0x8008, 2
@@ -521,6 +542,9 @@ PetalburgCity_EventScript_Scott2::
 	end
 
 PetalburgCity_EventScript_Scott3::
+.if IS_HNS
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_HoennNotStartedHns
+.endif
 	lockall
 	addobject LOCALID_PETALBURG_SCOTT
 	setvar VAR_0x8008, 3

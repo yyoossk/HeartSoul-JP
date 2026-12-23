@@ -2480,6 +2480,8 @@ extern const u8 gText_FerryHoenn[];
 extern const u8 gText_FerryWakaba[];
 extern const u8 gText_FerryOlivine[];
 extern const u8 gText_FerryLittleroot[];
+extern const u8 gText_FerryRenrakusen[];
+extern const u8 gText_FerrySSTidal[];
 extern const u8 gText_FerrySlateport[];
 extern const u8 gText_FerryLilycove[];
 

@@ -1772,6 +1772,10 @@ EventScript_SelectWithoutRegisteredHoldItem::
 
 	.include "data/scripts/field_poison.inc"
 
+@ 3ちほうばん: ミシロで ずかんを もらうまでは ホウエンの はなしの ばめんを はじめない
+Common_EventScript_HoennNotStartedHns::
+	end
+
 Common_EventScript_NopReturn::
 	return
 
