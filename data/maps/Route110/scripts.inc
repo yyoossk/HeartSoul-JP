@@ -369,6 +369,10 @@ Route110_EventScript_RivalTrigger3::
 	end
 
 Route110_EventScript_RivalScene::
+.if IS_HNS
+	@ 3ちほうばん: ふねで さきに カイナに きても、ミシロで ずかんを もらうまでは ライバルは でない
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Route110_EventScript_RivalNotYetHns
+.endif
 	lockall
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, Route110_EventScript_PlayMayMusic
@@ -874,4 +878,9 @@ Route110_Text_KeepAnEyeOutForRival:
 .if IS_HNS
 Route110_Text_SeparateWaysHns:
 	.string "そうか！\nきみたちは　べつこうどう　なんだね\pポケモンずかんの　ことなら\nウツギくんに　まかせて　あるから\lわたしは　ホウエンの　ちょうさに　もどるよ$"
+.endif
+
+.if IS_HNS
+Route110_EventScript_RivalNotYetHns::
+	end
 .endif
