@@ -126,7 +126,7 @@ BattlePyramid_Retire::
 
 @ Also used by Trainer Hill
 BattleFacility_TrainerBattle_PlaceholderText:
-	.string "This is a sample message.$"
+	.string "‥‥$"
 
 gText_BattlePyramidConfirmRest::
 	.string "バトルピラミッドの　ちょうせんを\nきろく　して　ちゅうだん\lします　よろしい　ですか？$"

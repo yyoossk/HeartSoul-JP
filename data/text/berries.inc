@@ -11,9 +11,7 @@ Route111_Text_WateredPlantsEveryDayTakeBerry:
 	.string "いつも　みずを　あげてたら\nたくさん　はなが　さいたんだ\pそしたら　きのみも　たくさん　できた！\pはい！\nこれ　あげる$"
 
 Route111_Text_GoingToTryToMakeDifferentColorBerries:
-	.string "I'm going to try really hard and make\n"
-	.string "BERRIES in different colors.\p"
-	.string "I hope you try hard, too!$"
+	.string "がんばって　いろんな　いろの\nきのみを　そだてるんだ！\lあなたも　がんばってね！$"
 
 Route111_Text_WhatColorBerriesToLookForToday:
 	.string "ざんねん！\nバッグが　いっぱいだ‥‥$"
@@ -106,18 +104,10 @@ Route104_PrettyPetalFlowerShop_Text_MachineMixesBerries:
 	.string "きのみは　うえて　そだてても\nいいし　ポケモンに　もたせても\lいいの\pでも　いまは　いろんな\nきのみを　まぜて　ポケモンの\lおかしを　つくる　きかいが\lあるんだって\pわたしも　おかし　ほしいな$"
 
 SootopolisCity_Text_NameIsKiriHaveOneOfThese:
-	.string "Hi, what's your name?\p"
-	.string "… … …  … … …  … … …\n"
-	.string "Okay. That's nice!\p"
-	.string "My name is KIRI.\p"
-	.string "My mommy and daddy named me that so\n"
-	.string "I would grow healthy and warmhearted.\l"
-	.string "That's what they wished.\p"
-	.string "You can have one of these.$"
+	.string "なまえ　なんていうの？\p‥‥‥　‥‥‥　‥‥‥\nへー　いいねー\pわたしは　キリ　っていう　なまえなの\pパパと　ママが　すくすくと　そだって\nこころの　あたたかい　おんなのこに　なって\lほしいっていう　ねがいを　こめたんだって！\pあなたにも　これ　あげる$"
 
 SootopolisCity_Text_GiveYouThisBerryToo:
-	.string "KIRI will give you this BERRY, too!\n"
-	.string "I really like it lots!$"
+	.string "あと　あなたには　キリの　だいすきな\nこの　きのみも　あげちゃう！$"
 
 SootopolisCity_Text_WhatKindOfWishInYourName:
 	.string "ざんねん！\nバッグが　いっぱいだ‥‥$"
@@ -126,9 +116,7 @@ SootopolisCity_Text_LikeSeasonBornIn:
 	.string "はる　なつ　あき　ふゆ\nはるに　うまれると　はるが　すきで\lなつに　うまれると　なつが　すきなのかな？$"
 
 SootopolisCity_Text_ThenILoveAutumn:
-	.string "Then KIRI was born in the autumn,\n"
-	.string "so I love the autumn!\p"
-	.string "Which season do you like?$"
+	.string "じゃあ　キリは　あきに　うまれたから\nあきが　だいすき！\pあなたは　いつが　すき？$"
 
 SootopolisCity_Text_OhDoesntMatter:
 	.string "そっか‥\nかんけいないのか‥\pしりたいことって　たくさんあるなー$"

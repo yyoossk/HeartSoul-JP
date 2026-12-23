@@ -45,9 +45,7 @@ FallarborTown_BattleTentLobby_Text_SaveBeforeChallenge:
 
 @ Unused
 FallarborTown_BattleTentLobby_Text_WhichLevelMode:
-	.string "We offer two levels of challenge,\n"
-	.string "Level 50 and Open Level.\l"
-	.string "Which is your choice?$"
+	.string "ちょうせんは　レベル５０と\nオープンレベルの　２つが　あります\lどちらに　しますか？$"
 
 FallarborTown_BattleTentLobby_Text_SelectThreeMons:
 	.string "では　ポケモンを\n3びき　えらんで　ください$"
@@ -130,9 +128,7 @@ VerdanturfTown_BattleTentLobby_Text_ReturnFortified:
 
 @ Unused
 VerdanturfTown_BattleTentLobby_Text_WhichLevelMode:
-	.string "There are two levels of difficulty,\n"
-	.string "Level 50 and Open Level.\l"
-	.string "Which is your choice of a challenge?$"
+	.string "ちょうせんは　レベル５０と\nオープンレベルの　２つが　あります\lどちらに　ちょうせん　しますか？$"
 
 VerdanturfTown_BattleTentLobby_Text_NotEnoughValidMonsLv50:
 	.string "ふう‥\pちょうせんに　ひつような\nポケモン　3びきが　いません\pちがう　しゅるいの　ポケモンが\n3びき　ひつよう　です\pおなじ　どうぐを　もたせる\nことも　できません\pタマゴ{STR_VAR_1}は\nさんか　できません\pじゅんびが　できたら\nまた　おいで　なさい$"
@@ -203,16 +199,14 @@ SlateportCity_BattleTentLobby_Text_LookForwardToNextVisit:
 
 @ Unused
 SlateportCity_BattleTentLobby_Text_WhichLevelMode:
-	.string "Which level do you wish to challenge?\n"
-	.string "Level 50 or Level 100?$"
+	.string "どちらの　レベルに　ちょうせん　しますか？\nレベル５０？　レベル１００？$"
 
 SlateportCity_BattleTentLobby_Text_SaveBeforeChallenge:
 	.string "ちょうせんを　はじめる　まえに\nレポートを　かきます\lよろしいですか？$"
 
 @ Unused
 SlateportCity_BattleTentLobby_Text_HoldMonsForSafekeeping:
-	.string "Okay, I will hold your POKéMON for\n"
-	.string "safekeeping while you compete.$"
+	.string "それでは　ちょうせん　している　あいだ\nポケモンを　おあずかり　します$"
 
 SlateportCity_BattleTentLobby_Text_StepThisWay:
 	.string "こちらへ　どうぞ$"
@@ -222,8 +216,7 @@ SlateportCity_BattleTentLobby_Text_ReturnRentalMonsSaveResults:
 
 @ Unused
 SlateportCity_BattleTentLobby_Text_ReturnMonsExchangeRentals:
-	.string "I will return your POKéMON in exchange\n"
-	.string "for our rental POKéMON.$"
+	.string "レンタルポケモンと　ひきかえに\nおあずかりした　ポケモンを\lおかえし　します$"
 
 SlateportCity_BattleTentLobby_Text_WonThreeMatchesReturnMons:
 	.string "おめでとう　ございます！\n3れんしょう　です！\pレンタルポケモンと　ひきかえに\nあなたの　ポケモンを\lおかえし　します\pけっかも　レポートに　かきます\nおまち　ください$"
@@ -242,20 +235,19 @@ SlateportCity_BattleTentLobby_Text_DidntSaveBeforeQuitting:
 
 @ Unused
 SlateportCity_BattleTentLobby_Text_ReturnPersonalMons:
-	.string "We'll return your personal POKéMON.$"
+	.string "おあずかりした　ポケモンを\nおかえし　します$"
 
 @ Unused
 SlateportCity_BattleTentLobby_Text_ReceivedPrize:
-	.string "{PLAYER} received the prize\n"
-	.string "{STR_VAR_1}.$"
+	.string "{PLAYER}は\n{STR_VAR_1}を　もらった！$"
 
 @ Unused
 SlateportCity_BattleTentLobby_Text_RulesAreListed:
-	.string "The Battle Swap rules are listed.$"
+	.string "バトルスワップの　ルールが\nかいてある$"
 
 @ Unused
 SlateportCity_BattleTentLobby_Text_ReadWhichHeading:
-	.string "Which heading do you want to read?$"
+	.string "どの　こうもくを　よみますか？$"
 
 SlateportCity_BattleTentLobby_Text_ExplainBasicRules:
 	.string "こうかんバトルでは　ポケモンを\n3びき　だけ　つかえます\pレンタルでも　こうかんでも\nおなじ　ポケモンを　2ひき\lいじょう　もつ　ことは\lできません$"
@@ -274,68 +266,31 @@ SlateportCity_BattleTentLobby_Text_ExplainMonRules:
 
 @ Unused
 VerdanturfTown_BattleTentLobby_Text_RulesAreListed2:
-	.string "The VERDANTURF BATTLE TENT\n"
-	.string "rules are listed.$"
+	.string "シダケ　バトルテントの　ルールが\nかいてある$"
 
 @ Unused
 VerdanturfTown_BattleTentLobby_Text_ReadWhichHeading:
-	.string "Which heading do you want to read?$"
+	.string "どの　こうもくを　よみますか？$"
 
 @ Unused
 VerdanturfTown_BattleTentLobby_Text_ExplainBasicRules:
-	.string "Here at the VERDANTURF BATTLE TENT,\n"
-	.string "POKéMON are required to think and\l"
-	.string "battle by themselves.\p"
-	.string "Unlike in the wild, POKéMON that live\n"
-	.string "with people behave differently\l"
-	.string "depending on their nature.$"
+	.string "ここ　シダケ　バトルテントでは\nポケモンが　じぶんで　かんがえて\lたたかいます\pやせいとは　ちがって　ひとと　くらす\nポケモンは　せいかくに　よって\lたたかいかたが　かわります$"
 
 @ Unused
 VerdanturfTown_BattleTentLobby_Text_ExplainNatureRules:
-	.string "Depending on its nature, a POKéMON\n"
-	.string "may prefer to attack no matter what.\p"
-	.string "Another POKéMON may prefer to protect\n"
-	.string "itself from any harm.\p"
-	.string "Yet another may enjoy vexing or\n"
-	.string "confounding its foes.\p"
-	.string "Depending on its nature, a POKéMON\n"
-	.string "will have favorite moves that it is good\l"
-	.string "at using.\p"
-	.string "It may also dislike certain moves that\n"
-	.string "it has trouble using.$"
+	.string "せいかくに　よっては\nなにが　あっても　こうげき　したがる\lポケモンも　います\pまた　みを　まもることを\nだいじに　する　ポケモンも　いれば\lあいてを　まどわせたがる　ポケモンも　います$"
 
 @ Unused
 VerdanturfTown_BattleTentLobby_Text_ExplainMoveRules:
-	.string "There are offensive moves that inflict\n"
-	.string "direct damage on the foe.\p"
-	.string "There are defensive moves that are\n"
-	.string "used to prepare for enemy attacks or\l"
-	.string "used to heal HP and so on.\p"
-	.string "There are also other somewhat-odd\n"
-	.string "moves that may enfeeble the foes with\l"
-	.string "stat problems including poison and \l"
-	.string "paralysis.\p"
-	.string "POKéMON will consider using moves in\n"
-	.string "these three categories.$"
+	.string "わざには　あいてに　ちょくせつ\nダメージを　あたえる　こうげきわざと\pあいての　こうげきに　そなえたり\nあいてを　よわらせたりする\lへんかわざが　あります$"
 
 @ Unused
 VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules:
-	.string "When not under command by its TRAINER,\n"
-	.string "a POKéMON may be unable to effectively\l"
-	.string "use certain moves.\p"
-	.string "A POKéMON is not good at using any\n"
-	.string "move that it dislikes.\p"
-	.string "If a POKéMON only knows moves that\n"
-	.string "do not match its nature, it will often\l"
-	.string "be unable to live up to its potential.$"
+	.string "トレーナーの　しじが　ないと\nうまく　つかえない　わざも　あります\pポケモンは　じぶんの\nせいかくに　あわない　わざを\lつかうのが　にがて　なのです$"
 
 @ Unused
 VerdanturfTown_BattleTentLobby_Text_ExplainWhenInDangerRules:
-	.string "Depending on its nature, a POKéMON may\n"
-	.string "start using moves that don't match its\l"
-	.string "nature when it is in trouble.\p"
-	.string "If a POKéMON begins behaving oddly\n"
-	.string "in a pinch, watch it carefully.$"
+	.string "せいかくに　よっては　ピンチに　なると\nせいかくに　あわない　わざを\lつかいだす　ポケモンも　います\pポケモンの　ようすが　かわったら\nピンチの　しるし　かも　しれません$"
 
 BattleTentLobby_Text_ExplainLevelRules:
 	.string "この　バトルテントでは\nあいての　レベルが\lあなたの　ポケモンに\lあわせて　かわります\pただし　あいての　ポケモンは\nすべて　レベル30　いじょう\lです$"

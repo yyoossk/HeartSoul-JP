@@ -1389,9 +1389,7 @@ LilycoveCity_ContestLobby_Text_ContestReception:
 
 @ Unused
 LilycoveCity_ContestLobby_Text_CounterOnlyFor4PlayerContests:
-	.string "Hello!\p"
-	.string "This reception counter is only\n"
-	.string "for 4-player POKéMON CONTESTS.$"
+	.string "こんにちは\pこちらは　ポケモンコンテストの\n４めいさま　せんようの　うけつけです！$"
 
 LilycoveCity_ContestLobby_Text_EnterContest1:
 	.string "ポケモンを　コンテストに\nだしますか？$"
@@ -1497,11 +1495,7 @@ ContestHall_Text_PickUpPrizeAtCounterLater:
 
 @ Unused
 ContestHall_Text_OnlyRegister4Players:
-	.string "I only register four players for\n"
-	.string "POKéMON CONTESTS.\p"
-	.string "If three other players link up, all\n"
-	.string "four may enter the same CONTEST.\p"
-	.string "Would you like to take part?$"
+	.string "こちらは　ポケモンコンテストの\n４めいさま　せんようの　うけつけです！\pおともだちが　あと３めい　そろえば\n４にんで　おなじ　コンテストに　でられます！\lさんか　しますか？$"
 
 LilycoveCity_ContestLobby_Text_ProgressWillBeSaved:
 	.string "コンテストに　でる　まえに\nレポートを　かきます$"
@@ -1511,27 +1505,19 @@ LilycoveCity_ContestLobby_Text_ParticipateAnotherTime:
 
 @ Unused
 LilycoveCity_ContestLobby_Text_EnterContest2:
-	.string "Would you like to enter a CONTEST?$"
+	.string "コンテストに\nさんか　しますか？$"
 
 @ Unused
 LilycoveCity_ContestLobby_Text_Explain4PlayerContest:
-	.string "When four players are ready, connect\n"
-	.string "over a Game Link cable, and register\l"
-	.string "with me, please.\p"
-	.string "Please choose the same CONTEST\n"
-	.string "as your fellow contestants.\p"
-	.string "The CONTEST begins as soon as all\n"
-	.string "players register their entry.\p"
-	.string "After that, the usual CONTEST rules\n"
-	.string "apply.$"
+	.string "トレーナーの　おともだちが　４めい\nそろったら　ケーブルを　つないで\lこちらで　エントリー　して　ください！\pコンテストは　おなじ　ものを\nえらんで　くださいね！\pみなさんの　エントリーが　おわれば\nコンテストが　はじまりますので\lあとは　いつもと　おなじ　ちょうしで\lがんばって　ください！$"
 
 @ Unused
 LilycoveCity_ContestLobby_Text_EnterWhichContest2:
-	.string "Which CONTEST would you like to enter?$"
+	.string "どの　コンテストに　さんか　しますか？$"
 
 @ Unused
 LilycoveCity_ContestLobby_Text_EnterWhichPokemon2:
-	.string "Which POKéMON would you like to enter?$"
+	.string "どの　ポケモンを　さんか　させますか？$"
 
 LilycoveCity_ContestLobby_Text_Transmitting:
 	.string "つうしんちゅう‥$"
@@ -1550,13 +1536,11 @@ LilycoveCity_ContestLobby_Text_PleaseWaitBButtonCancel:
 
 @ Unused
 LilycoveCity_ContestLobby_Text_ParticipateAnotherTime2:
-	.string "We hope you will participate another\n"
-	.string "time.$"
+	.string "またの　さんかを　おまち　してます！$"
 
 @ Unused
 LilycoveCity_ContestLobby_Text_TransmissionErrorTryAgain:
-	.string "Transmission error.\n"
-	.string "Please try again.$"
+	.string "つうしん　エラーです\nもう１ど　やりなおして　ください$"
 
 LilycoveCity_ContestLobby_Text_YourMonIsEntryNumX:
 	.string "あなたの　ポケモンを\nコンテストに　エントリー\lします\pあなたの　ポケモンは\nエントリーナンバー{STR_VAR_2}　です$"

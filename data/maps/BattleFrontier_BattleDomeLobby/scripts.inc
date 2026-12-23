@@ -465,13 +465,7 @@ BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsEnd:
 	.string "ダブル　バトルトーナメントに\nちょうせん　しますか？$"
 
 BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLv50:
-	.string "Excuse me!\p"
-	.string "You don't have three eligible POKéMON.\p"
-	.string "You must have three different POKéMON\n"
-	.string "of Level 50 or less to enter.\p"
-	.string "They also must be holding different\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おきゃくさま！\pさんかできる　ポケモンが　３ひき　いません！\pさんかする　ためには　レベルが　５０いかで\nすべて　ちがう　しゅるいの　ポケモンを\l３ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{STR_VAR_1}さんか　させる　ことは　できません！\pじゅんびが　できましたら\nまた　おこし　ください$"
 
 BattleFrontier_BattleDomeLobby_Text_ShowYouToBattleDome:
 	.string "それでは　バトルドームへ\nごあんない　いたします$"
@@ -535,13 +529,11 @@ BattleFrontier_OutsideWest_Text_LongDreamedAboutBattleFrontier:
 
 @ Functionally unused
 BattleFrontier_OutsideWest_Text_BattleDomeSign2:
-	.string "The BATTLE DOME\n"
-	.string "Become the Unbeatable Superstar!$"
+	.string "ここは　バトルドーム\nめざせ　むてきの　スーパースター！$"
 
 @ Functionally unused
 BattleFrontier_OutsideWest_Text_QuestionMarkUnderConstruction:
-	.string "The ??????\n"
-	.string "Under Construction!$"
+	.string "ここは　？？？？？？\nただいま　けんせつちゅう！$"
 
 BattleFrontier_BattleDomeLobby_Text_WinnersGainReputation:
 	.string "バトルドームで　れんぞく\nゆうしょう　すると　スターとして\lゆうめいに　なるの\pその　ひょうばんを　きいて\nつよい　トレーナーが\lあつまって　くるのよ\pゆうしょうし　つづけられる\nトレーナーこそ　ほんとうの\lスーパースター　なのよ$"

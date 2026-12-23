@@ -1,63 +1,54 @@
 @ Only contains the text for the Mauville Man named Giddy. The rest is in scripts/mauville_man.inc
 GiddyText_SoPretty::
-	.string " so pretty!$"
+	.string "って　とっても　かわいい！$"
 
 GiddyText_SoDarling::
-	.string " so darling!$"
+	.string "って　とっても　すてき！$"
 
 GiddyText_SoRelaxed::
-	.string " so relaxed!$"
+	.string "って　とっても　のんびり！$"
 
 GiddyText_SoSunny::
-	.string " so sunny!$"
+	.string "って　とっても　あかるい！$"
 
 GiddyText_SoDesirable::
-	.string " so desirable!$"
+	.string "って　とっても　ほしく　なる！$"
 
 GiddyText_SoExciting::
-	.string " so exciting!$"
+	.string "って　とっても　わくわく　する！$"
 
 GiddyText_SoAmusing::
-	.string " so amusing!$"
+	.string "って　とっても　おもしろい！$"
 
 GiddyText_SoMagical::
-	.string " so magical!$"
+	.string "って　とっても　ふしぎ！$"
 
 GiddyText_Is::
 	.string " is$"
 
 GiddyText_DontYouAgree::
-	.string "\n"
-	.string "Don't you agree?$"
+	.string "\nそう　おもわない？$"
 
 GiddyText_ISoWantToGoOnAVacation::
-	.string "I so want to go on a vacation.\n"
-	.string "Would you happen to know a nice place?$"
+	.string "りょこうに　いきたいなあ\nどこか　いい　ところ　しらない？$"
 
 GiddyText_IBoughtCrayonsWith120Colors::
-	.string "I bought crayons with 120 colors!\n"
-	.string "Don't you think that's nice?$"
+	.string "１２０しょくの　クレヨンを　かったの！\nすてき　でしょ？$"
 
 GiddyText_WouldntItBeNiceIfWeCouldFloat::
-	.string "Wouldn't it be nice if we could float\n"
-	.string "away on a cloud of bubbles?$"
+	.string "あわの　くもに　のって\nふわふわ　とべたら　いいのになあ$"
 
 GiddyText_WhenYouWriteOnASandyBeach::
-	.string "When you write on a sandy beach,\n"
-	.string "they wash away. It makes me sad.$"
+	.string "すなはまに　かいた　じは\nなみに　きえちゃう‥‥　かなしいなあ$"
 
 GiddyText_WhatsTheBottomOfTheSeaLike::
-	.string "What's the bottom of the sea like?\n"
-	.string "Just once I would so love to go!$"
+	.string "うみの　そこって　どんな　かんじ？\nいちどで　いいから　いって　みたい！$"
 
 GiddyText_WhenYouSeeTheSettingSunDoesIt::
-	.string "When you see the setting sun, does it\n"
-	.string "make you want to go home?$"
+	.string "ゆうひを　みてると\nおうちに　かえりたく　ならない？$"
 
 GiddyText_LyingBackInTheGreenGrass::
-	.string "Lying back in the green grass…\n"
-	.string "Oh, it's so, so nice!$"
+	.string "みどりの　くさの　うえに　ねころぶの‥‥\nああ　とっても　きもち　いい！$"
 
 GiddyText_SecretBasesAreSoWonderful::
-	.string "SECRET BASES are so wonderful!\n"
-	.string "Can't you feel the excitement?$"
+	.string "ひみつきちって　すてき！\nわくわく　しない？$"

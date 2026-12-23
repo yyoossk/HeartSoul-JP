@@ -200,9 +200,7 @@ BattleFrontier_Lounge1_Text_NoTimeForMyAdvice:
 
 @ Unused
 BattleFrontier_Lounge1_Text_HaveBusinessNeedsTending:
-	.string "Yes, what is it now?\p"
-	.string "I have business that needs tending!\n"
-	.string "Save it for next time!$"
+	.string "なんじゃ　また　おまえさんか\pわしは　いそがしいんじゃ！\nはなしは　また　こんどに　してくれ！$"
 
 BattleFrontier_Lounge1_Text_LetsLookAtYourPokemon:
 	.string "おお　わかいの！　ポケモンの\nのうりょくが　きに　なるか？\pほれ　ほれ！\nポケモンを　みせて　ごらん！$"

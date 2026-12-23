@@ -935,7 +935,7 @@ BattleFrontier_BattleTowerLobby_EventScript_ExitRules::
 
 @ Unused
 BattleFrontier_BattleTowerLobby_Text_DirectYouToBattleRoom:
-	.string "I'll direct you to your BATTLE ROOM now.$"
+	.string "それでは　バトルルームへ\nごあんない　いたします$"
 
 BattleFrontier_BattleTowerLobby_Text_DidntSaveBeforeQuitting:
 	.string "すみません！\pまえかいは　レポートを　かかずに\nちょうせんを　やめましたね\pそのため　これまでの\nちょうせんは　しっかくと\lなりました　ごめんなさい！$"
@@ -1004,21 +1004,11 @@ BattleFrontier_BattleTowerLobby_Text_CanLeaveUntilLossOrSevenWins:
 
 @ Unused
 BattleFrontier_BattleTowerLobby_Text_DoubleBattleRoomConstruction:
-	.string "Welcome to the BATTLE TOWER\n"
-	.string "DOUBLE BATTLE CORNER!\p"
-	.string "Unfortunately, the BATTLE ROOMS\n"
-	.string "are still under construction.\p"
-	.string "Please come back when the work\n"
-	.string "is completed.$"
+	.string "バトルタワー　ダブルバトルコーナーへ\nようこそ！\pげんざい　バトルルームは　こうじちゅうです\nかんせいまで　しばらく　おまちください$"
 
 @ Unused
 BattleFrontier_BattleTowerLobby_Text_MultiBattleRoomConstruction:
-	.string "Welcome to the BATTLE TOWER\n"
-	.string "MULTI BATTLE CORNER!\p"
-	.string "Unfortunately, the BATTLE ROOMS\n"
-	.string "are still under construction.\p"
-	.string "Please come back when the work\n"
-	.string "is completed.$"
+	.string "バトルタワー　マルチバトルコーナーへ\nようこそ！\pげんざい　バトルルームは　こうじちゅうです\nかんせいまで　しばらく　おまちください$"
 
 BattleFrontier_BattleTowerLobby_Text_LookForwardToAnotherChallenge:
 	.string "また　の　ちょうせんを\nおまちして　おります！$"
@@ -1041,13 +1031,7 @@ BattleFrontier_BattleTowerLobby_Text_RecordLastMatch:
 
 @ Unused
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50:
-	.string "Excuse me!\p"
-	.string "You don't have {STR_VAR_2} eligible POKéMON.\p"
-	.string "You must have {STR_VAR_2} different POKéMON\n"
-	.string "of Level 50 or less to enter.\p"
-	.string "They also must be holding different\n"
-	.string "kinds of items.\p"
-	.string "EGGS{STR_VAR_1}.$"
+	.string "おきゃくさま！\pさんかできる　ポケモンが　{STR_VAR_2}ひき　いません！\pさんかする　ためには　レベルが　５０いかで\nすべて　ちがうしゅるいの　ポケモンを\l{STR_VAR_2}ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{STR_VAR_1}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsEnd:
 	.string "またの　ちょうせんを\nおまちして　おります！$"

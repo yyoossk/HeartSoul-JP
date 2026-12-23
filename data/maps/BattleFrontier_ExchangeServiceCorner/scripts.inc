@@ -362,7 +362,7 @@ BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize:
 
 @ Unused
 BattleFrontier_ExchangeServiceCorner_Text_PleaseChoosePrize:
-	.string "Please choose a prize from this list.$"
+	.string "こちらの　なかから\nしょうひんを　おえらび　ください$"
 
 BattleFrontier_ExchangeServiceCorner_Text_ConfirmPurchase:
 	.string "{STR_VAR_1}で\nよろしいですか？$"

@@ -15,7 +15,7 @@ CableClub_Text_RecordCornerUsingLinkCable::
 
 @ Unused
 CableClub_Text_CloseThisMenu:
-	.string "Close this menu.$"
+	.string "この　メニューを　とじます$"
 
 CableClub_Text_NeedTwoMonsForDoubleBattle:
 	.string "ダブルバトルには　ポケモンが\n2ひき　いじょう　ひつよう　です$"
@@ -40,8 +40,7 @@ gText_AwaitingLinkup::
 
 @ Unused
 CableClub_Text_OkayToSaveProgress::
-	.string "Your progress must be saved before\n"
-	.string "linking. Is it okay to save?$"
+	.string "はじめる　まえに　レポートを\nかきますが　よろしいですか？$"
 
 CableClub_Text_PleaseEnter:
 	.string "どうぞ　おはいり　ください$"
@@ -132,11 +131,11 @@ CableClub_Text_ParticipantsStepUpToCounter:
 
 @ Unused
 CableClub_Text_Hello:
-	.string "Hello!$"
+	.string "こんにちは！$"
 
 @ Unused
 CableClub_Text_PleaseWait:
-	.string "Please wait.$"
+	.string "しょうしょう　おまちください$"
 
 CableClub_Text_YouMayTradeHere::
 	.string "ここでは　ほかの　トレーナーと\nポケモンを　こうかん　できます$"
@@ -152,19 +151,18 @@ CableClub_Text_CanMixRecords::
 
 @ Unused
 CableClub_Text_GuideToVariousServices:
-	.string "A guide to the WIRELESS CLUB's\n"
-	.string "various services.$"
+	.string "ワイヤレス　クラブでの\nあそびかたを　せつめいします$"
 
 CableClub_Text_CancelSelectedItem::
 	.string "えらんだ　メニューを\nとりけします$"
 
 @ Unused
 CableClub_Text_WhichBattleMode:
-	.string "Which battle mode would you like?$"
+	.string "どちらの　しょうぶに　しますか？$"
 
 @ Unused
 CableClub_Text_ReturnsToPreviousStep:
-	.string "Returns to the previous step.$"
+	.string "ひとつ　まえに　もどります$"
 
 CableClub_Text_NeedBerryForBerryCrush:
 	.string "きのみクラッシュを　つかうには\nきのみが　1こ　いじょう\lひつよう　です$"
@@ -180,8 +178,7 @@ CableClub_Text_UnionRoomAdapterNotConnected:
 
 @ Unused
 CableClub_Text_OhExcuseMe:
-	.string "Oh…\n"
-	.string "Excuse me!$"
+	.string "あ‥‥\nおきゃくさま！$"
 
 CableClub_Text_PlayerIsWaiting:
 	.string "{STR_VAR_1}が　いま\nあそんで　いるようです\lがんばって！$"
@@ -218,8 +215,7 @@ MossdeepCity_GameCorner_1F_Text_AllGoodToGo:
 
 @ Unused
 MossdeepCity_GameCorner_1F_Text_LeavingDoComeAgain:
-	.string "Are you leaving now?\n"
-	.string "Do come again!$"
+	.string "きょうは　かえるのかい？\nまた　おいでね$"
 
 MossdeepCity_GameCorner_1F_Text_ExplainRequiredMon:
 	.string "さんか　できる　ポケモンを\nもって　いない　みたいだね‥\pどんな　ポケモンが　さんか\nできるか　せつめい　しようか？$"
@@ -232,8 +228,7 @@ MossdeepCity_GameCorner_1F_Text_OnlyDodrioAllowed:
 
 @ Unused
 MossdeepCity_GameCorner_1F_Text_RetryPlease:
-	.string "Could you retry this from the start\n"
-	.string "again, please?$"
+	.string "もういちど　はじめから\nやりなおして　みて　くれるかな？$"
 
 CableClub_Text_WelcomeWhichDirectCornerRoom:
 	.string "ポケモン　ワイヤレスクラブ\nダイレクトコーナーへ　ようこそ\pここでは　ともだちと\nちょくせつ　あそべます\pどの　へやに　はいりますか？$"

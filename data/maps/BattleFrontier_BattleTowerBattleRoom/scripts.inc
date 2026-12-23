@@ -436,8 +436,7 @@ BattleFrontier_BattleTowerBattleRoom_Text_RestoreMonsToFullHealth:
 
 @ Unused
 BattleFrontier_BattleTowerBattleRoom_Text_ReadyForOpponent:
-	.string "You will be facing opponent no. {STR_VAR_1}.\n"
-	.string "Are you ready?$"
+	.string "つぎは　{STR_VAR_1}にんめの　あいてです\nじゅんびは　いいですか？$"
 
 BattleFrontier_BattleTowerBattleRoom_Text_ReadyFor2ndOpponent:
 	.string "つぎは　2にんめの　あいて　です\nじゅんびは　よろしい　ですか？$"

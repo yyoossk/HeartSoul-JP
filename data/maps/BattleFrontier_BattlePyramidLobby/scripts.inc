@@ -628,10 +628,7 @@ BattleFrontier_BattlePyramidLobby_Text_LookForwardToNextChallenge:
 
 @ Unused
 BattleFrontier_BattlePyramidLobby_Text_HereIsPrize:
-	.string "We have been looking forward to\n"
-	.string "your arrival!\p"
-	.string "Here is your prize for conquering\n"
-	.string "the PYRAMID.$"
+	.string "おまちしておりましたぞ！\pバトルピラミッド　せいはの　きねんとして\nこの　しょうひんを　おうけとり　くだされ！$"
 
 BattleFrontier_BattlePyramidLobby_Text_TellYouWhatMisfortunesAwait:
 	.string "ようこそ‥\pピラミッドで　まちうける\nわざわいを　おしえて\lさしあげましょう‥$"

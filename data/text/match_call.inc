@@ -1,1743 +1,692 @@
 MatchCall_WildBattleText1::
-	.string "もしもし！　{PLAYER}{KUN}？\n{STR_VAR_1}だよ\pこのまえ　{STR_VAR_2}を\nみたけど　つかまえられ\lなかったんだ\pすごく　おしかった！\nじゃあ　またね！$"
+	.string "あ！　{PLAYER}{KUN}　こんにちは！\n{STR_VAR_1}　です\pこのまえ　{STR_VAR_2}を　みつけたんだけど\nつかまえられなかったよ\pおしかったなー\nじゃあ　またね！$"
 
 MatchCall_WildBattleText2::
-	.string "もしもし　{PLAYER}{KUN}\n{STR_VAR_1}です\pさっき　いい　{STR_VAR_2}を\nつかまえようと　したんだ\pでも　にげられちゃった\nほんとうに　がっかり！\pじゃあね！$"
+	.string "こんにちは　{PLAYER}{KUN}！\n{STR_VAR_1}　です\pこのまえ　{STR_VAR_2}　を\nつかまえようと　したんだけど\pにげられちゃったの\nざんねん　だったなあ\pじゃあ　またね！$"
 
 MatchCall_WildBattleText3::
-	.string "やあ　{PLAYER}！\n{STR_VAR_1}だよ\pいま　{STR_VAR_2}を\nつかまえようと　したけど\lにげられた\pあと　ちょっと　だったのに！\pきょうは　ついてないや‥\nじゃあね！$"
+	.string "おーっす　{PLAYER}！\n{STR_VAR_1}　だ！\pこのまえ　{STR_VAR_2}　を\nつかまえようと　したんだけど\lあとすこしの　ところで　にげられたんだ！\pくやしかった　なあ・・・\nじゃあ　またなー$"
 
 MatchCall_WildBattleText4::
-	.string "よう　{PLAYER}{KUN}\n{STR_VAR_1}だ\p{STR_VAR_2}って　ポケモン\nしってる？　もうすこしで\lつかまえられたんだ\pちょっと　まえの　ことさ\nつかまえたと　おもったら\lにげられちゃって\pでも　こんど　みたら\nぜったい　つかまえるよ\pじゃあ　またな$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だ\p{STR_VAR_2}って　ポケモン　しってるかい？\nこのまえ　あとすこしで\pつかまえられそう　だったんだけど\nにげられて　しまったよ\pこんど　みつけたら　ぜったい\nつかまえて　みせるよ\pじゃあ　またな$"
 
 MatchCall_WildBattleText5::
-	.string "やっほー　{PLAYER}{KUN}！\n{STR_VAR_1}だよ\lさいきん　ポケモン\lつかまえてる？\pちょっと　まえに　あと\nすこしで　つかまえられそう\lだったけど　にげられたんだ\pじゃあ　げんきでね！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だけど\lポケモン　つかまえてる？\pおれも　このまえ　もうすこしで\nつかまえられそう　だったけど\pにげられちゃったよ\nじゃあ　またな$"
 
 MatchCall_WildBattleText6::
-	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}だよ\lさいきん　ポケモン\lつかまえた？\pこのまえ　もうすこしで\nつかまえられたのに\lなぜか　にげられちゃった\pきを　つけてね$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だけど\lポケモン　つかまえてる？\pおれも　このまえ　もうすこしで\nつかまえられそう　だったけど\pにげられちゃったよ\nじゃあ　またな$"
 
 MatchCall_WildBattleText7::
-	.string "‥あ　{PLAYER}{KUN}？\n{STR_VAR_1}だけど\pあっ　まって！　まって！\nこの　{STR_VAR_2}\lつかまえられそう‥\pああー！　にげられた！\nおしい　なんて\lもんじゃ　ないよ！$"
+	.string "・・・あ　{PLAYER}{KUN}？\n{STR_VAR_1}　だけど・・・\pあ　ちょっと　まって！\nいま　{STR_VAR_2}を　つかまえ・・・\pああああ　にげられたー！\nもうすこし　だったのに！$"
 
 MatchCall_WildBattleText8::
-	.string "あら　{PLAYER}{KUN}　ごきげんよう\n{STR_VAR_1}です\pさいきん　ポケモンは\nうまく　つかまえられて\lいます？\pわたしは　さっき　あと\nすこしの　ところで\lにげられて　しまいました\pもっと　がんばらなくちゃ！\nまた　おはなし　しましょう！$"
+	.string "あ　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　です\pあれから　ポケモン　つかまえた？\nわたし　このまえ　もうすこしで\pつかまえられそう　だったのに\nにげられちゃった\pもっと　がんばらなきゃ！\nじゃあ　またね$"
 
 MatchCall_WildBattleText9::
-	.string "あ　{PLAYER}{KUN}　やっほー！\n{STR_VAR_1}だよ！\pどう？　ポケモン\nあつまってる？\pわたしは　さんざん！\nみんな　にげちゃうの！\pじゃあね！$"
+	.string "あ　{PLAYER}{KUN}　こんにちはー！\n{STR_VAR_1}　です！\pどう？　ポケモン　あつまってる？\nわたしは　にげられて　ばっかりで\pぜんぜん　うまく　いかないの\nじゃあ　またね！$"
 
 MatchCall_WildBattleText10::
-	.string "あ　{PLAYER}{KUN}　こんにちは‥\n{STR_VAR_1}です\pきいて　ほんの　すこしで\n{STR_VAR_2}を　つかまえ\lられたのに‥\pにげられちゃった‥\pもっと　がんばらなきゃ\nまたね$"
+	.string "あ　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　よ\pもうすこしで　{STR_VAR_2}　を\nつかまえられそう　だったのに\lにげられちゃった\pもっと　がんばらなきゃ！\nじゃあ　またね$"
 
 MatchCall_WildBattleText11::
-	.string "ああ　{PLAYER}{KUN}\n{STR_VAR_1}です\lげんき　かな？\pさっき　やせいの　{STR_VAR_2}を\nつかまえようと　したが\lにげられて　しまった\pまけた　きぶん　だよ‥$"
+	.string "ああ　{PLAYER}{KUN}\n{STR_VAR_1}だけど\lちょうしは　どうだい？\pおれは　このまえ　{STR_VAR_2}　を\nつかまえようと　したんだけど\pにげられちゃったよ\nがっくり$"
 
 MatchCall_WildBattleText12::
-	.string "もしもし　{PLAYER}{KUN}\n{STR_VAR_1}です\lまだ　ポケモンを\lつかまえて　いるかね？\pわしも　つかまえようと\nして　おるが　なかなか\lむずかしい\pポケモンの　みちは　ふかい！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃが\lポケモン　つかまえとるかな？\pわしも　つかまえようと　おもったが\nなかなか　うまくいかん\pポケモンの　みちは\nおくが　ふかいのう$"
 
 MatchCall_WildBattleText13::
-	.string "おお　{PLAYER}{KUN}　こんにちは！\n{STR_VAR_1}じゃよ！\lポケモンは　つかまえて\lおるかね？\pわしも　つかまえようと\nして　おるが　どうも\lうまく　いかん\pポケモンの　みちは　ふかい！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃが\lポケモン　つかまえとるかな？\pわしも　つかまえようと　おもったが\nなかなか　うまくいかん\pポケモンの　みちは\nおくが　ふかいのう$"
 
 MatchCall_WildBattleText14::
-	.string "あら　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}です\pいま　かわいい　{STR_VAR_2}を\nつかまえようと　したの\pでも　にげられちゃった！\nもう　がっかり！\pばいばい！$"
+	.string "あら　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　よ\pさっき　{STR_VAR_2}ちゃんを\nつかまえようと　したんだけど\pにげられちゃったのよ　ざんねん！\nじゃあ　またね$"
 
 MatchCall_WildBattleText15::
-	.string "よう　{PLAYER}！\n{STR_VAR_1}だ！\pポケモンを　つかまえて\nみようと　おもってるんだ\pでも　ぜんぜん　みつからない\nまったく　わけが　わからん！\pおてあげだ！\nじゃあな！$"
+	.string "おーっす　{PLAYER}！\n{STR_VAR_1}　だ！\pポケモンを　つかまえようと\nおもってるんだが\lみつからなくてさー\lおじさん　こまってる　とこなのよ\pまいったなー\nじゃあ　またなー$"
 
 MatchCall_NegativeBattleText1::
-	.string "もしもし！　{PLAYER}{KUN}？\n{STR_VAR_1}だよ\pほかの　トレーナーと\nしょうぶ　したけど\lまけちゃった\pすごく　くやしかった\nじゃあ　またね！$"
+	.string "{PLAYER}{KUN}　こんにちは！\n{STR_VAR_1}　です！\pほかのひとと　しょうぶ　したんだけど\nまけちゃったよ　がっくし\pじゃあ　またね$"
 
 MatchCall_NegativeBattleText2::
-	.string "もしもし　{PLAYER}{KUN}\n{STR_VAR_1}です\pきみと　たたかった　あと\nほかの　ひとに　ちょうせん\lしたんだ\pおしかったけど　まけちゃった\nまあ　いいか！$"
+	.string "{PLAYER}{KUN}　こんにちは！\n{STR_VAR_1}よ！\pわたし　ね\nあれから　また　しょうぶ　してみたの\pでも　あとちょっとの　ところで\nまけちゃった　あーあ$"
 
 MatchCall_NegativeBattleText3::
-	.string "やあ　{PLAYER}！\n{STR_VAR_1}だよ\pいま　バトルで\nこてんぱんに　された\pもっと　ポケモンを\nそだてないと　だめだな！$"
+	.string "おーっす　{PLAYER}！\n{STR_VAR_1}　だ！\pしょうぶ　に　まけたよー\nもっと　そだてないと　だめだなー$"
 
 MatchCall_NegativeBattleText4::
-	.string "よう　{PLAYER}\n{STR_VAR_1}だ\pきのう　また　しょうぶ\nしたけど　かてなかった\pもっと　そだてないとな\nじゃあ　またな$"
+	.string "やあ　{PLAYER}\n{STR_VAR_1}　だ\pきのう　また　しょうぶ　してみたんだ\nでも　かてなかったよ\pもっと　そだてが　ひつようだな\nじゃあ　またな$"
 
 MatchCall_NegativeBattleText5::
-	.string "やっほー　{PLAYER}！\n{STR_VAR_1}だよ\pげんき　してる？\pバトルは　つづけてるけど\nなかなか　かてないんだ\pちょうしが　でないや\nじゃあ　げんきでね！$"
+	.string "やあ　{PLAYER}\n{STR_VAR_1}　だよ\pちょうしは　どうだい？\nおれは　しょうぶ　しても\lあまり　かてないんだよ\pちょうし　わるいなあ\nじゃあ　またな$"
 
 MatchCall_NegativeBattleText6::
-	.string "やあ　{PLAYER}\n{STR_VAR_1}だよ\pそっちは　どう？\pさいきん　がんばって\nバトル　してるけど\lあまり　かてなくて\pどうも　ちょうしが　でない\nきを　つけてね$"
+	.string "やあ　{PLAYER}\n{STR_VAR_1}　だよ\pちょうしは　どうだい？\nおれは　しょうぶ　しても\lあまり　かてないんだよ\pちょうし　わるいなあ\nじゃあ　またな$"
 
 MatchCall_NegativeBattleText7::
-	.string "{STR_VAR_1}だ\nさいきん　どうだ？\pきのう　バトルに　まけて\nその　ことばかり\lかんがえてる\pさくせんを　ねらないと‥\nじゃあな$"
+	.string "{STR_VAR_1}　だけどー\nさいきん　どう？\pきのう　しょうぶに　まけてさ\nそのことで　あたまが　いっぱいなんだ\pたいさく　かんがえないと・・・\nじゃあ　また$"
 
 MatchCall_NegativeBattleText8::
-	.string "あら　{PLAYER}{KUN}　ごきげんよう\n{STR_VAR_1}です\pポケモンは　げんき？\nこのあいだ　しょうぶに\lまけて　しまったの\pもっと　がんばらなくちゃ！\nまた　おはなし　しましょう！$"
+	.string "あ　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　です\pポケモンの　ちょうしは　どう？\nわたしは　このまえの　しょうぶで\lまけちゃった\pもっと　がんばらなきゃ！\nじゃあ　またね$"
 
 MatchCall_NegativeBattleText9::
-	.string "あ　{PLAYER}{KUN}　やっほー！\n{STR_VAR_1}だよ！\pねえ　ねえ　きいて！\pさっき　ポケモンバトル\nしたんだけど　さいごの\lさいごで　まけちゃった\pもう　くやしい！$"
+	.string "あ　{PLAYER}{KUN}　こんにちはー！\n{STR_VAR_1}　でーす\pねー　きいて　きいて！\nこのまえ　ポケモン　しょうぶ　したんだけど\pあとちょっとの　ところで\nまけちゃったのよー！　くやしい！$"
 
 MatchCall_NegativeBattleText10::
-	.string "あ　{PLAYER}{KUN}　こんにちは‥\n{STR_VAR_1}です\pさっき　バトルを　したの\nまけちゃった　けど\pもっと　ポケモンを\nそだてなきゃ　またね$"
+	.string "あら　{PLAYER}{KUN}\n{STR_VAR_1}　です\pさっき　しょうぶ　したんだけど\nまけちゃった\pもっと　ポケモン　そだてないと　だめね\nじゃあ　またね$"
 
 MatchCall_NegativeBattleText11::
-	.string "ああ　{PLAYER}{KUN}\n{STR_VAR_1}です\lポケモンは　げんきかな？\pわしは　また　バトルに\nまけて　しまったよ\pまあ　またな！$"
+	.string "やあ　{PLAYER}{KUN}　げんきかい？\n{STR_VAR_1}　だよ\lポケモンの　ちょうしは　どう？\pこっちは　また　しょうぶに\nまけちゃったよ\pじゃあ　また$"
 
 MatchCall_NegativeBattleText12::
-	.string "もしもし　{PLAYER}{KUN}\n{STR_VAR_1}です\lまだ　バトルを\lがんばって　おるかね？\pわしは　このまえ　まけて\nしまってな　ポケモンを\lいちから　きたえなおして\lおるよ\pまた　あおう$"
+	.string "やあやあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃが\lしょうぶ　しておるのかな？\pわしのほうは　このまえ　まけてしまって\nまた　ポケモンを\lそだてておる　ところじゃよ\pでは　またな$"
 
 MatchCall_NegativeBattleText13::
-	.string "おお　{PLAYER}{KUN}　こんにちは！\n{STR_VAR_1}じゃよ！\pげんきに　して　おるかね\pわしは　ついさっき\nバトルを　して　おったよ\p{PLAYER}{KUN}も　わしの　ように\nげんきに　な！　またな！$"
+	.string "おお　{PLAYER}{KUN}\n{STR_VAR_1}　じゃ\pげんき　かのう？\nさっきまで　ポケモン　しょうぶを\lしておったよ\p{PLAYER}{KUN}も　がんばるんじゃぞ\nでは　またの$"
 
 MatchCall_NegativeBattleText14::
-	.string "あら　{PLAYER}{KUN}\n{STR_VAR_1}です\pげんきに　してる？\pたまには　おうちに\nかえりなさいね\pばいばい！$"
+	.string "あら　{PLAYER}{KUN}\n{STR_VAR_1}　よ\pちょうしは　どうなの？\nたまには　いえに　かえらないと　だめよ\lじゃあ　またね$"
 
 MatchCall_PositiveBattleText1::
-	.string "もしもし！　{PLAYER}{KUN}？\n{STR_VAR_1}だよ！\pさっき　ほかの　トレーナーと\nしょうぶ　したんだ\lかった！　かったよ！\p{STR_VAR_2}が　すごく\nがんばって　くれた\lほんとうに　うれしい！$"
+	.string "こんにちは　{PLAYER}{KUN}！\n{STR_VAR_1}　です！\pさっき　しょうぶ　したんだけど\nかったよ！　かったよ！\pぼくの　{STR_VAR_2}　が\nすごく　がんばったんだ！　うれしいなー$"
 
 MatchCall_PositiveBattleText2::
-	.string "もしもし　{PLAYER}{KUN}！\n{STR_VAR_1}です！\pきのう　しょうぶ　して\nかったんだ！　さいこう！$"
+	.string "こんにちは　{PLAYER}{KUN}！\n{STR_VAR_1}　です！\pきのう　しょうぶ　したんだけど\nかったのよ！　うれしいー！$"
 
 MatchCall_PositiveBattleText3::
-	.string "やあ　{PLAYER}！\n{STR_VAR_1}だよ！\lバトルの　ちょうしは　どう？\pぼくは　このまえ　バトル\nしたら　{STR_VAR_2}が\lだいかつやく　したんだ！\pつぎに　{PLAYER}と\nたたかう　ときは\lまけないからね！$"
+	.string "おーっす　{PLAYER}！\n{STR_VAR_1}　だぞ\pちょうしは　どうだ？\nおれも　このまえ　しょうぶ　したんだけど\lおれの　{STR_VAR_2}が　だいかつやく　さ！\pつぎ　{PLAYER}と　しょうぶ　するときは\nぜったい　まけない　からなー！$"
 
 MatchCall_PositiveBattleText4::
-	.string "よう　{PLAYER}\n{STR_VAR_1}だ\pさっき　しょうぶ　したんだ\nなんとか　かったけど\lぎりぎり　だった\p{STR_VAR_2}が　すごい\nはたらきを　みせて\lくれたよ$"
+	.string "やあ　{PLAYER}\n{STR_VAR_1}　だ\pさっき　しょうぶ　したんだけど\nなんとか　かつ　ことが　できたよ\pぼくの　{STR_VAR_2}が\nすごく　がんばったんだ$"
 
 MatchCall_PositiveBattleText5::
-	.string "やっほー　{PLAYER}{KUN}！\n{STR_VAR_1}だよ\pげんき　してる？\nバトル　してる？\pちょっと　まえに　かったんだ！\n{STR_VAR_2}が　すごかった！\pまってて　つぎは　きみに\nかつからね！　じゃあね！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だ\pちょうしは　どうだい？\nしょうぶ　してる？\pおれ　このまえ　かったよ！\n{STR_VAR_2}が　だいかつやく　さ！\pつぎこそ　きみに　かつからね！\nじゃあ　またね$"
 
 MatchCall_PositiveBattleText6::
-	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}だよ\pそっちは　どう？\pぼくは　さいきん　ぜっこうちょう\nいまも　バトルに\lかった　ところさ\pつぎに　しょうぶ　する\nときは　ぜったい\lまけないよ！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だ\pげんき　かい？\nおれは　さいきん　ちょうしが　よくて\lさっきも　しょうぶに　かったところだ\pつぎに　きみと　しょうぶ　するときは\nぜったいに　まけないからな$"
 
 MatchCall_PositiveBattleText7::
-	.string "{PLAYER}{KUN}？\n{STR_VAR_1}だ\pおれの　{STR_VAR_2}は\nすごいぞ！　いまも\lバトルに　かったんだ！\pきみとの　さいせんが\nまちきれないよ$"
+	.string "{PLAYER}{KUN}？\n{STR_VAR_1}　だけど\pぼくの　{STR_VAR_2}　つよいわけよ！\nさっきも　しょうぶで　かったわけよ！\pつぎに　きみと　しょうぶ　するのが\nたのしみだなあ$"
 
 MatchCall_PositiveBattleText8::
-	.string "あら　{PLAYER}{KUN}　ごきげんよう\n{STR_VAR_1}です\pおげんき　かしら\nいま　かった　ことを\lおしらせ　したくて\p{STR_VAR_2}が　とくに\nがんばって　くれたの\pまた　おはなし　しましょう！$"
+	.string "あら　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　よ\pげんき　かしら？\nわたしね　さっき　しょうぶ　して　かったの\p{STR_VAR_2}　が　とっても　がんばったのよ\nじゃあ　またね$"
 
 MatchCall_PositiveBattleText9::
-	.string "あ　{PLAYER}{KUN}　やっほー！\n{STR_VAR_1}だよ！\pポケモンは　げんき？\nわたしの　ポケモンは\lいま　バトルに　かったの！\p{STR_VAR_2}が\nすっごかったんだから！\pみせて　あげたかったな！\nまたね！$"
+	.string "こんにちは　{PLAYER}{KUN}！\n{STR_VAR_1}　でーす！\pポケモンの　ちょうしは　どう？\nわたしのほうは　さっき　しょうぶして\lかった　ところよ！\pわたしの　{STR_VAR_2}　が\nすごい　かつやく　だったのよ\pみせたかったなー\nじゃあ　またね！$"
 
 MatchCall_PositiveBattleText10::
-	.string "あ　{PLAYER}{KUN}　こんにちは‥\n{STR_VAR_1}です\pさいきん　どう？\pわたしの　ポケモンは\nげんき　いっぱい　みたい\pさっき　いっしょに\nバトルに　かったの　またね$"
+	.string "あら　こんにちは　{PLAYER}{KUN}\n{STR_VAR_1}　よ\pちょうしは　どうかしら？\nわたしの　ポケモン　ちょうし　いいみたい\pさっきも　しょうぶで　かてたのよ\nじゃあ　またね$"
 
 MatchCall_PositiveBattleText11::
-	.string "ああ　{PLAYER}{KUN}\n{STR_VAR_1}じゃ\pさいきん　バトルは\nしとるかね？　わしは\lきょうも　かったぞ！\pぜっこうちょう　じゃ！\nがっはっは！　ではな！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だよ\pポケモン　しょうぶ　してるかい？\nおじさん　きょうも　しょうぶに　かってねー\pちょうし　いいんだよ　がははは\nじゃあ　またね$"
 
 MatchCall_PositiveBattleText12::
-	.string "もしもし　{PLAYER}{KUN}\n{STR_VAR_1}です\pげんきに　して　おるかね？\nわしは　まだまだ　げんき！\pいまも　また　しょうぶに\nかった　ところじゃ\lまだ　わかいもんには\lまけんよ！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃよ\pげんきに　してるかのう？\nわしは　げんき　じゃぞ\pさっきも　しょうぶに　かった　ところじゃ\nわかいもんには　まだまだ　まけんぞ$"
 
 MatchCall_PositiveBattleText13::
-	.string "おお　{PLAYER}{KUN}　こんにちは！\n{STR_VAR_1}じゃよ！\pげんきに　して　おるかね\nわしも　まだまだ　げんきじゃ！\pいまも　また　バトルに\nかった　ところじゃ\lまだ　わかいもんには\lまけんぞ！\pではな！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃよ\pげんきに　してるかのう？\nわしは　げんき　じゃぞ\pさっきも　しょうぶに　かった　ところじゃ\nわかいもんには　まだまだ　まけんぞ\pじゃあ　またのう$"
 
 MatchCall_PositiveBattleText14::
-	.string "あら　{PLAYER}{KUN}\n{STR_VAR_1}です\pこのまえ　バトルを　したら\n{STR_VAR_2}が　すばらしかった\lのよ！\p{PLAYER}{KUN}にも　みて\nほしかったわ　ばいばい！$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　よ\pこのまえ　しょうぶ　したんだけど\nわたしの　{STR_VAR_2}が　だいかつやく！\p{PLAYER}{KUN}にも　みせたかったな\nじゃあ　また$"
 
 MatchCall_SameRouteBattleRequestText1::
-	.string "もしもし！　{PLAYER}？\n{STR_VAR_1}だよ\pえ？　まって　いま\n{STR_VAR_2}の　ちかく？\pわあ　じゃあ　しょうぶ\nしなきゃ！　まってるね！$"
+	.string "{PLAYER}さん　こんにちは！\n{STR_VAR_1}　だよ\pえ！　いま　{STR_VAR_2}　に　いるの？\nじゃあ　いまから　しょうぶ　しようよ！\lまってるよ！　じゃあね！$"
 
 MatchCall_SameRouteBattleRequestText2::
-	.string "もしもし　{PLAYER}！\n{STR_VAR_1}です\pえ？　いま　ちょうど\n{STR_VAR_2}の　あたりに\lいるの？\pいま　しょうぶ　しない？\nまってるね！$"
+	.string "{PLAYER}さん　こんにちは！\n{STR_VAR_1}　でーす\pえ！　いま　{STR_VAR_2}　に　いるの？\nじゃあ　いまから　しょうぶ　しない？\lまってるわよ！　じゃあね！$"
 
 MatchCall_SameRouteBattleRequestText3::
-	.string "やあ　{PLAYER}！\n{STR_VAR_1}だよ\pあれ　いま\n{STR_VAR_2}の　ちかく？\pいますぐ　ぼくと\nしょうぶ　しない？\pこんどは　まけないぞ！\nまってるよ！　すぐ　きてね！$"
+	.string "おーっす　{PLAYER}！\n{STR_VAR_1}　だ！\pお　いま　{STR_VAR_2}にいるのか？\nじゃあ　これから　しょうぶ　しないか？\pこんどこそ　まけない　からな！\nまってるぞー　じゃあな$"
 
 MatchCall_SameRouteBattleRequestText4::
-	.string "よう　{PLAYER}{KUN}\n{STR_VAR_1}だ\pいま　どこに　いる？\nえ？　{STR_VAR_2}？\pいま　しょうぶ　するか？\nまってるぞ　じゃあな！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だ\pいま　どこに　いるんだい？\nえ　{STR_VAR_2}？\pじゃあ　これから　しょうぶ　しないか？\nまってるよ　じゃあね$"
 
 MatchCall_SameRouteBattleRequestText5::
-	.string "やっほー　{PLAYER}{KUN}！\n{STR_VAR_1}だよ\lげんき　してる？\pいま　どこ？\n{STR_VAR_2}？\pじゃあ　すぐに　さいせん\nしようよ！\pさがして　まってるね\nすぐ　あおう！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だよ\pちょうしは　どうだい？\nえ？　いま　{STR_VAR_2}に　いるの？\pそれなら　これから　おれと\nしょうぶ　してみないかい？\pまってるよ　じゃあね$"
 
 MatchCall_SameRouteBattleRequestText6::
-	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}だよ\lポケモンは　げんき？\pえ　ほんと？\n{STR_VAR_2}の　あたりに\lいるの？\pじゃあ　さいせん\nしなくちゃね\pもちろん　まってるよ\nじゃあね！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だ\pポケモンの　ちょうしは　どうだい？\nへえ　いま　{STR_VAR_2}に　いるのか\pじゃあ　これから　おれと\nしょうぶ　しよう\pまってるよ　じゃあね$"
 
 MatchCall_SameRouteBattleRequestText7::
-	.string "‥あの　{PLAYER}{KUN}？\n{STR_VAR_1}だけど‥\pえ　{STR_VAR_2}の\nあたりに　いるの？\pじゃあ　しょうぶ　しよう\nいますぐ　って　ことね\pわたしの　ポケモンを\nみせて　あげる　まってるね$"
+	.string "・・・あ　{PLAYER}{KUN}？\n{STR_VAR_1}　だけど・・・\pへー　いま　{STR_VAR_2}に　いるの？\nじゃあ　しょうぶ　しよう　これから\pおれの　ポケモンを　みせてあげるよ\nじゃあ　まってるよ$"
 
 MatchCall_SameRouteBattleRequestText8::
-	.string "あら　{PLAYER}{KUN}　ごきげんよう\n{STR_VAR_1}です\pおげんき　かしら\nあら　{STR_VAR_2}の　ちかくに\lいらっしゃるのね\pそれなら　わたしと\nしょうぶ　しません？\pまって　いますわ\nでは　のちほど！$"
+	.string "あ　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　です\pげんき　ですか？\nあら　いま　{STR_VAR_2}に　いるのね\pじゃあ　これから\nわたしと　しょうぶ　しない？\pまってるわよ　じゃあね！$"
 
 MatchCall_SameRouteBattleRequestText9::
-	.string "あ　{PLAYER}{KUN}　やっほー！\n{STR_VAR_1}だよ！\pげんき？\nえ　{STR_VAR_2}の　ちかく？\pそれなら　しょうぶ\nするしか　ないでしょ？\pあんまり　またせないでね！$"
+	.string "あ　{PLAYER}{KUN}　こんにちはー！\n{STR_VAR_1}　です！\pげんきに　してる？\nあら　いま　{STR_VAR_2}に　いるの？\pそっかー　じゃあ　これから\nわたしと　しょうぶ　してみない？\pじゃあね　まってるわよ$"
 
 MatchCall_SameRouteBattleRequestText10::
-	.string "あ　{PLAYER}{KUN}　こんにちは‥\n{STR_VAR_1}です\pげんき？\nあ　{STR_VAR_2}の　ちかくね\pじゃあ　いま　しょうぶ\nしましょう\pじゅんびは　できてるわ\nはやく　きてね！$"
+	.string "あ　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　です\pげんき　ですか？\nあら　いま　{STR_VAR_2}に　いるのね\pじゃあ　これから\nわたしと　しょうぶ　しない？\pまってるわよ　じゃあね！$"
 
 MatchCall_SameRouteBattleRequestText11::
-	.string "ああ　{PLAYER}{KUN}\n{STR_VAR_1}じゃ\pほう　いまは\n{STR_VAR_2}に　おるのか？\pそれなら　しょうぶ　する\nしか　なかろう？\pここで　まって　おるぞ！\nすぐに　きなさい！$"
+	.string "ああ　{PLAYER}{KUN}\n{STR_VAR_1}だけど\pほほう\nいま　{STR_VAR_2}に　いるんだって？\pじゃあ　これから　おじさんと\nポケモン　しょうぶ　しないかい？\pまってるよ　じゃあね$"
 
 MatchCall_SameRouteBattleRequestText12::
-	.string "もしもし　{PLAYER}{KUN}\n{STR_VAR_1}です\lいまは　どこに　おるかね？\p{STR_VAR_2}？\nそれは　すぐ　ちかくじゃ！\pいまから　しょうぶ\nせんかね？\pまって　おるよ\nではな！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃが\lいま　どこに　いるのかな？\p{STR_VAR_2}　か！　すぐ　ちかく　じゃな\nこれから　わしと　しょうぶ　せんか？\pまっておるぞ　じゃあの$"
 
 MatchCall_SameRouteBattleRequestText13::
-	.string "おお　{PLAYER}{KUN}　こんにちは！\n{STR_VAR_1}じゃよ！\pげんきに　して　おるかね\nほう　{STR_VAR_2}の\lちかくに　おるのか？\pそれほど　とおくも　ない\nしょうぶを　しに　おいで\pまって　おるよ\nでは　またな$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃが　げんきかのう？\pほうほう　いまは　{STR_VAR_2}に　おるのか\nちかいから　こっちへ　よって\pいちど　しょうぶ　して　いかんかの？\nまっておるぞ　じゃあの$"
 
 MatchCall_SameRouteBattleRequestText14::
-	.string "あら　{PLAYER}{KUN}\n{STR_VAR_1}です\pいま　どこ？\n‥{STR_VAR_2}？\lとても　ちかいわね\pしょうぶ　する　べき\nだと　おもわない？\pさがして　いるわ！\nばいばい！$"
+	.string "あら　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　よ\pあら　いま　{STR_VAR_2}に　いるの？\nすぐちかくに　いるのね\pじゃあ　これから　おばさんと\nポケモンしょうぶ　してみない？\pまってるわよ　じゃあね$"
 
 MatchCall_DifferentRouteBattleRequestText1::
-	.string "もしもし！　{PLAYER}？\n{STR_VAR_1}だよ\pわたしと　しょうぶ\nしない？\p{STR_VAR_2}の　あたりで\nまってるね！$"
+	.string "あ！　{PLAYER}{KUN}！\n{STR_VAR_1}　です\pこれから　ぼくと　しょうぶ　しない？\n{STR_VAR_2}　で　まってるよ！$"
 
 MatchCall_DifferentRouteBattleRequestText2::
-	.string "もしもし　{PLAYER}！\n{STR_VAR_1}です\pまた　わたしと　しょうぶ\nしない？\p{STR_VAR_2}の　あたりに\nいるからね　まってるよ！$"
+	.string "あ！　{PLAYER}{KUN}！\n{STR_VAR_1}　です\pこれから　わたしと　しょうぶ　してみない？\n{STR_VAR_2}　で　まってるよ！$"
 
 MatchCall_DifferentRouteBattleRequestText3::
-	.string "やあ　{PLAYER}！\n{STR_VAR_1}だよ\pぼくの　ポケモン　まえより\nずっと　つよく　なったんだ\pどれだけ　つよく　なったか\n{PLAYER}の　ポケモンで\lためしたいんだ\pだから　しょうぶ　しよう！\p{STR_VAR_2}の　あたりで\nまってるよ$"
+	.string "おーっす　{PLAYER}！\n{STR_VAR_1}　だ！\pあれから　おれの　ポケモンも\nたくましく　なったぞ！\p{PLAYER}の　ポケモンで\nうでだめし　したいから\pしょうぶ　してみないか？\n{STR_VAR_2}　で　まってるぞ$"
 
 MatchCall_DifferentRouteBattleRequestText4::
-	.string "よう　{PLAYER}{KUN}\n{STR_VAR_1}だ\lげんきか？\pおれの　ポケモン\nさいきん　かなり\lつよく　なったんだ\pなあ　また　おれと\nしょうぶ　しないか？\p{STR_VAR_2}の　あたりで\nあおうぜ　いいな？$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だ\pちょうしは　どうだい？\nおれの　ポケモンも\lずいぶん　つよく　なったよ\pそうだ　また　おれと\nしょうぶ　しないかい？\pじゃあ　{STR_VAR_2}で　あおう$"
 
 MatchCall_DifferentRouteBattleRequestText5::
-	.string "やっほー　{PLAYER}{KUN}！\n{STR_VAR_1}だよ\pぼくの　ポケモン\nいい　かんじに　そだってる\pきみと　また　しょうぶ\nしたいな\p{STR_VAR_2}の　あたりで\nさがして　まってるね\lすぐ　あおう！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だけど\pおれの　ポケモン\nけっこう　いいかんじに　そだってきたよ\pきみと　もういちど\nしょうぶ　してみたいなあ\p{STR_VAR_2}　で　まってるよ\nじゃあね$"
 
 MatchCall_DifferentRouteBattleRequestText6::
-	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}だよ\lちょうしは　どう？\pまた　きみと　しょうぶ\nしたいと　おもってたんだ\lどうかな？\pしょうぶ　する　きに\nなったら　{STR_VAR_2}に\lきてね\pじゃあね！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だけど\lげんきで　やってるかい？\pまた　きみと　ポケモンしょうぶを\nしてみたいんだけど　どうだい？\pしょうぶ　したくなったら\n{STR_VAR_2}に　きてくれよ\pじゃあ　また$"
 
 MatchCall_DifferentRouteBattleRequestText7::
-	.string "‥あの　{PLAYER}{KUN}？\n{STR_VAR_1}だけど‥\lポケモン　そだってる？\pわたしの　ポケモンは\nつよく　なったよ\lみせて　あげたい\p{STR_VAR_2}の　あたりに\nいるから　しょうぶ　しに\lきてね　じゃあね$"
+	.string "あ　{PLAYER}{KUN}？\n{STR_VAR_1}　だけど・・・\pどう？　ポケモン　そだってる？\nぼくの　ポケモンも　つよくなったから\lきみに　みせたいなあ\p{STR_VAR_2}で　まってるから\nしょうぶ　しに　きてくれよ\pじゃあ　また$"
 
 MatchCall_DifferentRouteBattleRequestText8::
-	.string "あら　{PLAYER}{KUN}　ごきげんよう\n{STR_VAR_1}です\pおげんき　かしら\nわたしの　ポケモンは\lとても　げんきよ\pちかくに　きたら\nぜひ　さいせんを\lおねがいね\p{STR_VAR_2}の　あたりに\nいますわ　では　また！$"
+	.string "あ　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　です\pちょうしは　どうですか？\nわたしの　ポケモンは　とても　げんきですよ\pこんど　こちらに　いらしたら\nまた　わたしと\lしょうぶ　してくださいね\p{STR_VAR_2}で　まってます\nでは　また$"
 
 MatchCall_DifferentRouteBattleRequestText9::
-	.string "あ　{PLAYER}{KUN}　やっほー！\n{STR_VAR_1}だよ！\lポケモン　げんき？\pわたしの　ポケモン\nどんどん　よく　なってるの\l{PLAYER}{KUN}に　みせたいな\pいま　{STR_VAR_2}の\nあたりに　いるから　ちかく\lなら　しょうぶ　しよう！\pはやく　あえると　いいな！$"
+	.string "あ　{PLAYER}{KUN}　こんにちはー！\n{STR_VAR_1}　です！\pポケモンの　ちょうしは　どうかな？\nわたしの　ポケモンも\pどんどん　つよく　なってるのよ\n{PLAYER}{KUN}にも　みせてあげたいなあ\p{STR_VAR_2}に　いるから\nちかくに　きたら　しょうぶでも　しようよ\pじゃあ　またね$"
 
 MatchCall_DifferentRouteBattleRequestText10::
-	.string "あ　{PLAYER}{KUN}　こんにちは‥\n{STR_VAR_1}です\lさいきん　どう？\pわたしの　ポケモン\nまえより　ずっと\lつよく　なったの\p{PLAYER}{KUN}と　また\nしょうぶ　したいな\p{STR_VAR_2}の　あたりに\nいるから　ちかかったら\lきてね$"
+	.string "あ　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　よ\pどう？　げんきで　やってるかしら？\nあれから　わたしの　ポケモンも\lずいぶん　つよく　なったのよ\pまた　{PLAYER}{KUN}と\nしょうぶ　したいなあ\p{STR_VAR_2}に　いるから\nちかくに　きたら　あいに　きてね$"
 
 MatchCall_DifferentRouteBattleRequestText11::
-	.string "ああ　{PLAYER}{KUN}\n{STR_VAR_1}じゃ\lいまは　どこに　おる？\pわしの　ポケモンは\nげんき　いっぱい　じゃ\l{PLAYER}{KUN}の　ポケモンに\lあうのを　たのしみに\lして　おるようじゃ\pいまは　{STR_VAR_2}の\nあたりに　おる\lさがしに　きて　おくれ$"
+	.string "ああ　{PLAYER}{KUN}\n{STR_VAR_1}だけど\lいま　どこに　いるのかな？\pわしの　ポケモンは　とても　げんき　だぞ\n{PLAYER}{KUN}の　ポケモンと　あうのを\lたのしみに　しているみたいだ\p{STR_VAR_2}に　いるから\nぜひ　あいに　きてくれよ$"
 
 MatchCall_DifferentRouteBattleRequestText12::
-	.string "もしもし　{PLAYER}{KUN}\n{STR_VAR_1}です\pじつは　わしの　ポケモン\nさいきん　ずいぶん\lたくましく　なってな\p{PLAYER}{KUN}との　しょうぶで\nためして　みたいのじゃ\p{STR_VAR_2}の　あたりに\nおるから　いつでも\lきて　おくれ！$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃ\pわしの　ポケモンも　あれから\nずいぶんと　たくましく　なったぞ\p{PLAYER}{KUN}の　ポケモンと\nもういちど　てあわせ　したいのう\p{STR_VAR_2}に　おるから\nいつでも　きてくれたまえ$"
 
 MatchCall_DifferentRouteBattleRequestText13::
-	.string "おお　{PLAYER}{KUN}　こんにちは！\n{STR_VAR_1}じゃよ！\lポケモンは　げんきかね？\pわしの　ポケモンは　げんき\nすぎて　まける　きが\lせんほど　じゃ！\pぜひ　また　しょうぶ\nしたい　ものじゃ\p{STR_VAR_2}の　ちかくに\nきたら　よって　おくれ$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃ\pポケモンは　げんきに　しとるかね？\nわしの　ポケモンも\lまけない　ぐらい　げんきに　しておるよ\pまた　しょうぶ　してみたいので\n{STR_VAR_2}の　ちかくに　きたら\pあいに　きてくれんかのう\nでは　またの$"
 
 MatchCall_DifferentRouteBattleRequestText14::
-	.string "あら　{PLAYER}{KUN}\n{STR_VAR_1}です\lおげんき　かしら\pそうそう！　わたしの\nポケモン　まえより\lずっと　つよく　なったの\p{PLAYER}{KUN}　わたしたち\nしょうぶ　するべき\lだと　おもわない？\p{STR_VAR_2}の　あたりで\nまってるわ\pいつでも　きてね！$"
+	.string "あら　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　よ\pげんきに　してる？\nあ　そうそう\pわたしの　ポケモン\nあれから　けっこう　つよく　なったのよ\p{PLAYER}{KUN}と　もういちど\nしょうぶ　してみたいわねえ\p{STR_VAR_2}で　まってるから\nいつでも　あいに　きてね$"
 
 MatchCall_PersonalizedText1::
-	.string "やまが　だいすきな\n{STR_VAR_1}だ！\pあれから　やまの\nよさが　わかって　きたか？\pやまで　きみを　あまり\nみかけないな‥\pこんどは　{STR_VAR_2}の\nあたりで　あおう$"
+	.string "やまを　あいする　{STR_VAR_1}だが\pどうだね　あれから\nすこしは　やまが　すきに　なったか？\lあまり　やまで　きみを　みかけないが‥‥\pよし　つぎは　{STR_VAR_2}で\nあおう　じゃないか　またな！$"
 
 MatchCall_PersonalizedText2::
-	.string "{STR_VAR_1}です\nこんにちは\pいま　あたらしい　トレーナーに\nきみの　ことを　はなして\lいたんだ\pポケモンを　だいじに　そだてる\nつよい　トレーナーが\lいるって　ね\pみんなに　あこがれられる\nトレーナーに　なってね\pまた　あおう！$"
+	.string "{STR_VAR_1}です\nこんにちは\pいまね　トレーナーに　なりたてのコに\nあなたの　ことを　きかせて　いたのよ！\lポケモンを　たいせつに　そだてている\lつよい　トレーナーが　いるのよって‥‥\pみんなの　あこがれに　なるような\nすばらしい　トレーナーに　なってね！\lじゃあ　また　あいましょう！$"
 
 MatchCall_PersonalizedText3::
-	.string "もしもし！　{STR_VAR_1}です\pいま　いる　ところ\nだいすき！　あまい\lかおりで　いっぱい！\pだれかが　きのみを　うえて\nはなが　さいたみたい\pまた　こんどね！$"
+	.string "こんにちは！　{STR_VAR_1}よ\nこの　あたりは　ほんとうに\lいいかおりが　して　きもちがいいわ\pだれかが　きのみを　うめて\nはなを　さかせて　くれたのかしら？　うふふ\pそれじゃ　またね！$"
 
 MatchCall_PersonalizedText4::
-	.string "もしもし！　たんけん　30ねん\n{STR_VAR_1}で　ござる！\pきみは　げんきに　あちこち\nたびを　して　いる\lようだね\pあたらしい　いせきは\nみつけたかい？\lみつけたら　おしえて　くれ！\pでは　しつれい\nいせきの　たんけんに\lいかねば$"
+	.string "はいはい！　いせきを　さがして　３０ねん\nわたし　{STR_VAR_1}で　ございます\pきみは　せっきょくてきに　あちこちを\nまわって　いるよう　だけど\lなにか　いせきを　みつけたかい？\lみつけたら　おしえて　くれよ！\pでは　わたしは\nいせきを　さがすので　これで$"
 
 MatchCall_PersonalizedText5::
-	.string "{STR_VAR_1}だよ！\pきょう　なに　してるか\nわかる？　はまべで\lなみを　みてるの！\pはあ‥　なみが　キラキラ\nここから　みる　うみが\lいちばん　きれい\lおなか　すいたから　ばいばい！$"
+	.string "{STR_VAR_1}　でーす\nきょうはね　すなはま　から\lうみを　ながめて　いるんだ！\pはー‥‥　キラキラ　なみが　ひかって\nここから　みる　うみが　いちばん　きれい！\lあー　おなかすいた　じゃあまたね！$"
 
 MatchCall_PersonalizedText6::
-	.string "Munch-chew…\n"
-	.string "Oh, hi, it's {STR_VAR_1}.\l"
-	.string "I love eating on the beach.\p"
-	.string "My POKéMON and I have been doing\n"
-	.string "great. We're fully fueled!\l"
-	.string "I'm going for a swim. Bye!$"
+	.string "もぐもぐ‥‥\nあ　{STR_VAR_1}です\lすなはまで　たべる　おにぎりは　うまいなー\pうーん　ぼくも　ポケモンも\nげんきに　なったぞ！\lじゃ　およいで　くるね！$"
 
 MatchCall_PersonalizedText7::
-	.string "Hello, this is {STR_VAR_1}…\p"
-	.string "I've grown a little jaded with this\n"
-	.string "whole COOLTRAINER thing…\p"
-	.string "Everyone thinks I'm a perfect\n"
-	.string "TRAINER, and that makes me try to\l"
-	.string "live up to that expectation.\p"
-	.string "But I guess that goes with being\n"
-	.string "a COOLTRAINER.\p"
-	.string "I'll just have to buckle down…\n"
-	.string "and grin and bear it.\p"
-	.string "You're the only person that I could\n"
-	.string "confide in like this.\p"
-	.string "But when I see you next,\n"
-	.string "don't worry, I won't whine!$"
+	.string "やあ　{STR_VAR_1}　だけど‥‥\pエリートトレーナー　の　せいかつに\nちょっと　つかれちゃってね‥‥\pみんな　ぼくのことを\nかんぺきな　トレーナーだと　おもうから\lぼくも　それらしく　しないと　いけない\pでも　それも　エリートトレーナーの\nしゅくめいだと　おもって\lがんばる　ことに　するよ！\pこんな　ことが　いえるのは　キミだけだ\nでも　こんど　あった　ときは\lよわねは　はかないから　あんしんして！\lじゃ！$"
 
 MatchCall_PersonalizedText8::
-	.string "Yahoo, it's {STR_VAR_1}!\n"
-	.string "How do you do?\p"
-	.string "I've been raising my POKéMON with\n"
-	.string "you as the target.\p"
-	.string "I don't intend to lose when we\n"
-	.string "battle again.\p"
-	.string "Isn't it great to have TRAINER\n"
-	.string "friends? Let's meet again!$"
+	.string "ヤッホー　{STR_VAR_1}よ\nこんにちは！\pいま　あなたを　めざして\nポケモンを　そだてて　いるの！\lこんど　たたかう　ときは\lぜったい　まけない　つもり！　ふふっ\pトレーナー　なかまが　いるって　いいよね\nまた　あいましょう！$"
 
 MatchCall_PersonalizedText9::
-	.string "It's {STR_VAR_1}…\n"
-	.string "Right now, behind you…\l"
-	.string "Wasn't there something…?\p"
-	.string "The power of the POKéMON that\n"
-	.string "sleep here at MT. PYRE…\p"
-	.string "It's telling me about you…\p"
-	.string "You should walk away quickly and\n"
-	.string "never once look back…\p"
-	.string "Giggle…\n"
-	.string "Farewell…$"
+	.string "{STR_VAR_1}　ですけど‥‥\nいま　あなたの　うしろ‥‥\lなにかが　いない‥‥？\pここ　おくりびやまで　ねむっている\nポケモンたちの　ちからが\lわたしに　おしえて　くれるの‥‥\lふりかえらないで　そのまま\lまっすぐ　あるいたほうが　いいわよ‥‥\pフフ‥‥\nそれじゃあ　さよなら‥‥$"
 
 MatchCall_PersonalizedText10::
-	.string "This is {STR_VAR_1}.\n"
-	.string "How do you do?\p"
-	.string "Isn't it convenient that we can\n"
-	.string "chat like this at a distance?\p"
-	.string "Before, if I wanted to speak with\n"
-	.string "anyone, I had to have my father\l"
-	.string "drive me…\p"
-	.string "I should be going now.\n"
-	.string "I'm glad we had this chat.$"
+	.string "わたくし　{STR_VAR_1}ですわ\nごきげんよう\pはなれていても　こうして\nおはなし　できるなんて　べんりね\pいままでは　あいたい　ひとが　いたら\nパパに　おくってもらって　いたもの‥‥\pそれではまた‥‥\nおはなし　できて　うれしかった　ですわ$"
 
 MatchCall_PersonalizedText11::
-	.string "It's {STR_VAR_1}!\n"
-	.string "Will you listen to this?\p"
-	.string "I like the SAFARI ZONE a lot,\n"
-	.string "but whenever I go, I get lost!\p"
-	.string "All that tall grass!\n"
-	.string "And it's much too spread out!\p"
-	.string "I feel better getting that off\n"
-	.string "my chest!\p"
-	.string "I'm off to the SAFARI ZONE again!\n"
-	.string "Catch you!$"
+	.string "{STR_VAR_1}よ\nちょっと　はなし　ききなさいよ！\pわたし　サファリゾーンが　すきなんだけど\nあそこに　いくと　かならず　まようのよ！\lくさ　ばっかり　はえてて\lちょっと　ひろすぎるのよねー！　ぷんぷん！\pあー　おこったら　きが　すんだわ\nちょっと　サファリゾーンでも　いこっと！\lまたね！$"
 
 MatchCall_PersonalizedText12::
-	.string "Hello, {STR_VAR_1} here.\n"
-	.string "Yes, correct, I am rich, yes.\p"
-	.string "I should tell you, my wealth has\n"
-	.string "grown since we last met.\p"
-	.string "What's more, my POKéMON have also\n"
-	.string "grown stronger.\p"
-	.string "I can't shake the feeling that\n"
-	.string "this world exists for me!\p"
-	.string "Oh, no need to say a word!\n"
-	.string "Everyone knows it's true!\p"
-	.string "Oh, you must excuse me, I have this\n"
-	.string "formal dinner to attend.$"
+	.string "やあ\nおかねもちの　{STR_VAR_1}　だけど\pボク　あれから　ますます\nおかねもちに　なっちゃったし\lポケモンも　ますます　つよく　なったよ\pこの　せかいって\nボクの　ために　あるんじゃない　かな？\pああ　へんじは　しなくて　いいよ\nわかっている　ことだからね！\lおっと　そろそろ　ディナーのじかんだ\lしつれい　するよ！$"
 
 MatchCall_PersonalizedText13::
-	.string "Ufufufufu…\n"
-	.string "It's me, {STR_VAR_1}…\p"
-	.string "Can you guess what I'm seeing?\n"
-	.string "A pair of {STR_VAR_2} in a battle.\p"
-	.string "Maybe I'll try catching the winner…\n"
-	.string "Ufufufufufu…\p"
-	.string "I… I'm kind of busy now.\n"
-	.string "I have to go.$"
+	.string "うふふふふふふ‥‥\nボ　ボク　{STR_VAR_1}です\pいま　めのまえで\n{STR_VAR_2}　どうしが　たたかってるんだ\lかった　ほうを　つかまえよう　かな？\lうふふふふ‥‥\pじ　じゃ　いそがしいから\nボクは　これで$"
 
 MatchCall_PersonalizedText14::
-	.string "Oh, it's {STR_VAR_1}!\p"
-	.string "I was just thinking I'm getting\n"
-	.string "bored of the ABANDONED SHIP.\p"
-	.string "But since I'm already here,\n"
-	.string "and I want to beat you once,\l"
-	.string "I'll be sticking around a bit more.\p"
-	.string "If you feel compelled, why don't\n"
-	.string "you come see me?\p"
-	.string "I think today will be the day that\n"
-	.string "I finally challenge the man next\l"
-	.string "door to a match.\p"
-	.string "Be seeing you!$"
+	.string "あ　{STR_VAR_1}です！\nそろそろ　すてられぶね　にも\lあきて　きちゃった　のよね\pでも　せっかく　だから\nいちどは　キミに　かって　みたいし\lとうぶんは　ここで　さんぽ　してるわ\lきが　むいたら　あいに　きてよね！\pよし　きょうは　ついに\nとなりの　へやの　おじさんに\lしょうぶを　いどんで　みようかな？\pではね！$"
 
 MatchCall_PersonalizedText15::
-	.string "I'm {STR_VAR_1}!\n"
-	.string "The man of the sea!\p"
-	.string "You know what I think?\p"
-	.string "The TRAINERS out at sea are\n"
-	.string "the toughest of the tough!\p"
-	.string "You should learn from me and train\n"
-	.string "in the sea…\p"
-	.string "Whoops, giant surf rising!\p"
-	.string "It's a great training opportunity!\n"
-	.string "Sorry, but I have to go!$"
+	.string "うみの　おとこ\n{STR_VAR_1}だぜ！\pやっぱさ！\nでっかい　うみに　いる　トレーナーは\lつよいやつ　ばっかりだぜ！\pおまえも　オレらを　みならって\nうみで　しゅぎょうすりゃ　いいのによ‥‥\l‥‥と　おおなみが　きそうだ！\pしゅぎょうの　チャンスだぜ！\nわるいけど　またなっ！$"
 
 MatchCall_PersonalizedText16::
-	.string "It's {STR_VAR_1}! Listen, I've been\n"
-	.string "teaching karate to my POKéMON.\p"
-	.string "But now they're better than me!\n"
-	.string "I've done nothing but lose to them!\p"
-	.string "But even though I may lose to\n"
-	.string "POKéMON, I won't lose to another\l"
-	.string "TRAINER, no sir!\p"
-	.string "We have to battle again!\n"
-	.string "Ugwaah!$"
+	.string "{STR_VAR_1}だ！\nポケモンに　カラテを　おしえてたら\lほんとに　おれより　つよくなっちまって\lおれ　まけまくりだ！\pだが　おれは　ポケモンに　まけても\nトレーナー　には　まけん！\lいつか　また　おれと　しょうぶだ！\lうがー！$"
 
 MatchCall_PersonalizedText17::
-	.string "It's me, {STR_VAR_1}.\n"
-	.string "How're your travels unwinding?\p"
-	.string "…Whoa, is that right?\n"
-	.string "Sounds awfully stimulating!\p"
-	.string "I think I could write a song about\n"
-	.string "one of your episodes.\p"
-	.string "…Oh, hey, I'm feeling it.\n"
-	.string "I hear the riffs in my head.\p"
-	.string "I'd better get this tune properly\n"
-	.string "written, so I've got to fly! Later!$"
+	.string "{STR_VAR_1}だけど\nそっちの　たびは　どんなカンジ？\p‥‥へえー　なるほど　なるほど\nたのしそうじゃん！\lきみの　エピソードで\l１きょく　つくれそうだな！\p‥‥おッ　うかんできた\nいい　フレーズ　うかんできたよ！\pじゃ　オレ　いまから\nきょくづくりに　はいるから　またな！$"
 
 MatchCall_PersonalizedText18::
-	.string "This is {STR_VAR_1}…\n"
-	.string "Hear my new song.\p"
-	.string "Lalala, {STR_VAR_2}, {STR_VAR_2}!\n"
-	.string "Why are you that {STR_VAR_2}?\l"
-	.string "Why can't I be you, {STR_VAR_2}?\l"
-	.string "Lala, {STR_VAR_2} and {STR_VAR_1},\l"
-	.string "{STR_VAR_1} and {STR_VAR_2}…\p"
-	.string "Repeat chorus, fade…$"
+	.string "{STR_VAR_1}だけど‥‥\nボクの　しんきょく　きいてくれ\pルル　{STR_VAR_2}　{STR_VAR_2}\nどうして　おまえは　{STR_VAR_2}なんだ\lどうして　ボクは　{STR_VAR_2}では　ないんだ\lあー　ルルル　{STR_VAR_2}と{STR_VAR_1}\l{STR_VAR_1}と{STR_VAR_2}　ルル‥‥\pフェードアウト‥‥$"
 
 MatchCall_PersonalizedText19::
-	.string "I'm {STR_VAR_1}, you know,\n"
-	.string "the camping expert!\p"
-	.string "When we battled, I couldn't help\n"
-	.string "but lose to you.\p"
-	.string "After all, my expertise is in\n"
-	.string "camping.\p"
-	.string "But win or lose, I like to battle\n"
-	.string "when I'm camping.\p"
-	.string "Battle with us again, okay?\n"
-	.string "Oh, and let's go camping, too!$"
+	.string "キャンプの　たつじん\n{STR_VAR_1}　だ！\pま　こないだ　ぼくが　まけちゃったのは\nぼくの　せんもんが　キャンプだからね\lしかたが　なかったのさ！\pかっても　まけても\nキャンプで　ポケモンしょうぶ　するの\lぼく　だいすき　なんだ！\pまたこんど　あいてを　たのむよ\nあ　キャンプも　いっしょに　しようぜ！$"
 
 MatchCall_PersonalizedText20::
-	.string "It's me, me, {STR_VAR_1}!\p"
-	.string "I'd like to climb other mountains\n"
-	.string "than this one, to be honest.\p"
-	.string "But I'm not sure if there'd be any\n"
-	.string "ladies like on MT. CHIMNEY.\p"
-	.string "If you know any other mountain\n"
-	.string "with ladies around, let me know!\p"
-	.string "Ehehehe, see you around!$"
+	.string "おれ　おれ　{STR_VAR_1}！\pいやあ　おれも　ほかの　やまにも\nのぼって　みても　いいんだけどさー\lえんとつやま　みたいに\lきれいな　おねいさん　たちが\lいるか　どうか　わからんもんなー\pきれいな　おねいさんが　いっぱいの\nやまが　あったら　おしえて　くれよ！\lえへへへ　またなあ！$"
 
 MatchCall_PersonalizedText21::
-	.string "… … … … … …\n"
-	.string "… … … … … …\l"
-	.string "It's {STR_VAR_1}…\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\l"
-	.string "That's all today…$"
+	.string "‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\l{STR_VAR_1}　です‥‥\p‥‥　‥‥　‥‥\n‥‥　‥‥　‥‥\lきょうは　それだけ‥‥$"
 
 MatchCall_PersonalizedText22::
-	.string "This is {STR_VAR_1}. Today, I had\n"
-	.string "this feeling I would chat with you.\p"
-	.string "My desire to defeat you builds\n"
-	.string "by day and by night.\p"
-	.string "You have a rival like that, yes?\n"
-	.string "I wish it were me…\p"
-	.string "I'm glad you heard me out.\n"
-	.string "See you!$"
+	.string "{STR_VAR_1}だよ‥　きょうは\nきみと　はなす　きが　してたんだ\pきみに　かちたい　きもちは\nひましに　つよくなる　ばかりだよ\lきみ　にも　そんな　あいてが　いるだろ？\lそれが　ぼくなら　いいのにな\pきいて　くれて　ありがと　またな！$"
 
 MatchCall_PersonalizedText23::
-	.string "It's {STR_VAR_1}.\p"
-	.string "When there's a strong TRAINER\n"
-	.string "nearby, I can sometimes sense that\l"
-	.string "somehow.\p"
-	.string "Did you pass close by, {PLAYER}{KUN}?\n"
-	.string "Maybe it was you.\p"
-	.string "I'll be waiting for your visit.\n"
-	.string "Bye!$"
+	.string "{STR_VAR_1}です\pつよい　トレーナーが　ちかくに　いると\nなんとなく　その　そんざいを\lかんじる　ことが　あるの\pもしかしたら　{PLAYER}{KUN}が\nわたしの　そばを　とおったの　かもね？\pあいに　きて　くれるのを\nまっているわ！　バーイ！$"
 
 MatchCall_PersonalizedText24::
-	.string "Hello, this is {STR_VAR_1}.\n"
-	.string "You sound well, {PLAYER}{KUN}.\p"
-	.string "I've traveled around the world,\n"
-	.string "but I must say I've taken a great\l"
-	.string "shine to this region.\p"
-	.string "I plan to stay here a while.\n"
-	.string "Perhaps we can meet again?\p"
-	.string "I've not forgotten your dazzling\n"
-	.string "techniques.\p"
-	.string "I do hope for a rematch.$"
+	.string "{STR_VAR_1}です\n{PLAYER}{KUN}は　げんきそう　ですな\pせかい　かっこくを　まわった　わたしですが\nこの　ちほうを　たいへん　きにいりました\lとうぶん　いる　つもりですよ\pそういう　わけ　ですから\nまた　あえるかも　しれませんね\pあなたの　みごとな　わざ\nわすれては　おりませんよ\lまた　おあいてを　おねがいしますね$"
 
 MatchCall_PersonalizedText25::
-	.string "Snivel… It's… {STR_VAR_1}…\n"
-	.string "…Sob…\p"
-	.string "ROXANNE chewed me out in class\n"
-	.string "today.\p"
-	.string "But I don't dislike her or anything.\p"
-	.string "ROXANNE tells me exactly what\n"
-	.string "I did wrong so I can learn from it.\p"
-	.string "You bet I'll be going to\n"
-	.string "the TRAINER'S SCHOOL tomorrow!\p"
-	.string "See you later!$"
+	.string "グスン　{STR_VAR_1}‥‥です\n‥‥グスン\pきょう　ツツジさんに\nおこられ　ちゃった\pでも　ツツジさんは\nなんで　ボクが　わるいのか\lちゃんと　おしえて　くれるから\lうらんだり　しないよ！\pあしたも　また　いくんだ\nトレーナーズ　スクール！　えへ‥‥\lじゃ　またね！$"
 
 MatchCall_PersonalizedText26::
-	.string "It's {STR_VAR_1}!\p"
-	.string "ROXANNE let me battle with her\n"
-	.string "yesterday.\p"
-	.string "The results…\n"
-	.string "Terrible, like you needed to ask.\p"
-	.string "But I was delighted that ROXANNE\n"
-	.string "would even let me challenge her!\p"
-	.string "You wouldn't believe how much\n"
-	.string "more I admire her!\p"
-	.string "I'm going to really focus and work!\n"
-	.string "I'd better go!$"
+	.string "{STR_VAR_1}　です！\pきのう　ツツジさまに\nしょうぶ　してもらったの！\pけっかは　さんざん　だったけど‥‥\nツツジさまが　あたしの　あいてを\lしてくれた　って　いうことが\lすごく　うれしいの！\lますます　あこがれちゃうわ！\pいまから　また　もうべんきょうよ！\nだから　さよなら！$"
 
 MatchCall_PersonalizedText27::
-	.string "Hi, it's ANNA! I'm with my junior\n"
-	.string "partner MEG again today.\p"
-	.string "I really love caring for MEG and\n"
-	.string "POKéMON. They're so cute!\p"
-	.string "I wish I could look after them\n"
-	.string "as if they were my siblings!\p"
-	.string "Oh, hi, MEG!\n"
-	.string "Did you get the buns?\p"
-	.string "Huh? No, no, I'm not treating you\n"
-	.string "like my personal slave!\p"
-	.string "You lost the match, so you have\n"
-	.string "to go buy the bread as punishment!\p"
-	.string "I wouldn't treat you like a slave,\n"
-	.string "MEG! You're too special to me!\p"
-	.string "I have to go now.\n"
-	.string "It's time for our snack!$"
+	.string "ミホでーす！\nきょうも　こうはいの　リコと　いっしょだよ\pもうね！　リコも　ポケモンも\nかわいくて　しかたないの\lおとうとや　いもうと　みたいに\lずーっと　めんどう　みて　あげたいな！\pあ　リコ！\nパン　かってきて　くれた？\pえ？　な　なによ\nつかいっぱしり　なんて　させてないわよ！\lポケモン　しょうぶで　まけたから\lこれは　ばつゲームなの！\pかわいい　リコを\nこきつかうわけ　ないでしょ！\lじゃ　これから　おやつだから　バイバイ！$"
 
 MatchCall_PersonalizedText28::
-	.string "I love POKéMON!\n"
-	.string "It's {STR_VAR_1} from the FAN CLUB!\p"
-	.string "You have to hear this!\n"
-	.string "My sweet POKéMON…\p"
-	.string "Snort! Wahaha!\n"
-	.string "I can't say any more! It's a secret!\l"
-	.string "It's just too cute for words!\p"
-	.string "Oh, my sweet {STR_VAR_2} is begging\n"
-	.string "for a ポロック!\p"
-	.string "It's the picture of cuteness!\p"
-	.string "Sorry, but I can't talk now!\n"
-	.string "You'll have to hear this next time!$"
+	.string "ポケモン　だいすき！\nだいすきクラブの　{STR_VAR_1}です！\pきっ　きいて　くださいよ！\nわたしの　ポケモンちゃんが　なんと‥‥！\lぐふ　ぐふふふ\lこれいじょうは　ひみつ！\lもー　かわいすぎて　くちに　できない！\pああっ　{STR_VAR_2}ちゃんが\nポロックを　おねだりしてるー！\lかわいいぞーーーっ！\pわるいけど　きみと\nはなしている　ばあいじゃ　ないぞ！\lまた　こんど　つづきを　きいてくれ$"
 
 MatchCall_PersonalizedText29::
-	.string "Ohoho!\p"
-	.string "This is {STR_VAR_1}! I can't wait to\n"
-	.string "tell you about my darling POKéMON!\p"
-	.string "Please, you must listen to this.\n"
-	.string "It's about my darling {STR_VAR_2}.\p"
-	.string "Whenever anyone picks it up,\n"
-	.string "it leaps straight into my arms!\p"
-	.string "Oh… Oh… Could there be anything\n"
-	.string "more blissful?\p"
-	.string "Oh, it feels so heavenly!\p"
-	.string "I'm so glad I could share some of\n"
-	.string "my happiness with you.\p"
-	.string "Well, I must be going.\n"
-	.string "Bye, now!$"
+	.string "おほほ！\pポケモンを　じまん　したくて　しかたない\n{STR_VAR_1}　ですわ！\pあなた　おききに　なって\nあたくしの　{STR_VAR_2}ちゃん‥‥\lほかの　ひとに　だっこされると\lピョンと　にげだして\lあたくしの　むねに　とびこんでくるの！\pもう‥‥　もう！\nこんな　しあわせって　ほかに　あるかしら！\pああ　しあわせだわ\nあなたにも　しあわせを　わけて　あげられて\lよかったわ！\lでは　しつれい　するわね$"
 
 MatchCall_PersonalizedText30::
-	.string "I am… {STR_VAR_1}.\n"
-	.string "People call me an EXPERT.\p"
-	.string "But there is one thing I know.\n"
-	.string "I could not be an EXPERT on my own\l"
-	.string "power.\p"
-	.string "Only with the help of POKéMON can\n"
-	.string "a TRAINER become an EXPERT.\p"
-	.string "Humph! I believe I may have said\n"
-	.string "something deep and profound!\p"
-	.string "I shall leave you in good spirits!$"
+	.string "わたしは‥‥　{STR_VAR_1}だ\pひとは　わたしを　たつじんと　よぶ\nだが　わたしは　わかっている\lわたしだけの　ちから　では\lたつじん　には　なれない　ことを\pポケモンの　ちからが　あってこそ\nトレーナーは　たつじんに　なれる！\pうむ‥‥！　わたしは　いま\nすごく　いいことを　いった　きがする！\lきもちがよい　ままに　わかれよう！$"
 
 MatchCall_PersonalizedText31::
-	.string "It's {STR_VAR_1}.\n"
-	.string "I'm glad to chat with you!\p"
-	.string "I am feeling alive and refreshed\n"
-	.string "soaking in this hot-spring tub.\p"
-	.string "I've been battling young TRAINERS\n"
-	.string "since we met, but you're still\l"
-	.string "the best of the lot.\p"
-	.string "I imagine you'll become an EXPERT\n"
-	.string "in your old age! Ohohoho…$"
+	.string "{STR_VAR_1}　じゃよ\nおんせんに　つかって　ごきげんだからねぇ\lこうして　おはなし　できて　うれしいよ！\pあれから　なんにんか\nわかい　トレーナーさんと　たたかったが\lおまえさんが　いちばん　つよかったよ！\pきっと　としを　とったら\nたつじんに　なるじゃろうな！\lおっほっほっほ‥‥$"
 
 MatchCall_PersonalizedText32::
-	.string "Yay! This is {STR_VAR_1}!\n"
-	.string "What's up?\p"
-	.string "I might be imagining this, but when\n"
-	.string "I win battles, my shorts seem to\l"
-	.string "feel, like, better. Materially.\p"
-	.string "What do I mean by that?\n"
-	.string "It's kind of hard to explain, but…\l"
-	.string "How would I say this now…\l"
-	.string "My shorts feel silkier!\p"
-	.string "And when I battled you, {PLAYER}{KUN},\n"
-	.string "my shorts felt icky and coarse.\p"
-	.string "… … … … … …\n"
-	.string "You didn't really believe that?\l"
-	.string "Ehehehe, that's all! Bye now!$"
+	.string "わーい！　{STR_VAR_1}でーす！\nげんきー？\pボクが　ポケモン　かてる　ときって\nきのせいかも　しれないけど\lたんパンの　ちょうしが　いいんだ！\pえ　どういうこと　かって？\nうーん　うまく　せつめい　できないけど\lなんていう　のかな‥‥\lはき　ごこちが　サラっと　してるんだ！\pで　{PLAYER}{KUN}と　しょうぶの　ときは\nだいたい　ベタっと　してるんだよね‥‥\p‥‥　‥‥　‥‥\nボクの　はなし　しんじた？\lえへへへ　じゃあね　バイバーイ！$"
 
 MatchCall_PersonalizedText33::
-	.string "Ahoy!\n"
-	.string "{STR_VAR_1} here!\p"
-	.string "As always, I'm fishing with wild\n"
-	.string "abandon!\p"
-	.string "Are there other places I can fish\n"
-	.string "than the sea and rivers?\p"
-	.string "I get these powerful urges to\n"
-	.string "fish just about anywhere!\p"
-	.string "Oh, gosh, darn it!\n"
-	.string "My line's tangled up!\p"
-	.string "Gotta go!\n"
-	.string "Find me some new fishing spots!$"
+	.string "うおーい！\n{STR_VAR_1}だぞーっ！\lきょうも　ごうかいに\lつりを　たのしんで　いるぞーっ！\pうみ　か　かわ　いがいに\nつりが　できる　ばしょって　ないかーっ？\lどこでも　つりが　したくって\lうずうずするんだーっ！\pおっと　つりいとが　からまった！\nじゃ　つりが　できるところ\lさがしといてくれーっ！　またなーっ！$"
 
 MatchCall_PersonalizedText34::
-	.string "Hey, there! It's {STR_VAR_1}.\n"
-	.string "Are you taking it casually?\p"
-	.string "Ever since I was a kid, you know,\n"
-	.string "I've always been placid, huh?\p"
-	.string "I never was much for getting all\n"
-	.string "stressed or rushing things.\p"
-	.string "But wouldn't you know it,\n"
-	.string "I'm now a TRIATHLETE.\p"
-	.string "You just can't tell where life will\n"
-	.string "take you, if you get my drift.\p"
-	.string "You're a TRAINER now, but who\n"
-	.string "knows what the future holds, huh?\p"
-	.string "Imagine yourself as a teacher,\n"
-	.string "or maybe an artist. Cool, huh?\p"
-	.string "But, hey, be cool. Take it casual.\n"
-	.string "See you around.$"
+	.string "やあ！　{STR_VAR_1}　だけど\nどう　のんびり　やっている　かい？\pボクはさ　むかしから\nあせったり　いそいだり　するのが\lにがて　なんだよね\lそれでも　なぜか　いまは\lトライアスリートを　やっている‥‥\pじんせい　なにが　おこるか\nわからないって　ヤツだな！　はは\pキミも　いまは　トレーナーだけど\nしょうらいは　せんせい　とか　えかき　とか\lよそうも　つかない　ことを\lやって　いるの　かもな！\pまー　のんびり　やれよ！\nじゃあなー$"
 
 MatchCall_PersonalizedText35::
-	.string "This is {STR_VAR_1}!\n"
-	.string "I'm cycling right now.\p"
-	.string "I love swimming and running,\n"
-	.string "but cycling is my first love!\p"
-	.string "It makes my whole body feel as if\n"
-	.string "I'm one with the wind.\p"
-	.string "It exhilarates me as if I were\n"
-	.string "flying!\p"
-	.string "Okay! Today, I'm going to set a new\n"
-	.string "CYCLING ROAD record!\p"
-	.string "You should make the challenge, too!\n"
-	.string "See you!$"
+	.string "{STR_VAR_1}よ！\nいま　じてんしゃに　のっているわ！\pわたし　すいえいも　はしるのも　すきだけど\nじてんしゃが　いちばん　すきなの！\lだって　からだに　かぜを\lたくさん　かんじる　ことが　できるでしょ？\lそらをとぶ　みたいで　きもちいいのよ！\pよーし　きょうこそ　サイクリングロードで\nしんきろくを　だすわっ！\lあなたも　ちょうせん　しに　きなさいよ！\lじゃあねーっ$"
 
 MatchCall_PersonalizedText36::
-	.string "Yo, this is {STR_VAR_1}! I'm smack\n"
-	.string "in the middle of a triathlon!\p"
-	.string "But, hey, I've always got time to\n"
-	.string "shoot the breeze!\p"
-	.string "Working out with POKéMON feels\n"
-	.string "mighty good!\p"
-	.string "Without exchanging words, we synch\n"
-	.string "as if we shared a heart.\p"
-	.string "It's inspiring!\p"
-	.string "Gasp… Chatting while running…\n"
-	.string "I'm getting run down…\l"
-	.string "Gasp… Have…to…go…$"
+	.string "よお！　トライアスロンの　まっさいちゅうの\n{STR_VAR_1}だけど\lさくっと　せけんばなし　でも　どうだい！\pポケモンと　いっしょに　あせを　ながすと\nすごく　きもちいいぜ！\lことばに　ださなくったって\lふたりの　こころが　つうじあうんだ\lあれは　ちょっと　かんどう　するなあ！\pはあはあ‥　はしりながら　はなしてたら\nたいりょくが　なくなった！\lはあはあ　わるいけど　こんどな！$"
 
 MatchCall_PersonalizedText37::
-	.string "Hi, it's {STR_VAR_1}.\n"
-	.string "If you want to improve endurance,\l"
-	.string "high-altitude training is it!\p"
-	.string "Try running on a mountaintop.\n"
-	.string "You'll be gasping in no time!\p"
-	.string "I'm getting oxygen starved, too!\n"
-	.string "See you!$"
+	.string "こんにちは　{STR_VAR_1}よ\nじきゅうりょく　を　つけるには\lやっぱり　たかい　ところが　いいわね！\pやまの　てっぺん　とかで\nはしり　まわると\lすぐに　いきが　きれるのよ！\pああ　わたしも　いきが　きれそう\nじゃあ　またね！$"
 
 MatchCall_PersonalizedText38::
-	.string "Oh, it's {STR_VAR_1}, hello.\p"
-	.string "I've been swimming a lot but I still\n"
-	.string "can't seem to reach EVERGRANDE.\p"
-	.string "Maybe I'm just going in circles.\p"
-	.string "No, no, that can't be possible.\n"
-	.string "Wahahaha.\l"
-	.string "Take care!$"
+	.string "ああ　{STR_VAR_1}　です\nあれから　だいぶ　およいだけど\lサイユウシティには　まだ　つかないのかなあ\pもしかして　おなじ　ところを\nぐるぐる　まわってるだけ　だったりして\pいや　まさか　そんなこと　ないよな\nわはははは\lじゃあ　また！$"
 
 MatchCall_PersonalizedText39::
-	.string "Hey, it's {STR_VAR_1}…\n"
-	.string "Whoops!\p"
-	.string "Splash!\p"
-	.string "Blug-blug-blug-blug…\p"
-	.string "Sploosh!\p"
-	.string "Whiff-whiff! Whiff-whiff!\p"
-	.string "Hey! Sorry about that!\n"
-	.string "I just put on some suntan oil.\p"
-	.string "So my POKéNAV went whoopsy\n"
-	.string "out of my hand into the water!\p"
-	.string "But, boy, DEVON's POKéNAV is built\n"
-	.string "tough. It survived that dunking!\p"
-	.string "Anyways, I'm busy sunbathing,\n"
-	.string "so let's chat another time.$"
+	.string "ああ　{STR_VAR_1}　ですけ‥‥\pボチャン\pブクブクブク‥‥‥\pザバー\pブンブン\p‥‥ごッ　ごめん！\nいま　オイルを　ぬった　てで\lポケギアを　もってたら\lうみに　おとして　しまったんだ！\pうみに　おとしても　こわれないなんて\nデボンの　ポケギアって　すげーな！\lじゃ　にっこうよくの　つづきを　するんで\lまたこんど　はなそうぜ！$"
 
 MatchCall_PersonalizedText40::
-	.string "Hello, this is {STR_VAR_1}.\p"
-	.string "Out of the three triathlon events,\n"
-	.string "I like swimming best.\p"
-	.string "But if I stay in the sea too long,\n"
-	.string "won't I get all prune-like?\p"
-	.string "Ooh, triathlon is such a grueling\n"
-	.string "test of human endurance! Bye!$"
+	.string "トライアスロンの　なかでも\nすいえいが　だいすきな　{STR_VAR_1}　です\pでも　あんまり　ながいこと\nうみに　いると\lからだが　ふやけちゃわないかなあ\pやっぱり　トライアスロンは\nかこくな　レースよね！\lじゃ　またね！$"
 
 MatchCall_PersonalizedText41::
-	.string "Hello, {PLAYER}{KUN}.\n"
-	.string "{STR_VAR_1} here.\p"
-	.string "How are your POKéMON doing?\p"
-	.string "My DRAGON POKéMON appear to be\n"
-	.string "in peak form. Bye for now.$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}だ\pきみの　ポケモンの\nちょうしは　どうだい？\pぼくの　ドラゴンポケモンたちも\nちょうし　よさそうだよ\lじゃあ　また$"
 
 MatchCall_PersonalizedText42::
-	.string "{STR_VAR_1} here.\p"
-	.string "My {STR_VAR_2} has grown even more\n"
-	.string "tough than that last time.\p"
-	.string "I'm not going to lose again to you.\n"
-	.string "You wait till next time!\p"
-	.string "See you around!$"
+	.string "{STR_VAR_1}だ\nおれの　{STR_VAR_2}\lあれから　いちだんと　つよくなったぜ！\pつぎ　キミと　しょうぶ　するときは\nまけない　からな！\pじゃあ　またな！$"
 
 MatchCall_PersonalizedText43::
-	.string "It is {STR_VAR_1} here.\p"
-	.string "I have continued with my studies\n"
-	.string "in the art of concealment.\p"
-	.string "But I have been too successful.\n"
-	.string "No one has been able to find me.\l"
-	.string "My success makes me lonely…\p"
-	.string "Like smoke I disappear!\n"
-	.string "Farewell!$"
+	.string "{STR_VAR_1}で　ござる\nかくれかたの　けんきゅうを\lつづけて　いるんだけど\pうまく　かくれすぎると\nだれにも　みつけて　もらえないで　ござる\lそれは　ちょっと　さびしいで　ござるなあ\pそれでは　これにて　どろん！$"
 
 MatchCall_PersonalizedText44::
-	.string "This is {STR_VAR_1}.\n"
-	.string "I kept up my training since we met.\p"
-	.string "My {STR_VAR_2} is getting pretty\n"
-	.string "tough.\p"
-	.string "Training on a beach is effective,\n"
-	.string "just as I thought. Bye now!$"
+	.string "{STR_VAR_1}よ\nあれから　しゅぎょうを　かさねて\pわたしの　{STR_VAR_2}も\nけっこう　つよく　なってきたわよ\pやっぱり　すなはまでの　しゅぎょうは\nこうかてき　だわ！\lじゃあ　また！$"
 
 MatchCall_PersonalizedText45::
-	.string "How do you do?\n"
-	.string "This is {STR_VAR_1}.\p"
-	.string "I wonder when this yucky volcanic\n"
-	.string "ash will stop falling?\p"
-	.string "If it gets too deep, it will cover\n"
-	.string "up the pattern on my parasol…\p"
-	.string "Let's promise to meet again!$"
+	.string "こんにちは　{STR_VAR_1}です\nかざんばい　いつになったら\lおさまるの　かしら\pあんまり　つもっちゃうと\nパラソルの　がらが\lみえなく　なっちゃうのに‥‥\pそれでは　また\nおあい　しましょう$"
 
 MatchCall_PersonalizedText46::
-	.string "Hi, {STR_VAR_1} here.\p"
-	.string "Did you know that it's easier to\n"
-	.string "float in the sea than a pool?\p"
-	.string "Just by lying still, your body will\n"
-	.string "float on its own.\p"
-	.string "But if you float for too long,\n"
-	.string "watch that you don't get carried\l"
-	.string "off too far out.\p"
-	.string "…Where am I, anyway?\n"
-	.string "I'd better go!$"
+	.string "{STR_VAR_1}　でーす\pねえねえ！\nうみって　プールと　くらべて\lうかびやすいって　しってた？\pこうやって　からだを　よこに　すれば\lかってに　うくのよ\pでも　あんまり　ながく　うかんでると\nおきに　ながされるから\lきを　つけないと　だめよ\p‥‥あれ？　ここ　どこかしら‥‥\nじゃ　じゃあ　またね！$"
 
 MatchCall_PersonalizedText47::
-	.string "Oh, {PLAYER}{KUN}, hello!\n"
-	.string "This is {STR_VAR_1}.\l"
-	.string "I'm up in the mountains now.\p"
-	.string "But the ground is too bumpy.\n"
-	.string "I can't pitch my tent here…\p"
-	.string "Oh, I had a brilliant idea!\p"
-	.string "Maybe I can get my POKéMON to tamp\n"
-	.string "the ground flat here!\p"
-	.string "I'm going to try that!\n"
-	.string "Bye-bye!$"
+	.string "あ　{PLAYER}{KUN}　こんにちは！\n{STR_VAR_1}　です\pここって　じめんが　でこぼこ　してるから\nテント　はれないのよね‥‥\lせっかく　やまに　きたのに‥‥\pあ！　いいこと　おもいついた！\nポケモンで　ここを　たいらに\lできないかしら？\pよーし　がんばっちゃおう！\nじゃあ　またね！$"
 
 MatchCall_PersonalizedText48::
-	.string "Oh, hi, hi, this is {STR_VAR_1}!\p"
-	.string "I'm raising POKéMON with LIV!\n"
-	.string "We're trying very hard!\p"
-	.string "If we try harder, can we become\n"
-	.string "number one? Bye-bye!$"
+	.string "あ　こんにちは\n{STR_VAR_1}　でーす\pルミと　いっしょに　がんばって\nポケモン　そだててるの！\pもっと　がんばったら\nいちばんに　なれるかなあ？\lじゃあ　またねー！$"
 
 MatchCall_PersonalizedText49::
-	.string "{STR_VAR_1} here!\p"
-	.string "I'm a SAILOR, but I'm not on a boat\n"
-	.string "now.\p"
-	.string "It makes me wonder--what should\n"
-	.string "a SAILOR on land be called?\p"
-	.string "That's what I've been thinking\n"
-	.string "while staring out across the waves.\p"
-	.string "All right, next time!$"
+	.string "{STR_VAR_1}だ！\pオレさまは　ふなのり　だが\nいまは　ふねに　のっていない\pふねに　のっていない　ふなのりは\nなんと　よべば　いいだろうか！\pうみを　みながら\nそんな　ことを　かんがえて　いるのだ！\lじゃあ　またな！！$"
 
 MatchCall_PersonalizedText50::
-	.string "It's {STR_VAR_1}.\n"
-	.string "So? Get any more POKéMON?\p"
-	.string "If you catch a new POKéMON,\n"
-	.string "you have to come show me.\p"
-	.string "I won't whine for it, honest.\n"
-	.string "I'll be waiting. See you.$"
+	.string "{STR_VAR_1}　だよ\nどう？　ポケモン　ふえた？\pあたらしい　ポケモン　つかまえたら\nまた　みせに　きてくれよ\pちょうだいって　いわないからさ\nまってるよ　じゃあね$"
 
 MatchCall_PersonalizedText51::
-	.string "This is {STR_VAR_1}.\p"
-	.string "Are you raising your POKéMON\n"
-	.string "in the optimal way?\p"
-	.string "The air is clean where I am.\n"
-	.string "It's the perfect environment for\l"
-	.string "raising POKéMON.\p"
-	.string "If you're going to focus on raising\n"
-	.string "POKéMON, you should come out to\l"
-	.string "{STR_VAR_2}. Take care now.$"
+	.string "{STR_VAR_1}だ\nポケモン　ちゃんと　そだててるか？\pここは　くうきも　きれいだし\nポケモンを　そだてるには\lぜっこうの　かんきょう　なんだよな\pきみも　ポケモンを　そだてる　ことに\nせんねん　する　ときは\l{STR_VAR_2}に　くると　いいぞ\lじゃあ　またな$"
 
 MatchCall_PersonalizedText52::
-	.string "Hi, this is {STR_VAR_1}.\p"
-	.string "I gave a ポロック to my {STR_VAR_2}.\n"
-	.string "It seemed to enjoy it very much.\p"
-	.string "It looks like POKéMON have their\n"
-	.string "likes and dislikes with ポロックS.\p"
-	.string "I find that quite fascinating.\n"
-	.string "Please do take care.$"
+	.string "{STR_VAR_1}です\nわたしの　{STR_VAR_2}に\pポロック　あげたんですよ\nとても　よろこんでた　みたい\pポケモンに　よって\nポロックの　すききらいが　あるみたいなの\pおもしろい　ですよね\nでは　ごきげんよう$"
 
 MatchCall_PersonalizedText53::
-	.string "{STR_VAR_1} here.\p"
-	.string "If you cooperate with POKéMON,\n"
-	.string "one can be comfortable in the wild.\p"
-	.string "Everyone should realize that and\n"
-	.string "cooperate with POKéMON more.\p"
-	.string "That would be ideal.\n"
-	.string "I really think so.\p"
-	.string "I think you're on the right track!\n"
-	.string "Catch you later!$"
+	.string "{STR_VAR_1}だ\nポケモンと　きょうりょく　すれば\lしぜんの　なかでも\lかいてきに　くらせる　ものだよ\pみんな　それに　きが　ついて\nもっと　ポケモンと\lきょうりょく　できるように　なれば\lいいのにな！\pきみは　けっこう　いいセン\nいってると　おもうよ！\lじゃ　またな！$"
 
 MatchCall_PersonalizedText54::
-	.string "Hi, it's {STR_VAR_1}. You know,\n"
-	.string "the TRAINER who's always prepared!\p"
-	.string "{PLAYER}{KUN}, do you have enough items?\n"
-	.string "Are your POKéMON fit for action?\p"
-	.string "Keeping everything perfect around\n"
-	.string "you all the time is the secret to\l"
-	.string "keeping your journey going.\p"
-	.string "I'd better go check my own\n"
-	.string "supplies! Be vigilant!$"
+	.string "いつも　ぼうけんの　じゅんびを\nおこたらない　{STR_VAR_1}よ！\p{PLAYER}{KUN}　どうぐは　たりてる？\nポケモンの　たいちょうは　バッチリ？\pじぶんの　みの　まわりを\nつねに　かんぺきに　しておくことが\lたびを　ながく　つづける　ひけつ　よ！\pわたしも　じぶんの　どうぐを\nかくにん　するわ！　またね！$"
 
 MatchCall_PersonalizedText55::
-	.string "It's {STR_VAR_1}!\n"
-	.string "It's {STR_VAR_1}!\p"
-	.string "{STR_VAR_2} is a very busy\n"
-	.string "thoroughfare, so I get challenged\l"
-	.string "by all kinds of TRAINERS every day.\p"
-	.string "Today, I won five battles and lost\n"
-	.string "only three!\p"
-	.string "How did you do today?\n"
-	.string "Tell me about it next time, okay?$"
+	.string "{STR_VAR_1}だよ　{STR_VAR_1}だよー！\p{STR_VAR_2}　って\nひとどおりが　はげしいから\lまいにち　いろんな　ひとに\lしょうぶを　もうしこまれるの！\pきょうはねえ　５にんに　かって\n３にんに　まけたわ！\lあなたのほうは　どうだった？\lこんど　きかせてねっ！　じゃあね$"
 
 MatchCall_PersonalizedText56::
-	.string "It's me, {STR_VAR_1}.\p"
-	.string "I'm popular because I have lots\n"
-	.string "of BUG POKéMON, right?\p"
-	.string "Well, I took a bunch of my fave\n"
-	.string "bugs to school today.\p"
-	.string "This girl I like started crying!\n"
-	.string "Go ahead and laugh if you want.\p"
-	.string "I have to try teaching her what\n"
-	.string "makes BUG POKéMON so appealing.\p"
-	.string "Snivel…\n"
-	.string "See you!$"
+	.string "むしポケモンを　いっぱい　もってて\nにんきものの　{STR_VAR_1}　だけど！\p‥‥きょう　がっこうに\nおきにいりの　むしポケモンを\lいっぱい　つれて　いったら\lすきな　おんなのこに　なかれ　ちゃった‥‥\lうう　わらいたければ　わらって　くれよ\pぼくは　むしポケモンの　よさを\nあのコに　わかって　もらえるまで\lがんばるんだ　からね！\pグッスン　じゃーな！$"
 
 MatchCall_PersonalizedText57::
-	.string "Hah! Hah! Hah! Hah!\p"
-	.string "Hi! It's {STR_VAR_1}! Hah! Hah!\p"
-	.string "Trying to chat…\n"
-	.string "While climbing…\l"
-	.string "Is harsh exercise… Hah! Hah!\p"
-	.string "Urgh! Oof…\n"
-	.string "It's steeper now…\l"
-	.string "We'll chat…another time…\l"
-	.string "Hah! Hah! Hah!$"
+	.string "はっ　ほっ　はっ　ほっ\pやあ！　{STR_VAR_1}です！　はっ　ほっ\pやま‥‥のぼり　しながらの　おしゃべりも\nなかなか　どうして‥‥　はっ　ほっ\lトレーニングに　なるなあ\pふっ　くっ‥‥\nおっと　のぼりが　きつく　なってきた\lま　また　こんど‥‥　ゆっくり　はなそう！\lはっ　ほっ　はっ‥‥$"
 
 MatchCall_PersonalizedText58::
-	.string "Oh, hi!\p"
-	.string "I'm still searching for treasures\n"
-	.string "with KIRA!\p"
-	.string "Maybe there isn't any treasure\n"
-	.string "here at all…\p"
-	.string "But the important thing is for me\n"
-	.string "to search alongside KIRA.\p"
-	.string "Oh, hey, KIRA!\n"
-	.string "Wh-why are you angry?\p"
-	.string "I'm not ignoring you, honey!\n"
-	.string "You're my one and only!\p"
-	.string "…{PLAYER}, I have to go, bye!$"
+	.string "や　や　どうも！\nいま　ナツと　おたから　さがしててさ！\pおたから　なんて　もしかしたら\nほんとうは　ないのかも　しれないけど‥‥\pナツと　おたからを　ふたりで　さがす\nって　ことが　だいじ　なんだよね\p‥‥て　あれ　ナツ？\nな　なんで　おこってるの？\lほっといて　ゴメンね\lもちろん　キミが　いちばん　だいじだよぉ\lわかっている　だろう？\pじ　じゃ‥‥　{PLAYER}さんさようなら$"
 
 MatchCall_PersonalizedText59::
-	.string "This is {STR_VAR_1}!\p"
-	.string "I went to DEWFORD's GYM again\n"
-	.string "for training.\p"
-	.string "BRAWLY, the GYM LEADER, seems\n"
-	.string "to be tougher now.\p"
-	.string "Something about being toughened\n"
-	.string "by the wild waves…\p"
-	.string "But he's still as cool as ever.\n"
-	.string "The ladies adore him!\l"
-	.string "It makes me envious, frankly.\p"
-	.string "I wonder… Is his friend BRUNO\n"
-	.string "the same way as BRAWLY?\p"
-	.string "You know, all sweaty or smelly,\n"
-	.string "and prone to calling people\l"
-	.string "“big wave,” that sort of thing.\p"
-	.string "But, hey, this jealousy thing isn't\n"
-	.string "very seemly, is it?\p"
-	.string "Forget this chat ever happened,\n"
-	.string "how about it? So long!$"
+	.string "じぶんは　{STR_VAR_1}だ！\nしゅぎょうの　ために　また\lムロの　ポケモンジムに　いってきた！\pジムリーダーの　トウキは\nあらなみに　もまれ　つよくなった！\lなのに　ちっとも　あせくさく　ないし\lもてもてで　しょうじき　くやしい！\pなかまの　シバ　という　おとこも\nきっと　あせくさく　なくて\lビッグウェーブ　だとか　ボク　だとか\lさわやかに　いったり　するのだろう！\p‥‥やきもちは　みぐるしいな！\nすまん　わすれて　くれ！　オスっ！$"
 
 MatchCall_PersonalizedText60::
-	.string "It's a pleasure to chat with\n"
-	.string "a young TRAINER like you.\p"
-	.string "I imagine that you will continue to\n"
-	.string "enjoy POKéMON whatever your age.\p"
-	.string "Wouldn't it be good if you had\n"
-	.string "a partnership like ours?\p"
-	.string "Of course, {PLAYER}{KUN}, you already\n"
-	.string "enjoy the trust and companionship\l"
-	.string "of your POKéMON now.\p"
-	.string "You have the makings of long and\n"
-	.string "enduring relationships already!\p"
-	.string "Hahaha!\n"
-	.string "Never be discouraged!$"
+	.string "わかい　トレーナーさんと\nおはなし　できて　うれしい　のう\pきみも　もちろん\nなんさいに　なっても　ポケモンを\lがんばる　つもり　じゃろう？\lその　ときには　わしらのように\lだれか　あいてが　いると　いいのう！\pまあ　{PLAYER}{KUN}は　いまだって\nポケモンに　しんらい　されて\lずっと　がんばって　おるからのう\pりっぱな　きんこんしきに　なれる\nそしつは　バッチリじゃ！\lはっはっはっ　がんばるのじゃよ！$"
 
 MatchCall_PersonalizedText61::
-	.string "Hi, this is {STR_VAR_1}!\n"
-	.string "We just won a battle!\p"
-	.string "We don't win often, but it was this\n"
-	.string "cool SWIMMER guy.\p"
-	.string "My sister was steamed!\p"
-	.string "She wanted to pretend that she\n"
-	.string "was weak to make an impression!\p"
-	.string "She always chews me out whether\n"
-	.string "we win or lose!\p"
-	.string "{PLAYER}{KUN}, can you say something\n"
-	.string "to her next time?\p"
-	.string "Okay, see you!$"
+	.string "{STR_VAR_1}です！\nさっき　ボクたち　めずらしく\lかいパンの　おにいさんに　かったんだ！\lでも　かっこいい　ひとだった　から‥‥\pせっかく　かよわい　ところを\nみせようと　したのに！\pって　ねえちゃんに　おこられた‥‥\pどーせ　かっても　まけても\nおこられるんだ　ボクは！\l{PLAYER}{KUN}も　こんど\lなんとか　いって　やって！\pじゃ　またねー！$"
 
 MatchCall_PersonalizedText62::
-	.string "{STR_VAR_1} here, yes.\n"
-	.string "I headed out to sea yesterday.\p"
-	.string "I had been hoping to find a new\n"
-	.string "ruin to explore.\p"
-	.string "But the tides somehow seemed to\n"
-	.string "carry me back where I started.\p"
-	.string "I'm still weak at battling, too…\n"
-	.string "Feel free to mock me…\l"
-	.string "But I won't give up.\p"
-	.string "My day will come when I discover\n"
-	.string "a new ruin!\p"
-	.string "That's all I have to say!\n"
-	.string "Farewell for now!$"
+	.string "{STR_VAR_1}だよ　うん‥‥\nきのうは　いせきを　もとめて\lちがう　うみに　でようと　したら\lみちに　まよってしまったよ\pうみを　めぐり　めぐって\nきがついたら　また　もとの　ばしょさ\pあいかわらず　しょうぶも　よわいし\nもう　わらって　くれよ‥‥\pまあ　わしは　あきらめんぞ\nいつのひか　いせきを　みつけたら\lわしの　じだいが　くるだろう　からな！\pそういった　わけで\nきょうは　これで　さらばだ！$"
 
 MatchCall_PersonalizedText63::
-	.string "Ahoy there!\n"
-	.string "It's me, {STR_VAR_1}!\l"
-	.string "I'm out on ROUTE 108 now!\l"
-	.string "In other words, where I always am!\p"
-	.string "Today, a gorgeous SWIMMER \n"
-	.string "swam by me!\p"
-	.string "So I startled her with a shout!\p"
-	.string "And she gave me a nasty glare!\p"
-	.string "That's all from ROUTE 108!\n"
-	.string "Brought to you by {STR_VAR_1}!$"
+	.string "やあー　きみーっ！\n{STR_VAR_1}だー！\lわたしは　いまー\l１０８ばんすいどうに　きているーっ！\pつまり　いつもと　おなじ　ところだー！\pきょうは　めの　まえを\nビキニのおねえさんが　とおったからーっ\lおおごえで　おどかして　みたーっ！\pそしたら　いやな　かおを　されたー！\pいじょう　１０８ばんすいどう　から\n{STR_VAR_1}が　おつたえ　したー！$"
 
 MatchCall_PersonalizedText64::
-	.string "It's {STR_VAR_1}!\p"
-	.string "I'm kind of busy, but I figured\n"
-	.string "I should let you know that I've\l"
-	.string "beaten five TRAINERS again today.\p"
-	.string "If I keep this pace up, I can\n"
-	.string "probably beat you next time.\p"
-	.string "I think we'll be good rivals,\n"
-	.string "you and I. Good-bye for now!$"
+	.string "{STR_VAR_1}よ！\nいま　いそがしいんだけど\lきょうは　もう\l５にんの　トレーナーを　たおしたから\lあなたにも　いちおう　ほうこく　するわ！\pこの　ちょうし　だと\nつぎは　たぶん　あなたに　かてるわね！\lわたしたち　いい　ライバルとして\lやって　いけそうね‥‥\lじゃあね　バイ！$"
 
 MatchCall_BattleFrontierStreakText1::
-	.string "Hi! This is {STR_VAR_1}.\n"
-	.string "I heard the news!\p"
-	.string "They say you did excellent at\n"
-	.string "the {STR_VAR_2}.\p"
-	.string "It's awesome, {STR_VAR_3} straight wins?\n"
-	.string "See you!$"
+	.string "こんにちは　{STR_VAR_1}　です！\nきいたよ！\p{STR_VAR_2}　で\nすごい　かつやく　したんだって？\p{STR_VAR_3}れんしょう　って　すごいなあ\nじゃあ　またね！$"
 
 MatchCall_BattleFrontierStreakText2::
-	.string "Hello, it's {STR_VAR_1}!\n"
-	.string "I heard about you!\p"
-	.string "They said you won {STR_VAR_3} straight\n"
-	.string "battles at the {STR_VAR_2}.\p"
-	.string "That's special! I should try\n"
-	.string "harder, too! See you!$"
+	.string "こんにちは　{STR_VAR_1}　でーす\n{STR_VAR_2}　で\l{STR_VAR_3}れんしょう　したって　きいたわよ！\pすっごーい！　わたしも　がんばろうっと！\nじゃあ　またね！$"
 
 MatchCall_BattleFrontierStreakText3::
-	.string "Hey there, {PLAYER}!\n"
-	.string "It's me, {STR_VAR_1}.\p"
-	.string "I heard you went on a tear at\n"
-	.string "the {STR_VAR_2}!\p"
-	.string "A big {STR_VAR_3}-win streak…\n"
-	.string "That is a big record, isn't it?\p"
-	.string "I'd better get it together, too!\n"
-	.string "Catch you soon!$"
+	.string "おう！　{PLAYER}！\n{STR_VAR_1}だぞ！\p{STR_VAR_2}　で\nおおあばれ　したらしいな！\p{STR_VAR_3}れんしょう　って\nすごい　きろく　なんだろ？\pおれも　まけられねーな！\nじゃ　またな！$"
 
 MatchCall_BattleFrontierStreakText4::
-	.string "Hey, {PLAYER}{KUN}.\n"
-	.string "{STR_VAR_1} here. What's up?\p"
-	.string "There's a rumor going around that\n"
-	.string "you strung together {STR_VAR_3} straight\l"
-	.string "wins at the {STR_VAR_2}.\p"
-	.string "I'd better step it up, too.\n"
-	.string "See you!$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だけど　げんき　かい？\pうわさで　きいたんだけど\nきみ　{STR_VAR_2}で\l{STR_VAR_3}れんしょうも　したんだって？\pぼくも　がんばらなきゃな\nじゃあ　また$"
 
 MatchCall_BattleFrontierStreakText5::
-	.string "Hiya, {PLAYER}{KUN}!\n"
-	.string "It's {STR_VAR_1}.\p"
-	.string "You were at the {STR_VAR_2}\n"
-	.string "and won {STR_VAR_3} battles in a row?\l"
-	.string "Isn't that something!\p"
-	.string "I'd better work on my POKéMON more.\n"
-	.string "See you soon!$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　だよ\p{STR_VAR_2}で\n{STR_VAR_3}れんしょうも　したんだってね！\lすごいなあ\pぼくも　ポケモン　そだてなきゃ\nじゃあ　また$"
 
 MatchCall_BattleFrontierStreakText6::
-	.string "Hey, {PLAYER}{KUN}.\n"
-	.string "{STR_VAR_1} here. How are you?\p"
-	.string "By the way, I heard you pulled off\n"
-	.string "the feat of {STR_VAR_3} straight wins at\l"
-	.string "the {STR_VAR_2}.\p"
-	.string "That inspires me to focus on\n"
-	.string "raising my team.$"
+	.string "{PLAYER}{KUN}　かい？\nこんにちは　{STR_VAR_1}　だ\pそういえば　きみ\n{STR_VAR_2}で\l{STR_VAR_3}れんしょうも　したんだってね\pおれも　がんばって\nポケモンを　そだてるよ$"
 
 MatchCall_BattleFrontierStreakText7::
-	.string "…Er, {PLAYER}{KUN}?\n"
-	.string "{STR_VAR_1} here…\p"
-	.string "Oh, yeah, you were over at\n"
-	.string "the {STR_VAR_2}, right?\p"
-	.string "And you won {STR_VAR_3} battles in a row.\p"
-	.string "Oh, there goes a rare POKéMON!\n"
-	.string "I have to go!$"
+	.string "えーと　あ　{PLAYER}{KUN}？\n{STR_VAR_1}　だ・・・\pそういえば　{STR_VAR_2}　で\n{STR_VAR_3}れんしょう　したんだってね\pあ！　いま　めずらしい　ポケモンを\nみつけたから　じゃあ　また！$"
 
 MatchCall_BattleFrontierStreakText8::
-	.string "Oh, {PLAYER}{KUN}, how do you do?\n"
-	.string "This is {STR_VAR_1} speaking.\l"
-	.string "I hope you're doing well.\p"
-	.string "Oh, but, you are. I've heard that\n"
-	.string "you won {STR_VAR_3} matches in a row at\l"
-	.string "the {STR_VAR_2}.\p"
-	.string "That's very impressive!\n"
-	.string "I hope you stay successful.$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　です\pちょうしは　どうですか？\nそういえば　{STR_VAR_2}で\l{STR_VAR_3}れんしょうも　したんですって？\pすごいですね！\nつぎも　がんばってね$"
 
 MatchCall_BattleFrontierStreakText9::
-	.string "Oh, {PLAYER}{KUN}, hi there!\n"
-	.string "This is {STR_VAR_1}!\p"
-	.string "I heard! Your {STR_VAR_3}-win streak at\n"
-	.string "the {STR_VAR_2}!\p"
-	.string "That is so cool!\n"
-	.string "I'd better try harder, too!$"
+	.string "あら　{PLAYER}{KUN}！\nこんにちは　{STR_VAR_1}です！\pきいたわよ！　{STR_VAR_2}で\n{STR_VAR_3}れんしょうも　したって！\pすっごいねー\nわたしも　がんばらなくちゃ$"
 
 MatchCall_BattleFrontierStreakText10::
-	.string "Oh, {PLAYER}{KUN}, hello…\n"
-	.string "This is {STR_VAR_1}.\p"
-	.string "You won {STR_VAR_3} straight battles at\n"
-	.string "the {STR_VAR_2}?\p"
-	.string "That's quite the accomplishment.\n"
-	.string "I need to work harder.$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　です\p{STR_VAR_2}で\n{STR_VAR_3}れんしょうも　したんですって？\pすごいわねえ\nわたしも　がんばらなくちゃ$"
 
 MatchCall_BattleFrontierStreakText11::
-	.string "Ah, {PLAYER}{KUN}.\n"
-	.string "This is {STR_VAR_1}.\p"
-	.string "I hear you're the terror of\n"
-	.string "the {STR_VAR_2}?\p"
-	.string "You won, what, {STR_VAR_3} matches in\n"
-	.string "a row?\p"
-	.string "You're good, you.\n"
-	.string "I wonder how many I can win?$"
+	.string "やあやあ　{PLAYER}{KUN}\n{STR_VAR_1}だ\p{STR_VAR_2}で　だいかつやく　らしいなあ\n{STR_VAR_3}れんしょう　したんだって？\pすげえなあ　おれだったら\nなんれんしょう　できるのかな$"
 
 MatchCall_BattleFrontierStreakText12::
-	.string "Hello, {PLAYER}{KUN}.\n"
-	.string "It's me, {STR_VAR_1}.\l"
-	.string "Are you keeping well?\p"
-	.string "Someone passed on word about you.\n"
-	.string "How you won {STR_VAR_3} straight battles\l"
-	.string "at a place named {STR_VAR_2}?\p"
-	.string "That's quite the tale.\n"
-	.string "See you!$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃが　げんきかの？\pひとづてに　きいたのじゃが\n{STR_VAR_2}　とかいう　ところで\l{STR_VAR_3}れんしょうも　したらしいのう？\pすごい　はなし　だのう\nでは　またの$"
 
 MatchCall_BattleFrontierStreakText13::
-	.string "Ah, hello, {PLAYER}{KUN}!\n"
-	.string "This is {STR_VAR_1}!\l"
-	.string "I hope you've been keeping well.\p"
-	.string "They say you won {STR_VAR_3} straight\n"
-	.string "battles at the {STR_VAR_2}.\p"
-	.string "I admire your energy!\n"
-	.string "Bye now.$"
+	.string "{PLAYER}{KUN}　かい？\n{STR_VAR_1}　じゃが　げんきかの？\p{STR_VAR_2}で\n{STR_VAR_3}れんしょうも　したそうじゃのう\pげんきで　いいことじゃ\nでは　またのう$"
 
 MatchCall_BattleFrontierStreakText14::
-	.string "Oh, hi, {PLAYER}{KUN}.\n"
-	.string "This is {STR_VAR_1}.\p"
-	.string "I heard about you!\n"
-	.string "Didn't you just win {STR_VAR_3} battles in\l"
-	.string "a row at the {STR_VAR_2}?\p"
-	.string "You're an inspiration!\n"
-	.string "Bye-bye!$"
+	.string "あら　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　よ\pきいたわよ！\n{STR_VAR_2}で\l{STR_VAR_3}れんしょうも　したんですって？\pすごいわねえ　かんしん　しちゃうわ！\nじゃあ　またね$"
 
 MatchCall_BattleFrontierRecordStreakText1::
-	.string "Hi! This is {STR_VAR_1}.\n"
-	.string "I heard the news!\p"
-	.string "They say you did excellent at\n"
-	.string "the {STR_VAR_2}.\p"
-	.string "It's awesome--{STR_VAR_3} straight wins?\n"
-	.string "See you!$"
+	.string "こんにちは　{STR_VAR_1}　です！\nきいたよ！\p{STR_VAR_2}　で\nすごい　かつやく　したんだって？\p{STR_VAR_3}れんしょう　って　すごいなあ\nじゃあ　またね！$"
 
 MatchCall_BattleFrontierRecordStreakText2::
-	.string "Hello, it's {STR_VAR_1}!\n"
-	.string "I heard about you!\p"
-	.string "They said you won {STR_VAR_3} straight\n"
-	.string "battles at the {STR_VAR_2}.\p"
-	.string "That's special! I should try\n"
-	.string "harder, too! See you!$"
+	.string "こんにちは　{STR_VAR_1}　でーす\n{STR_VAR_2}　で\l{STR_VAR_3}れんしょう　したって　きいたわよ！\pすっごーい！　わたしも　がんばろうっと！\nじゃあ　またね！$"
 
 MatchCall_BattleFrontierRecordStreakText3::
-	.string "Hey there, {PLAYER}!\n"
-	.string "It's me, {STR_VAR_1}.\p"
-	.string "I heard you went on a tear at\n"
-	.string "the {STR_VAR_2}!\p"
-	.string "A big {STR_VAR_3}-win streak…\n"
-	.string "That is a big record, isn't it?\p"
-	.string "I'd better get it together, too!\n"
-	.string "Catch you soon!$"
+	.string "おう！　{PLAYER}！\n{STR_VAR_1}だぞ！\p{STR_VAR_2}　で\nおおあばれ　したらしいな！\p{STR_VAR_3}れんしょう　って\nすごい　きろく　なんだろ？\pおれも　まけられねーな！\nじゃ　またな！$"
 
 MatchCall_BattleFrontierRecordStreakText4::
-	.string "Hey, {PLAYER}{KUN}.\n"
-	.string "{STR_VAR_1} here. What's up?\p"
-	.string "There's a rumor going around that\n"
-	.string "you strung together {STR_VAR_3} straight\l"
-	.string "wins at the {STR_VAR_2}.\p"
-	.string "I'd better step it up, too.\n"
-	.string "See you!$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だけど　げんき　かい？\pうわさで　きいたんだけど\nきみ　{STR_VAR_2}で\l{STR_VAR_3}れんしょうも　したんだって？\pぼくも　がんばらなきゃな\nじゃあ　また$"
 
 MatchCall_BattleFrontierRecordStreakText5::
-	.string "Hiya, {PLAYER}{KUN}!\n"
-	.string "It's {STR_VAR_1}.\p"
-	.string "You were at the {STR_VAR_2}\n"
-	.string "and won {STR_VAR_3} battles in a row?\l"
-	.string "Isn't that something!\p"
-	.string "Me? I'd say I'm coming along.\n"
-	.string "See you soon!$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　だよ\p{STR_VAR_2}で\n{STR_VAR_3}れんしょうも　したんだってね！\lすごいなあ\pおれ？　おれは　まあ　ぼちぼちかなー\nじゃあ　またね$"
 
 MatchCall_BattleFrontierRecordStreakText6::
-	.string "Hey, {PLAYER}{KUN}.\n"
-	.string "{STR_VAR_1} here. How are you?\p"
-	.string "By the way, I heard you pulled off\n"
-	.string "the feat of {STR_VAR_3} straight wins at\l"
-	.string "the {STR_VAR_2}.\p"
-	.string "I'd better try harder myself!\n"
-	.string "See you soon!$"
+	.string "{PLAYER}{KUN}　かい？\nこんにちは　{STR_VAR_1}　だ\pそういえば　きみ\n{STR_VAR_2}で\l{STR_VAR_3}れんしょうも　したんだってね\pおれも　がんばらなきゃ！\nじゃあ　またね$"
 
 MatchCall_BattleFrontierRecordStreakText7::
-	.string "…Er, {PLAYER}{KUN}?\n"
-	.string "{STR_VAR_1} here…\p"
-	.string "Oh, yeah, you were over at\n"
-	.string "the {STR_VAR_2}, right?\p"
-	.string "And you won {STR_VAR_3} battles in a row.\p"
-	.string "Oh, there goes a rare POKéMON!\n"
-	.string "I have to go!$"
+	.string "えーと　あ　{PLAYER}{KUN}？\n{STR_VAR_1}　だ・・・\pそういえば　{STR_VAR_2}　で\n{STR_VAR_3}れんしょう　したんだってね\pあ！　いま　めずらしい　ポケモンを\nみつけたから　じゃあ　また！$"
 
 MatchCall_BattleFrontierRecordStreakText8::
-	.string "Oh, {PLAYER}{KUN}, how do you do?\n"
-	.string "This is {STR_VAR_1} speaking.\l"
-	.string "I hope you're doing well.\p"
-	.string "Oh, but, you are. I've heard that\n"
-	.string "you won {STR_VAR_3} matches in a row at\l"
-	.string "the {STR_VAR_2}.\p"
-	.string "That's very impressive!\n"
-	.string "I'd better work on my POKéMON, too!$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　です\pちょうしは　どうですか？\nそういえば　{STR_VAR_2}で\l{STR_VAR_3}れんしょうも　したんですって？\pすごいですね！　わたしも　がんばって\nポケモンを　そだてなきゃ$"
 
 MatchCall_BattleFrontierRecordStreakText9::
-	.string "Oh, {PLAYER}{KUN}, hi there!\n"
-	.string "This is {STR_VAR_1}!\p"
-	.string "I heard! Your {STR_VAR_3}-win streak at\n"
-	.string "the {STR_VAR_2}!\p"
-	.string "That is so cool!\n"
-	.string "I'd better try harder, too!$"
+	.string "あら　{PLAYER}{KUN}！\nこんにちは　{STR_VAR_1}です！\pきいたわよ！　{STR_VAR_2}で\n{STR_VAR_3}れんしょうも　したって！\pすっごいねー\nわたしも　がんばらなくちゃ$"
 
 MatchCall_BattleFrontierRecordStreakText10::
-	.string "Oh, {PLAYER}{KUN}, hello…\n"
-	.string "This is {STR_VAR_1}.\p"
-	.string "You won {STR_VAR_3} straight battles at\n"
-	.string "the {STR_VAR_2}?\p"
-	.string "That's quite the accomplishment.\n"
-	.string "I need to work harder.$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　です\p{STR_VAR_2}で\n{STR_VAR_3}れんしょうも　したんですって？\pすごいわねえ\nわたしも　がんばらなくちゃ$"
 
 MatchCall_BattleFrontierRecordStreakText11::
-	.string "Ah, {PLAYER}{KUN}.\n"
-	.string "This is {STR_VAR_1}.\p"
-	.string "I hear you're the terror of\n"
-	.string "the {STR_VAR_2}?\p"
-	.string "You won, what, {STR_VAR_3} matches in\n"
-	.string "a row?\p"
-	.string "You're good, you.\n"
-	.string "I wonder how many I can win?$"
+	.string "やあやあ　{PLAYER}{KUN}\n{STR_VAR_1}だ\p{STR_VAR_2}で　だいかつやく　らしいなあ\n{STR_VAR_3}れんしょう　したんだって？\pすげえなあ　おれだったら\nなんれんしょう　できるのかな$"
 
 MatchCall_BattleFrontierRecordStreakText12::
-	.string "Hello, {PLAYER}{KUN}.\n"
-	.string "It's me, {STR_VAR_1}.\l"
-	.string "Are you keeping well?\p"
-	.string "Someone passed on word about you.\n"
-	.string "How you won {STR_VAR_3} straight battles\l"
-	.string "at a place named {STR_VAR_2}?\p"
-	.string "That's quite the tale.\n"
-	.string "See you!$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃが　げんきかの？\pひとづてに　きいたのじゃが\n{STR_VAR_2}　とかいう　ところで\l{STR_VAR_3}れんしょうも　したらしいのう？\pすごい　はなし　だのう\nでは　またの$"
 
 MatchCall_BattleFrontierRecordStreakText13::
-	.string "Ah, hello, {PLAYER}{KUN}!\n"
-	.string "This is {STR_VAR_1}!\l"
-	.string "I hope you've been keeping well.\p"
-	.string "They say you won {STR_VAR_3} straight\n"
-	.string "battles at the {STR_VAR_2}.\p"
-	.string "I admire your energy!\n"
-	.string "Bye now.$"
+	.string "{PLAYER}{KUN}　かい？\n{STR_VAR_1}　じゃが　げんきかの？\p{STR_VAR_2}で\n{STR_VAR_3}れんしょうも　したそうじゃのう\pげんきで　いいことじゃ\nでは　またのう$"
 
 MatchCall_BattleFrontierRecordStreakText14::
-	.string "Oh, hi, {PLAYER}{KUN}.\n"
-	.string "This is {STR_VAR_1}.\l"
-	.string "I heard about you!\p"
-	.string "Didn't you just win {STR_VAR_3} battles in\n"
-	.string "a row at the {STR_VAR_2}?\p"
-	.string "You're an inspiration!\n"
-	.string "Bye-bye!$"
+	.string "あら　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　よ\pきいたわよ！\n{STR_VAR_2}で\l{STR_VAR_3}れんしょうも　したんですって？\pすごいわねえ　かんしん　しちゃうわ！\nじゃあ　またね$"
 
 MatchCall_BattleDomeText1::
-	.string "Hi! {PLAYER}?\n"
-	.string "Hello, this is {STR_VAR_1}!\l"
-	.string "I heard the news!\p"
-	.string "You became the champion at\n"
-	.string "the {STR_VAR_2} {STR_VAR_3} times?\p"
-	.string "It's awesome! I have to do better!\n"
-	.string "See you!$"
+	.string "あ！　{PLAYER}？\nこんにちは　{STR_VAR_1}　です！\pきいたよ！\n{STR_VAR_2}　で\p{STR_VAR_3}かい　も\nゆうしょう　したんだって？\pすごいね！　ぼくも　がんばらなきゃ！\nじゃあ　またね$"
 
 MatchCall_BattleDomeText2::
-	.string "Hello, it's {STR_VAR_1}!\n"
-	.string "I heard about you!\p"
-	.string "They said you won {STR_VAR_3} titles\n"
-	.string "at the {STR_VAR_2}.\p"
-	.string "That's super! I wonder if I can\n"
-	.string "become a champion?$"
+	.string "こんにちは　{STR_VAR_1}　でーす！\nきいたわよ！\p{STR_VAR_2}　で\n{STR_VAR_3}かい　も\lゆうしょう　したんですって？\pすごいわねー\nわたしも　ゆうしょう　できるのかな？$"
 
 MatchCall_BattleDomeText3::
-	.string "Hey there, {PLAYER}!\n"
-	.string "It's me, {STR_VAR_1}.\l"
-	.string "How's it going?\p"
-	.string "I heard you won events {STR_VAR_3} times\n"
-	.string "at the {STR_VAR_2}!\p"
-	.string "Make it one more next time!\n"
-	.string "Catch you soon!$"
+	.string "よう　{PLAYER}！\n{STR_VAR_1}だぞ　げんきかー？\p{STR_VAR_2}で　{STR_VAR_3}かいも\nゆうしょう　したって　きいたぞ\pつぎも　がんばれよなー\nじゃあ　またな$"
 
 MatchCall_BattleDomeText4::
-	.string "Hey, {PLAYER}{KUN}.\n"
-	.string "{STR_VAR_1} here.\p"
-	.string "I heard you became the champion\n"
-	.string "at the {STR_VAR_2} {STR_VAR_3} times.\p"
-	.string "Sounds like you're working hard.\n"
-	.string "I'll try to keep up!$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だ\p{STR_VAR_2}で　{STR_VAR_3}かいも\nゆうしょう　した　らしいね\pがんばってる　みたいだね\nぼくも　まけないように　しなきゃ$"
 
 MatchCall_BattleDomeText5::
-	.string "Hiya, {PLAYER}{KUN}!\n"
-	.string "It's {STR_VAR_1}.\p"
-	.string "I heard you won {STR_VAR_3} times\n"
-	.string "outright at the {STR_VAR_2}.\p"
-	.string "I'd better get with it, too!\n"
-	.string "See you soon!$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　だよ\pきいたよ　{STR_VAR_2}で\n{STR_VAR_3}かいも　ゆうしょう　したんだって？\pぼくも　がんばらなきゃ\nじゃあ　またね$"
 
 MatchCall_BattleDomeText6::
-	.string "Hey, {PLAYER}{KUN}?\n"
-	.string "{STR_VAR_1} here. How are you?\p"
-	.string "By the way, I heard you became\n"
-	.string "the champion {STR_VAR_3} times at\l"
-	.string "the {STR_VAR_2}.\p"
-	.string "I'd better raise my POKéMON before\n"
-	.string "you pull farther ahead.$"
+	.string "{PLAYER}{KUN}　かい？\nこんにちは　{STR_VAR_1}　だ\pそういえば　きみ\n{STR_VAR_2}で　{STR_VAR_3}かいも\lゆうしょう　したんだってね\pおれも　まけないように\nポケモンを　そだてなきゃな$"
 
 MatchCall_BattleDomeText7::
-	.string "{PLAYER}{KUN}?\n"
-	.string "{STR_VAR_1} here.\p"
-	.string "You were at the {STR_VAR_2}\n"
-	.string "and became the champ {STR_VAR_3} times?\p"
-	.string "That's neat. By the way, have you\n"
-	.string "caught any rare POKéMON lately?\p"
-	.string "Oh, is that right.\n"
-	.string "Okay, bye.$"
+	.string "{PLAYER}{KUN}？\nああ　{STR_VAR_1}　だけど\p{STR_VAR_2}で　ゆうしょうを\n{STR_VAR_3}かいも　したんだって？\pへー　ところで　さいきん\nめずらしい　ポケモン　つかまえた？\pあ　そう\nじゃあ　またね$"
 
 MatchCall_BattleDomeText8::
-	.string "Oh, {PLAYER}{KUN}, how do you do?\n"
-	.string "This is {STR_VAR_1} speaking.\l"
-	.string "I hope you're doing well.\l"
-	.string "Oh, but, you are.\p"
-	.string "I've heard that you won {STR_VAR_3} titles\n"
-	.string "at the {STR_VAR_2}.\p"
-	.string "I must raise my POKéMON like you.\n"
-	.string "See you again.$"
+	.string "こんにちは　{PLAYER}{KUN}\n{STR_VAR_1}　です\pげんき　ですか？\n{STR_VAR_2}で　{STR_VAR_3}かいも\lゆうしょう　したんですって？\pすごいですね！\nわたしも　がんばって\pポケモン　そだてないと！\nじゃあ　またね$"
 
 MatchCall_BattleDomeText9::
-	.string "Oh, {PLAYER}{KUN}, hi there!\n"
-	.string "This is {STR_VAR_1}!\p"
-	.string "I heard! You took the title\n"
-	.string "{STR_VAR_3} times at the {STR_VAR_2}!\p"
-	.string "That is so cool!\n"
-	.string "I'd better try harder, too!$"
+	.string "あら　{PLAYER}{KUN}！\nこんにちは　{STR_VAR_1}です！\p{STR_VAR_2}で\n{STR_VAR_3}かいも　ゆうしょう　したんだって？\pすっごいねー\nわたしも　がんばらなくちゃ$"
 
 MatchCall_BattleDomeText10::
-	.string "Oh, {PLAYER}{KUN}, hello.\n"
-	.string "This is {STR_VAR_1}.\p"
-	.string "You won {STR_VAR_3} straight times at\n"
-	.string "the {STR_VAR_2}?\p"
-	.string "That's quite the accomplishment.\n"
-	.string "I need to work harder.$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　です\p{STR_VAR_2}で\n{STR_VAR_3}れんしょうも　したんですって？\pすごいわねえ\nわたしも　がんばらなくちゃ$"
 
 MatchCall_BattleDomeText11::
-	.string "Ah, {PLAYER}{KUN}.\n"
-	.string "This is {STR_VAR_1}.\p"
-	.string "I hear you're the terror of\n"
-	.string "the {STR_VAR_2}?\p"
-	.string "You won, what, {STR_VAR_3} straight times\n"
-	.string "now?\p"
-	.string "I wonder if I can ever become\n"
-	.string "a champion?\p"
-	.string "…Pretty well impossible?\n"
-	.string "Well, see you!$"
+	.string "やあやあ　{PLAYER}{KUN}\n{STR_VAR_1}だ\p{STR_VAR_2}で\nだいかつやく　らしいなあ\l{STR_VAR_3}れんしょう　したんだって？\pすげえなあ　おれでも\nゆうしょう　できるのかな\p・・・　むりかな？\nじゃあ　またな$"
 
 MatchCall_BattleDomeText12::
-	.string "Hello, {PLAYER}{KUN}.\n"
-	.string "It's me, {STR_VAR_1}.\l"
-	.string "Are you keeping well?\p"
-	.string "You've won {STR_VAR_3} events at a place\n"
-	.string "named {STR_VAR_2}?\p"
-	.string "That's quite the tale.\n"
-	.string "See you!$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃが　げんきかの？\p{STR_VAR_2}　とかいう　ところで\n{STR_VAR_3}かい　ゆうしょう　したとな？\pすごい　はなし　だのう\nでは　またの$"
 
 MatchCall_BattleDomeText13::
-	.string "Ah, hello, {PLAYER}{KUN}!\n"
-	.string "This is {STR_VAR_1}!\l"
-	.string "I hope you've been keeping well.\p"
-	.string "They say you won {STR_VAR_3} events\n"
-	.string "at the {STR_VAR_2}?\p"
-	.string "I admire your energy!\n"
-	.string "Bye now.$"
+	.string "{PLAYER}{KUN}　かい？\n{STR_VAR_1}　じゃが　げんきかの？\p{STR_VAR_2}　で\n{STR_VAR_3}かいも　ゆうしょう　とな？\pげんきで　いいことじゃ\nでは　またのう$"
 
 MatchCall_BattleDomeText14::
-	.string "Oh, hi, {PLAYER}{KUN}.\n"
-	.string "This is {STR_VAR_1}.\l"
-	.string "I heard about you!\p"
-	.string "Didn't you win {STR_VAR_3} titles\n"
-	.string "at the {STR_VAR_2}?\p"
-	.string "You're an inspiration!\n"
-	.string "See you again!$"
+	.string "あら　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　よ\pきいたわよ！\n{STR_VAR_2}　で\p{STR_VAR_3}かいも\nゆうしょう　したんですって？\pすごいわねえ　かんしん　しちゃうわ！\nじゃあ　またね$"
 
 MatchCall_BattlePikeText1::
-	.string "Hi! {PLAYER}?\n"
-	.string "Hello, this is {STR_VAR_1}!\l"
-	.string "I heard the news!\p"
-	.string "You got through {STR_VAR_3} rooms\n"
-	.string "at the {STR_VAR_2}!\p"
-	.string "That's awesome!\n"
-	.string "See you!$"
+	.string "あ！　{PLAYER}？\nこんにちは　{STR_VAR_1}　です！\pきいたよ！\n{STR_VAR_2}　で\p{STR_VAR_3}も　へやを\nとっぱ　したんだって？\pすごいなあ\nじゃあ　またね$"
 
 MatchCall_BattlePikeText2::
-	.string "Hello, it's {STR_VAR_1}!\n"
-	.string "I heard about you!\p"
-	.string "They said you won your way through\n"
-	.string "{STR_VAR_3} rooms at the {STR_VAR_2}.\p"
-	.string "I have to try much harder!\n"
-	.string "Bye!$"
+	.string "こんにちは　{STR_VAR_1}　でーす！\nきいたわよ！\p{STR_VAR_2}　で{STR_VAR_3}へやも\nかちぬいたんですって？\pわたしも　がんばらなきゃ！\nじゃあ　またね$"
 
 MatchCall_BattlePikeText3::
-	.string "Hey there, {PLAYER}!\n"
-	.string "It's me, {STR_VAR_1}.\l"
-	.string "How's it going?\p"
-	.string "I heard you won through {STR_VAR_3} rooms\n"
-	.string "at the {STR_VAR_2}!\p"
-	.string "Try to do even better next time!\n"
-	.string "Catch you soon!$"
+	.string "よう　{PLAYER}！\n{STR_VAR_1}だぞ　げんきかー？\p{STR_VAR_2}で　{STR_VAR_3}へやも\nとっぱ　したって　きいたぞ\pつぎも　がんばれよなー\nじゃあ　またな$"
 
 MatchCall_BattlePikeText4::
-	.string "Hey, {PLAYER}{KUN}.\n"
-	.string "{STR_VAR_1} here.\p"
-	.string "I heard you blew through {STR_VAR_3} rooms\n"
-	.string "at the {STR_VAR_2}.\p"
-	.string "I'd better train my POKéMON and\n"
-	.string "try to keep up!$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だ\p{STR_VAR_2}で　{STR_VAR_3}へやも\nとっぱ　した　らしいね\pおれも　まけないように\nポケモン　そだてなきゃな$"
 
 MatchCall_BattlePikeText5::
-	.string "Hiya, {PLAYER}{KUN}!\n"
-	.string "It's {STR_VAR_1}.\p"
-	.string "I heard you got past {STR_VAR_3} rooms\n"
-	.string "at the {STR_VAR_2}.\p"
-	.string "I'd better get with it, too!\n"
-	.string "See you soon!$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　だよ\pきいたよ　{STR_VAR_2}で\n{STR_VAR_3}へやも　とっぱ　したんだって？\pぼくも　がんばらなきゃ\nじゃあ　またね$"
 
 MatchCall_BattlePikeText6::
-	.string "Hey, {PLAYER}{KUN}?\n"
-	.string "{STR_VAR_1} here. How are you?\p"
-	.string "By the way, I heard you got through\n"
-	.string "{STR_VAR_3} rooms at the {STR_VAR_2}.\p"
-	.string "I'd better raise my POKéMON before\n"
-	.string "you pull further ahead.$"
+	.string "{PLAYER}{KUN}　かい？\nこんにちは　{STR_VAR_1}　だ\pそういえば　きみ\n{STR_VAR_2}で　{STR_VAR_3}へやも\lとっぱ　したんだってね\pおれも　まけないように\nポケモンを　そだてなきゃな$"
 
 MatchCall_BattlePikeText7::
-	.string "{PLAYER}{KUN}?\n"
-	.string "{STR_VAR_1} here.\p"
-	.string "You were at the {STR_VAR_2}\n"
-	.string "and won your way past {STR_VAR_3} rooms?\p"
-	.string "That's wicked.\p"
-	.string "Oh, there goes a rare POKéMON!\n"
-	.string "Okay, bye.$"
+	.string "{PLAYER}{KUN}？\nああ　{STR_VAR_1}　だけど\p{STR_VAR_2}で　{STR_VAR_3}へやも\nとっぱ　したんだって？\pすごいねえ\nあ　めずらしいポケモンを　みつけたから\pじゃあ　また$"
 
 MatchCall_BattlePikeText8::
-	.string "Oh, {PLAYER}{KUN}, how do you do?\n"
-	.string "This is {STR_VAR_1} speaking.\l"
-	.string "I hope you're doing well.\l"
-	.string "Oh, but, you are.\p"
-	.string "I've heard that you got through\n"
-	.string "{STR_VAR_3} rooms at the {STR_VAR_2}.\p"
-	.string "That's quite impressive!\n"
-	.string "I must raise my POKéMON like you.\l"
-	.string "See you again.$"
+	.string "こんにちは　{PLAYER}{KUN}\n{STR_VAR_1}　です\pげんき　ですか？\n{STR_VAR_2}で　{STR_VAR_3}へやも\lとっぱ　したんですって？\pすごいですね！\nわたしも　がんばって\pポケモン　そだてないと！\nじゃあ　またね$"
 
 MatchCall_BattlePikeText9::
-	.string "Oh, {PLAYER}{KUN}, hi there!\n"
-	.string "This is {STR_VAR_1}!\p"
-	.string "I heard! You won your way through\n"
-	.string "{STR_VAR_3} rooms at the {STR_VAR_2}!\p"
-	.string "That is so cool!\n"
-	.string "I'd better try harder, too!$"
+	.string "あら　{PLAYER}{KUN}！\nこんにちは　{STR_VAR_1}です！\p{STR_VAR_2}で　{STR_VAR_3}へやも\nとっぱ　したんだって？\pすっごいねー\nわたしも　がんばらなくちゃ$"
 
 MatchCall_BattlePikeText10::
-	.string "Oh, {PLAYER}{KUN}, hello.\n"
-	.string "This is {STR_VAR_1}.\p"
-	.string "You won your way past {STR_VAR_3} rooms\n"
-	.string "at the {STR_VAR_2}?\p"
-	.string "That's quite the accomplishment.\n"
-	.string "I need to work harder.$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　です\p{STR_VAR_2}で\n{STR_VAR_3}へやも　とっぱ　したんですって？\pすごいわねえ\nわたしも　がんばらなくちゃ$"
 
 MatchCall_BattlePikeText11::
-	.string "Ah, {PLAYER}{KUN}.\n"
-	.string "This is {STR_VAR_1}.\p"
-	.string "I hear you're the terror of\n"
-	.string "the {STR_VAR_2}?\p"
-	.string "You got through, what, {STR_VAR_3} rooms?\n"
-	.string "That's gotta count for something.\p"
-	.string "I wonder if I can ever become\n"
-	.string "a champion?\p"
-	.string "…Pretty well impossible?\n"
-	.string "Well, see you!$"
+	.string "やあやあ　{PLAYER}{KUN}\n{STR_VAR_1}だ\p{STR_VAR_2}で\nだいかつやく　らしいなあ\l{STR_VAR_3}へやも　とっぱ　したんだって？\pすげえなあ　おれでも\nゆうしょう　できるのかな\p・・・　むりかなあ？\nじゃあ　またな$"
 
 MatchCall_BattlePikeText12::
-	.string "Hello, {PLAYER}{KUN}.\n"
-	.string "It's me, {STR_VAR_1}.\l"
-	.string "Are you keeping well?\p"
-	.string "You've won through {STR_VAR_3} rooms at\n"
-	.string "a place named {STR_VAR_2}?\p"
-	.string "That's quite the tale.\n"
-	.string "See you!$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃが　げんきかの？\p{STR_VAR_2}　とかいう　ところで\n{STR_VAR_3}へや　とっぱ　したとな？\pすごい　はなし　だのう\nでは　またの$"
 
 MatchCall_BattlePikeText13::
-	.string "Ah, hello, {PLAYER}{KUN}!\n"
-	.string "This is {STR_VAR_1}!\l"
-	.string "I hope you've been keeping well.\p"
-	.string "They say you won in {STR_VAR_3} rooms\n"
-	.string "at the {STR_VAR_2}?\p"
-	.string "I admire your energy!\n"
-	.string "Bye now.$"
+	.string "{PLAYER}{KUN}　かい？\n{STR_VAR_1}　じゃが　げんきかの？\p{STR_VAR_2}で\n{STR_VAR_3}へやも　とっぱした　とな？\pげんきで　いいことじゃ\nでは　またのう$"
 
 MatchCall_BattlePikeText14::
-	.string "Oh, hi, {PLAYER}{KUN}.\n"
-	.string "This is {STR_VAR_1}.\l"
-	.string "I heard about you!\p"
-	.string "Didn't you get through {STR_VAR_3} rooms\n"
-	.string "at the {STR_VAR_2}?\p"
-	.string "You're an inspiration!\n"
-	.string "See you again!$"
+	.string "あら　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　よ\pきいたわよ！\n{STR_VAR_2}で\p{STR_VAR_3}へやも\nとっぱ　したんですって？\pすごいわねえ　かんしん　しちゃうわ！\nじゃあ　またね$"
 
 MatchCall_BattlePyramidText1::
-	.string "Hi! {PLAYER}?\n"
-	.string "Hello, this is {STR_VAR_1}!\l"
-	.string "I heard the news!\p"
-	.string "You climbed {STR_VAR_3} floors inside\n"
-	.string "the {STR_VAR_2}, right?\p"
-	.string "That's awesome!\n"
-	.string "I should try that challenge.$"
+	.string "あ！　{PLAYER}？\nこんにちは　{STR_VAR_1}　です！\pきいたよ！\n{STR_VAR_2}　で\p{STR_VAR_3}だん　も\nのぼったんだって？\pすごいねー　ぼくも　こんど\nちょうせん　してみようかなー$"
 
 MatchCall_BattlePyramidText2::
-	.string "Hello, it's {STR_VAR_1}!\n"
-	.string "I heard about you!\p"
-	.string "They said you won your way through\n"
-	.string "{STR_VAR_3} floors in the {STR_VAR_2}.\p"
-	.string "Wow, that's fantastic!\n"
-	.string "I'd better raise my POKéMON, too!$"
+	.string "こんにちは　{STR_VAR_1}　でーす！\nきいたわよ！\p{STR_VAR_2}　で\n{STR_VAR_3}だん　も\lかちぬいたんですって？\pすごーい！　わたしの　ポケモンも\nがんばって　そだてなくちゃ$"
 
 MatchCall_BattlePyramidText3::
-	.string "Hey there, {PLAYER}!\n"
-	.string "It's me, {STR_VAR_1}.\l"
-	.string "How's it going?\p"
-	.string "I heard you climbed {STR_VAR_3} floors\n"
-	.string "in the {STR_VAR_2}!\p"
-	.string "Try to do even better next time!\n"
-	.string "Catch you soon!$"
+	.string "よう　{PLAYER}！\n{STR_VAR_1}だぞ　げんきかー？\p{STR_VAR_2}で　{STR_VAR_3}だんも\nのぼったって　きいたぞ\pつぎも　がんばれよなー\nじゃあ　またな$"
 
 MatchCall_BattlePyramidText4::
-	.string "Hey, {PLAYER}{KUN}.\n"
-	.string "{STR_VAR_1} here.\p"
-	.string "I heard you scaled {STR_VAR_3} floors\n"
-	.string "in the {STR_VAR_2}.\p"
-	.string "I'd better work hard and try\n"
-	.string "to keep up!$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　だ\p{STR_VAR_2}で　{STR_VAR_3}だんも\nのぼった　らしいね\pぼくも　きみに　まけないように\nがんばらなきゃな$"
 
 MatchCall_BattlePyramidText5::
-	.string "Hiya, {PLAYER}{KUN}!\n"
-	.string "It's {STR_VAR_1}.\p"
-	.string "I heard you climbed {STR_VAR_3} floors\n"
-	.string "in the {STR_VAR_2}.\p"
-	.string "I'd better get with it, too!\n"
-	.string "See you soon!$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　だよ\pきいたよ　{STR_VAR_2}　で\n{STR_VAR_3}だんも　のぼったんだって？\pぼくも　がんばらなきゃ\nじゃあ　またね$"
 
 MatchCall_BattlePyramidText6::
-	.string "Hey, {PLAYER}{KUN}?\n"
-	.string "{STR_VAR_1} here. How are you?\p"
-	.string "By the way, I heard you got through\n"
-	.string "{STR_VAR_3} floors in the {STR_VAR_2}.\p"
-	.string "I'd better raise my POKéMON before\n"
-	.string "you pull further ahead.$"
+	.string "{PLAYER}{KUN}　かい？\nこんにちは　{STR_VAR_1}　だ\pそういえば　きみ\n{STR_VAR_2}で　{STR_VAR_3}だんも\lかちぬいたんだってね\pおれも　まけないように\nポケモンを　そだてなきゃな$"
 
 MatchCall_BattlePyramidText7::
-	.string "{PLAYER}{KUN}?\n"
-	.string "{STR_VAR_1} here.\p"
-	.string "You were at the {STR_VAR_2}\n"
-	.string "and won your way up {STR_VAR_3} floors?\p"
-	.string "Neat. Were there any rare POKéMON\n"
-	.string "there?\p"
-	.string "No, huh?\n"
-	.string "Okay, bye.$"
+	.string "{PLAYER}{KUN}？\nああ　{STR_VAR_1}　だけど\p{STR_VAR_2}で　{STR_VAR_3}だんも\nのぼったんだって？\pへー‥‥　そこに\nめずらしい　ポケモン　いなかった？\pそうかー　いないかー\nじゃあ　また$"
 
 MatchCall_BattlePyramidText8::
-	.string "Oh, {PLAYER}{KUN}, how do you do?\n"
-	.string "This is {STR_VAR_1} speaking.\l"
-	.string "I hope you're doing well.\l"
-	.string "Oh, but, you are.\p"
-	.string "I've heard that you got through\n"
-	.string "{STR_VAR_3} floors in the {STR_VAR_2}.\p"
-	.string "That's quite impressive!\n"
-	.string "I must raise my POKéMON like you.\l"
-	.string "See you again.$"
+	.string "こんにちは　{PLAYER}{KUN}\n{STR_VAR_1}　です\pげんき　ですか？\n{STR_VAR_2}で　{STR_VAR_3}だんも\lかちぬいたんですって？\pすごいですね！\nわたしも　がんばって\pポケモン　そだてないと！\nじゃあ　またね$"
 
 MatchCall_BattlePyramidText9::
-	.string "Oh, {PLAYER}{KUN}, hi there!\n"
-	.string "This is {STR_VAR_1}!\p"
-	.string "I heard! You won your way through\n"
-	.string "{STR_VAR_3} floors in the {STR_VAR_2}!\p"
-	.string "That is so cool!\n"
-	.string "I'd better try harder, too!$"
+	.string "あら　{PLAYER}{KUN}！\nこんにちは　{STR_VAR_1}です！\p{STR_VAR_2}で　{STR_VAR_3}だんも\nかちぬいたんだって？\pすっごいねー\nわたしも　がんばらなくちゃ$"
 
 MatchCall_BattlePyramidText10::
-	.string "Oh, {PLAYER}{KUN}, hello.\n"
-	.string "This is {STR_VAR_1}.\p"
-	.string "You climbed {STR_VAR_3} floors inside\n"
-	.string "the {STR_VAR_2}?\p"
-	.string "That's quite the accomplishment.\n"
-	.string "I need to work harder.$"
+	.string "{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　です\p{STR_VAR_2}で\n{STR_VAR_3}だんも　のぼったんですって？\pすごいわねえ\nわたしも　がんばらなくちゃ$"
 
 MatchCall_BattlePyramidText11::
-	.string "Ah, {PLAYER}{KUN}.\n"
-	.string "This is {STR_VAR_1}.\p"
-	.string "I hear you're the terror of\n"
-	.string "the {STR_VAR_2}?\p"
-	.string "You rose through, what, {STR_VAR_3} floors?\n"
-	.string "That's gotta count for something.\p"
-	.string "I wonder if I can ever become\n"
-	.string "a champion?\p"
-	.string "…Pretty well impossible?\n"
-	.string "Well, see you!$"
+	.string "やあやあ　{PLAYER}{KUN}\n{STR_VAR_1}だ\p{STR_VAR_2}で\nだいかつやく　らしいなあ\l{STR_VAR_3}だんも　のぼったんだって？\pすげえなあ　おれでも\nゆうしょう　できるのかな\p・・・　できない？\nじゃあ　またな$"
 
 MatchCall_BattlePyramidText12::
-	.string "Hello, {PLAYER}{KUN}.\n"
-	.string "It's me, {STR_VAR_1}.\l"
-	.string "Are you keeping well?\p"
-	.string "You've won through {STR_VAR_3} floors in\n"
-	.string "a place named {STR_VAR_2}?\p"
-	.string "That's quite the tale.\n"
-	.string "See you!$"
+	.string "やあ　{PLAYER}{KUN}\n{STR_VAR_1}　じゃが　げんきかの？\p{STR_VAR_2}　とかいう　ところで\n{STR_VAR_3}だんも　かちぬいたとな？\pすごい　はなし　だのう\nでは　またの$"
 
 MatchCall_BattlePyramidText13::
-	.string "Ah, hello, {PLAYER}{KUN}!\n"
-	.string "This is {STR_VAR_1}!\l"
-	.string "I hope you've been keeping well.\p"
-	.string "They say you climbed {STR_VAR_3} floors\n"
-	.string "in the {STR_VAR_2}?\p"
-	.string "I admire your energy!\n"
-	.string "Bye now.$"
+	.string "{PLAYER}{KUN}　かい？\n{STR_VAR_1}　じゃが　げんきかの？\p{STR_VAR_2}で\n{STR_VAR_3}だんも　のぼったとな？\pげんきで　いいことじゃ\nでは　またのう$"
 
 MatchCall_BattlePyramidText14::
-	.string "Oh, hi, {PLAYER}{KUN}.\n"
-	.string "This is {STR_VAR_1}.\l"
-	.string "I heard about you!\p"
-	.string "Didn't you get through {STR_VAR_3} floors\n"
-	.string "in the {STR_VAR_2}?\p"
-	.string "You're an inspiration!\n"
-	.string "See you again!$"
+	.string "あら　{PLAYER}{KUN}　こんにちは\n{STR_VAR_1}　よ\pきいたわよ！\n{STR_VAR_2}で\p{STR_VAR_3}だんも\nかちぬいたんですって？\pすごいわねえ　かんしん　しちゃうわ！\nじゃあ　またね$"
 
 MatchCall_Text_Mom1::
-	.string "MOM: Your father and you…\n"
-	.string "Everyone is captivated by POKéMON.\p"
-	.string "What is the charm of POKéMON?\p"
-	.string "Me?\n"
-	.string "I adore POKéMON that help me with\l"
-	.string "my everyday chores.$"
+	.string "ママ『パパも　あなたも\nみんな　ポケモンに　むちゅう　なのね\pポケモンの　みりょく　って\nなんなの　かしら‥‥\pわたし？\nわたしは　いえの　ようじを　おてつだい\lしてくれる　ポケモンが　すきだわ$"
 
 MatchCall_Text_Mom2::
-	.string "MOM: Hi, {PLAYER}!\n"
-	.string "Your father keeps himself locked\l"
-	.string "away in the PETALBURG GYM.\p"
-	.string "He comes home every so often.\n"
-	.string "But he goes back to the GYM when\l"
-	.string "he's eaten everything he can.\p"
-	.string "I'm guessing that losing to you\n"
-	.string "was a big blow to his pride!$"
+	.string "ママ『あら　{PLAYER}\nパパなら　まいにち　トウカシティの\lジムに　こもってるわよ！\pときどき　うちに　かえってきては\nたくさん　ごはんを　たべて\lまた　でかけて　いくの！\pあなたに　まけたのが\nよっぽど　くやしかった　みたいね！$"
 
 MatchCall_Text_Mom3::
-	.string "MOM: {PLAYER}…\n"
-	.string "Don't worry about me or the house.\p"
-	.string "Wear those RUNNING SHOES until\n"
-	.string "they fall apart, honey!$"
+	.string "ママ『{PLAYER}‥‥\pおうちの　ことなら　きにしなくて　いいから\nママが　あげた　ランニングシューズ\lボロボロに　なるまで　はいてちょうだいね！$"
 
 MatchCall_Text_Baoba1::
-	.string "BAOBA: {PLAYER}!\n"
-	.string "The SAFARI ZONE is nearly ready!\p"
-	.string "I'll call you first thing when\n"
-	.string "it's finished!$"
+	.string "バオバ『{PLAYER}！\nサファリゾーンは　もうすぐ　できあがるぞ！\pできたら　いちばんに\nでんわ　するからな！$"
 
 MatchCall_Text_Baoba2::
-	.string "BAOBA: {PLAYER}!\n"
-	.string "The SAFARI ZONE is open! Come\p"
-	.string "anytime!$"
+	.string "バオバ『{PLAYER}！\nサファリゾーンが　オープン　したぞ！\pいつでも　あそびに　きてくれ！$"
 
 MatchCall_Text_Roxanne1::
-	.string "ROXANNE: Oh, hello, {PLAYER}!\p"
-	.string "I've been hard at work retraining\n"
-	.string "since we met.\p"
-	.string "I will still need some more time\n"
-	.string "before I can reopen the GYM.\p"
-	.string "But when I do, please visit my GYM\n"
-	.string "for a rematch!$"
+	.string "ツツジ『あら　{PLAYER}さん！\pあれから　また　トレーニングを\nやりなおして　いるところ　なんですよ！\pまた　ジムを　さいかい　するためには\nもうすこし　じかんが　かかりますが\pもし　ジムを　さいかい　できたら\nぜひまた　ちょうせん　してくださいね‥‥$"
 
 MatchCall_Text_Roxanne2::
-	.string "ROXANNE: Is this {PLAYER}?\n"
-	.string "Congratulations!\l"
-	.string "I've been hearing about you!\p"
-	.string "As for me, I need some more time\n"
-	.string "before I can reopen the GYM.\p"
-	.string "But when I do, please visit my GYM\n"
-	.string "for a rematch!$"
+	.string "ツツジ『{PLAYER}さん　おめでとう！\nうわさは　ききましたよ！\pこちらは　ジムを　さいかい　するためには\nもうすこし　じかんが　かかりますが\pもし　ジムを　さいかい　できたら\nぜひまた　ちょうせん　してくださいね‥‥$"
 
 MatchCall_Text_Roxanne3::
-	.string "ROXANNE: {PLAYER}!\n"
-	.string "My GYM is ready!\p"
-	.string "Please visit RUSTBORO whenever\n"
-	.string "you can!$"
+	.string "ツツジ『{PLAYER}さん！\nジムの　じゅんびが　できました！\pいつでも　カナズミ　シティまで\nきてくださいな！$"
 
 MatchCall_Text_Roxanne4::
-	.string "ROXANNE: At the RUSTBORO GYM,\n"
-	.string "the fact that we battled, {PLAYER},\l"
-	.string "is a matter of pride.$"
+	.string "ツツジ『{PLAYER}さんと\nしょうぶ　できたことは\lカナズミ　ジムの　ほこりですよ！$"
 
 MatchCall_Text_Brawly1::
-	.string "BRAWLY: Hey, there, {PLAYER}{KUN}!\p"
-	.string "I learned a lot from the battle we\n"
-	.string "had together.\p"
-	.string "I intend to do my training over,\n"
-	.string "then reopen the GYM.\p"
-	.string "It's going to take some time before\n"
-	.string "I'm ready to run the GYM again.\p"
-	.string "But if I can reopen the GYM,\n"
-	.string "I want you to challenge us again.$"
+	.string "トウキ『やあ　{PLAYER}{KUN}！\pキミとの　しょうぶでは　いろんなことを\nまなばせて　もらったよ！\pまた　しゅぎょう　しなおして\nジムを　さいかいする　つもりさ！\pジムの　じゅんびが　できるまでは\nまだ　じかんが　かかりそう　だけど\pもし　ジムを　さいかい　できたら\nぜひまた　ちょうせん　してくれよ‥‥$"
 
 MatchCall_Text_Brawly2::
-	.string "BRAWLY: Hey, {PLAYER}{KUN}!\n"
-	.string "Congratulations!\p"
-	.string "Word about your exploits arrived\n"
-	.string "on tidal winds!\p"
-	.string "It appears as if I need to work on\n"
-	.string "my training some more.\p"
-	.string "It's going to take some time before\n"
-	.string "I'm ready to run the GYM again.\p"
-	.string "But if I can reopen the GYM,\n"
-	.string "I want you to challenge us again.$"
+	.string "トウキ『{PLAYER}{KUN}　おめでとう！\pキミの　うわさは　しおかぜに　のって\nこのまちにも　とどいて　いるよ！\pボクのほうは　まだまだ　しゅぎょうを\nやりなおす　ひつようが　ありそうだ\pジムの　じゅんびが　できるまでは\nまだ　じかんが　かかりそう　だけど\pもし　ジムを　さいかい　できたら\nぜひまた　ちょうせん　してくれよ‥‥$"
 
 MatchCall_Text_Brawly3::
-	.string "BRAWLY: Hey, {PLAYER}{KUN}!\n"
-	.string "My GYM's ready for action!\p"
-	.string "Come back to DEWFORD anytime\n"
-	.string "for another challenge!$"
+	.string "トウキ『{PLAYER}{KUN}！\nジムの　じゅんびが　できたよ！\pいつでも　ムロ　タウンまで\nちょうせんしに　きてくれよな！$"
 
 MatchCall_Text_Brawly4::
-	.string "BRAWLY: {PLAYER}{KUN}, I don't think\n"
-	.string "I'll ever get bored of battling you!$"
+	.string "トウキ『{PLAYER}{KUN}　とは\nなんど　しょうぶ　しても　あきないよ！$"
 
 MatchCall_Text_Wattson1::
-	.string "WATTSON: Oh, it's you!\p"
-	.string "After you left, I've been redoing\n"
-	.string "my training from scratch.\p"
-	.string "I'd say I could use a wee bit more\n"
-	.string "time to reopen my GYM.\p"
-	.string "You'll have to wait till then!\n"
-	.string "Wahahahaha!$"
+	.string "テッセン『おう　おまえさんか！\pわしは　あれから　また　トレーニングを\nやりなおして　いるところ　じゃよ！\pわしの　ジムを　さいかいするには\nまだ　ちーと　じかんが　かかりそうじゃな！\pそれまで　まっていて　おくれ！\nわっはははは！$"
 
 MatchCall_Text_Wattson2::
-	.string "WATTSON: Wahahahaha!\p"
-	.string "You've really done it, haven't you?\n"
-	.string "I've been getting word about you!\p"
-	.string "It seems I need to retrain some\n"
-	.string "more still.\p"
-	.string "I'd say I could use a wee bit more\n"
-	.string "time to reopen my GYM.\p"
-	.string "You'll have to wait till then!\n"
-	.string "Wahahahaha!$"
+	.string "テッセン『わっははは！\pおまえさん　とうとう　やったな！\nうわさは　わしの　みみにも　とどいとる！\pこちらは　まだまだ　しゅぎょうを\nやりなおす　ひつようが　ありそうじゃ\pわしの　ジムを　さいかいするには\nまだ　ちーと　じかんが　かかりそうじゃな！\pそれまで　まっていて　おくれ！\nわっはははは！$"
 
 MatchCall_Text_Wattson3::
-	.string "WATTSON: Oh, it's you!\n"
-	.string "My GYM's ready!\p"
-	.string "Visit MAUVILLE anytime!\n"
-	.string "Wahahahaha!$"
+	.string "テッセン『おう　おまえさんか！\nジムの　じゅんびが　できたぞい！\pいつでも　キンセツ　シティまで\nくるがいいぞ！　わっははは！$"
 
 MatchCall_Text_Wattson4::
-	.string "WATTSON: Wahahaha!\p"
-	.string "A battle with you is always charged\n"
-	.string "with shocking power!$"
+	.string "テッセン『わっははは！\pおまえさんとの　ポケモン　しょうぶは\nビリビリと　しげきてきじゃな！$"
 
 MatchCall_Text_Flannery1::
-	.string "FLANNERY: {PLAYER}…\p"
-	.string "When we battled, I learned exactly\n"
-	.string "how immature I was.\p"
-	.string "But I'm not done yet!\p"
-	.string "I'm going to redo my training and\n"
-	.string "reopen the GYM.\p"
-	.string "When the time comes, {PLAYER},\n"
-	.string "please challenge us again.$"
+	.string "アスナ『{PLAYER}さん‥‥\pあなたとの　しょうぶで　じぶんの\nみじゅくさを　おもいしらされた　けど\lわたしは　これで　おわったり　しないよ！\pもういちど　しゅぎょうを　しなおして\nまた　ジムを　さいかい　するんだ！\pそのときには　{PLAYER}さん\nぜったい　ちょうせんしに　きてよね！$"
 
 MatchCall_Text_Flannery2::
-	.string "FLANNERY: Hello, {PLAYER}?\n"
-	.string "Congratulations!\p"
-	.string "Word of your success has reached\n"
-	.string "us like the heat of a volcano!\p"
-	.string "Our training is coming along very\n"
-	.string "well here.\p"
-	.string "When the GYM's ready, a mark will\n"
-	.string "appear beside my name in the\l"
-	.string "MATCH CALL list.$"
+	.string "アスナ『{PLAYER}さん　おめでとう！\pあなたの　うわさは　かざんの　ねつのように\nわたしにも　つたわって　きてるよ！\pこちらも　じゅんちょうに\nトレーニングが　すすんでるんだ！\pジムの　じゅんびが　できたら\nエントリーコールの　なまえの　ところに\lしるしが　つくからね！$"
 
 MatchCall_Text_Flannery3::
-	.string "FLANNERY: Oh, {PLAYER}?\n"
-	.string "Our GYM's ready!\p"
-	.string "Come to LAVARIDGE for a soak\n"
-	.string "in the hot spring and a challenge!$"
+	.string "アスナ『あっ　{PLAYER}さん？\nジムの　じゅんびは　もうできてます！\pおんせんに　はいる　ついでに\nフエン　タウンまで　きてくださいね！$"
 
 MatchCall_Text_Flannery4::
-	.string "FLANNERY: {PLAYER}…\n"
-	.string "I'm positive that you keep getting\l"
-	.string "better at training every time.$"
+	.string "アスナ『{PLAYER}さん‥‥\nポケモンの　あつかいかたが\lどんどん　うまくなってる　きがするよ！$"
 
 MatchCall_Text_Winona1::
-	.string "WINONA: Hello, {PLAYER}!\p"
-	.string "Thanks to our battle, I've come\n"
-	.string "to understand my weak points!\p"
-	.string "When I reopen the GYM, I won't go\n"
-	.string "down in defeat again!$"
+	.string "ナギ『こんにちは　{PLAYER}さん！\pあなたと　しょうぶを　したおかげで\nじぶんの　じゃくてんが　よくわかったわ！\pいつか　また　ジムを　さいかい　できたら\nそのときは　もう　まけませんよ！$"
 
 MatchCall_Text_Winona2::
-	.string "WINONA: You've done it, {PLAYER}!\p"
-	.string "News about the new CHAMPION\n"
-	.string "has reached us in FORTREE!\p"
-	.string "But… The next time we battle,\n"
-	.string "it's not going to end the same way.$"
+	.string "ナギ『やりましたね　{PLAYER}さん！\pしんチャンピオン　たんじょうの　うわさは\nヒワマキにも　とどいて　いますよ！\pでも‥‥　つぎに　しょうぶ　するときは\nこのまえの　ようには　いきませんからね！$"
 
 MatchCall_Text_Winona3::
-	.string "WINONA: Is this {PLAYER}?\n"
-	.string "Our GYM is back in operation!\p"
-	.string "We're waiting for you in FORTREE!$"
+	.string "ナギ『ええと　{PLAYER}さん？\nジムの　じゅんびが　できましたよ！\pヒワマキ　タウンで　まってます！$"
 
 MatchCall_Text_Winona4::
-	.string "WINONA: {PLAYER}…\n"
-	.string "Though I have lost, my wings will\l"
-	.string "never break.\p"
-	.string "Yes, in exactly the same way that\n"
-	.string "you never lost sight of your dream.$"
+	.string "ナギ『{PLAYER}さん‥‥\nしょうぶに　まけても　わたしの　つばさは\lけっして　おれることは　ないのです！\pそう　{PLAYER}さんが\nゆめを　あきらめなかった　ように！$"
 
 MatchCall_Text_TateLiza1::
 	.string "フウ『あっ　あなたは\nラン『{PLAYER}さん　ですね！\pフウ『ぼくたち　ジムを　さいかい　するため\nラン『しゅぎょう　しなおして　いるんです！\pフウ『ジムの　じゅんびが　できたら\nラン『ジムの　じゅんびが　できたら\pフウ『エントリーコールの　なまえに\nラン『しるしが　つくので　わかるんです！$"

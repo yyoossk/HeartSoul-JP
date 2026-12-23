@@ -422,8 +422,7 @@ BattleFrontier_BattlePalaceLobby_Text_FeatWillBeRecorded:
 
 @ Unused
 BattleFrontier_BattlePalaceLobby_Text_BattlePointsFor7WinStreak:
-	.string "For the feat of your 7-win streak,\n"
-	.string "we present you with Battle Point(s).$"
+	.string "７にんぬきの　あかしに\nバトルポイントを　さしあげよう‥‥$"
 
 BattleFrontier_BattlePalaceLobby_Text_NoSpaceForPrize:
 	.string "しょうひんを　いれる　ばしょが\nない　ようです\pバッグを　せいり　してから\nまた　きて　ください$"
@@ -439,8 +438,7 @@ BattleFrontier_BattlePalaceLobby_Text_FailedToSaveBeforeEndingChallenge:
 
 @ Unused
 BattleFrontier_BattlePalaceLobby_Text_ReceivedPrize:
-	.string "{PLAYER} received the prize\n"
-	.string "{STR_VAR_1}.$"
+	.string "{PLAYER}は\n{STR_VAR_1}を　もらった！$"
 
 BattleFrontier_BattlePalaceLobby_Text_LadyCanTellWhatMonsThink:
 	.string "おれみたいな　がんばりやには\nがんばりやの　ポケモンが　いちばん\pこうげきは　さいだいの　ぼうぎょ！\nせめつづけるのが　さいきょうだ！\pでも　はなしたいのは\nそんな　ことじゃ　ない\pときどき　ここに\nとても　かわいい　おねえさんが\lくるんだ\pポケモンの　かんがえて　いる\nことが　わかるって　いうんだ\pそれは　どうか　しらないけど\nとにかく　かわいいんだ\pえ？\nなんで　そんな　めで　みるの？$"

@@ -308,9 +308,7 @@ BattleFrontier_OutsideWest_Text_BattlePikeSign:
 	.string "ここは　バトルチューブ！\n3つの　みちから　ひとつを\lえらべ！$"
 
 BattleFrontier_OutsideWest_Text_ThisIsBattleTower:
-	.string "This is the BATTLE TOWER.\p"
-	.string "TRAINERS bring their best-raised\n"
-	.string "POKéMON for elimination-style matches.$"
+	.string "ここは　バトルタワー　さ！\pトレーナーは　きたえあげた　ポケモンで\nひたすら　かちぬいて　いくのさ！$"
 
 BattleFrontier_OutsideWest_Text_MayISeeYourTicket:
 	.string "こんにちは　フェリーに\nごじょうせん　ですか？\lチケットを　はいけん\lします$"
@@ -340,10 +338,7 @@ BattleFrontier_OutsideWest_Text_BestOutOfAllMyFriends:
 	.string "ともだちの　なかでは\nいちばん　なのに\lここでは‥\lぜんぜん　だめ　だった！$"
 
 BattleFrontier_OutsideWest_Text_CantFindBattleTower:
-	.string "I want to go to the BATTLE TOWER,\n"
-	.string "but I can't find it even though I have\l"
-	.string "a map of the BATTLE FRONTIER.\p"
-	.string "This place is just too big!$"
+	.string "バトルタワーに　いきたいのに\nフロンティアパスの　マップを　みても\lなにが　なんだか‥‥　ひろすぎる‥‥$"
 
 BattleFrontier_OutsideWest_Text_GotSeasickOnWayHere:
 	.string "ついたら　すぐ\nちょうせん　したかった\pでも　とちゅうで\nふなよい　しちゃって‥\lうっぷ‥$"
@@ -382,9 +377,7 @@ BattleFrontier_OutsideWest_Text_YoureOffToChallengeDome:
 	.string "おや？　バトルドームに\nちょうせん　するのかい？\pうんを　いのって　いるよ\nおたがい　かちあがって\lちょうせんで　あおう$"
 
 BattleFrontier_OutsideWest_Text_DomeIsHereGrandpa:
-	.string "Grandpa, over here!\n"
-	.string "The BATTLE DOME is here!\l"
-	.string "Go get 'em, Grandpa!$"
+	.string "ほら　じいちゃん　こっち　こっち！\nここが　バトルドームよっ！　がんばって！$"
 
 BattleFrontier_OutsideWest_Text_WontLetGentlemenBeatMe:
 	.string "ほう　ここが\nバトルドームか？\lジェントルマンには\lまけないわよ！\pでも　いりぐちは\nどこ　かしら？$"

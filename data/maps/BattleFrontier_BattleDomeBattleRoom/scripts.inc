@@ -1008,113 +1008,57 @@ BattleFrontier_BattleDomeBattleRoom_Text_SpectatorTuckerChant:
 	.string "おうじゃの　ふうかく　ただよう！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_TuckerSilverIntro:
-	.string "TUCKER: Ahahah!\p"
-	.string "Do you hear it? This crowd!\n"
-	.string "They're all itching to see our match!\p"
-	.string "Ahahah!\p"
-	.string "I bet you're twitching all over from\n"
-	.string "the tension of getting to battle me!\p"
-	.string "But don't you worry about a thing!\p"
-	.string "I'm the no. 1 star of the BATTLE DOME!\n"
-	.string "I, TUCKER the DOME ACE, will bathe you\l"
-	.string "in my brilliant glow!$"
+	.string "ヒース『アッハッハッ！！\pきこえるっ？　この　だいかんせい！\nわたしたちの　しあいを　まえに\lみんな　ウズウズ　してるよっ！！\pアッハッハッ！！\pキミは　わたしと　たたかえる\nこうふんと　きんちょうで\lピクピク　ビクビク　してるねっ！！\pでも　だいじょうぶっ！！\pバトルドームの　いちばんぼしっ！！\nドームスーパースター　ヒースの　かがやきで\lきみを　てらして　あげる　からっ！！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_LetsSeeYourStrategy:
 	.string "どこまで　かちつづける　つもり　なのか？\nかんろく　じゅうぶん！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_IncredibleVictorIsPlayer:
-	.string "Unbelievable! It's incredible!\n"
-	.string "The victor is {PLAYER}!$"
+	.string "なんとーーー！　なんとーーーっ！\nたたかいに　かったのは\l{PLAYER}さんだぁーーー！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_WinnerIsTucker:
-	.string "The winner is TUCKER!\n"
-	.string "The DOME ACE has prevailed!\p"
-	.string "Congratulations, TUCKER!$"
+	.string "しんぱんいん　より\nはんていの　けっかが　でました！\pしょうしゃは\nなんと！　なんと！　なんと！\lわれらの　スーパースター！　ヒース　です！\pおめでとう！　そして　ありがとう！！\nわれらの　ドームスーパースター　ヒース！！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_SeeYourFrontierPass:
-	.string "TUCKER: Rules are rules!\n"
-	.string "Let me see your FRONTIER PASS.$"
+	.string "ヒース『きまり　だからねっ！\nキミの　フロンティアパスを　かしてっ！！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_ReceivedTacticsSymbol:
-	.string "The Tactics Symbol was embossed on\n"
-	.string "the FRONTIER PASS!$"
+	.string "フロンティアパスに\nタクティクスシンボルが　きざまれた！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_WontUnderestimateYouNextTime:
-	.string "… … … … … …\p"
-	.string "I sorely underestimated you. I won't\n"
-	.string "make the same mistake next time…$"
+	.string "‥‥　‥‥　‥‥\pわたしは　キミを　ごかい　してたよ\nつぎは　こうは　いかない　からね‥‥$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_CanWinStreakBeStretched:
-	.string "Can the win streak be stretched?\n"
-	.string "The confidence is there!$"
+	.string "どこまで　かちつづける　つもり　なのか？\nかんろく　じゅうぶん！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_LegendHasReturnedDomeAceTucker:
-	.string "Ladies and gentlemen!\n"
-	.string "Boys, girls, and POKéMON!\p"
-	.string "Finally!\n"
-	.string "Finally, the legend has returned!\p"
-	.string "Yes, the name of that legend!\n"
-	.string "Our very own DOME ACE!\l"
-	.string "It's none other than TUCKER!$"
+	.string "‥‥　そして　みなさーーーーん！！\pついに！　ついに　あのトレーナーが\nかえって　きたぞーーー！\pそう‥‥　その　トレーナーの　なはーーー\nわれらが　ドームスーパースターーーー！！\lヒース　だぁーーーーーー！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_TuckerGoldIntro:
-	.string "TUCKER: Ah…\n"
-	.string "The pummeling roar of the crowd…\l"
-	.string "Their furnace-like heat of excitement…\l"
-	.string "This is a wonderful place…\p"
-	.string "To the crowd, I am the DOME ACE…\n"
-	.string "I represent their hopes and dreams…\l"
-	.string "I must never fade from their sight…\p"
-	.string "I must burn!\n"
-	.string "Brighter and more brilliant!\l"
-	.string "I must light all that gather here!$"
+	.string "ヒース『われるような　かんせい‥‥\nむせかえる　ような　ねっき‥‥\lやっぱり　ここは　すばらしいよ‥‥\p‥‥　わたしは　ドームスーパースター‥‥\nみんなの　きたいと　あこがれの　ほし‥‥\lながれ　きえさる　ことなど　できない‥‥\pもっと　ひかりっ！　もっと　かがやいてっ！\nここに　やってくる　すべての　ひとびとを\lてらさなければ　いけないっ！！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_UnleashAllPowerIPossess:
-	.string "I will unleash all the power that\n"
-	.string "I possess! Right here and now!$"
+	.string "さあっ！　わたしの　すべてっ！\nここに　ひろう　するよっ！！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_NeverLostWhenPowerUnleashed:
-	.string "TUCKER: You're genuinely fantastic!\p"
-	.string "Never before! I haven't ever lost in the\n"
-	.string "times I've had to unleash my power.\p"
-	.string "Yes, quite fantastic!\n"
-	.string "Your FRONTIER PASS, please?$"
+	.string "ヒース『ほーんと　ステキっ！　キミはっ！！\pすべてを　だしきった　わたしが\nかなわない　なんて　はじめてっ！！\pさあっ！　キミの　フロンティアパスを！！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_TacticsSymbolTookGoldenShine:
-	.string "The Tactics Symbol took on\n"
-	.string "a golden shine!$"
+	.string "タクティクスシンボルが\nきんいろに　かがやいた！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_LookForwardToNextEncounter:
-	.string "You're strong, but above all,\n"
-	.string "you have a unique charm!\p"
-	.string "In you, I see a definite potential for\n"
-	.string "a superstar like me.\p"
-	.string "I will very much look forward to\n"
-	.string "our next encounter!$"
+	.string "つよく！　なにより　かわいい　キミっ！！\pキミには　わたしの　ような\nスーパースターに　なれる\lかのうせいを　かんじるよっ！\lまた　あえるときを　たのしみに　しようっ！！$"
 
 @ Unused
 BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsLv50Champ2:
-	.string "{PLAYER} is the Level 50\n"
-	.string "Battle Tournament Champion!\p"
-	.string "Congratulations!$"
+	.string "バトルトーナメント　レベル５０\nゆうしょうは　{PLAYER}さんっ！\pおめでとう　ございます！！$"
 
 @ Unused
 BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsLvOpenChamp2:
-	.string "{PLAYER} is the Open Level\n"
-	.string "Battle Tournament Champion!\p"
-	.string "Congratulations!$"
+	.string "バトルトーナメント　オープンレベル\nゆうしょうは　{PLAYER}さんっ！\pおめでとう　ございます！！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_PlayerVersusTucker:
-	.string "The final match!\p"
-	.string "{PLAYER} versus the DOME ACE, TUCKER!\p"
-	.string "Let the battle begin!$"
+	.string "けっしょうせん！\p{PLAYER}さん　VS\nドームスーパースター　ヒース\pただいま　より　はじめます！$"
 
 BattleFrontier_BattleDomeBattleRoom_Text_RefereesDecidedWinnerTucker:
-	.string "The REFEREES have reached\n"
-	.string "a decision!\p"
-	.string "The winner is…\n"
-	.string "Oh, my goodness!\l"
-	.string "The winner is our very own DOME ACE!\l"
-	.string "It's TUCKER!\p"
-	.string "Congratulations! And thank you!\n"
-	.string "Let's hear it for the DOME ACE, TUCKER!$"
+	.string "しんぱんいん　より\nはんていの　けっかが　でました！\pしょうしゃは\nなんと！　なんと！　なんと！\lわれらの　スーパースター！　ヒース　です！\pおめでとう！　そして　ありがとう！！\nわれらの　ドームスーパースター　ヒース！！$"

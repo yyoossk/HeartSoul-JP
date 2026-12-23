@@ -352,23 +352,18 @@ BattleFrontier_BattleFactoryLobby_Text_ReturnMonsSaveResults:
 
 @ Unused
 BattleFrontier_BattleFactoryLobby_Text_ReturnMons:
-	.string "I will return your POKéMON in exchange\n"
-	.string "for our rental POKéMON.$"
+	.string "レンタルポケモンと　ひきかえに\nおあずかりした　ポケモンを\lおかえし　します$"
 
 BattleFrontier_BattleFactoryLobby_Text_CongratsSevenWins:
 	.string "おめでとう　ございます！\nレンタルバトルで\l7れんしょう　です！$"
 
 @ Unused
 BattleFrontier_BattleFactoryLobby_Text_AwardBattlePointsForStreak:
-	.string "In recognition of your 7-win streak,\n"
-	.string "we award you these Battle Point(s).$"
+	.string "７れんしょうを　たっせい　されたので\nバトルポイントを　さしあげます$"
 
 @ Unused
 BattleFrontier_BattleFactoryLobby_Text_MaxBattlePoints:
-	.string "Oh, oh, oh!\p"
-	.string "Your Battle Points are maxed.\p"
-	.string "Please come back after using\n"
-	.string "some Battle Points.$"
+	.string "おっと　おっと　おっと！\pバトルポイントが　いっぱいの　ようです\pポイントを　つかってから\nまた　おこしください$"
 
 BattleFrontier_BattleFactoryLobby_Text_WaitingForYouToResume:
 	.string "おまち　して　おりました！\pちょうせんを　さいかい　する\nまえに　レポートを　かきます$"
@@ -378,12 +373,11 @@ BattleFrontier_BattleFactoryLobby_Text_DidntSaveBeforeQuitting:
 
 @ Unused
 BattleFrontier_BattleFactoryLobby_Text_WellReturnMons:
-	.string "We'll return your personal POKéMON.$"
+	.string "おあずかりした　ポケモンを\nおかえし　します$"
 
 @ Unused
 BattleFrontier_BattleFactoryLobby_Text_ReceivedPrizeItem:
-	.string "{PLAYER} received the prize\n"
-	.string "{STR_VAR_1}.$"
+	.string "{PLAYER}は\n{STR_VAR_1}を　もらった！$"
 
 BattleFrontier_BattleFactoryLobby_Text_WelcomeForDoubleBattle:
 	.string "トレーナーの　ちせいが\nためされる　ばしょ！\pバトルファクトリーへ　ようこそ！\pレンタルバトル　ダブルの\nうけつけ　です$"
@@ -420,12 +414,7 @@ BattleFrontier_BattleFactoryLobby_Text_CantFigureOutStaffHints:
 
 @ Unused
 BattleFrontier_BattleFactoryLobby_Text_RentalMonsAreVaried:
-	.string "Like, I'm really tough, but I get bored\n"
-	.string "really easily, so I just kept swapping\l"
-	.string "and battling over and over.\p"
-	.string "So anyway, when I kept entering\n"
-	.string "Battle Swap events, I noticed they\l"
-	.string "varied the rental POKéMON.$"
+	.string "オレ　けっこう　つよいんだけど\nすぐ　あきちゃう　から\lこうかん　しては　たたかって‥‥を\lずっと　くりかえしてたんだ\pでさ　レンタルの　ポケモンって\nいろんな　やつが　いるんだよね$"
 
 BattleFrontier_BattleFactoryLobby_Text_RulesAreListed:
 	.string "バトルスワップの　ルールが\nかいて　あります$"

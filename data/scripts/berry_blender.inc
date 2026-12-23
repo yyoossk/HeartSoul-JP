@@ -68,8 +68,7 @@ BerryBlender_Text_DontHavePokeblockCase2:
 
 @ Unused
 BerryBlender_Text_MakePokeblocksWithOurGroup:
-	.string "Oh, hello! Did you want to make some\n"
-	.string "ポロックS with our little group?$"
+	.string "あら　こんにちは！\nおばさん　たちと　いっしょに\lポロックを　つくる？$"
 
 BerryBlender_Text_OhDear:
 	.string "あらまあ！$"
