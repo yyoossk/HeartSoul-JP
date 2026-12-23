@@ -40,7 +40,11 @@ ProfBirch_EventScript_RatePokedexOrRegister::
 	goto_if_eq VAR_NEWBARKTOWN_LABSTATE, 4, ProfBirch_EventScript_Robbery
 #else
 	goto_if_unset FLAG_HAS_MATCH_CALL, ProfBirch_EventScript_AskRatePokedex
+.if IS_HNS
+	@ 3ちほうばん: オダマキはかせは ポケギアに とうろく しない（でんわの わくは ウツギはかせ）
+.else
 	goto_if_unset FLAG_ENABLE_PROF_BIRCH_MATCH_CALL, EventScript_RegisterProfBirch
+.endif
 #endif
 
 #if IS_HNS
