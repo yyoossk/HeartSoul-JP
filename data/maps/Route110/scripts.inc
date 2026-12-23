@@ -615,6 +615,9 @@ Route110_EventScript_BirchScene::
 	applymovement LOCALID_ROUTE110_BIRCH, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	delay 30
+.if IS_HNS
+	msgbox Route110_Text_SeparateWaysHns, MSGBOX_DEFAULT
+.else
 	msgbox Route110_Text_HeardYouInstallMatchCall, MSGBOX_DEFAULT
 	closemessage
 	delay 30
@@ -624,6 +627,7 @@ Route110_EventScript_BirchScene::
 	closemessage
 	delay 30
 	setflag FLAG_ENABLE_PROF_BIRCH_MATCH_CALL
+.endif
 	msgbox Route110_Text_KeepAnEyeOutForRival, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_0x8008, 1, Route110_EventScript_BirchExit1
@@ -867,3 +871,7 @@ Route110_Text_RegisteredBirchInPokenav:
 Route110_Text_KeepAnEyeOutForRival:
 	.string "オダマキ『{PLAYER}{KUN}‥‥\p{RIVAL}のこと　よろしく　たのむよ\n‥‥　‥‥　‥‥\pじゃあ　わたしは　これで　しつれいする\nまたな　{PLAYER}{KUN}！$"
 
+.if IS_HNS
+Route110_Text_SeparateWaysHns:
+	.string "そうか！\nきみたちは　べつこうどう　なんだね\pポケモンずかんの　ことなら\nウツギくんに　まかせて　あるから\lわたしは　ホウエンの　ちょうさに　もどるよ$"
+.endif

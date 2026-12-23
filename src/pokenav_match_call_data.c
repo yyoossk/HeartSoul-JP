@@ -175,11 +175,11 @@ static const match_call_text_data_t sMrStoneTextScripts[] = {
     { MatchCall_Text_MrStone3,  FLAG_DELIVERED_STEVEN_LETTER,        NO_FLAG_TO_SET },
     { MatchCall_Text_MrStone4,  FLAG_RECEIVED_EXP_SHARE,             NO_FLAG_TO_SET },
     { MatchCall_Text_MrStone5,  FLAG_RECEIVED_HM_STRENGTH,           NO_FLAG_TO_SET },
-    { MatchCall_Text_MrStone6,  FLAG_DEFEATED_CIANWOOD_GYM,          NO_FLAG_TO_SET },
+    { MatchCall_Text_MrStone6,  FLAG_DEFEATED_PETALBURG_GYM,         NO_FLAG_TO_SET },
     { MatchCall_Text_MrStone7,  FLAG_RECEIVED_CASTFORM,              NO_FLAG_TO_SET },
     { MatchCall_Text_MrStone8,  FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT, NO_FLAG_TO_SET },
     { MatchCall_Text_MrStone9,  FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, NO_FLAG_TO_SET },
-    { MatchCall_Text_MrStone10, FLAG_DEFEATED_BLACKTHORN_GYM,        NO_FLAG_TO_SET },
+    { MatchCall_Text_MrStone10, FLAG_DEFEATED_SOOTOPOLIS_GYM,        NO_FLAG_TO_SET },
     { MatchCall_Text_MrStone11, FLAG_SYS_GAME_CLEAR,                 NO_FLAG_TO_SET },
     MATCH_CALL_TEXT_END
 };
@@ -187,8 +187,8 @@ static const match_call_text_data_t sMrStoneTextScripts[] = {
 static const struct MatchCallStructNPC sMrStoneMatchCallHeader =
 {
     .type = MC_TYPE_NPC,
-    .mapSec = MAPSEC_CHERRYGROVE_CITY,
-    .flag = FLAG_ENABLE_NORMAN_MATCH_CALL,
+    .mapSec = MAPSEC_RUSTBORO_CITY,
+    .flag = FLAG_HOENN_MR_STONE_CONTACT,
     .desc = COMPOUND_STRING("デボンしゃちょう"),
     .name = COMPOUND_STRING("ツワブキさん"),
     .textData = sMrStoneTextScripts
@@ -196,9 +196,9 @@ static const struct MatchCallStructNPC sMrStoneMatchCallHeader =
 
 static const match_call_text_data_t sNormanTextScripts[] = {
     { MatchCall_Text_Norman1, FLAG_ENABLE_NORMAN_MATCH_CALL,   NO_FLAG_TO_SET },
-    { MatchCall_Text_Norman2, FLAG_DEFEATED_AZALEA_TOWN_GYM,   NO_FLAG_TO_SET },
-    { MatchCall_Text_Norman3, FLAG_DEFEATED_ECRUTEAK_CITY_GYM,  NO_FLAG_TO_SET },
-    { MatchCall_Text_Norman4, FLAG_DEFEATED_CIANWOOD_GYM,       NO_FLAG_TO_SET },
+    { MatchCall_Text_Norman2, FLAG_DEFEATED_DEWFORD_GYM,       NO_FLAG_TO_SET },
+    { MatchCall_Text_Norman3, FLAG_DEFEATED_LAVARIDGE_GYM,     NO_FLAG_TO_SET },
+    { MatchCall_Text_Norman4, FLAG_DEFEATED_PETALBURG_GYM,      NO_FLAG_TO_SET },
     { MatchCall_Text_Norman5, FLAG_RECEIVED_RED_OR_BLUE_ORB,    NO_FLAG_TO_SET },
     { MatchCall_Text_Norman6, 0xFFFE,                           NO_FLAG_TO_SET },
     { MatchCall_Text_Norman7, FLAG_SYS_GAME_CLEAR,              NO_FLAG_TO_SET },
@@ -210,11 +210,11 @@ static const match_call_text_data_t sNormanTextScripts[] = {
 static const struct MatchCallStructTrainer sNormanMatchCallHeader =
 {
     .type = MC_TYPE_LEADER,
-    .mapSec = MAPSEC_SAFARI_ZONE_GATE,
+    .mapSec = MAPSEC_PETALBURG_CITY,
     .flag = FLAG_ENABLE_NORMAN_MATCH_CALL,
     .rematchTableIdx = REMATCH_NORMAN,
-    .desc = COMPOUND_STRING("たよれる　ひと"),
-    .name = COMPOUND_STRING("おとうさん"),
+    .desc = COMPOUND_STRING("ジムリーダー"),
+    .name = COMPOUND_STRING("センリ"),
     .textData = sNormanTextScripts
 };
 

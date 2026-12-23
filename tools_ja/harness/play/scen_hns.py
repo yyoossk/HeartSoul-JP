@@ -1,6 +1,6 @@
 """かんたんな シナリオ じっこう（3ちほうばん テスト）。
 python3 scen_hns.py in.ss out.png "cmd;cmd;..." [save.ss]
-cmd: warp MAP x y | var N V | flag N | walk DIR n | a n (Aを n回、毎回 しゃしん) | wait n | shot | bat (バトルが おわるまで)"""
+cmd: warp MAP x y | var N V | flag N | clr N | gender 0/1 | walk DIR n | a n (Aを n回、毎回 しゃしん) | wait n | shot | bat (バトルが おわるまで)"""
 import sys, os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 from gba import GBA
@@ -33,6 +33,8 @@ for c in sys.argv[3].split(';'):
         g.call(SYM['DoWarp'] | 1); g.run(300); shot()
     elif p[0] == 'var': g.call(SYM['VarSet'] | 1, int(p[1], 0), int(p[2], 0)); g.run(2)
     elif p[0] == 'flag': g.call(SYM['FlagSet'] | 1, int(p[1], 0)); g.run(2)
+    elif p[0] == 'clr': g.call(SYM['FlagClear'] | 1, int(p[1], 0)); g.run(2)
+    elif p[0] == 'gender': g.w8(g.r32(SYM['gSaveBlock2Ptr']) + 8, int(p[1])); g.run(2)
     elif p[0] == 'walk':
         for i in range(int(p[2])):
             g.hold(p[1].upper()); g.run(16); g.hold('none'); g.run(2)
