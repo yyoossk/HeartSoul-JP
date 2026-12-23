@@ -4,6 +4,10 @@ MauvilleCity_MapScripts::
 
 MauvilleCity_OnTransition:
 	setflag FLAG_VISITED_MAUVILLE_CITY
+.if IS_HNS
+	@ 3ちほうばん: ふねで さきに きても、ミシロで ずかんを もらうまでは ミツルは まだ いない
+	call_if_unset FLAG_DEFEATED_WALLY_MAUVILLE, MauvilleCity_EventScript_SetWallyVisibleHns
+.endif
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
 	clearflag FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION
 	setflag FLAG_SYS_TV_START
@@ -552,3 +556,13 @@ MauvilleCity_Text_ExplainTV:
 
 MauvilleCity_Text_BeenCheckingOutTV:
 	.string "やあ！\nテレビは　ちゃんと　チェック　してる？$"
+
+.if IS_HNS
+MauvilleCity_EventScript_SetWallyVisibleHns::
+	setflag FLAG_HIDE_MAUVILLE_CITY_WALLY
+	setflag FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_MAUVILLE_CITY_WALLY
+	clearflag FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE
+	return
+.endif
