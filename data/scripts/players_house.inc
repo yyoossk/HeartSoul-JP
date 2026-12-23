@@ -751,11 +751,20 @@ PlayersHouse_1F_EventScript_DadLeavesHns::
 	clearflag FLAG_SYS_TV_LATIAS_LATIOS
 	setflag FLAG_LATIOS_OR_LATIAS_ROAMING
 	special TurnOffTVScreen
+	@ カントーで もう えらんで いれば、のこりの ほうが ホウエンを とびまわる
+	goto_if_ge VAR_VERMILION_CITY_STEVEN, 1, PlayersHouse_1F_EventScript_LatiAutoHns
 	msgbox PlayersHouse_1F_Text_WhatColorHns, MSGBOX_DEFAULT
 	multichoice 22, 8, MULTI_TV_LATI, TRUE
 	copyvar VAR_0x8004, VAR_RESULT
+	goto PlayersHouse_1F_EventScript_LatiSetHns
+
+PlayersHouse_1F_EventScript_LatiAutoHns::
+	setvar VAR_0x8004, 1
+	goto_if_eq VAR_ROAMER_POKEMON_HNS, 0, PlayersHouse_1F_EventScript_LatiSetHns
+	setvar VAR_0x8004, 0
+PlayersHouse_1F_EventScript_LatiSetHns::
 	special InitHoennRoamer
-	copyvar VAR_ROAMER_POKEMON, VAR_RESULT
+	copyvar VAR_ROAMER_POKEMON, VAR_0x8004
 	msgbox PlayersHouse_1F_Text_StillUnknownHns, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 4

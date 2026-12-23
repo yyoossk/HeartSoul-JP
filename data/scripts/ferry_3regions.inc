@@ -1,6 +1,6 @@
 @ 3ちほうばん: れんらくせん（ジョウト・カントー・ホウエン・ナナシマの みなとを むすぶ）
 @ VAR_0x8008 = いまの みなと, VAR_0x8009 = いきさき
-@ 0=Wakaba 1=Olivine 2=Vermilion 3=Slateport 4=Lilycove 5=OneIsland 6=TwoIsland 7=ThreeIsland 8=FourIsland 9=FiveIsland 10=SixIsland 11=SevenIsland
+@ 12=Littleroot 0=Wakaba 1=Olivine 2=Vermilion 3=Slateport 4=Lilycove 5=OneIsland 6=TwoIsland 7=ThreeIsland 8=FourIsland 9=FiveIsland 10=SixIsland 11=SevenIsland
 
 Ferry_EventScript_Wakaba::
 	lock
@@ -74,6 +74,12 @@ Ferry_EventScript_SevenIsland::
 	setvar VAR_0x8008, 11
 	goto Ferry_EventScript_Main
 
+Ferry_EventScript_Littleroot::
+	lock
+	faceplayer
+	setvar VAR_0x8008, 12
+	goto Ferry_EventScript_Main
+
 Ferry_EventScript_Main::
 	msgbox Ferry_Text_Welcome, MSGBOX_DEFAULT
 	message Ferry_Text_WhichRegion
@@ -103,8 +109,9 @@ Ferry_EventScript_Hoenn::
 	waitmessage
 	multichoice 21, 0, MULTI_FERRY_HOENN, FALSE
 	switch VAR_RESULT
-	case 0, Ferry_EventScript_To3
-	case 1, Ferry_EventScript_To4
+	case 0, Ferry_EventScript_To12
+	case 1, Ferry_EventScript_To3
+	case 2, Ferry_EventScript_To4
 	goto Ferry_EventScript_Cancel
 
 Ferry_EventScript_Sevii::
@@ -169,6 +176,10 @@ Ferry_EventScript_To11::
 	setvar VAR_0x8009, 11
 	goto Ferry_EventScript_Go
 
+Ferry_EventScript_To12::
+	setvar VAR_0x8009, 12
+	goto Ferry_EventScript_Go
+
 Ferry_EventScript_Go::
 	goto_if_eq VAR_0x8009, VAR_0x8008, Ferry_EventScript_SamePort
 	msgbox Ferry_Text_Depart, MSGBOX_DEFAULT
@@ -188,6 +199,7 @@ Ferry_EventScript_Go::
 	case 9, Ferry_EventScript_Warp9
 	case 10, Ferry_EventScript_Warp10
 	case 11, Ferry_EventScript_Warp11
+	case 12, Ferry_EventScript_Warp12
 	release
 	end
 
@@ -292,3 +304,9 @@ Ferry_Text_SamePort:
 
 Ferry_Text_ComeAgain:
 	.string "また　どうぞ！$"
+
+Ferry_EventScript_Warp12::
+	warp MAP_LITTLEROOT_TOWN_PORT, 11, 5
+	waitstate
+	release
+	end

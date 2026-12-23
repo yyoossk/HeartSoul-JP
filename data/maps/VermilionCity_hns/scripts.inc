@@ -440,11 +440,15 @@ VermilionCity_EventScript_TriggerStevenRight::
 VermilionCity_EventScript_LatiChoice::
 	applymovement2 LOCALID_VERMILIONCITY_STEVEN, VermilionCity_Movement_StevenWalkToPlayer
 	waitmovement LOCALID_VERMILIONCITY_STEVEN
+	@ 3ちほうばん: ホウエンで もう えらんで いれば、のこりの ほうが カントーを とびまわる
+	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4, VermilionCity_EventScript_LatiAuto
+	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 4, VermilionCity_EventScript_LatiAuto
 	msgbox VermilionCity_Text_StevenIntro, MSGBOX_DEFAULT
 	multichoice 20, 8, MULTI_TV_LATI, TRUE
 	@goto_if_eq VAR_RESULT, MULTI_B_PRESSED, VermilionCity_EventScript_LatiCancel
 	copyvar VAR_0x8004, VAR_RESULT
-	copyvar VAR_ROAMER_POKEMON_HNS, VAR_RESULT
+VermilionCity_EventScript_LatiSet::
+	copyvar VAR_ROAMER_POKEMON_HNS, VAR_0x8004
 	special InitKantoRoamers
 	setflag FLAG_LATIOS_OR_LATIAS_ROAMING
 	msgbox VermilionCity_Text_StevenOutro, MSGBOX_DEFAULT
@@ -515,3 +519,14 @@ VermilionCity_Movement_SamsonLeave:
 
 VermilionCity_Text_Samson:
 	.string "おっとっと！\pごめんよ　ぼうや　いそいでるんだ！\p13ばんどうろの　ふねが\nもうすぐ　ナナシマへ\lでちまうんだ！\pぜえ‥　ぜえ‥\pおつきみやまから　ずっと\nはしって　きたんだ\pこの　おきもの　みてくれ\pおみやげやで　かった\nふしぎなおきもの　なんだ\pこれが　ナナシマへの\nきっぷ　なのさ\pじゃあな！$"
+
+VermilionCity_EventScript_LatiAuto::
+	msgbox VermilionCity_Text_StevenIntroAuto, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 1
+	goto_if_eq VAR_ROAMER_POKEMON, 0, VermilionCity_EventScript_LatiSet
+	setvar VAR_0x8004, 0
+	goto VermilionCity_EventScript_LatiSet
+
+VermilionCity_Text_StevenIntroAuto:
+	.string "やあ！\nぼくは　ダイゴ\lホウエンちほうの　チャンピオンさ\pまえに‥　あった　ことが\nあったかな？\pそんな　はずは　ないか\nたたかった　トレーナーは　みんな\lおなじ　めを　してる　からね\pとくに　てごわかった\nトレーナーほど　ね\pカントーには　しごとで　きたんだ\nさいきん　ホウエンの　ポケモンが\lたくさん　この　ちほうに\lうつってきて　いてね\lこのままでは　ここの\lしぜんが　みだれてしまう\pそこで　ぼくの　かいしゃで\nとくべつな　すみかを　つくって\lいちばん　ふえすぎた\lしゅるいを　あつめて　いるんだ\pホウエンの　ポケモンを　みかけたら\nかならず　つかまえて　おいてね\pジェットきの　ように　そらを\nとぶ　ポケモンを　みた　という\lトレーナーも　いる‥\pホウエンで　ニュースに　なったのとは\nちがう　いろ　だった　らしいよ$"
+

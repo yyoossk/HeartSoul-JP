@@ -1160,6 +1160,7 @@ static const struct MenuAction MultichoiceList_FerryJohto[] =
 };
 static const struct MenuAction MultichoiceList_FerryHoenn[] =
 {
+    {gText_FerryLittleroot},
     {gText_FerrySlateport},
     {gText_FerryLilycove},
     {gText_Exit},

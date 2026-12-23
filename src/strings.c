@@ -1320,6 +1320,7 @@ const u8 gText_FerryKanto[] = _("カントー");
 const u8 gText_FerryHoenn[] = _("ホウエン");
 const u8 gText_FerryWakaba[] = _("ワカバ");
 const u8 gText_FerryOlivine[] = _("アサギ");
+const u8 gText_FerryLittleroot[] = _("ミシロ");
 const u8 gText_FerrySlateport[] = _("カイナ");
 const u8 gText_FerryLilycove[] = _("ミナモ");
 const u8 gText_FerrySevii[] = _("ナナシマ");
