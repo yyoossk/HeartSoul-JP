@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "diploma.h"
 #include "palette.h"
 #include "main.h"
@@ -19,6 +20,7 @@
 extern const u8 gText_DexNational[];
 extern const u8 gText_DexHoenn[];
 extern const u8 gText_Johto[];
+extern const u8 gText_Kanto[];
 extern const u8 gText_PokedexDiploma[];
 
 static void MainCB2(void);
@@ -137,7 +139,10 @@ static void DisplayDiplomaText(void)
     {
         SetGpuReg(REG_OFFSET_BG1HOFS, 0);
 #if IS_HNS
-        StringCopy(gStringVar1, gText_Johto);
+        if (KJ_IsFirstKanto())
+            StringCopy(gStringVar1, gText_Kanto);  // ソウルフレイム: 1しゅうめの　カントーの　しょうじょう
+        else
+            StringCopy(gStringVar1, gText_Johto);
 #else
         StringCopy(gStringVar1, gText_DexHoenn);
 #endif
