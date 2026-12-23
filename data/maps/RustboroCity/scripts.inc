@@ -284,7 +284,11 @@ RustboroCity_EventScript_StolenGoodsTrigger4::
 RustboroCity_EventScript_StolenGoodsScene::
 	msgbox RustboroCity_Text_OutOfTheWay, MSGBOX_DEFAULT
 	closemessage
+.if IS_HNS
+	playbgm MUS_HG_ENCOUNTER_ROCKET, FALSE
+.else
 	playbgm MUS_ENCOUNTER_AQUA, FALSE
+.endif
 	addobject LOCALID_RUSTBORO_GRUNT
 	addobject LOCALID_RUSTBORO_DEVON_EMPLOYEE
 	applymovement LOCALID_RUSTBORO_GRUNT, RustboroCity_Movement_GruntEscape

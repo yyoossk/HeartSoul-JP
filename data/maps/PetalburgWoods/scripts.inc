@@ -11,7 +11,11 @@ PetalburgWoods_EventScript_DevonResearcherLeft::
 	waitmovement 0
 	msgbox PetalburgWoods_Text_HaveYouSeenShroomish, MSGBOX_DEFAULT
 	closemessage
+.if IS_HNS
+	playbgm MUS_HG_ENCOUNTER_ROCKET, FALSE
+.else
 	playbgm MUS_ENCOUNTER_AQUA, FALSE
+.endif
 	applymovement LOCALID_PETALBURG_WOODS_GRUNT, PetalburgWoods_Movement_AquaEntrance
 	waitmovement 0
 	msgbox PetalburgWoods_Text_IWasGoingToAmbushYou, MSGBOX_DEFAULT
@@ -51,7 +55,11 @@ PetalburgWoods_EventScript_DevonResearcherRight::
 	waitmovement 0
 	msgbox PetalburgWoods_Text_HaveYouSeenShroomish, MSGBOX_DEFAULT
 	closemessage
+.if IS_HNS
+	playbgm MUS_HG_ENCOUNTER_ROCKET, FALSE
+.else
 	playbgm MUS_ENCOUNTER_AQUA, FALSE
+.endif
 	applymovement LOCALID_PETALBURG_WOODS_GRUNT, PetalburgWoods_Movement_AquaEntrance
 	waitmovement 0
 	msgbox PetalburgWoods_Text_IWasGoingToAmbushYou, MSGBOX_DEFAULT

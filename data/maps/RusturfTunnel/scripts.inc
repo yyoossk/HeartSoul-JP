@@ -299,7 +299,11 @@ RusturfTunnel_EventScript_Peeko::
 RusturfTunnel_EventScript_Grunt::
 	lock
 	faceplayer
+.if IS_HNS
+	playbgm MUS_HG_ENCOUNTER_ROCKET, FALSE
+.else
 	playbgm MUS_ENCOUNTER_AQUA, FALSE
+.endif
 	msgbox RusturfTunnel_Text_GruntIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_GRUNT_RUSTURF_TUNNEL, RusturfTunnel_Text_GruntDefeat
 	msgbox RusturfTunnel_Text_GruntTakePackage, MSGBOX_DEFAULT
