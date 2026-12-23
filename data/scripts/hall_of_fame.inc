@@ -45,10 +45,21 @@ EverGrandeCity_HallOfFame_EventScript_ShowStevensHouseBeldum::
 	return
 
 EverGrandeCity_HallOfFame_EventScript_ReadyReceiveSSTicketEvent::
+.if IS_HNS
+	@ 3ちほうばん: じぶんの いえ（ミシロで よういして もらった いえ）だけで おこる
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, EverGrandeCity_HallOfFame_EventScript_ReadySSTicketFemaleHns
+	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 3
+	return
+EverGrandeCity_HallOfFame_EventScript_ReadySSTicketFemaleHns:
+	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 3
+	return
+.else
 	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 3
 	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 3
 	clearflag FLAG_HIDE_PLAYERS_HOUSE_DAD
 	return
+.endif
 
 EverGrandeCity_HallOfFame_EventScript_ReadyDexUpgradeEvent::
 	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1

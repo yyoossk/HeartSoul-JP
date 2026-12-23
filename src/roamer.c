@@ -51,6 +51,7 @@ enum
 {
     ROAMER_LOC_TABLE_JOHTO,
     ROAMER_LOC_TABLE_KANTO,
+    ROAMER_LOC_TABLE_HOENN, // 3ちほうばん: ホウエンの ラティ
     ROAMER_LOC_TABLE_COUNT,
 };
 
@@ -105,6 +106,31 @@ static const u8 sRoamerLocationsKanto[][6] =
     { ___, ___, ___, ___, ___, ___ },
 };
 
+static const u8 sRoamerLocationsHoenn[][6] =
+{
+    { MAP_NUM(MAP_ROUTE110), MAP_NUM(MAP_ROUTE111), MAP_NUM(MAP_ROUTE117), MAP_NUM(MAP_ROUTE118), MAP_NUM(MAP_ROUTE134), ___ },
+    { MAP_NUM(MAP_ROUTE111), MAP_NUM(MAP_ROUTE110), MAP_NUM(MAP_ROUTE117), MAP_NUM(MAP_ROUTE118), ___, ___ },
+    { MAP_NUM(MAP_ROUTE117), MAP_NUM(MAP_ROUTE111), MAP_NUM(MAP_ROUTE110), MAP_NUM(MAP_ROUTE118), ___, ___ },
+    { MAP_NUM(MAP_ROUTE118), MAP_NUM(MAP_ROUTE117), MAP_NUM(MAP_ROUTE110), MAP_NUM(MAP_ROUTE111), MAP_NUM(MAP_ROUTE119), MAP_NUM(MAP_ROUTE123) },
+    { MAP_NUM(MAP_ROUTE119), MAP_NUM(MAP_ROUTE118), MAP_NUM(MAP_ROUTE120), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE120), MAP_NUM(MAP_ROUTE119), MAP_NUM(MAP_ROUTE121), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE121), MAP_NUM(MAP_ROUTE120), MAP_NUM(MAP_ROUTE122), MAP_NUM(MAP_ROUTE123), ___, ___ },
+    { MAP_NUM(MAP_ROUTE122), MAP_NUM(MAP_ROUTE121), MAP_NUM(MAP_ROUTE123), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE123), MAP_NUM(MAP_ROUTE122), MAP_NUM(MAP_ROUTE118), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE124), MAP_NUM(MAP_ROUTE121), MAP_NUM(MAP_ROUTE125), MAP_NUM(MAP_ROUTE126), ___, ___ },
+    { MAP_NUM(MAP_ROUTE125), MAP_NUM(MAP_ROUTE124), MAP_NUM(MAP_ROUTE127), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE126), MAP_NUM(MAP_ROUTE124), MAP_NUM(MAP_ROUTE127), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE127), MAP_NUM(MAP_ROUTE125), MAP_NUM(MAP_ROUTE126), MAP_NUM(MAP_ROUTE128), ___, ___ },
+    { MAP_NUM(MAP_ROUTE128), MAP_NUM(MAP_ROUTE127), MAP_NUM(MAP_ROUTE129), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE129), MAP_NUM(MAP_ROUTE128), MAP_NUM(MAP_ROUTE130), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE130), MAP_NUM(MAP_ROUTE129), MAP_NUM(MAP_ROUTE131), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE131), MAP_NUM(MAP_ROUTE130), MAP_NUM(MAP_ROUTE132), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE132), MAP_NUM(MAP_ROUTE131), MAP_NUM(MAP_ROUTE133), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE133), MAP_NUM(MAP_ROUTE132), MAP_NUM(MAP_ROUTE134), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE134), MAP_NUM(MAP_ROUTE133), MAP_NUM(MAP_ROUTE110), ___, ___, ___ },
+    { ___, ___, ___, ___, ___, ___ },
+};
+
 struct RoamerLocationTable
 {
     const u8 (*locations)[6];
@@ -115,6 +141,7 @@ static const struct RoamerLocationTable sRoamerLocationTables[ROAMER_LOC_TABLE_C
 {
     [ROAMER_LOC_TABLE_JOHTO] = { sRoamerLocationsJohto, ARRAY_COUNT(sRoamerLocationsJohto) - 1 },
     [ROAMER_LOC_TABLE_KANTO] = { sRoamerLocationsKanto, ARRAY_COUNT(sRoamerLocationsKanto) - 1 },
+    [ROAMER_LOC_TABLE_HOENN] = { sRoamerLocationsHoenn, ARRAY_COUNT(sRoamerLocationsHoenn) - 1 },
 };
 
 #else
@@ -166,6 +193,15 @@ static const struct RoamerLocationTable sRoamerLocationTables[ROAMER_LOC_TABLE_C
 #undef ___
 #define NUM_LOCATIONS_PER_SET 6
 
+static inline u8 GetRoamerMapGroup(u32 roamerIndex)
+{
+#if IS_HNS
+    if (ROAMER(roamerIndex)->locationTableId == ROAMER_LOC_TABLE_HOENN)
+        return MAP_GROUP(MAP_ROUTE110);
+#endif
+    return ROAMER_MAP_GROUP;
+}
+
 static inline const u8 (*GetRoamerLocations(u32 roamerIndex))[6]
 {
     return sRoamerLocationTables[ROAMER(roamerIndex)->locationTableId].locations;
@@ -215,6 +251,8 @@ static void TryAttractRoamer(u32 roamerIndex)
     if (legendCount == 0)
         return;
 
+    if (gSaveBlock1Ptr->location.mapGroup != GetRoamerMapGroup(roamerIndex))
+        return;
     if (!IsMapInRoamerTable(roamerIndex, playerMapNum))
         return;
 
@@ -297,7 +335,7 @@ static void CreateInitialRoamerMon(u8 index, u16 species, u8 level, u8 locationT
     ROAMER(index)->tough = GetMonData(&gEnemyParty[0], MON_DATA_TOUGH);
     ROAMER(index)->shiny = GetMonData(&gEnemyParty[0], MON_DATA_IS_SHINY);
     ROAMER(index)->active = TRUE;
-    sRoamerLocation[index][MAP_GRP] = ROAMER_MAP_GROUP;
+    sRoamerLocation[index][MAP_GRP] = GetRoamerMapGroup(index);
     const u8 (*locs)[6] = GetRoamerLocations(index);
     u8 numSets = GetRoamerNumLocationSets(index);
     sRoamerLocation[index][MAP_NUM] = locs[Random() % numSets][0];
@@ -353,6 +391,15 @@ void InitKantoRoamers(void)
         TryAddRoamer(SPECIES_LATIOS, 60, ROAMER_LOC_TABLE_KANTO);
     }
 }
+
+// 3ちほうばん: ホウエンの でんどういりの あとの テレビ（0x8004: 0=あか 1=あお）
+void InitHoennRoamer(void)
+{
+    u16 species = (gSpecialVar_0x8004 == 0) ? SPECIES_LATIAS : SPECIES_LATIOS;
+    DeactivateRoamersByLocationTable(ROAMER_LOC_TABLE_HOENN);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
+    TryAddRoamer(species, 40, ROAMER_LOC_TABLE_HOENN);
+}
 #else
 // gSpecialVar_0x8004 here corresponds to the options in the multichoice MULTI_TV_LATI (0 for 'Red', 1 for 'Blue')
 void InitRoamer(void)
@@ -395,7 +442,7 @@ void RoamerMoveToOtherLocationSet(u32 roamerIndex)
     const u8 (*locs)[6] = GetRoamerLocations(roamerIndex);
     u8 numSets = GetRoamerNumLocationSets(roamerIndex);
 
-    sRoamerLocation[roamerIndex][MAP_GRP] = ROAMER_MAP_GROUP;
+    sRoamerLocation[roamerIndex][MAP_GRP] = GetRoamerMapGroup(roamerIndex);
 
     do
     {

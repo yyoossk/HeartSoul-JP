@@ -434,6 +434,9 @@ PlayersHouse_1F_Movement_MovePlayerAwayFromDoor:
 	step_end
 
 PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV::
+.if IS_HNS
+	goto PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTVHns
+.endif
 	lockall
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, PlayersHouse_1F_EventScript_SetUpObjectEventVarsMale
@@ -691,3 +694,150 @@ PlayersHouse_1F_Movement_PlayerApproachTVForLatiFemale:
 EventScript_RunningShoesManual::
 	msgbox PlayersHouse_1F_Text_RunningShoesManual, MSGBOX_SIGN
 	end
+
+.if IS_HNS
+@ 3ちほうばん: しゅじんこうは ジョウトから きた ので ママは いない。センリが チケットを とどけに くる
+PlayersHouse_1F_EventScript_ShowDadHns::
+	clearflag FLAG_HIDE_PLAYERS_HOUSE_DAD
+	return
+
+PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTVHns::
+	lockall
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, PlayersHouse_1F_EventScript_SetUpObjectEventVarsMale
+	call_if_eq VAR_RESULT, FEMALE, PlayersHouse_1F_EventScript_SetUpObjectEventVarsFemale
+	getplayerxy VAR_TEMP_0, VAR_TEMP_1
+	call_if_lt VAR_TEMP_1, 5, PlayersHouse_1F_EventScript_PlayerEnterRoomStairsHns
+	call_if_ge VAR_TEMP_1, 5, PlayersHouse_1F_EventScript_PlayerEnterRoomDoorHns
+	applymovement VAR_0x8009, Common_Movement_FacePlayer
+	waitmovement 0
+	playse SE_PIN
+	applymovement VAR_0x8009, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement VAR_0x8009, Common_Movement_Delay48
+	waitmovement 0
+	delay 20
+	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_DadApproachPlayerMale
+	call_if_eq VAR_0x8008, FEMALE, PlayersHouse_1F_EventScript_DadApproachPlayerFemale
+	msgbox PlayersHouse_1F_Text_TicketFromBrineyHns, MSGBOX_DEFAULT
+	checkitem ITEM_SS_TICKET
+	goto_if_eq VAR_RESULT, TRUE, PlayersHouse_1F_EventScript_AlreadyHaveTicketHns
+	giveitem ITEM_SS_TICKET
+	msgbox PlayersHouse_1F_Text_PortsInSlateportLilycoveHns, MSGBOX_DEFAULT
+	goto PlayersHouse_1F_EventScript_DadLeavesHns
+
+PlayersHouse_1F_EventScript_AlreadyHaveTicketHns::
+	msgbox PlayersHouse_1F_Text_AlreadyHaveTicketHns, MSGBOX_DEFAULT
+PlayersHouse_1F_EventScript_DadLeavesHns::
+	msgbox PlayersHouse_1F_Text_BackToGymHns, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_MomAndPlayerWatchDadExit
+	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_DadExitsOnlyMaleHns
+	call_if_eq VAR_0x8008, FEMALE, PlayersHouse_1F_EventScript_DadExitsOnlyFemaleHns
+	playse SE_DOOR
+	removeobject VAR_0x8009
+	setflag FLAG_HIDE_PLAYERS_HOUSE_DAD
+	setflag FLAG_RECEIVED_SS_TICKET
+	delay 30
+	setflag FLAG_SYS_TV_LATIAS_LATIOS
+	special TurnOnTVScreen
+	delay 60
+	msgbox PlayersHouse_1F_Text_TVNewsHns, MSGBOX_DEFAULT
+	closemessage
+	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_PlayerToTVMaleHns
+	call_if_eq VAR_0x8008, FEMALE, PlayersHouse_1F_EventScript_PlayerToTVFemaleHns
+	msgbox PlayersHouse_1F_Text_LatiEmergencyNewsFlash, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_SYS_TV_LATIAS_LATIOS
+	setflag FLAG_LATIOS_OR_LATIAS_ROAMING
+	special TurnOffTVScreen
+	msgbox PlayersHouse_1F_Text_WhatColorHns, MSGBOX_DEFAULT
+	multichoice 22, 8, MULTI_TV_LATI, TRUE
+	copyvar VAR_0x8004, VAR_RESULT
+	special InitHoennRoamer
+	copyvar VAR_ROAMER_POKEMON, VAR_RESULT
+	msgbox PlayersHouse_1F_Text_StillUnknownHns, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 4
+	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4
+	releaseall
+	end
+
+PlayersHouse_1F_EventScript_PlayerEnterRoomStairsHns::
+	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_PlayerEnterRoomMale
+	call_if_eq VAR_0x8008, FEMALE, PlayersHouse_1F_EventScript_PlayerEnterRoomFemale
+	return
+
+PlayersHouse_1F_EventScript_PlayerEnterRoomDoorHns::
+	call_if_eq VAR_0x8008, MALE, PlayersHouse_1F_EventScript_PlayerEnterDoorMaleHns
+	call_if_eq VAR_0x8008, FEMALE, PlayersHouse_1F_EventScript_PlayerEnterDoorFemaleHns
+	return
+
+PlayersHouse_1F_EventScript_PlayerEnterDoorMaleHns::
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerEnterDoorMaleHns
+	waitmovement 0
+	return
+
+PlayersHouse_1F_EventScript_PlayerEnterDoorFemaleHns::
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerEnterDoorFemaleHns
+	waitmovement 0
+	return
+
+PlayersHouse_1F_Movement_PlayerEnterDoorMaleHns:
+	delay_16
+	walk_up
+	walk_up
+	walk_up
+	walk_in_place_faster_left
+	step_end
+
+PlayersHouse_1F_Movement_PlayerEnterDoorFemaleHns:
+	delay_16
+	walk_up
+	walk_up
+	walk_up
+	walk_in_place_faster_right
+	step_end
+
+PlayersHouse_1F_EventScript_DadExitsOnlyMaleHns::
+	applymovement VAR_0x8009, PlayersHouse_1F_Movement_DadExitsMale
+	waitmovement 0
+	return
+
+PlayersHouse_1F_EventScript_DadExitsOnlyFemaleHns::
+	applymovement VAR_0x8009, PlayersHouse_1F_Movement_DadExitsFemale
+	waitmovement 0
+	return
+
+PlayersHouse_1F_EventScript_PlayerToTVMaleHns::
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerApproachTVForLatiMale
+	waitmovement 0
+	return
+
+PlayersHouse_1F_EventScript_PlayerToTVFemaleHns::
+	applymovement LOCALID_PLAYER, PlayersHouse_1F_Movement_PlayerApproachTVForLatiFemale
+	waitmovement 0
+	return
+
+PlayersHouse_1F_Text_TicketFromBrineyHns:
+	.string "センリ『おお　{PLAYER}{KUN}！\nここに　いたのか\pホウエンでも　でんどういりを\nはたしたと　きいたよ！\lおめでとう！\pそれでね‥‥　ハギさん　という　ひとから\nきみあてに　ふねのチケットを\lあずかって　きたんだ$"
+
+PlayersHouse_1F_Text_PortsInSlateportLilycoveHns:
+	.string "センリ『ふねに　のるなら\nカイナか　ミナモの\lふねのりばへ　いくと　いい$"
+
+PlayersHouse_1F_Text_AlreadyHaveTicketHns:
+	.string "センリ『‥‥なに？\nふねのチケットなら　もう　もっている？\pそうか　それなら\nカイナや　ミナモの　ふねにも\lそのまま　のれるはずだ$"
+
+PlayersHouse_1F_Text_BackToGymHns:
+	.string "センリ『では　わたしは\nトウカの　ジムに　もどるよ\pまた　いつでも\nしょうぶを　しに　おいで！$"
+
+PlayersHouse_1F_Text_TVNewsHns:
+	.string "‥‥テレビから\nなにか　ニュースが　きこえる$"
+
+PlayersHouse_1F_Text_WhatColorHns:
+	.string "いまの　ニュース‥‥\nなにいろの　ポケモンって　いってたっけ？$"
+
+PlayersHouse_1F_Text_StillUnknownHns:
+	.string "ホウエンにも　まだまだ\nしられていない　ポケモンが　いるんだなあ‥‥$"
+.endif
+
