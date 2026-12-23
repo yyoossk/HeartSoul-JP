@@ -99,7 +99,6 @@ def handle_event():
             if inb(): break
     if inb():
         k = 0
-        g.call(SYM['HealPlayerParty'] | 1)
         while inb() and k < 1500:
             g.press(seq[k % len(seq)], 4, 20); k += 1
             if k % 120 == 0: shot()
@@ -112,6 +111,7 @@ def handle_event():
 def goto_b(x, y):
     r = 'giveup'
     g.call(SYM['VarSet'] | 1, 0x4021, 250); g.run(1)
+    if not busy(): g.call(SYM['HealPlayerParty'] | 1); g.run(1)
     for tr in range(12):
         r = goto(x, y); g.run(20)
         if r == 'event':
@@ -196,6 +196,7 @@ for c in sys.argv[3].split(';'):
                 print('talk', ox, oy, 'ok'); done = True; break
             if not done: print('talk', ox, oy, 'skip')
     elif p[0] == 'talk':
+        g.call(SYM['HealPlayerParty'] | 1); g.run(1)
         g.press(p[1], 4, 10); g.press('A', 4, 30); handle_event(); shot(); print('talk', p[1], ppos(), curmap())
     elif p[0] == 'goto':
         r = goto_b(int(p[1]), int(p[2]))
