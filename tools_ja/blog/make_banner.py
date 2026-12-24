@@ -17,7 +17,9 @@ d.text((18, 12), 'ポケットモンスター トライ', font=fb, fill=(240, 20
 d.text((20, 58), 'ジョウト・カントー・ホウエン・ナナシマを 好きな じゅんばんで めぐる ぼうけん', font=fs, fill=(235, 235, 235))
 GOLD = (201, 150, 26); RED = (179, 48, 58)
 def put(path, x, y, w, h, col):
-    a = Image.open(path).convert('RGB').crop((0, 0, 240, 160)).resize((w, h), Image.NEAREST)
+    a = Image.open(path).convert('RGB').crop((0, 0, 240, 160))
+    # 2ばいの せいすうばいなら ドットのまま、ちいさく するときは なめらかに（ドットが つぶれないように）
+    a = a.resize((w, h), Image.NEAREST if w % 240 == 0 else Image.LANCZOS)
     d.rectangle([x - 2, y - 2, x + w + 1, y + h + 1], fill=col)
     im.paste(a, (x, y))
 put(title, 20, 92, 480, 320, GOLD)
