@@ -881,3 +881,55 @@ void Script_SetKO(struct ScriptContext *ctx)
         SetMonData(&gPlayerParty[slot], MON_DATA_HP, &hp);
     }
 }
+
+// HnS JP: ウツギはかせが タマゴから かえった ポケモンを みるとき、
+// ランダムで トゲピー いがいが かえっても わかるように する。
+static bool32 PartyHasSpeciesOrEvolution(u32 species)
+{
+    u32 i, j, k, n = 1;
+    u16 list[32];
+
+    list[0] = species;
+    for (i = 0; i < n && n < ARRAY_COUNT(list); i++)
+    {
+        const struct Evolution *evos;
+        evos = GetSpeciesEvolutions(list[i]);
+        if (evos == NULL)
+            continue;
+        for (j = 0; evos[j].method != EVOLUTIONS_END && n < ARRAY_COUNT(list); j++)
+        {
+            u32 target = evos[j].targetSpecies;
+            if (target == SPECIES_NONE)
+                continue;
+            for (k = 0; k < n; k++)
+                if (list[k] == target)
+                    break;
+            if (k == n)
+                list[n++] = target;
+        }
+    }
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u32 s = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+        if (s == SPECIES_NONE || s == SPECIES_EGG)
+            continue;
+        for (k = 0; k < n; k++)
+            if (list[k] == s)
+                return TRUE;
+    }
+    return FALSE;
+}
+
+void HnsCheckElmEggHatched(void)
+{
+    gSpecialVar_Result = PartyHasSpeciesOrEvolution(SPECIES_TOGEPI);
+#if RANDOMIZER_AVAILABLE == TRUE
+    if (!gSpecialVar_Result && RandomizerFeatureEnabled(RANDOMIZE_EGG_MON))
+    {
+        u32 hatched = RandomizeMon(RANDOMIZER_REASON_EGG, GetRandomizerOption(RANDOMIZER_OPTION_SPECIES_MODE),
+                                   GetRandomizerSeed() ^ SPECIES_TOGEPI, SPECIES_TOGEPI);
+        gSpecialVar_Result = PartyHasSpeciesOrEvolution(hatched);
+    }
+#endif
+}
