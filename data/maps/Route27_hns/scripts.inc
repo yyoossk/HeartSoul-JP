@@ -4,8 +4,14 @@ Route27_hns_MapScripts::
 	.byte 0
 
 Route27_OnTransition: 
+	@ ソウルフレイム: トレーナータワーの　へんすうで　はじめての　イベントが　とばされた　ときも　カントーの　ちずを　だす
+	call_if_ne VAR_ROUTE27_STATE, 0, Route27_EventScript_KJSetVisitedKanto
 	callnative SetTimeBasedEncounters
 	end
+
+Route27_EventScript_KJSetVisitedKanto::
+	setflag FLAG_VISITED_KANTO
+	return
 
 Route27_EventScript_BaobaCall::
 	setspeaker Route27_Text_BaobaName

@@ -160,6 +160,52 @@ static bool32 Kj_FirstKanto(void)
 {
     return !FlagGet(FLAG_KJ_JOHTO_STARTED);
 }
+
+// ソウルフレイム: ジョウト編では　カントー編で　いった　まちの　フラグが　のこって　いたので、
+// ふねで　カントーに　つく　まえに　そらを　とんで　カントーや　セキエイこうげんへ　いけて　しまい、
+// イベントの　じゅんばんが　くるって　いた（はつでんしょの　ぶひん・チャンピオンロードの　ライバルなど）。
+// カントーは　ふねで　クチバに　ついて　から、セキエイこうげんは　チャンピオンロードを　ぬけて　から　とべる
+static bool32 Kj_JohtoFlyLocked(mapsec_u16_t mapSecId)
+{
+    mapsec_u16_t cur;
+
+    if (Kj_FirstKanto())
+        return FALSE;
+    switch (mapSecId)
+    {
+    case MAPSEC_INDIGO_PLATEAU:
+        return VarGet(VAR_ROUTE27_STATE) < 3 && VarGet(VAR_SSAQUA_STATE) < 7;
+    case MAPSEC_PALLET_TOWN:
+    case MAPSEC_VIRIDIAN_CITY:
+    case MAPSEC_PEWTER_CITY:
+    case MAPSEC_CERULEAN_CITY:
+    case MAPSEC_LAVENDER_TOWN:
+    case MAPSEC_VERMILION_CITY:
+    case MAPSEC_CELADON_CITY:
+    case MAPSEC_FUCHSIA_CITY:
+    case MAPSEC_CINNABAR_ISLAND:
+    case MAPSEC_SAFFRON_CITY:
+    case MAPSEC_ROUTE_4:
+    case MAPSEC_ROUTE_10:
+    case MAPSEC_ROUTE_4_POKECENTER:
+    case MAPSEC_ROUTE_10_POKECENTER:
+        if (VarGet(VAR_SSAQUA_STATE) >= 7)
+            return FALSE;
+        // まえの　バージョンで　さきに　カントーへ　きて　しまった　ときは　カントーの　なかでは　とべる
+        cur = gMapHeader.regionMapSectionId;
+        if (GetRegionForSectionId(cur) == REGION_KANTO && cur != MAPSEC_INDIGO_PLATEAU && cur != MAPSEC_ROUTE_23
+         && cur != MAPSEC_KANTO_VICTORY_ROAD && cur != MAPSEC_VICTORY_ROAD_HNS)
+            return FALSE;
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static bool32 Kj_FlyFlagGet(mapsec_u16_t mapSecId, u16 flag)
+{
+    return FlagGet(flag) && !Kj_JohtoFlyLocked(mapSecId);
+}
 #endif
 
 #if IS_HNS
@@ -1310,6 +1356,8 @@ u32 GetDailyGiftsAtMapSec(mapsec_u16_t mapSec, const u8 **names, u32 maxNames)
             continue;
         if (spot->needFlag != 0 && !FlagGet(spot->needFlag))
             continue;
+        if (Kj_JohtoFlyLocked(spot->mapSec))   // ソウルフレイム: まだ　いけない　カントーの　ばしょは　ださない
+            continue;
         if (spot->hideFlag != 0 && FlagGet(spot->hideFlag))
             continue;
         if (names != NULL && count < maxNames)
@@ -2044,7 +2092,18 @@ static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
     sRegionMap->cursorPosY = GetActiveRegionMapEntries()[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
 }
 
+static u8 GetMapsecType_(mapsec_u16_t mapSecId);
 static u8 GetMapsecType(mapsec_u16_t mapSecId)
+{
+    u8 type = GetMapsecType_(mapSecId);
+#if IS_HNS
+    if (type == MAPSECTYPE_CITY_CANFLY && Kj_JohtoFlyLocked(mapSecId))
+        type = MAPSECTYPE_CITY_CANTFLY;
+#endif
+    return type;
+}
+
+static u8 GetMapsecType_(mapsec_u16_t mapSecId)
 {
     switch (mapSecId)
     {
@@ -3160,7 +3219,11 @@ static void CreateFlyDestIcons(void)
         {
             gSprites[spriteId].oam.shape = shape;
 
+#if IS_HNS
+            if (Kj_FlyFlagGet(sFlyLocations[i].mapsec, sFlyLocations[i].flag))
+#else
             if (FlagGet(sFlyLocations[i].flag))
+#endif
                 gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
             else
                 shape += 3;

@@ -11,6 +11,39 @@ void KJ_StartJohto(void)
 #define X(v) VarSet(v, 0);
     KJ_SHARED_VARS_LIST
 #undef X
+    // ソウルフレイム: ナナシマの　ファイアレッドの　へんすうと　おなじ　ばしょを　つかう　ジョウトの　へんすうも　0に　もどす
+    // （トレーナータワーで　27ばんどうろの　イベントが　とばされ、チャンピオンロードの　ライバルが　かたまって　いた　など）
+    {
+        static const u16 sSeviiSharedVars[] = {
+            VAR_NEWBARKTOWN_LABSTATE,     // = VAR_MAP_SCENE_SEVEN_ISLAND_HOUSE_ROOM1
+            VAR_NEWBARK_TOWN_STATE,       // = VAR_MAP_SCENE_ONE_ISLAND_HARBOR
+            VAR_NUM_BADGES,               // = VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F
+            VAR_PALLETTOWN_LABSTATE,      // = VAR_MAP_SCENE_TWO_ISLAND
+            VAR_PEWTER_CITY_STATE,        // = VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER
+            VAR_ROCKET_HIDEOUT_STATUE_2,  // = VAR_MAP_SCENE_THREE_ISLAND
+            VAR_ROCKET_PASSWORD,          // = VAR_MAP_SCENE_MT_EMBER_EXTERIOR
+            VAR_ROUTE22_GIOVANNI_STATE,   // = VAR_MAP_SCENE_ICEFALL_CAVE_BACK
+            VAR_ROUTE27_STATE,            // = VAR_MAP_SCENE_TRAINER_TOWER
+            VAR_ROUTE39_BARN,             // = VAR_MAP_SCENE_FIVE_ISLAND_LOST_CAVE_ROOM10
+            VAR_RUINSOFALPH_STATE,        // = VAR_MAP_SCENE_FIVE_ISLAND_RESORT_GORGEOUS
+            VAR_CONTEST_HALL_STATE,       // = VAR_MAP_SCENE_FOUR_ISLAND
+            VAR_CONTEST_TYPE,             // = VAR_MAP_SCENE_ROCKET_WAREHOUSE
+            VAR_SECRET_BASE_INITIALIZED,  // = VAR_MAP_SCENE_SIX_ISLAND_POKEMON_CENTER_1F
+        };
+        // カントー編で　いった　まちの　フラグ（ファイアレッドの　そらを　とぶ　フラグと　おなじ）。
+        // ジョウト編の　カントーには　ふねで　ついて　から　あらためて　とうろく　される
+        static const u16 sKantoVisitedFlags[] = {
+            FLAG_VISITED_PALLET_TOWN, FLAG_VISITED_VIRIDIAN_CITY, FLAG_VISITED_PEWTER_CITY, FLAG_VISITED_CERULEAN_CITY,
+            FLAG_VISITED_LAVENDER_TOWN, FLAG_VISITED_VERMILION_CITY, FLAG_VISITED_CELADON_CITY, FLAG_VISITED_FUCHSIA_CITY,
+            FLAG_VISITED_CINNABAR_ISLAND, FLAG_VISITED_SAFFRON_CITY, FLAG_VISITED_INDIGO_PLATEAU,
+            FLAG_VISITED_ROUTE4, FLAG_VISITED_ROUTE10,
+        };
+        u32 i;
+        for (i = 0; i < ARRAY_COUNT(sSeviiSharedVars); i++)
+            VarSet(sSeviiSharedVars[i], 0);
+        for (i = 0; i < ARRAY_COUNT(sKantoVisitedFlags); i++)
+            FlagClear(sKantoVisitedFlags[i]);
+    }
     // ナズロック：3ねんごの　ジョウトの　たびは　あたらしく　はじめる（カントーで　つかった　ばしょも　もういちど　つかまえられる）
     memset(gSaveBlock3Ptr->challengeSettings.nuzlockeEncounterFlags, 0, sizeof(gSaveBlock3Ptr->challengeSettings.nuzlockeEncounterFlags));
     FlagClear(FLAG_END_NUZLOCKE);  // ジョウトの　たびは　あたらしい　ナズロック

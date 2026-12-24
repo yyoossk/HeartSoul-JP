@@ -39,6 +39,11 @@ SSAqua_1F_EventScript_LeaveBoat::
 	fadescreenswapbuffers FADE_TO_BLACK
 
 	@Kanto FLAGHEAP
+	@ ソウルフレイム: ナナシマの　ファイアレッドの　へんすうと　おなじ　ばしょの　カントーの　へんすう・フラグも　もどす
+	setflag FLAG_VISITED_KANTO
+	setflag FLAG_HIDE_INDIGO_PLATEAU_SILVER
+	setvar VAR_PEWTER_CITY_STATE, 0
+	setvar VAR_ROUTE22_GIOVANNI_STATE, 0
 	setflag FLAG_HIDE_COPYCAT_CLEFAIRY_DOLL
 	setflag FLAG_HIDE_CERULEAN_GYM_TRAINERS
 	setflag FLAG_HIDE_CERULEAN_CAPE_ROCKET

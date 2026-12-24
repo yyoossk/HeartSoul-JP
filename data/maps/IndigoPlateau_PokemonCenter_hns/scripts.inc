@@ -19,7 +19,13 @@ IndigoPlateau_PokemonCenter_Enter::
 
 IndigoPlateau_Pokecenter_OnTransition::
 	setrespawn HEAL_LOCATION_INDIGO_PLATEAU_HNS
+	@ ソウルフレイム: ライバル（オツキミやまの　あと）は　ジョウト編で　カントーに　つく　まえには　いない
+	call_if_lt VAR_SSAQUA_STATE, 7, IndigoPlateau_EventScript_HideSilver
 	end
+
+IndigoPlateau_EventScript_HideSilver::
+	setflag FLAG_HIDE_INDIGO_PLATEAU_SILVER
+	return
 
 
 IndigoPlateau_EventScript_Cooltrainer::

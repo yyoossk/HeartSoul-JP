@@ -1,6 +1,24 @@
 CeruleanCity_Gym_hns_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, CeruleanCity_Gym_OnFrame
+	map_script MAP_SCRIPT_ON_TRANSITION, CeruleanCity_Gym_OnTransition
 	.byte 0
+
+@ ソウルフレイム: はつでんしょの　イベントの　じゅんばんが　くるっても　すすめるように、
+@ ジムの　ロケットだんいんは　VAR_KANTO_ROCKET_STORY_STATE が　2の　とき、ぶひんは　5の　ときだけ　だす
+CeruleanCity_Gym_OnTransition::
+	setflag FLAG_HIDE_CERULEAN_GYM_ROCKET
+	call_if_eq VAR_KANTO_ROCKET_STORY_STATE, 2, CeruleanCity_Gym_EventScript_ShowRocket
+	setflag FLAG_HIDDEN_ITEM_MACHINE_PART
+	call_if_eq VAR_KANTO_ROCKET_STORY_STATE, 5, CeruleanCity_Gym_EventScript_ShowMachinePart
+	end
+
+CeruleanCity_Gym_EventScript_ShowRocket::
+	clearflag FLAG_HIDE_CERULEAN_GYM_ROCKET
+	return
+
+CeruleanCity_Gym_EventScript_ShowMachinePart::
+	clearflag FLAG_HIDDEN_ITEM_MACHINE_PART
+	return
 
 CeruleanCity_Gym_OnFrame::
 	map_script_2 VAR_KANTO_ROCKET_STORY_STATE, 2,  CeruleanCity_Gym_EventScript_RocketGrunt

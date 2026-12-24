@@ -33,7 +33,8 @@ CianwoodGym_EventScript_Chuck::
 
 CianwoodGym_EventScript_ChuckAfterWin::
 	goto_if_unset FLAG_HIDE_DOJO_CHUCK, CianwoodGym_EventScript_ChuckAtDojo
-	goto_if_set FLAG_VISITED_VERMILION_CITY, CianwoodGym_EventScript_ChuckGotoDojo
+	@ ソウルフレイム: カントー編で　クチバに　いった　フラグでは　なく、ジョウト編で　ふねで　クチバに　ついたか　で　きめる
+	goto_if_ge VAR_SSAQUA_STATE, 7, CianwoodGym_EventScript_ChuckGotoDojo
 	goto CianwoodGym_EventScript_Chuck_Defeated
 
 CianwoodGym_EventScript_ChuckIntro::

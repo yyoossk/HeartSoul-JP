@@ -1,5 +1,12 @@
 VictoryRoadKanto_1F_hns_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, VictoryRoadKanto_1F_OnTransition
 	.byte 0
+
+@ ソウルフレイム: ライバルは　イベントの　ときだけ　addobject で　だす（フラグが　たって　いないと　はなしかけても
+@ なにも　いわない　ライバルが　たって　いた）
+VictoryRoadKanto_1F_OnTransition::
+	setflag FLAG_HIDE_VICTORY_ROAD_SILVER
+	end
 
 VictoryRoadKanto_1F_EventScript_Item_RareCandy::
 	finditem ITEM_RARE_CANDY
