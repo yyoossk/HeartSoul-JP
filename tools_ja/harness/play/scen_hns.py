@@ -86,6 +86,17 @@ def bfs(tx, ty, noobj=False):
     path = []; c = hit
     while prev[c]: c, d = prev[c][0], prev[c][1]; path.append(d)
     return path[::-1]
+def keep_alive():
+    # たたかいの とちゅうは じぶんの ポケモンの HP と PP を へらさない（gBattleMons だけ かきかえる。てもちの データは さわらない）
+    B = SYM['gBattleMons']
+    for b in (0, 2):
+        m = B + b * 0x88
+        if g.r16(m) == 0: continue
+        mx = g.r16(m + 0x2e)
+        if mx: g.w16(m + 0x2a, mx)
+        for j in range(4):
+            if g.r8(m + 0x25 + j) < 5: g.w8(m + 0x25 + j, 10)
+
 def handle_event():
     for w in range(8):
         g.run(30)
@@ -100,7 +111,7 @@ def handle_event():
     if inb():
         k = 0
         while inb() and k < 1500:
-            g.press(seq[k % len(seq)], 4, 20); k += 1
+            keep_alive(); g.press(seq[k % len(seq)], 4, 20); k += 1
             if k % 120 == 0: shot()
         g.run(120)
         for w in range(60):
@@ -234,7 +245,7 @@ for c in sys.argv[3].split(';'):
         while not inb() and k < 200: g.press('A', 4, 20); k += 1
         k = 0
         while inb() and k < 2000:
-            g.press(seq[k % len(seq)], 4, 20)
+            keep_alive(); g.press(seq[k % len(seq)], 4, 20)
             if k % (int(p[1]) if len(p) > 1 else 60) == 0: shot()
             k += 1
         g.run(60); shot()
