@@ -74,3 +74,54 @@ void KJ_StartCredits(void)
 bool32 KJ_UseKantoDex(void) { return FALSE; }
 bool32 KJ_IsFirstKanto(void) { return FALSE; }
 #endif
+
+// ソウルフレイム: ウツギはかせに　あずかった　たまごから　かえった　ポケモンを　てもちに　つれて　いるか。
+// ランダム（たまごの　ポケモン）を　オンに　すると　トゲピーでは　なく　べつの　ポケモンが　かえるので、
+// かえる　ときと　おなじ　けいさんで　かわりの　ポケモンを　だして、その　しんかけいも　みる
+// （まえは　トゲピー・トゲチック・トゲキッスしか　みず、ほうこくしても「たまごは　どうかな？」の　ままだった）
+#include "pokemon.h"
+#include "randomizer.h"
+#include "constants/species.h"
+
+static bool32 KJ_IsInEvoLine(u16 base, u16 species, u32 depth)
+{
+    const struct Evolution *evo;
+    u32 i;
+
+    if (base == species)
+        return TRUE;
+    if (depth == 0 || base == SPECIES_NONE)
+        return FALSE;
+    evo = GetSpeciesEvolutions(base);
+    if (evo == NULL)
+        return FALSE;
+    for (i = 0; evo[i].method != EVOLUTIONS_END; i++)
+    {
+        if (KJ_IsInEvoLine(evo[i].targetSpecies, species, depth - 1))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+void KJ_CheckElmEggHatched(void)
+{
+    u32 i;
+    u16 hatched = SPECIES_TOGEPI;
+
+#if RANDOMIZER_AVAILABLE == TRUE
+    if (RandomizerFeatureEnabled(RANDOMIZE_EGG_MON))
+        hatched = RandomizeMon(RANDOMIZER_REASON_EGG, GetRandomizerOption(RANDOMIZER_OPTION_SPECIES_MODE), GetRandomizerSeed() ^ SPECIES_TOGEPI, SPECIES_TOGEPI);
+#endif
+    gSpecialVar_Result = FALSE;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+        if (species == SPECIES_NONE || species == SPECIES_EGG)
+            continue;
+        if (KJ_IsInEvoLine(SPECIES_TOGEPI, species, 2) || KJ_IsInEvoLine(hatched, species, 2))
+        {
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
+}

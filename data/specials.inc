@@ -712,6 +712,7 @@ gSpecials::
 	def_special IsPartyLimitChallengeActive
 	def_special KJ_StartJohto
 	def_special KJ_CheckElmRocketCall
+	def_special KJ_CheckElmEggHatched
 	def_special ShouldSkipFieldMoveConfirm
 	def_special BufferDaycareMonLevel
 	def_special BufferSelectedMonNature
