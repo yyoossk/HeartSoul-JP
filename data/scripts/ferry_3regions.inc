@@ -100,13 +100,13 @@ Ferry_EventScript_Littleroot::
 	setvar VAR_0x8008, 12
 	goto Ferry_EventScript_Main
 
-@ 3ちほうばん: いま いる みなとは えらべない。カントーは はつでんしょが なおるまでは マサラ いき だけ、なおったら クチバも えらべる。
+@ 3ちほうばん: いま いる みなとは えらべない。アサギは ふねの チケットを もらってから。カントーは はつでんしょが なおるまでは マサラ いき だけ、なおったら クチバも えらべる。
 @ VAR_0x8008 = いまの みなと（0 ワカバ 1 アサギ 2 クチバ 3 カイナ 4 ミナモ 5〜11 1〜7のしま 12 ミシロ 13 マサラ）
 Ferry_EventScript_Main::
 	msgbox Ferry_Text_Welcome, MSGBOX_DEFAULT
 	message Ferry_Text_WhichRegion
 	waitmessage
-	dynmultipush gText_FerryJohto, 0
+	call Ferry_EventScript_PushJohto
 	call Ferry_EventScript_PushKanto
 	call Ferry_EventScript_PushHoenn
 	dynmultipush gText_FerrySevii, 3
@@ -118,6 +118,15 @@ Ferry_EventScript_Main::
 	case 2, Ferry_EventScript_Hoenn
 	case 3, Ferry_EventScript_Sevii
 	goto Ferry_EventScript_Cancel
+
+@ ジョウト：ワカバに いて、ふねの チケットが まだなら いける みなとが ない
+Ferry_EventScript_PushJohto::
+	goto_if_ne VAR_0x8008, 0, Ferry_EventScript_PushJohto2
+	checkitem ITEM_SS_TICKET
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+Ferry_EventScript_PushJohto2:
+	dynmultipush gText_FerryJohto, 0
+	return
 
 @ カントー：マサラに いて、はつでんしょが まだなら いける みなとが ない
 Ferry_EventScript_PushKanto::
@@ -179,6 +188,9 @@ Ferry_EventScript_Push0::
 	dynmultipush gText_FerryWakaba, 0
 	return
 Ferry_EventScript_Push1::
+	@ アサギへは ふねの チケットを もらってから
+	checkitem ITEM_SS_TICKET
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
 	dynmultipush gText_FerryOlivine, 1
 	return
 Ferry_EventScript_Push2::
