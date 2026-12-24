@@ -5,6 +5,7 @@ OlivineCity_hns_MapScripts::
 	.byte 0
 
 OlivineCity_MapScript_OnTransition::
+	setflag FLAG_VISITED_OLIVINE_CITY  @ 3ちほうばん: そらをとぶの ばしょ（どの みちから きても）
 	callnative SetTimeBasedEncounters
 	goto_if_ge VAR_OLIVINE_CITY_STATE, 5, OlivineCity_MapScript_ClearWeather
 	end
@@ -34,10 +35,15 @@ OlivineCity_Text_BaobaName:
 OlivineCity_Text_Baoba:
 	.string "{PLAYER}くん！\pえんちょうの　バオバだ\pまたせて　わるかったね\nついに　サファリゾーンが\lオープン　したんだ！\pばしょは　わかるかな？\pタンバシティの　どうくつの\nなかに　ゲートが　あるだろう？\pそこを　ぬけて　すこし　あるけば\nすぐに　サファリゾーンが\lみえて　くるはずだ！\pちょっと　とおいけど\nぜひ　あそびに　きてね！$"
 
-OlivineCity_EventScript_CityTrigger:: @FLAGHEAP
+@ 3ちほうばん（トライ）: ここで していた じゅんびは あたらしい ゲームの ときに する（new_game.inc から よぶ）。
+@ トライでは ほかの みち（ほかの ちほうからの どうくつ など）から まちに はいれるので、ここを とおらないと
+@ まちの はなしが すすまなかったり、あとで とおると すすみぐあいが もどったり していた
+OlivineCity_EventScript_CityTrigger::
+	end
+
+OlivineCity_EventScript_CityTrigger_Setup:: @FLAGHEAP
 	setflag FLAG_HIDE_OLIVINE_CITY_GYM_JASMINE
 	setflag FLAG_HIDE_OLIVINE_SILVER
-	setflag FLAG_VISITED_OLIVINE_CITY
 	clearflag FLAG_SAFARI_ZONE_WEST_EXPANSION
 	clearflag FLAG_SAFARI_ZONE_EAST_EXPANSION
 	clearflag FLAG_HIDE_BATTLEFRONTIER_ENGINEER
@@ -52,7 +58,7 @@ OlivineCity_EventScript_CityTrigger:: @FLAGHEAP
 	clearflag FLAG_HIDE_CIANWOOD_SUICUNE
 	setflag FLAG_HIDE_CIANWOOD_EUSINE
 	setvar VAR_CIANWOOD_CITY_STATE, 1
-	end
+	return
 
 OlivineCity_EventScript_SilverTrigger::
 	lock

@@ -4,6 +4,7 @@ EcruteakCity_hns_MapScripts::
 	.byte 0
 
 EcruteakCity_OnTransition::
+	setflag FLAG_VISITED_ECRUTEAK_CITY  @ 3ちほうばん: そらをとぶの ばしょ（どの みちから きても）
 	callnative SetTimeBasedEncounters
 	end
 
@@ -16,7 +17,13 @@ EcruteakCity_Test_League::
 	end
 
 
+@ 3ちほうばん（トライ）: ここで していた じゅんびは あたらしい ゲームの ときに する（new_game.inc から よぶ）。
+@ トライでは ほかの みち（ほかの ちほうからの どうくつ など）から まちに はいれるので、ここを とおらないと
+@ まちの はなしが すすまなかったり、あとで とおると すすみぐあいが もどったり していた
 EcruteakCity_EventScript_Trigger::
+	end
+
+EcruteakCity_EventScript_Trigger_Setup::
 	@flagheap
 	clearflag FLAG_RELEASED_BEASTS
 	clearflag FLAG_AMPHAROS_HEALED
@@ -43,8 +50,6 @@ EcruteakCity_EventScript_Trigger::
 	clearflag FLAG_HIDE_WHIRL_ISLANDS_TENTACRUEL
 	clearflag FLAG_HIDE_LUGIA
 	clearflag FLAG_HIDE_HO_OH
-
-	setflag FLAG_VISITED_ECRUTEAK_CITY
 	setflag FLAG_HIDE_ROUTE42_EUSINE
 
 	setflag FLAG_HIDE_TIN_TOWER_KIMONO_GIRLS
@@ -56,7 +61,7 @@ EcruteakCity_EventScript_Trigger::
 	setvar VAR_COMPLETED_LUGIA, 0
 	setvar VAR_ECRUTEAK_CITY_THEATER, 0 
 	setvar VAR_ECRUTEAK_CITY_STATE, 1
-	end
+	return
 
 EcruteakCity_Trigger_Silver::
 	lockall

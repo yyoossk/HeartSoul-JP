@@ -1,6 +1,8 @@
 #include "global.h"
 #include "overworld.h"
 #include "regions.h"
+
+void Tri_TryKantoFirstArrival(u16 mapSecId);
 #include "constants/heal_locations.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -704,6 +706,7 @@ static void LoadCurrentMapData(void)
      && GetRegionForSectionId(gMapHeader.regionMapSectionId) == REGION_KANTO
      && GetKantoSubregion(gMapHeader.regionMapSectionId) == KANTO_SUBREGION_KANTO)
         FlagSet(FLAG_VISITED_KANTO);
+    Tri_TryKantoFirstArrival(gMapHeader.regionMapSectionId);
 #endif
 }
 

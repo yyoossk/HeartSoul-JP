@@ -1,7 +1,12 @@
 Mahoganytown_hns_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Mahoganytown_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, Mahoganytown_OnLoad
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Mahoganytown_OnFrame
 	.byte 0
+
+Mahoganytown_OnTransition:
+	setflag FLAG_VISITED_MAHOGANY_TOWN  @ 3ちほうばん: そらをとぶの ばしょ（どの みちから きても）
+	end
 
 Mahoganytown_OnLoad::
 	call_if_ge VAR_MAHOGANY_TOWN_STATE, 13, MahoganyTown_EventScript_FixTree
@@ -32,7 +37,13 @@ Mahoganytown_EventScript_RocketTrigger::
 	release
 	end
 
+@ 3ちほうばん（トライ）: ここで していた じゅんびは あたらしい ゲームの ときに する（new_game.inc から よぶ）。
+@ トライでは ほかの みち（ほかの ちほうからの どうくつ など）から まちに はいれるので、ここを とおらないと
+@ まちの はなしが すすまなかったり、あとで とおると すすみぐあいが もどったり していた
 MahoganyTown_EventScript_TownTrigger::
+	end
+
+MahoganyTown_EventScript_TownTrigger_Setup::
 	clearflag FLAG_HIDE_LAKE_OF_RAGE_GYARADOS
 	clearflag FLAG_HIDE_MAHOGANY_TOWN_FATMAN
 	clearflag FLAG_HIDE_MAHOGANY_ROCKETS
@@ -51,8 +62,6 @@ MahoganyTown_EventScript_TownTrigger::
 	clearflag FLAG_HIDE_ROCKETHIDEOUT_ELECTRODE3 
 	clearflag FLAG_GOT_HIDDEN_POWER
 	clearflag FLAG_HIDE_ICE_PATH_KIMONO
-
-	setflag FLAG_VISITED_MAHOGANY_TOWN
 	setflag FLAG_HIDE_LAKE_OF_RAGE_LANCE
 	setflag FLAG_HIDE_MAHOGANY_TOWN_SHOP_NPCS
 	setflag FLAG_HIDE_MAHOGANY_COP
@@ -87,7 +96,7 @@ MahoganyTown_EventScript_TownTrigger::
 	clearflag FLAG_GOT_DRATINI
 	setvar VAR_BLACKTHORN_GYM_STATE, 0
 	setvar VAR_DRAGONS_DEN_QUIZ, 0
-	end
+	return
 
 MahoganyTown_EventScript_MerchantTrigger::
 	lock

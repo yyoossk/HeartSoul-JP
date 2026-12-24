@@ -328,6 +328,10 @@ EventScript_ResetAllMapFlagsHnS::
 	setflag FLAG_HIDE_MRPOKEMON
 	setflag FLAG_HIDE_TOHJO_GIOVANNI
 	setflag FLAG_HIDE_LEAGUE_BLACKBELT
+	@ 3ちほうばん: 27ばんどうろで していた じゅんび（どこから まわっても おなじに なるように）
+	setflag FLAG_HIDE_VICTORY_ROAD_SILVER
+	setflag FLAG_HIDE_INDIGO_PLATEAU_SILVER
+	setflag FLAG_HIDE_INDIGO_PLATEAU_MARY_OAK
 	setflag FLAG_HIDE_CELADON_FALKNER
 	setflag FLAG_HIDE_DOJO_FALKNER
 	setflag FLAG_HIDE_VIRIDIAN_BUGSY
@@ -456,6 +460,13 @@ EventScript_ResetAllMapFlagsHnS::
 	additem ITEM_GB_PLAYER
 	setrespawn HEAL_LOCATION_NEW_BARK_TOWN_HNS
 	call EventScript_ResetAllMapFlagsHoennSevii3
+	@ 3ちほうばん: まえは まちに はいる ときの トリガーで していた じゅんび
+	call AzaleaTown_EventScript_Trigger_Setup
+	call EcruteakCity_EventScript_Trigger_Setup
+	call GoldenrodCity_EventScript_Trigger_Setup
+	call OlivineCity_EventScript_CityTrigger_Setup
+	call VioletCity_EventScript_Trigger_Setup
+	call MahoganyTown_EventScript_TownTrigger_Setup
 	
 	call EventScript_ResetAllBerries
 	end

@@ -26,7 +26,11 @@ CianwoodGym_EventScript_Chuck::
 	lock
 	faceplayer
 	goto_if_unset FLAG_HIDE_DOJO_CHUCK, CianwoodGym_EventScript_ChuckAtDojo
+	@ 3ちほうばん: どうじょうへ いくのは ジョウトの でんどういりの あと（まえは クチバに いった ことが あると、たたかう まえ・かった すぐ あとでも どうじょうの はなしに なった）
+	goto_if_unset FLAG_IS_CHAMPION, CianwoodGym_EventScript_ChuckNotDojo
+	goto_if_unset FLAG_DEFEATED_CIANWOOD_GYM, CianwoodGym_EventScript_ChuckNotDojo
 	goto_if_set FLAG_VISITED_VERMILION_CITY, CianwoodGym_EventScript_ChuckGotoDojo
+CianwoodGym_EventScript_ChuckNotDojo:
 	goto_if_set FLAG_DEFEATED_CIANWOOD_GYM, CianwoodGym_EventScript_Chuck_Defeated
 	msgbox CianwoodGym_Text_ChuckIntro1, MSGBOX_DEFAULT
 	applymovement LOCALID_CIANWOOD_CHUCK, CianwoodGym_Movement_ChuckLeft

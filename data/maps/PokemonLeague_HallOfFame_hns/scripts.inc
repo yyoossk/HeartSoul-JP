@@ -66,6 +66,14 @@ PokemonLeague_HallOfFame_EventScript_SetFirstGameClearFlags::
 	setvar VAR_LEAGUE_STATE, 1
 	setvar VAR_NEWBARK_TOWN_STATE, 6
 	setvar VAR_SSAQUA_STATE, 0
+	@ 3ちほうばん: ジョウトの ジムリーダーが あちこちに あらわれる（まえは アクア号で クチバに ついた とき）
+	clearflag FLAG_HIDE_CELADON_FALKNER
+	clearflag FLAG_HIDE_VIRIDIAN_BUGSY
+	clearflag FLAG_HIDE_DEPTSTORE_WHITNEY
+	clearflag FLAG_HIDE_BELLCHIME_MORTY
+	clearflag FLAG_HIDE_CAFE_JASMINE
+	clearflag FLAG_HIDE_LAKE_PRYCE
+	clearflag FLAG_HIDE_DEN_CLAIR
 	@ HnS JP: はじめての でんどういりでも、たおして しまった ルギア・ホウオウを もどす
 	call_if_eq VAR_COMPLETED_LUGIA, 3, PokemonLeague_HallOfFame_EventScript_RespawnLugia
 	call_if_eq VAR_COMPLETED_HO_OH, 3, PokemonLeague_HallOfFame_EventScript_RespawnHoOh

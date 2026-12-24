@@ -1375,6 +1375,7 @@
 #define FLAG_HOENN_IS_CHAMPION                      (EXT_FLAGS_START + 0xF09)
 #define FLAG_STRONGEST_CHAMPION                     (EXT_FLAGS_START + 0xF0A)
 #define FLAG_HOENN_MR_STONE_CONTACT                 (EXT_FLAGS_START + 0xF0B)
+#define FLAG_TRI_KANTO_ARRIVED                      (EXT_FLAGS_START + 0xF0C)  // はじめて カントーに はいった ときの じゅんびを した
 
 // Emerald/FRLG stubs (unused in HnS, required by shared engine code)
 

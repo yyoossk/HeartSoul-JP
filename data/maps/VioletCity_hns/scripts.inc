@@ -10,10 +10,17 @@ VioletCity_OnFrame::
 	.2byte 0
 
 VioletCity_OnTransition::
+	setflag FLAG_VISITED_VIOLET_CITY  @ 3ちほうばん: そらをとぶの ばしょ（どの みちから きても）
 	callnative SetTimeBasedEncounters
 	end
 
+@ 3ちほうばん（トライ）: ここで していた じゅんびは あたらしい ゲームの ときに する（new_game.inc から よぶ）。
+@ トライでは ほかの みち（ほかの ちほうからの どうくつ など）から まちに はいれるので、ここを とおらないと
+@ まちの はなしが すすまなかったり、あとで とおると すすみぐあいが もどったり していた
 VioletCity_EventScript_Trigger::
+	end
+
+VioletCity_EventScript_Trigger_Setup::
 	@LOCAL FLAGHEAP
 	clearflag FLAG_RECEIVED_TOGEPI_EGG
 	clearflag FLAG_VIOLET_NPC_TRADE_COMPLETED
@@ -39,12 +46,11 @@ VioletCity_EventScript_Trigger::
 	setflag FLAG_ITEM_OLD_AMBER
 	setflag FLAG_HIDE_TRAINER_SCHOOL_EARL
 	setflag FLAG_HIDE_VIOLET_CITY_AIDE
-	setflag FLAG_VISITED_VIOLET_CITY
 	setflag FLAG_HIDE_VIOLET_CITY_KIMONO_GIRL
 	
 	setvar VAR_SPROUT_TOWER, 0
 	setvar VAR_VIOLET_CITY_STATE, 1
-	end
+	return
 
 VioletCity_EventScript_Earl::
 	lock

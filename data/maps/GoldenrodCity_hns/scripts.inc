@@ -1,9 +1,29 @@
 GoldenrodCity_hns_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, GoldenrodCity_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, GoldenrodCity_OnFrame
 	.byte 0
 
-GoldenrodCity_EventScript_Trigger:: @flagheap
+GoldenrodCity_OnTransition:
+	setflag FLAG_VISITED_GOLDENROD_CITY  @ 3ちほうばん: そらをとぶの ばしょ（どの みちから きても）
+	end
+
+@ 3ちほうばん: はじめて コガネに きた とき（どの みちからでも）ウツギはかせから でんわ
+GoldenrodCity_OnFrame::
+	map_script_2 VAR_GOLDENROD_CITY_STATE, 1, GoldenrodCity_EventScript_FirstVisit
+	.2byte 0
+
+GoldenrodCity_EventScript_FirstVisit::
+	setvar VAR_GOLDENROD_CITY_STATE, 2
 	call_if_unset FLAG_SHOWN_ELM_TOGEPI, GoldenrodCity_Elm_Togepi_Call
-	setflag FLAG_VISITED_GOLDENROD_CITY
+	end
+
+@ 3ちほうばん（トライ）: ここで していた じゅんびは あたらしい ゲームの ときに する（new_game.inc から よぶ）。
+@ トライでは ほかの みち（ほかの ちほうからの どうくつ など）から まちに はいれるので、ここを とおらないと
+@ まちの はなしが すすまなかったり、あとで とおると すすみぐあいが もどったり していた
+GoldenrodCity_EventScript_Trigger::
+	end
+
+GoldenrodCity_EventScript_Trigger_Setup:: @flagheap
 	setflag FLAG_HIDE_GOLDENROD_ROCKETS
 	setflag FLAG_HIDE_GOLDENROD_BILL
 	setflag FLAG_HIDE_GOLDENROD_UNDERGROUND_KIMONO
@@ -43,8 +63,7 @@ GoldenrodCity_EventScript_Trigger:: @flagheap
 	setvar VAR_TRAIN, 0
 	setvar VAR_ELEVATOR, 0
 	setvar VAR_GOLDENROD_CITY_STATE, 1
-	release
-	end
+	return
 
 GoldenrodCity_Trigger_Music::
 	goto_if_lt VAR_GOLDENROD_CITY_STATE, 6, GoldenrodCity_Trigger_MusicNotYet

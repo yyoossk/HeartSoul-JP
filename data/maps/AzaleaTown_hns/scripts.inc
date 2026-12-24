@@ -4,6 +4,7 @@ AzaleaTown_hns_MapScripts::
 	.byte 0
 
 AzaleaTown_OnTransition::
+	setflag FLAG_VISITED_AZALEA_TOWN  @ 3ちほうばん: そらをとぶの ばしょ（どの みちから きても）
 	goto_if_eq VAR_AZALEA_TOWN_STATE, 5, AzaleaTown_MapScript_Hide_Silver
 	end
 	
@@ -16,8 +17,13 @@ AzaleaTown_MapScript_Hide_Silver:
 	removeobject LOCALID_AZALEA_TOWN_SILVER
 	end
 
-AzaleaTown_EventScript_Trigger:: @flagheap
-	setflag FLAG_VISITED_AZALEA_TOWN
+@ 3ちほうばん（トライ）: ここで していた じゅんびは あたらしい ゲームの ときに する（new_game.inc から よぶ）。
+@ トライでは ほかの みち（ほかの ちほうからの どうくつ など）から まちに はいれるので、ここを とおらないと
+@ まちの はなしが すすまなかったり、あとで とおると すすみぐあいが もどったり していた
+AzaleaTown_EventScript_Trigger::
+	end
+
+AzaleaTown_EventScript_Trigger_Setup:: @flagheap
 	setflag FLAG_HIDE_AZALEA_TOWN_SLOWPOKE
 	setflag FLAG_HIDE_AZALEA_TOWN_SILVER
 	setflag FLAG_HIDE_KURT_2
@@ -47,7 +53,7 @@ AzaleaTown_EventScript_Trigger:: @flagheap
 
 	removeitem ITEM_HM_SURF
 	setvar VAR_AZALEA_TOWN_STATE, 1
-	end
+	return
 
 AzaleaTown_EventScript_Rocket1::
 	lock

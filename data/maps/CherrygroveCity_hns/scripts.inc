@@ -4,6 +4,7 @@ CherrygroveCity_hns_MapScripts::
 	.byte 0
 
 CherryGroveCity_OnTransition::
+	setflag FLAG_VISITED_CHERRYGROVE_CITY  @ 3ちほうばん: そらをとぶの ばしょ（どの みちから きても）
 	callnative SetTimeBasedEncounters
 	end
 
