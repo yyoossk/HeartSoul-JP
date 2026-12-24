@@ -21,6 +21,7 @@ for k in range(400):
     keep_alive() if inb() else None
     shot()
     if seen and not inb() and not busy(): break
+    if not seen and k>8 and not busy(): break
 from PIL import Image
 sh=shots[-120:]
 im=Image.new('RGB',(240*8,160*((len(sh)+7)//8)))

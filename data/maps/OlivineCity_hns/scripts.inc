@@ -222,15 +222,32 @@ OlivineCity_EventScript_EonTicketWoman::
 OlivineCity_EventScript_EonTicketWomanChamp::
 	msgbox OlivineCity_Text_EonTicketWoman2, MSGBOX_DEFAULT
 	giveitem ITEM_AURORA_TICKET
+	call OlivineCity_EventScript_EonTicketWomanOldSeaMap
 	closemessage
 	release
 	end
 
 OlivineCity_EventScript_EonTicketWomanAfter::
+	call OlivineCity_EventScript_EonTicketWomanOldSeaMap
 	msgbox OlivineCity_Text_EonTicketWoman3, MSGBOX_DEFAULT
 	closemessage
 	release
 	end
+
+@ 3ちほうばん: ふしぎな おくりもの でしか もらえない こだいのかいずも ここで わたす
+OlivineCity_EventScript_EonTicketWomanOldSeaMap::
+	goto_if_set FLAG_RECEIVED_OLD_SEA_MAP, OlivineCity_EventScript_EonTicketWomanOldSeaMapEnd
+	goto_if_set FLAG_CAUGHT_MEW, OlivineCity_EventScript_EonTicketWomanOldSeaMapEnd
+	checkitem ITEM_OLD_SEA_MAP
+	goto_if_eq VAR_RESULT, TRUE, OlivineCity_EventScript_EonTicketWomanOldSeaMapEnd
+	msgbox OlivineCity_Text_EonTicketWomanOldSeaMap, MSGBOX_DEFAULT
+	giveitem ITEM_OLD_SEA_MAP
+	goto_if_eq VAR_RESULT, FALSE, OlivineCity_EventScript_EonTicketWomanOldSeaMapEnd
+	setflag FLAG_ENABLE_SHIP_FARAWAY_ISLAND
+	setflag FLAG_RECEIVED_OLD_SEA_MAP
+	msgbox OlivineCity_Text_EonTicketWomanOldSeaMapPort, MSGBOX_DEFAULT
+OlivineCity_EventScript_EonTicketWomanOldSeaMapEnd::
+	return
 
 OlivineCity_Text_CafeSign:
 	.string "アサギ　しょくどう\nうみの　おとこが　ちからの　つく\lりょうりを　たべる　みせ$"
@@ -240,6 +257,12 @@ OlivineCity_Text_EonTicketWoman1:
 
 OlivineCity_Text_EonTicketWoman2:
 	.string "あなた　{PLAYER}さん　でしょ！！！\pうそ！　チャンピオンだわ！\pクルミちゃんの　ラジオで\nあなたの　こと　きいたの！\pはい　これ　どうぞ！$"
+
+OlivineCity_Text_EonTicketWomanOldSeaMap:
+	.string "それと　これも　あげる！\nふるい　ちず　みたい　なんだけど\pクルミちゃんの　ラジオで\nさいはての　しまの　はなしを\lしてたの　おもいだしちゃった！$"
+
+OlivineCity_Text_EonTicketWomanOldSeaMapPort:
+	.string "その　ちずを　みなとの　ひとに\nみせたら　つれて　いって\lくれるかも　しれないわ！$"
 
 OlivineCity_Text_EonTicketWoman3:
 	.string "チャンピオンに　あえるなんて\nしんじられない！！！$"
