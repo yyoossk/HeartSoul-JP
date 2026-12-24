@@ -4,7 +4,7 @@ import sys, re, base64, os
 IMG, FEAT, BUG, OUT = sys.argv[1:5]
 CRC_PATCHED = os.environ.get('CRC_PATCHED', '3B91CA8D')
 VER = os.environ.get('VER', 'v1.0.0')
-NAME = 'トライ ' + VER
+NAME = 'ポケットモンスター トライ ' + VER
 
 # 色：色ちがいの レックウザ（くろ・きいろ・あか）
 DARK = '#1c1c22'; GOLD = '#c9961a'; LGOLD = '#e8c766'; RED = '#b3303a'; BOX = '#fbf6e6'; LINK = '#8a5a00'
