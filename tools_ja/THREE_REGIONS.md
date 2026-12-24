@@ -152,6 +152,7 @@ Extended Cut は ぜんぶの ちほうを エメラルドの タイルで つ�
 ## テストの どうぐ（tools_ja/harness/play）
 - newgame_hns.py → superteam_hns.py で state を つくる（ビルドの たびに つくりなおす）。
 - scen_hns.py: ワープ・あるく・はなす・バトル などを ならべて 画面を とる。
+- battlewatch.py: はなしかけて バトルを さいごまで すすめ、とちゅうの 画面を ぜんぶ とる（いれかえない）。
 - msgshow.py: ラベルの ぶんしょうや スクリプトを その場で だして 画面を とる。
 - levelscale_trainers.py / levelscale_wild.py: バッジ・殿堂入りを かえて、トレーナーと やせいの レベルあわせを みる。
 - ぶんしょうを もとの ROM から とる どうぐ: tools_ja/seqjp.py・applyjp.py。
