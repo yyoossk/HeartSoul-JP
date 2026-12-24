@@ -151,7 +151,7 @@ PalletTown_Lab_Text_TriKantoStarterAfter:
 	.string "オーキド『カントーの　ポケモンと\nいっしょに　たびを　たのしんで　くれ！$"
 
 PalletTown_Lab_Text_OakWelcomeKanto:
-	.string "オーキド『おお　{PLAYER}！\nウツギくんから　はなしは\lきいて　おるよ\pはるばる　カントーまで\nよく　きたな\pこちらの　トレーナーは\nどうじゃ？　てごわいじゃろう？$"
+	.string "オーキド『おお　{PLAYER}！\nポケモンじいさんの　いえ　いらいじゃな！\pウツギくんからも　はなしは\nきいて　おるよ\pはるばる　カントーまで\nよく　きたな\pこちらの　トレーナーは\nどうじゃ？　てごわいじゃろう？$"
 
 PalletTown_Lab_Text_OakLabGoodbye:
 	.string "ちかくに　きたら\nまた　よって　おくれ$"

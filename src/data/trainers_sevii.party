@@ -2443,7 +2443,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 
 === TRAINER_RIVAL_SS_ANNE_BULBASAUR ===
-Name: グリーン
+Name: シゲル
 Class: Rival Late Frlg
 Pic: Rival Late Frlg
 Gender: Male
@@ -2469,7 +2469,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 
 === TRAINER_RIVAL_SS_ANNE_CHARMANDER ===
-Name: グリーン
+Name: シゲル
 Class: Rival Late Frlg
 Pic: Rival Late Frlg
 Gender: Male
@@ -2495,7 +2495,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 
 === TRAINER_RIVAL_SS_ANNE_SQUIRTLE ===
-Name: グリーン
+Name: シゲル
 Class: Rival Late Frlg
 Pic: Rival Late Frlg
 Gender: Male

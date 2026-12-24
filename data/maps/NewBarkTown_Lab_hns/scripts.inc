@@ -252,7 +252,6 @@ NewBarkTown_Lab_EventScript_ChoseStarter::
 	msgbox NewBarkTown_Lab_Text_Nickname, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, NewBarkTown_Lab_EventScript_NicknameStarter
 	callnative UpdateFollowingPokemon
-	msgbox NewBarkTown_Lab_Text_TriOtherProfs, MSGBOX_DEFAULT
 	release
 	end
 
@@ -282,7 +281,6 @@ NewBarkTown_Lab_EventScript_GiveStarter_Shiny::
 NewBarkTown_Lab_EventScript_NicknameStarter::
 	setvar VAR_0x8004, 0
 	call Common_EventScript_NameReceivedPartyMon
-	msgbox NewBarkTown_Lab_Text_TriOtherProfs, MSGBOX_DEFAULT
 	release
 	end
 
@@ -291,7 +289,6 @@ NewBarkTown_Lab_EventScript_ChoseStarter_NicknameStarter_Nuzlocke::
 	waitmessage
 	setvar VAR_0x8004, 0
 	call Common_EventScript_NameReceivedPartyMon
-	msgbox NewBarkTown_Lab_Text_TriOtherProfs, MSGBOX_DEFAULT
 	release
 	end
 
@@ -424,6 +421,7 @@ NewBarkTown_Lab_EventScript_PoliceYes::
 	applymovement LOCALID_ELM, NewBarkTown_Lab_Movement_ElmStepForward
 	waitmovement 0
 	msgbox NewBarkTown_Lab_Text_ElmAfterTheft4, MSGBOX_DEFAULT
+	msgbox NewBarkTown_Lab_Text_TriPortOpen, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_NEWBARKTOWN_LABSTATE, 5
 	setvar VAR_NEWBARK_TOWN_STATE, 4
@@ -695,9 +693,9 @@ NewBarkTown_Lab_Text_DidntChooseStarter:
 NewBarkTown_Lab_Text_ChoseStarter:
 	.string "ウツギ『わたしも　すばらしい\nポケモンだと　おもうよ！$"
 
-@ 3ちほうばん: ほかの ちほうの はかせと みなとの はなし
-NewBarkTown_Lab_Text_TriOtherProfs:
-	.string "ウツギ『そうそう！\nカントーの　オーキドはかせと\lホウエンの　オダマキはかせにも\lきみの　ことを　はなして　おいたよ\pワカバの　みなみの　みなとから\nれんらくせんに　のれば\lカントーにも　ホウエンにも\lいけるからね！$"
+@ 3ちほうばん（トライ）: おつかいの あとの イベントの つづきで、ほかの はかせへの れんらくと みなとの てんけんが おわった はなし
+NewBarkTown_Lab_Text_TriPortOpen:
+	.string "ウツギ『そうそう！\nオーキドはかせと\lホウエンの　オダマキはかせにも\lきみの　ことを　れんらく　して　おくよ\pそれと　ワカバの　みなみの\nみなとの　れんらくせん\lてんけんが　おわった　そうだよ\pカントーにも　ホウエンにも\nいけるからね！$"
 
 NewBarkTown_Lab_Text_ReceivedStarter:
 	.string "{PLAYER}は\n{STR_VAR_1}を　てにいれた！$"

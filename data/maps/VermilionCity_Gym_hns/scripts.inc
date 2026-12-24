@@ -353,11 +353,11 @@ VermilionCity_Gym_Text_GymGuyPostVictory::
 	.string "ふう！　しびれる\nしょうぶ　だったな！\pおれも　どきどき\nしたよ$"
 
 VermilionCity_Gym_Text_GymStatue::
-	.string "クチバ　ポケモンジム\nリーダー　マチス\pかった　トレーナー\nグリーン　レッド$"
+	.string "クチバ　ポケモンジム\nリーダー　マチス\pかった　トレーナー\nシゲル　サトシ$"
 
 
 VermilionCity_Gym_Text_GymStatuePlayerWon::
-	.string "クチバ　ポケモンジム\nリーダー　マチス\pかった　トレーナー\nグリーン　レッド　{PLAYER}$"
+	.string "クチバ　ポケモンジム\nリーダー　マチス\pかった　トレーナー\nシゲル　サトシ　{PLAYER}$"
 
 VermilionCity_Gym_Text_NopeOnlyTrashHere::
 	.string "ない！\nゴミしか　はいって　いない$"

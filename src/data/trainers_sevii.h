@@ -6120,7 +6120,7 @@
     [DIFFICULTY_NORMAL][TRAINER_RIVAL_SS_ANNE_BULBASAUR] =
     {
 #line 2446
-        .trainerName = _("グリーン"),
+        .trainerName = _("シゲル"),
 #line 2447
         .trainerClass = TRAINER_CLASS_RIVAL_LATE_FRLG,
 #line 2448
@@ -6192,7 +6192,7 @@
     [DIFFICULTY_NORMAL][TRAINER_RIVAL_SS_ANNE_CHARMANDER] =
     {
 #line 2472
-        .trainerName = _("グリーン"),
+        .trainerName = _("シゲル"),
 #line 2473
         .trainerClass = TRAINER_CLASS_RIVAL_LATE_FRLG,
 #line 2474
@@ -6264,7 +6264,7 @@
     [DIFFICULTY_NORMAL][TRAINER_RIVAL_SS_ANNE_SQUIRTLE] =
     {
 #line 2498
-        .trainerName = _("グリーン"),
+        .trainerName = _("シゲル"),
 #line 2499
         .trainerClass = TRAINER_CLASS_RIVAL_LATE_FRLG,
 #line 2500

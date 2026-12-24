@@ -43,7 +43,7 @@ ViridianCity_Gym_EventScript_BlueGotoDojo::
 	end
 
 ViridianCity_Gym_Text_BlueGotoDojo:
-	.string "グリーン『もう　きたのか？\pまた　おれと　やりたいなら\nかくとうどうじょうに　こい！$"
+	.string "シゲル『もう　きたのか？\pまた　おれと　やりたいなら\nかくとうどうじょうに　こい！$"
 
 ViridianCity_Gym_EventScript_BlueAtDojo::
 	msgbox ViridianCity_Gym_Text_LeaderBlue_Epilogue, MSGBOX_DEFAULT
@@ -52,16 +52,16 @@ ViridianCity_Gym_EventScript_BlueAtDojo::
 	end
 
 ViridianCity_Gym_Text_LeaderBlue_Before:
-	.string "グリーン『よう！\nやっと　きたな？\pグレンでは　そんな　きぶんじゃ\nなかったが\pいまなら　あいて\nしてやるぜ\p‥\pジョウトの　ジムを\nぜんぶ　せいは　した　だと？\pへっ！　ジョウトの　ジムも\nたいした　こと　ないな\pまあ　きにするな\pおまえが　つよいか　どうか\nいま　たたかえば　わかる\pじゅんびは　いいか？\nジョウトの　チャンピオン！$"
+	.string "シゲル『よう！\nやっと　きたな？\pグレンでは　そんな　きぶんじゃ\nなかったが\pいまなら　あいて\nしてやるぜ\p‥\pジョウトの　ジムを\nぜんぶ　せいは　した　だと？\pへっ！　ジョウトの　ジムも\nたいした　こと　ないな\pまあ　きにするな\pおまえが　つよいか　どうか\nいま　たたかえば　わかる\pじゅんびは　いいか？\nジョウトの　チャンピオン！$"
 
 ViridianCity_Gym_Text_LeaderBlue_Win:
-	.string "グリーン『なに？\pなんで　おれが　おまえに\nまけるんだ？\p‥\pちっ　わかったよ‥\nほら　グリーンバッジだ$"
+	.string "シゲル『なに？\pなんで　おれが　おまえに\nまけるんだ？\p‥\pちっ　わかったよ‥\nほら　グリーンバッジだ$"
 
 ViridianCity_Gym_Text_ReceivedEarthBadge:
 	.string "{PLAYER}は\nグリーンバッジを　もらった$"
 
 ViridianCity_Gym_Text_LeaderBlue_After:
-	.string "グリーン『‥\pわかった　おれの　まちがい\nだった　おまえは　ほんもの\lいい　トレーナーだ\pだが　いつか\nおまえを　たおす\pわすれるなよ！$"
+	.string "シゲル『‥\pわかった　おれの　まちがい\nだった　おまえは　ほんもの\lいい　トレーナーだ\pだが　いつか\nおまえを　たおす\pわすれるなよ！$"
 
 ViridianCity_Gym_Text_LeaderBlue_GiveTM:
 	.string "これを　もってけ$"
@@ -70,7 +70,7 @@ ViridianCity_Gym_Text_LeaderBlue_ExplainTM:
 	.string "それは　トリックルーム\pたたかいの　ポケモンの\nすばやさが　ぎゃくに　なる\lおそい　ほうが　さきに\lうごくんだ\pたたかいを　ひっくりかえす\nのに　つかえ$"
 
 ViridianCity_Gym_Text_LeaderBlue_Epilogue:
-	.string "グリーン『いいか\pおれが　おまえを　たおすまで\nまけるんじゃ　ねえぞ\lわかったな？$"
+	.string "シゲル『いいか\pおれが　おまえを　たおすまで\nまけるんじゃ　ねえぞ\lわかったな？$"
 
 
 ViridianCity_Gym_EventScript_GymGuy::
@@ -102,8 +102,8 @@ ViridianCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 ViridianCity_Gym_Text_GymStatue::
-	.string "トキワ　ポケモンジム\nリーダー　グリーン\pかった　トレーナー\nグリーン　レッド$"
+	.string "トキワ　ポケモンジム\nリーダー　シゲル\pかった　トレーナー\nシゲル　サトシ$"
 
 ViridianCity_Gym_Text_GymStatuePlayerWon::
-	.string "トキワ　ポケモンジム\nリーダー　グリーン\pかった　トレーナー\nグリーン　レッド　{PLAYER}$"
+	.string "トキワ　ポケモンジム\nリーダー　シゲル\pかった　トレーナー\nシゲル　サトシ　{PLAYER}$"
 

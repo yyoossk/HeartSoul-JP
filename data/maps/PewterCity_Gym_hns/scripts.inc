@@ -97,10 +97,10 @@ PewterCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 PewterCity_Gym_Text_GymStatue::
-	.string "ニビ　ポケモンジム\nリーダー　タケシ\pかった　トレーナー\nグリーン　レッド$"
+	.string "ニビ　ポケモンジム\nリーダー　タケシ\pかった　トレーナー\nシゲル　サトシ$"
 
 PewterCity_Gym_Text_GymStatuePlayerWon::
-	.string "ニビ　ポケモンジム\nリーダー　タケシ\pかった　トレーナー\nグリーン　レッド　{PLAYER}$"
+	.string "ニビ　ポケモンジム\nリーダー　タケシ\pかった　トレーナー\nシゲル　サトシ　{PLAYER}$"
 
 PewterCity_Gym_EventScript_Brock_Trade::
 	goto_if_set FLAG_PEWTER_GYM_NPC_TRADE_COMPLETED, PewterCity_Gym_EventScript_BrockTradeCompleted

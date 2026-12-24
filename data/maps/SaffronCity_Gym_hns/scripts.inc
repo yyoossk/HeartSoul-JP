@@ -142,7 +142,7 @@ SaffronCity_Gym_EventScript_GymStatuePostVictory::
 
 
 SaffronCity_Gym_Text_GymStatue::
-	.string "ヤマブキ　ポケモンジム\nリーダー　ナツメ\pかった　トレーナー\nグリーン　レッド$"
+	.string "ヤマブキ　ポケモンジム\nリーダー　ナツメ\pかった　トレーナー\nシゲル　サトシ$"
 
 SaffronCity_Gym_Text_GymStatuePlayerWon::
-	.string "ヤマブキ　ポケモンジム\nリーダー　ナツメ\pかった　トレーナー\nグリーン　レッド　{PLAYER}$"
+	.string "ヤマブキ　ポケモンジム\nリーダー　ナツメ\pかった　トレーナー\nシゲル　サトシ　{PLAYER}$"

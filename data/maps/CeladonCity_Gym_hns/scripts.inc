@@ -139,7 +139,7 @@ CeladonCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 CeladonCity_Gym_Text_GymStatue::
-	.string "タマムシ　ポケモンジム\nリーダー　エリカ\pかった　トレーナー\nグリーン　レッド$"
+	.string "タマムシ　ポケモンジム\nリーダー　エリカ\pかった　トレーナー\nシゲル　サトシ$"
 
 CeladonCity_Gym_Text_GymStatuePlayerWon::
-	.string "タマムシ　ポケモンジム\nリーダー　エリカ\pかった　トレーナー\nグリーン　レッド　{PLAYER}$"
+	.string "タマムシ　ポケモンジム\nリーダー　エリカ\pかった　トレーナー\nシゲル　サトシ　{PLAYER}$"

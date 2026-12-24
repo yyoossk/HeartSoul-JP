@@ -56,10 +56,10 @@ SeafoamIslands_Gym_EventScript_GymStatuePostVictory::
 	end
 
 SeafoamIslands_Gym_Text_GymStatue::
-	.string "グレン　ポケモンジム\nリーダー　カツラ\pかった　トレーナー\nグリーン　レッド$"
+	.string "グレン　ポケモンジム\nリーダー　カツラ\pかった　トレーナー\nシゲル　サトシ$"
 
 SeafoamIslands_Gym_Text_GymStatuePlayerWon::
-	.string "グレン　ポケモンジム\nリーダー　カツラ\pかった　トレーナー\nグリーン　レッド　{PLAYER}$"
+	.string "グレン　ポケモンジム\nリーダー　カツラ\pかった　トレーナー\nシゲル　サトシ　{PLAYER}$"
 
 SeafoamIslands_Gym_Text_Blaine_GiveTM:
 	.string "これも　もって　いけ！$"

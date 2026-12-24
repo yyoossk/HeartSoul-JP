@@ -160,10 +160,10 @@ CeruleanCity_Gym_EventScript_GymGuyAfter::
 	end
 
 CeruleanCity_Gym_Text_GymStatue::
-	.string "ハナダ　ポケモンジム\nリーダー　カスミ\pかった　トレーナー\nグリーン　レッド$"
+	.string "ハナダ　ポケモンジム\nリーダー　カスミ\pかった　トレーナー\nシゲル　サトシ$"
 
 CeruleanCity_Gym_Text_GymStatuePlayerWon::
-	.string "ハナダ　ポケモンジム\nリーダー　カスミ\pかった　トレーナー\nグリーン　レッド　{PLAYER}$"
+	.string "ハナダ　ポケモンジム\nリーダー　カスミ\pかった　トレーナー\nシゲル　サトシ　{PLAYER}$"
 
 CeruleanGym_Text_Note:
 	.string "しばらく　るすに　します\nジムリーダー　カスミ\pカスミさんが　いないので\nわたしたちも　でかけます\lジムトレーナー$"

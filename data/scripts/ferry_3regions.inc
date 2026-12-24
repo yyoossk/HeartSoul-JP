@@ -103,6 +103,8 @@ Ferry_EventScript_Littleroot::
 @ 3ちほうばん: いま いる みなとは えらべない。アサギは ふねの チケットを もらってから。カントーは はつでんしょが なおるまでは マサラ いき だけ、なおったら クチバも えらべる。
 @ VAR_0x8008 = いまの みなと（0 ワカバ 1 アサギ 2 クチバ 3 カイナ 4 ミナモ 5〜11 1〜7のしま 12 ミシロ 13 マサラ）
 Ferry_EventScript_Main::
+	@ トライ: ウツギはかせの おつかいの あとの イベント（VAR_NEWBARKTOWN_LABSTATE 5）までは てんけんちゅうで のれない
+	goto_if_lt VAR_NEWBARKTOWN_LABSTATE, 5, Ferry_EventScript_Inspection
 	msgbox Ferry_Text_Welcome, MSGBOX_DEFAULT
 	message Ferry_Text_WhichRegion
 	waitmessage
@@ -390,3 +392,12 @@ Ferry_EventScript_Warp12::
 	waitstate
 	release
 	end
+
+Ferry_EventScript_Inspection::
+	msgbox Ferry_Text_Inspection, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+Ferry_Text_Inspection:
+	.string "もうしわけ　ございません\pただいま　れんらくせんは\nていきてんけんちゅう　です\pてんけんが　おわるまで\nしばらく　おまちください$"
