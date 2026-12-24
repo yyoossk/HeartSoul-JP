@@ -1,5 +1,6 @@
 #include "global.h"
 #include "overworld.h"
+#include "regions.h"
 #include "constants/heal_locations.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -697,6 +698,13 @@ static void LoadCurrentMapData(void)
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
     gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
+#if IS_HNS
+    // 3ちほうばん: カントーに入ったら（ふね・そらをとぶ・あなぬけ等どの道でも）マップをジョウト＋カントーにする
+    if (!FlagGet(FLAG_VISITED_KANTO)
+     && GetRegionForSectionId(gMapHeader.regionMapSectionId) == REGION_KANTO
+     && GetKantoSubregion(gMapHeader.regionMapSectionId) == KANTO_SUBREGION_KANTO)
+        FlagSet(FLAG_VISITED_KANTO);
+#endif
 }
 
 static void LoadSaveblockMapHeader(void)

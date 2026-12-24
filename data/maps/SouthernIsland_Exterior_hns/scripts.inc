@@ -3,7 +3,7 @@ SouthernIsland_Exterior_hns_MapScripts::
 	.byte 0
 
 SouthernIsland_Exterior_hns_OnTransition:
-	setflag FLAG_VISITED_CERULEAN_CITY
+	setflag FLAG_LANDMARK_SOUTHERN_ISLAND
 	end
 
 SouthernIsland_Exterior_hns_EventScript_Sailor::

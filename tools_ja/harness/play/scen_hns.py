@@ -169,6 +169,14 @@ for c in sys.argv[3].split(';'):
         g.w8(W, grp); g.w8(W + 1, num); g.w8(W + 2, 0xFF); g.w16(W + 4, int(p[2])); g.w16(W + 6, int(p[3]))
         g.call(SYM['DoWarp'] | 1); g.run(300); shot()
     elif p[0] == 'var': g.call(SYM['VarSet'] | 1, int(p[1], 0), int(p[2], 0)); g.run(2)
+    elif p[0] == 'cb2': g.call(SYM['SetMainCallback2'] | 1, SYM[p[1]] | 1); g.run(int(p[2]) if len(p) > 2 else 120); shot()
+    elif p[0] == 'seen':   # ずかんの みた を まとめて つける（dexSeen の場所を 1回の よびだしで さがす）
+        sb1 = g.r32(SYM['gSaveBlock1Ptr'])
+        before = bytes(g.read(sb1, 0x4000))
+        g.call(SYM['GetSetPokedexFlag'] | 1, 9, 2); g.run(2)
+        after = bytes(g.read(sb1, 0x4000)); off = [k for k in range(0x4000) if after[k] != before[k]][0] - 1
+        for k in range((int(p[1]) + 7) // 8): g.w8(sb1 + off + k, 0xFF)
+        print('seen at', hex(off))
     elif p[0] == 'flag': g.call(SYM['FlagSet'] | 1, int(p[1], 0)); g.run(2)
     elif p[0] == 'clr': g.call(SYM['FlagClear'] | 1, int(p[1], 0)); g.run(2)
     elif p[0] == 'gender': g.w8(g.r32(SYM['gSaveBlock2Ptr']) + 8, int(p[1])); g.run(2)
