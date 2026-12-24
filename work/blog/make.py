@@ -135,7 +135,7 @@ o.append(p('全国図鑑の <b>No.1〜386（第1〜第3世代）のポケモン�
 o.append(ul(['カントー・ジョウトのポケモンに加えて、<b>ホウエンのポケモン</b>も、カントーとジョウトのあちこち（サファリゾーンなど）で出会えます','<b>伝説・幻のポケモン</b>：ミュウツー、ルギア、ホウオウ、セレビィ、グラードン、カイオーガ、レックウザ、ラティアス、ラティオス、レジロック・レジアイス・レジスチル、ジラーチ、ミュウ、デオキシスなど。倒してしまっても（捕まえていなければ）、殿堂入りのあとに また現れます','<b>アンノーン</b>は、アルフの遺跡で出てきます','1しゅうめのカントーで出るのは『ファイアレッド』のポケモンです。『リーフグリーン』にしか出ないポケモン（サンド・ロコン・マダツボミ・ヤドン・ヒトデマン・ブーバー・カイロスなど）も、ジョウトや3年後のカントーでゲットできます','第4世代のうち、前の世代のポケモンの<b>進化形とベビー</b>（トゲキッス、マニューラ、ドサイドン、エレキブル、ブーバーン、ゴンベ、タマンタなど）もゲットできます','フーディン・ゲンガー・カイリキー・ハッサンなどの<b>こうかんで進化するポケモン</b>は、レベルや道具でも進化します。1人でも図鑑を完成させられます','<b>シンオウのポケモン</b>（ナエトル・ヒコザル・ポッチャマ、ムックル、ガブリアス、ルカリオ、ロトム、ディアルガ・パルキア・ギラティナ、アルセウスなど）は、もとのハート＆ソウルにも出てこないため、ゲットできません']))
 o.append(h2('遊び方（パッチの当て方）'))
 o.append(h3('1. パッチをダウンロードする'))
-o.append(ul([a('https://github.com/yyoossk/pkm-jp-full-color-patch/releases','GitHub'), a('https://drive.google.com/drive/folders/1g-fBIm7q26m2NNYAjY93eTZnARXAPh7Z?usp=drive_link','Google ドライブ')]))
+o.append(ul([a('https://github.com/yyoossk/pkm-jp-full-color-patch/releases/tag/v3.0','GitHub'), a('https://drive.google.com/drive/folders/13Zafg1rnYMfOmXtTmUk_IYRQLW5Jj7ZR','Google ドライブ')]))
 o.append(p(f'「ソウルフレイム {VER}.zip」を展開すると、次のようにパッチが入っています。'))
 o.append(f'<pre style="font-size:13px;line-height:1.7;background:{LIGHT};border:1px solid {BORDER};border-radius:4px;padding:8px 10px;white-space:pre-wrap;">ソウルフレイム {VER}/\n└ {PATCH}</pre>\n')
 o.append(h3('2. ゲームをバックアップ（吸い出し）する'))
