@@ -100,6 +100,14 @@ static u32 CB2_HandleMatchCallInput(struct Pokenav_MatchCallMenu *state)
 {
     int selection;
 
+    // ソウルフレイム: でんわに　だれも　とうろく　されて　いない　ときは　えらべない（Bで　もどる　だけ）
+    if (state->numRegistered == 0)
+    {
+        if (JOY_NEW(A_BUTTON))
+            PlaySE(SE_FAILURE);
+        goto checkB;
+    }
+
     if (JOY_REPEAT(DPAD_UP))
         return POKENAV_MC_FUNC_UP;
     if (JOY_REPEAT(DPAD_DOWN))
@@ -145,6 +153,7 @@ static u32 CB2_HandleMatchCallInput(struct Pokenav_MatchCallMenu *state)
         return POKENAV_MC_FUNC_SELECT;
     }
 
+checkB:
     if (JOY_NEW(B_BUTTON))
     {
         if (GetPokenavMode() != POKENAV_MODE_FORCE_CALL_READY)
@@ -369,6 +378,8 @@ struct PokenavMatchCallEntry *GetMatchCallList(void)
 mapsec_u16_t GetMatchCallMapSec(int index)
 {
     struct Pokenav_MatchCallMenu *state = GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
+    if (index < 0 || index >= state->numRegistered)
+        return MAPSEC_NONE;
     return state->matchCallEntries[index].mapSec;
 }
 
@@ -460,6 +471,27 @@ u16 GetMatchCallOptionId(int optionId)
     return state->matchCallOptions[optionId];
 }
 
+static const u8 *CutStringToWidth(u8 *dest, const u8 *src, u32 width)
+{
+    u32 i;
+
+    for (i = 0; i < 31 && src[i] != EOS; i++)
+    {
+        if (src[i] >= CHAR_DYNAMIC) // とくべつな　もじ　が　ある　ときは　そのまま
+            return src;
+        dest[i] = src[i];
+        dest[i + 1] = EOS;
+        if (GetStringWidth(FONT_NARROW, dest, 0) > width)
+        {
+            dest[i] = EOS;
+            return dest;
+        }
+    }
+    if (src[i] != EOS)
+        return src;
+    return dest;
+}
+
 void BufferMatchCallNameAndDesc(struct PokenavMatchCallEntry *matchCallEntry, u8 *str)
 {
     const u8 *trainerName;
@@ -479,8 +511,17 @@ void BufferMatchCallNameAndDesc(struct PokenavMatchCallEntry *matchCallEntry, u8
 
     if (className && trainerName)
     {
-        u8 *str2 = GetStringClearToWidth(str, FONT_NARROW, className, 69);
-        GetStringClearToWidth(str2, FONT_NARROW, trainerName, 51);
+        // HnS JP: ながい　なまえは　はばに　おさまる　ところで　きる（はみだすと　でんわの　がめんが　くずれる）
+        // せつめいが　ながい　ときは　その　ぶん　なまえを　みぎへ　ずらし、ぜんぶで　120 ドットに　おさめる
+        u8 cut[32];
+        u32 classWidth = GetStringWidth(FONT_NARROW, className, 0);
+        u8 *str2;
+        if (classWidth < 69)
+            classWidth = 69;
+        if (classWidth > 96)
+            classWidth = 96;
+        str2 = GetStringClearToWidth(str, FONT_NARROW, CutStringToWidth(cut, className, classWidth), classWidth);
+        GetStringClearToWidth(str2, FONT_NARROW, CutStringToWidth(cut, trainerName, 120 - classWidth), 120 - classWidth);
     }
     else
     {

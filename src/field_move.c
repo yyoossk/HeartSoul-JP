@@ -3,6 +3,8 @@
 #include "field_move.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
+#include "item.h"
+#include "constants/items.h"
 #include "party_menu.h"
 #include "constants/field_move.h"
 #include "constants/moves.h"
@@ -56,8 +58,8 @@ static bool32 IsFieldMoveUnlocked_Surf(void)
 
 static bool32 IsFieldMoveUnlocked_Fly(void)
 {
-    if (IS_HNS)
-        return FlagGet(FLAG_BADGE05_GET);
+    if (IS_HNS) // ひでんマシン02（そらをとぶ）を　もって　いる　ときだけ（まえは　バッジだけで　ひでんマシンが　なくても　えらべた）
+        return FlagGet(FLAG_BADGE05_GET) && CheckBagHasItem(ITEM_HM02, 1);
     if (IS_FRLG)
         return FlagGet(FLAG_BADGE03_GET);
 

@@ -6,8 +6,41 @@ IlexForest_hns_MapScripts::
 IlexForest_OnTransition: 
 	call_if_eq VAR_ILEX_FOREST_FARFETCHD, 1, IlexForest_EventScript_ReenterWhenFarfetchdLeaving
 	call_if_eq VAR_ILEX_FOREST_FARFETCHD, 2, IlexForest_EventScript_ReenterDuringCutScene
+	call_if_ne VAR_ILEX_FOREST_FARFETCHD, 3, IlexForest_EventScript_HideKimono
 	callnative SetTimeBasedEncounters
 	end	
+
+@ ソウルフレイム: まいこさんは　イベントが　おきる　とき（VAR 3）だけ　いる
+@ （まえは　ほかの　ときにも　いて、はなしかけられなかった）
+IlexForest_EventScript_HideKimono::
+	setflag FLAG_HIDE_ILEX_FOREST_KIMONO
+	return
+
+@ ソウルフレイム: したの　みちを　とおらずに　ちかづいても　はなしかければ　イベントが　おきる
+IlexForest_EventScript_KimonoTalk::
+	lock
+	faceplayer
+	playbgm MUS_HG_KIMONO_GIRL, FALSE
+	msgbox IlexForest_Text_Kimono_Girl1, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_PETAL_DANCE
+	applymovement LOCALID_ILEX_FOREST_KIMONO, IlexForest_Movement_Kimono_Girl_Spin
+	waitmovement 0
+	faceplayer
+	msgbox IlexForest_Text_Kimono_Girl2, MSGBOX_YESNO
+	msgbox IlexForest_Text_Kimono_Girl3, MSGBOX_DEFAULT
+	playfirstmoncry
+	msgbox IlexForest_Text_Kimono_Girl4, MSGBOX_DEFAULT
+	msgbox IlexForest_Text_Kimono_Girl5, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setvar VAR_ILEX_FOREST_FARFETCHD, 4
+	setflag FLAG_HIDE_ILEX_FOREST_KIMONO
+	removeobject LOCALID_ILEX_FOREST_KIMONO
+	fadedefaultbgm
+	fadescreen FADE_FROM_BLACK
+	release
+	end
 
 IlexForest_EventScript_ReenterWhenFarfetchdLeaving::
 	setobjectxyperm LOCALID_ILEX_FOREST_FARFETCHD_1, 33, 51
