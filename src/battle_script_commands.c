@@ -77,6 +77,7 @@
 #include "load_save.h"
 #include "nuzlocke.h"
 #include "test/test_runner_battle.h"
+#include "level_scaling.h"
 
 // Helper for accessing command arguments and advancing gBattlescriptCurrInstr.
 //
@@ -6233,6 +6234,10 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
         if (party == NULL)
             return 20;
         lastMonLevel = party[GetTrainerPartySizeFromId(trainerId) - 1].lvl;
+#if IS_HNS
+        // 3ちほうばん: レベルを ずらした ときは ずらした レベルで おかねを きめる
+        lastMonLevel = LevelScale_Apply(lastMonLevel, LevelScale_TrainerShift(GetTrainerStructFromId(trainerId), GetTrainerPartySizeFromId(trainerId)));
+#endif
         trainerMoney = gTrainerClasses[GetTrainerClassFromId(trainerId)].money ?: 5;
 
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
