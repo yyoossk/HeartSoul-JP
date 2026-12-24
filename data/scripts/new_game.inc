@@ -560,6 +560,8 @@ EventScript_ResetAllMapFlagsFrlg::
 @ 3ちほうばん: ホウエン（エメラルド）と ナナシマ（FRLG）で はじめは かくれている ひと・もの
 EventScript_ResetAllMapFlagsHoennSevii3::
 	call EventScript_SetupLittlerootHoennSevii3
+	@ 3ちほうばん: 103ばんどうろの ライバルは オダマキはかせに ポケモンを もらってから（ほかの みちから さきに いけるため）
+	setflag FLAG_HIDE_ROUTE_103_RIVAL
 	setflag FLAG_HIDE_CONTEST_POKE_BALL
 	setflag FLAG_HIDE_ROUTE_111_VICTORIA_WINSTRATE
 	setflag FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE

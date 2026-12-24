@@ -381,6 +381,9 @@ LittlerootTown_Movement_TwinReturnRight:
 	step_end
 
 LittlerootTown_EventScript_GoSaveBirchTrigger::
+	@ 3ちほうばん: はかせを たすけた あとに ライバルに あうと VAR_LITTLEROOT_TOWN_STATE が 1 に もどり、
+	@ ここで その場に いない ふたごに うごきを させて とまって いた（とうめいな ひとが はなしかける）
+	goto_if_set FLAG_RESCUED_BIRCH, LittlerootTown_EventScript_TriSkipGoSaveBirch
 	lockall
 	applymovement LOCALID_LITTLEROOT_TWIN, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
@@ -394,6 +397,21 @@ LittlerootTown_EventScript_GoSaveBirchTrigger::
 	setvar VAR_LITTLEROOT_TOWN_STATE, 2
 	releaseall
 	end
+
+LittlerootTown_EventScript_TriSkipGoSaveBirch::
+	setvar VAR_LITTLEROOT_TOWN_STATE, 2
+	end
+
+@ 3ちほうばん: ライバルに あった とき。はかせを たすけた あとなら すすみぐあいを もどさない
+LittlerootTown_EventScript_TriMetRivalTownState::
+	goto_if_ne VAR_LITTLEROOT_TOWN_STATE, 0, Common_EventScript_NopReturn
+	goto_if_set FLAG_RESCUED_BIRCH, LittlerootTown_EventScript_TriMetRivalAfterRescue
+	setvar VAR_LITTLEROOT_TOWN_STATE, 1
+	return
+
+LittlerootTown_EventScript_TriMetRivalAfterRescue::
+	setvar VAR_LITTLEROOT_TOWN_STATE, 2
+	return
 
 LittlerootTown_EventScript_TownSign::
 	msgbox LittlerootTown_Text_TownSign, MSGBOX_SIGN
