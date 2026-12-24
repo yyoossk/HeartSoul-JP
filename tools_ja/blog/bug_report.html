@@ -1,0 +1,18 @@
+<div style="border:2px solid #d00;border-radius:6px;padding:10px 14px;margin:1.2em 0;background:#fff;">
+<div style="font-weight:bold;font-size:1.1em;color:#d00;">バグ報告をする前に確認してください</div>
+<p style="line-height:1.9;margin:6px 0 4px;">次のどれかに当てはまるときは、パッチの不具合ではないことがあります。<br />報告の前に確認してください。</p>
+<ul style="line-height:1.9;margin:0 0 8px;">
+<li><b>パッチを当てた後のROMのCRC32が合っているか</b>（この記事の下の方にある「パッチ後のROMの確認用の値」と比べてください。<br />ちがうときは、元のROMか当て方がまちがっています）</li>
+<li><b>チートを使っていないか</b>（チートコード・改造コードを使うと、絵や動きがおかしくなったり、フリーズしたりすることがあります）</li>
+<li><b>古いパッチで作ったエミュレーターの途中セーブ（ステートセーブ）を使っていないか</b>（ふつうのセーブ「レポート」はそのまま使えます）</li>
+<li><b>「レポートが こわれています」と出る（RetroArch など）</b>：RetroArch は、セーブデータを数秒おき（ふつうは10秒ごと）にファイルへ書き出します。<br />「レポートを かきこみました」の直後にアプリを終了すると、書きかけのレポートが残って壊れることがあります。<br />終わるときは、レポートのあと<b>10秒以上待つ</b>か、クイックメニューの<b>「コンテンツを閉じる」</b>で閉じてから終了してください（「せってい」の「レポートまち」をオンにするのも効果があります）。<br />壊れても、一つ前のレポートは読み込めます。</li>
+<li><b>32MBのROMに対応していないエミュレーターを使っていないか</b>：このパッチを当てたROMは<b>32MB</b>です（ふつうのゲームボーイアドバンスのROMは16MBまで）。<br />16MBまでしか読めないエミュレーターや、古い中華エミュレーター機では、<b>起動してすぐ、またはゲームの途中で、変な音が出てフリーズ</b>します。<br />パソコンは mGBA、Android は Pizza Boy GBA・Lemuroid・RetroArch の mGBA コア、iPhone は Delta など、32MBのROMに対応したエミュレーターで遊んでください（セーブデータはそのまま使えます）。</li>
+<li><b>My Boy! を使っていないか</b>：Android のエミュレーター「My Boy!」では、パッチもROMも正しくても、ゲームの途中でフリーズしたり、タイトル画面に戻されたりすることがあります（ほかのエミュレーターでは起きません）。<br />My Boy! のくせによるもので、パッチの側では直せません。<br />Android では Pizza Boy GBA か Lemuroid（どちらも Google Play で無料）、または RetroArch の mGBA コアで遊んでください。<br />セーブデータは、My Boy! でROMと同じフォルダにある、ROMと同じ名前の「.sav」ファイルを、新しいエミュレーターのROMと同じフォルダに置けば、そのまま続きから遊べます（.sav の名前はROMと同じにしてください）。</li>
+<li><b>おすすめのエミュレーターで遊んでいるか</b>：Android 用のエミュレーターは、以下のものがおすすめです。<br /><a href="https://yyoossk.blogspot.com/2026/12/mgba.html" target="_blank" rel="noopener" style="color:#1a2f6b;font-weight:bold;">https://yyoossk.blogspot.com/2026/12/mgba.html</a></li>
+<li><b>古い中華エミュレーター機や、エミュレーターそのものの不具合</b>のときは、パッチでは直せないことがあります。<br />その場合でも、<b>セーブデータ</b>をいっしょに送ってもらえれば対応できるかもしれません。</li>
+</ul>
+<p style="line-height:1.9;margin:0 0 8px;">セーブデータを送るときは、<a href="https://gigafile.nu/" target="_blank" rel="noopener" style="font-weight:bold;color:#d00;">ギガファイル便</a>（https://gigafile.nu/）にアップロードして、そのリンクを送ってください。</p>
+<div style="font-weight:bold;font-size:1.1em;color:#d00;">バグ報告をするときの注意</div>
+<p style="line-height:1.9;margin:6px 0 4px;">報告は、<b>次のテンプレートのとおりに</b>書いてください。<br />足りないところがあると、原因を調べられないことがあります。</p>
+<div style="font-family:monospace;font-size:14px;background:#fff4f4;border:1px solid #f2b0b0;border-radius:4px;padding:8px 10px;line-height:1.8;">【パッチのファイル名】<br />（例：ソウルフレイム v1.1.23.bps）<br />【パッチを当てた後のROMのCRC32】<br />（例：5DB820F1）<br />【使っている端末とエミュレーター】<br />（例：パソコン（Windows）・mGBA／Android・Pizza Boy GBA／iPhone・Delta／中華エミュレーター機（機種名））<br />【バグの詳しい内容】<br />（どこで・何をしたら・どうなったか）<br />【画像】<br />（バグが出ている画面の写真やスクリーンショット）<br />【セーブデータ（あれば）】<br />（ギガファイル便にアップロードしたリンク）</div>
+</div>

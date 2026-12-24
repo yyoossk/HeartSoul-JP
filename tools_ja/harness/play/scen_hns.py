@@ -185,6 +185,7 @@ for c in sys.argv[3].split(';'):
         shot()
     elif p[0] == 'wait': g.run(int(p[1])); shot()
     elif p[0] == 'shot': shot()
+    elif p[0] == 'save': g.shot(p[1])   # いまの 画面を そのファイル名で のこす
     elif p[0] == 'heal': g.call(SYM['HealPlayerParty'] | 1); g.run(2)
     elif p[0] == 'talkall':
         m0 = curmap(); home = ppos(); objs = []
