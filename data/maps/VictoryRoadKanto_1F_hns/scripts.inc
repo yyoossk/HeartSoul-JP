@@ -1,5 +1,24 @@
 VictoryRoadKanto_1F_hns_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, VictoryRoadKanto_1F_OnTransition
 	.byte 0
+
+@ HnS JP: ライバルは トリガーで だす。のこって いても はなしかければ たたかえる
+VictoryRoadKanto_1F_OnTransition:
+	goto_if_eq VAR_ROUTE27_STATE, 2, VictoryRoadKanto_1F_OnTransition_End
+	setflag FLAG_HIDE_VICTORY_ROAD_SILVER
+VictoryRoadKanto_1F_OnTransition_End:
+	end
+
+VictoryRoadKanto_1F_EventScript_Silver::
+	lock
+	faceplayer
+	goto_if_ne VAR_ROUTE27_STATE, 2, VictoryRoadKanto_1F_EventScript_SilverGone
+	msgbox VictoryRoad_Text_RivalBefore, MSGBOX_DEFAULT
+	goto VictoryRoadKanto_1F_EventScript_SilverBattle
+
+VictoryRoadKanto_1F_EventScript_SilverGone::
+	release
+	end
 
 VictoryRoadKanto_1F_EventScript_Item_RareCandy::
 	finditem ITEM_RARE_CANDY
@@ -24,6 +43,7 @@ VictoryRoadKanto_1F_Trigger::
 	call_if_eq VAR_TEMP_0, 28, VictoryRoadKanto_1F_EventScript_SilverEnterMid
 	call_if_eq VAR_TEMP_0, 29, VictoryRoadKanto_1F_EventScript_SilverEnterRight
 	msgbox VictoryRoad_Text_RivalBefore, MSGBOX_DEFAULT
+VictoryRoadKanto_1F_EventScript_SilverBattle::
 	call_if_eq VAR_STARTER_MON, 0, VictoryRoadKanto_1F_Silver_Battle_Cyndaquil
 	call_if_eq VAR_STARTER_MON, 1, VictoryRoadKanto_1F_Silver_Battle_Totodile
 	call_if_eq VAR_STARTER_MON, 2, VictoryRoadKanto_1F_Silver_Battle_Chikorita
@@ -33,9 +53,10 @@ VictoryRoadKanto_1F_Trigger::
 	applymovement2 LOCALID_VICTORYROAD_SILVER, VictoryRoadKanto_1F_Movement_SilverLeave
 	waitmovement 0
 	removeobject LOCALID_VICTORYROAD_SILVER
+	setflag FLAG_HIDE_VICTORY_ROAD_SILVER
+	setvar VAR_ROUTE27_STATE, 3
 	fadedefaultbgm
 	release
-	setvar VAR_ROUTE27_STATE, 3
 	end
 
 VictoryRoadKanto_1F_EventScript_SilverEnterLeft::

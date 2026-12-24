@@ -4,9 +4,17 @@ Route24_hns_MapScripts::
 	.byte 0
 
 Route24_OnTransition:
+	@ HnS JP: はしの ロケットだんいんは ジムの ばめん（3）から たおすまで（4）だけ いる
+	setflag FLAG_HIDE_CERULEAN_CAPE_ROCKET
+	call_if_eq VAR_KANTO_ROCKET_STORY_STATE, 3, Route24_MapScript_ShowGrunt
+	call_if_eq VAR_KANTO_ROCKET_STORY_STATE, 4, Route24_MapScript_ShowGrunt
 	call_if_eq VAR_KANTO_ROCKET_STORY_STATE, 4, Route24_MapScript_SetRocketScene
 	callnative SetTimeBasedEncounters
 	end
+
+Route24_MapScript_ShowGrunt:
+	clearflag FLAG_HIDE_CERULEAN_CAPE_ROCKET
+	return
 
 Route24_MapScript_SetRocketScene:
 	setobjectxyperm LOCALID_ROUTE24_GRUNT, 16, 8

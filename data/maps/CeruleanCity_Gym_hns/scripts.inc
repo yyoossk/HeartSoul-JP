@@ -1,6 +1,23 @@
 CeruleanCity_Gym_hns_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, CeruleanCity_Gym_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, CeruleanCity_Gym_OnFrame
 	.byte 0
+
+@ HnS JP: ロケットだんいんと きかいの ぶひんは ストーリーの じょうたいだけで きめる（じゅんばんを まちがえても すすめる）
+CeruleanCity_Gym_OnTransition:
+	setflag FLAG_HIDE_CERULEAN_GYM_ROCKET
+	setflag FLAG_HIDDEN_ITEM_MACHINE_PART
+	call_if_eq VAR_KANTO_ROCKET_STORY_STATE, 2, CeruleanCity_Gym_EventScript_ShowRocket
+	call_if_eq VAR_KANTO_ROCKET_STORY_STATE, 5, CeruleanCity_Gym_EventScript_ShowPart
+	end
+
+CeruleanCity_Gym_EventScript_ShowRocket:
+	clearflag FLAG_HIDE_CERULEAN_GYM_ROCKET
+	return
+
+CeruleanCity_Gym_EventScript_ShowPart:
+	clearflag FLAG_HIDDEN_ITEM_MACHINE_PART
+	return
 
 CeruleanCity_Gym_OnFrame::
 	map_script_2 VAR_KANTO_ROCKET_STORY_STATE, 2,  CeruleanCity_Gym_EventScript_RocketGrunt
