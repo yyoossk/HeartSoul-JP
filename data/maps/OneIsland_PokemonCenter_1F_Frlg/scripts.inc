@@ -710,13 +710,13 @@ OneIsland_PokemonCenter_1F_Text_BillsFirstMonWasAbra::
 	.string "{PLAYER}さんは　どんな\nポケモンが　おすき　ですか？\pマサキさんは　マニアだから\nどんな　ポケモンも　おすきですけど\lはじめて　つかまえた　のは\lケーシィだそう　ですよ$"
 
 OneIsland_PokemonCenter_1F_Text_BillsHometownInGoldenrod::
-	.string "そういえば　{PLAYER}さんって\nマサラタウンの　かた　でしたね\lしずかで　よいところと　ききます！\pマサキさんは　コガネシティに\nごじっかが　あるんですよ！\lそれは　それは\lにぎやかな　まちだそうです\pオレも　いって　みたいなあ‥$"
+	.string "そういえば　{PLAYER}さんって\nワカバタウンの　かた　でしたね\lしずかで　よいところと　ききます！\pマサキさんは　コガネシティに\nごじっかが　あるんですよ！\lそれは　それは\lにぎやかな　まちだそうです\pオレも　いって　みたいなあ‥$"
 
 OneIsland_PokemonCenter_1F_Text_BillCantStomachMilk::
 	.string "{PLAYER}さんは\nにがてな　ものって　ありますか？\pマサキさんは　どうしても\nミルクが　のめないん　ですよ$"
 
 OneIsland_PokemonCenter_1F_Text_CameFromPalletDontKnowIt::
-	.string "しらない　ひとだー！\nねえ　どっから　きたの？\p‥マサラタウンー？\nきいた　こと　ないや$"
+	.string "しらない　ひとだー！\nねえ　どっから　きたの？\p‥ワカバタウンー？\nきいた　こと　ないや$"
 
 OneIsland_PokemonCenter_1F_Text_EnormousVolcanoOnIsland::
 	.string "この　しまには\nおおきな　かざんが　あるのだ！\pさいきんは　ふんか\nしてない　みたいだし\lやまのぼりを　たのしんで　きたら？$"

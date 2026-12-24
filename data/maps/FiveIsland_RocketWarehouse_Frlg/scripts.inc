@@ -221,7 +221,7 @@ FiveIsland_RocketWarehouse_Text_Admin2Intro::
 	.string "せいぎのみかた　ごっこも\nたいがいに　するんだな\pロケットだんが　かいさんした\nなどと　ウソを　いって\lわれわれを　まどわす\lつもり　だろうが‥‥\pこども　ひとりに　だまされるほど\nわれわれは　おろかでは　ない！\pおとなの　こわさを\nおもいしるが　いい！$"
 
 FiveIsland_RocketWarehouse_Text_Admin2Defeat::
-	.string "くっ‥‥\nつよいと　おもったら\lそれは　サカキさまの　バッジ‥‥！\pロケットだんが　かいさん　したのは\nほんとう　だったのか‥‥$"
+	.string "くっ‥‥\nこんな　こどもに　まけるとは‥\pサカキさまが　こどもに　まけて\nロケットだんが　かいさん　した‥\lあの　はなしは\lほんとう　だったのか‥‥$"
 
 FiveIsland_RocketWarehouse_Text_Admin2PostBattle::
 	.string "この　そうこは　てばなす\pだが　わたしは\nこんな　ことでは　あきらめない\pサカキさまを　さがして\nロケットだんを　ふっかつ　させる！\lこのわたしが　かならず‥！\pでは　さらばだ！$"

@@ -1100,7 +1100,7 @@ RustboroCity_Text_MayDefeat:
 	.string "うわあ‥‥\nもう　こんなに　つよいなんて‥‥$"
 
 RustboroCity_Text_MayMrBrineyHint:
-	.string "ハルカ『そういえば　さっき　すれちがった\nハギろうじん　なんだけどね\p{PLAYER}{KUN}は　ひっこして　きたばかりで\nしらないかも　しれないけど\lむかしは　すっごい　ふなのり　だったのよ！$"
+	.string "ハルカ『そういえば　さっき　すれちがった\nハギろうじん　なんだけどね\p{PLAYER}{KUN}は　ジョウトから　きたばかりで\nしらないかも　しれないけど\lむかしは　すっごい　ふなのり　だったのよ！$"
 
 RustboroCity_Text_BrendanHiLetsRegister:
 	.string "ユウキ『おっ　{PLAYER}！\pポケギアに　エントリーコールを\nつけて　もらったんだな！\pじゃあ　オレたち\nおたがいに　よびだせる　ように\lなまえを　とうろく　しておこうよ！\p‥‥　‥‥　‥‥$"
@@ -1124,7 +1124,7 @@ RustboroCity_Text_BrendanDefeat:
 	.string "へえ‥‥\nなかなか　やるじゃないか$"
 
 RustboroCity_Text_BrendanMrBrineyHint:
-	.string "ユウキ『そういえば　さっき　すれちがった\nハギろうじん　だけどな\p{PLAYER}は　ひっこして　きたばかりで\nしらないかも　しれないけど\lむかしは　すごい　ふなのり　だったんだ！$"
+	.string "ユウキ『そういえば　さっき　すれちがった\nハギろうじん　だけどな\p{PLAYER}は　ジョウトから　きたばかりで\nしらないかも　しれないけど\lむかしは　すごい　ふなのり　だったんだ！$"
 
 RustboroCity_Text_TunnelNearingCompletion:
 	.string "「べんりな　トンネル　かんせい　まぢか！」\p‥‥と　かんばんに　かかれているが\nその　うえに　あかい　ペンキで\lおおきな　バッテンが　つけられている$"

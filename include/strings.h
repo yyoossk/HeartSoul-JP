@@ -1713,6 +1713,8 @@ extern const u8 MatchCall_Text_MrStone3[];
 extern const u8 MatchCall_Text_MrStone4[];
 extern const u8 MatchCall_Text_MrStone5[];
 extern const u8 MatchCall_Text_MrStone6[];
+extern const u8 MatchCall_Text_MrStone5Hns[];
+extern const u8 MatchCall_Text_MrStone6Hns[];
 extern const u8 MatchCall_Text_MrStone7[];
 extern const u8 MatchCall_Text_MrStone8[];
 extern const u8 MatchCall_Text_MrStone9[];
