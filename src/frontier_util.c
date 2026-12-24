@@ -2045,17 +2045,23 @@ static void CheckBattleTypeFlag(void)
 
 static const u8 sText_JpComma[] = _("・");
 
+// 「なお　タマゴや\nミュウツー・レックウザ\lミュウ・ルギア　などは\l」のように 2ひきずつ ならべる
+static const u8 sText_JpBannedHead[] = _("や\n");
+static const u8 sText_JpScroll[] = _("\l");
+static const u8 sText_JpBannedEnd[] = _("　などは\l");
+static const u8 sText_JpNoneBanned[] = _("は　");
+
 static void AppendCaughtBannedMonSpeciesName(u16 species, u8 count, s32 numBannedMonsCaught)
 {
     if (count == 1)
-        ;
-    else if (numBannedMonsCaught == count)
-        StringAppend(gStringVar1, gText_SpaceAndSpace);
-    else if (numBannedMonsCaught > count)
+        StringAppend(gStringVar1, sText_JpBannedHead);
+    else if (count % 2 == 1)
+        StringAppend(gStringVar1, sText_JpScroll);
+    else
         StringAppend(gStringVar1, sText_JpComma);
-    if (count == 3 || count == 5)
-        StringAppend(gStringVar1, gText_LineBreak);
     StringAppend(gStringVar1, GetSpeciesName(species));
+    if (count == numBannedMonsCaught)
+        StringAppend(gStringVar1, sText_JpBannedEnd);
 }
 
 static void AppendIfValid(u16 species, u16 heldItem, u16 hp, enum FrontierLevelMode lvlMode, u8 monLevel, u16 *speciesArray, u16 *itemsArray, u8 *count)
@@ -2189,22 +2195,14 @@ static void CheckPartyIneligibility(void)
 
         gStringVar1[0] = EOS;
         gSpecialVar_0x8004 = TRUE;
-        if (totalCaughtBanned == 0)
+        if (totalPartyBanned > 0)
         {
-            StringAppend(gStringVar1, gText_FrontierFacilityAreInelegible);
+            for (i = 0; i < totalPartyBanned; i++)
+                AppendCaughtBannedMonSpeciesName(partyBanned[i], i+1, totalPartyBanned);
         }
         else
         {
-            ConvertIntToDecimalStringN(gStringVar2, totalCaughtBanned, STR_CONV_MODE_LEFT_ALIGN, 3);
-            StringExpandPlaceholders(gStringVar4, gText_FrontierFacilityTotalCaughtSpeciesBanned);
-            StringAppend(gStringVar1, gStringVar4);
-        }
-        if (totalPartyBanned > 0)
-        {
-            StringAppend(gStringVar1, gText_FrontierFacilityIncluding);
-            for (i = 0; i < totalPartyBanned; i++)
-                AppendCaughtBannedMonSpeciesName(partyBanned[i], i+1, totalPartyBanned);
-            StringAppend(gStringVar1, gText_FrontierFacilityIncludingEnd);
+            StringAppend(gStringVar1, sText_JpNoneBanned);
         }
         gSpecialVar_0x8005 = totalCaughtBanned;
     }

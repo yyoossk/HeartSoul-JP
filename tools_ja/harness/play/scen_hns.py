@@ -195,6 +195,14 @@ for c in sys.argv[3].split(';'):
                     g.press('A', 4, 40)
                 print('talk', ox, oy, 'ok'); done = True; break
             if not done: print('talk', ox, oy, 'skip')
+    elif p[0] == 'menu':
+        mf = lambda: g.call(SYM['FuncIsActiveTask'] | 1, SYM['Task_HandleMultichoiceInput'] | 1).split()[0] != '0'
+        for k in range(40):
+            if mf(): break
+            g.press('A', 4, 30); shot()
+        g.run(20)
+        for k in range(int(p[1])): g.press('DOWN', 4, 12)
+        shot(); g.press('A', 4, 40); shot(); print('menu', mf())
     elif p[0] == 'talk':
         g.call(SYM['HealPlayerParty'] | 1); g.run(1)
         g.press(p[1], 4, 10); g.press('A', 4, 30); handle_event(); shot(); print('talk', p[1], ppos(), curmap())

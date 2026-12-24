@@ -51,10 +51,10 @@ FallarborTown_BattleTentLobby_Text_SelectThreeMons:
 	.string "では　ポケモンを\n3びき　えらんで　ください$"
 
 FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLv50:
-	.string "ちょうせんしゃさま！\pさんかに　ひつような\nポケモン　3びきが　いません\pおなじ　どうぐを　もたせる\nことも　できません\pタマゴ{STR_VAR_1}は\nさんか　できません\pじゅんびが　できたら\nまた　おこし　ください$"
+	.string "ちょうせんしゃさま！\pさんかに　ひつような\nポケモン　3びきが　いません\pおなじ　どうぐを　もたせる\nことも　できません\pタマゴ{STR_VAR_1}さんか　できません\pじゅんびが　できたら\nまた　おこし　ください$"
 
 FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLvOpen:
-	.string "ちょうせんしゃさま！\pさんかに　ひつような\nポケモン　3びきが　いません\pさんか　するには　ちがう\nしゅるいの　ポケモンが\l3びき　ひつよう　です\pおなじ　どうぐを　もたせる\nことも　できません\pタマゴ{STR_VAR_1}は\nさんか　できません\pじゅんびが　できたら\nまた　おこし　ください$"
+	.string "ちょうせんしゃさま！\pさんかに　ひつような\nポケモン　3びきが　いません\pさんか　するには　ちがう\nしゅるいの　ポケモンが\l3びき　ひつよう　です\pおなじ　どうぐを　もたせる\nことも　できません\pタマゴ{STR_VAR_1}さんか　できません\pじゅんびが　できたら\nまた　おこし　ください$"
 
 FallarborTown_BattleTentLobby_Text_GuideYouToBattleTent:
 	.string "では　バトルテントへ\nごあんない　いたします$"
@@ -131,10 +131,10 @@ VerdanturfTown_BattleTentLobby_Text_WhichLevelMode:
 	.string "ちょうせんは　レベル５０と\nオープンレベルの　２つが　あります\lどちらに　ちょうせん　しますか？$"
 
 VerdanturfTown_BattleTentLobby_Text_NotEnoughValidMonsLv50:
-	.string "ふう‥\pちょうせんに　ひつような\nポケモン　3びきが　いません\pちがう　しゅるいの　ポケモンが\n3びき　ひつよう　です\pおなじ　どうぐを　もたせる\nことも　できません\pタマゴ{STR_VAR_1}は\nさんか　できません\pじゅんびが　できたら\nまた　おいで　なさい$"
+	.string "ふう‥\pちょうせんに　ひつような\nポケモン　3びきが　いません\pちがう　しゅるいの　ポケモンが\n3びき　ひつよう　です\pおなじ　どうぐを　もたせる\nことも　できません\pタマゴ{STR_VAR_1}さんか　できません\pじゅんびが　できたら\nまた　おいで　なさい$"
 
 VerdanturfTown_BattleTentLobby_Text_NotEnoughValidMonsLvOpen:
-	.string "ふう‥\pちょうせんに　ひつような\nポケモン　3びきが　いません\pちがう　しゅるいの　ポケモンが\n3びき　ひつよう　です\pおなじ　どうぐを　もたせる\nことも　できません\pタマゴ{STR_VAR_1}は\nさんか　できません\pじゅんびが　できたら\nまた　おいで　なさい$"
+	.string "ふう‥\pちょうせんに　ひつような\nポケモン　3びきが　いません\pちがう　しゅるいの　ポケモンが\n3びき　ひつよう　です\pおなじ　どうぐを　もたせる\nことも　できません\pタマゴ{STR_VAR_1}さんか　できません\pじゅんびが　できたら\nまた　おいで　なさい$"
 
 VerdanturfTown_BattleTentLobby_Text_SelectThreeMons:
 	.string "よろしい　では　ポケモンを\n3びき　えらび　なさい$"
