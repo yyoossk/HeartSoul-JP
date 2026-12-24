@@ -75,7 +75,7 @@ PalletTown_Lab_Text_OakLabDexCheck:
 	.string "ずかんの　ほうは\nどうかな？$"
 
 PalletTown_Lab_Text_OakWelcomeKanto:
-	.string "オーキド『おお　{PLAYER}！\nはるばる　カントーまで\lよく　きたな\pこちらの　トレーナーは\nどうじゃ？　てごわいじゃろう？$"
+	.string "オーキド『おお　{PLAYER}！\nウツギくんから　はなしは\lきいて　おるよ\pはるばる　カントーまで\nよく　きたな\pこちらの　トレーナーは\nどうじゃ？　てごわいじゃろう？$"
 
 PalletTown_Lab_Text_OakLabGoodbye:
 	.string "ちかくに　きたら\nまた　よって　おくれ$"
