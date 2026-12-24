@@ -34,7 +34,43 @@ EverGrandeCity_HallOfFame_EventScript_ResetDefeatedEventLegendaries::
 	clearflag FLAG_DEFEATED_DEOXYS
 	clearflag FLAG_DEFEATED_LUGIA
 	clearflag FLAG_DEFEATED_HO_OH
+.if IS_HNS
+	@ 3ちほうばん: たおして しまった ホウエンの でんせつの ポケモンも、まだ つかまえて いなければ もどす
+	getcaughtmon SPECIES_REGIROCK
+	call_if_eq VAR_RESULT, FALSE, EverGrandeCity_HallOfFame_EventScript_ResetRegirockHns
+	getcaughtmon SPECIES_REGICE
+	call_if_eq VAR_RESULT, FALSE, EverGrandeCity_HallOfFame_EventScript_ResetRegiceHns
+	getcaughtmon SPECIES_REGISTEEL
+	call_if_eq VAR_RESULT, FALSE, EverGrandeCity_HallOfFame_EventScript_ResetRegisteelHns
+	getcaughtmon SPECIES_GROUDON
+	call_if_eq VAR_RESULT, FALSE, EverGrandeCity_HallOfFame_EventScript_ResetGroudonHns
+	getcaughtmon SPECIES_KYOGRE
+	call_if_eq VAR_RESULT, FALSE, EverGrandeCity_HallOfFame_EventScript_ResetKyogreHns
+	getcaughtmon SPECIES_RAYQUAZA
+	call_if_eq VAR_RESULT, FALSE, EverGrandeCity_HallOfFame_EventScript_ResetRayquazaHns
+.endif
 	return
+
+.if IS_HNS
+EverGrandeCity_HallOfFame_EventScript_ResetRegirockHns::
+	clearflag FLAG_DEFEATED_REGIROCK
+	return
+EverGrandeCity_HallOfFame_EventScript_ResetRegiceHns::
+	clearflag FLAG_DEFEATED_REGICE
+	return
+EverGrandeCity_HallOfFame_EventScript_ResetRegisteelHns::
+	clearflag FLAG_DEFEATED_REGISTEEL
+	return
+EverGrandeCity_HallOfFame_EventScript_ResetGroudonHns::
+	clearflag FLAG_DEFEATED_GROUDON
+	return
+EverGrandeCity_HallOfFame_EventScript_ResetKyogreHns::
+	clearflag FLAG_DEFEATED_KYOGRE
+	return
+EverGrandeCity_HallOfFame_EventScript_ResetRayquazaHns::
+	clearflag FLAG_DEFEATED_RAYQUAZA
+	return
+.endif
 
 EverGrandeCity_HallOfFame_EventScript_SetDesertUnderpassCommentReady::
 	setvar VAR_FOSSIL_MANIAC_STATE, 1
