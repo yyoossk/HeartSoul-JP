@@ -593,6 +593,14 @@ void CB2_InitTitleScreen(void)
         CB2_InitTitleScreenFrlg();
         return;
     }
+#if IS_HNS
+    // 3ちほうばん（ポケットモンスター トライ）: タイトル画面は title_screen_tri.c
+    if (TRUE)
+    {
+        CB2_InitTitleScreenTri();
+        return;
+    }
+#endif
     switch (gMain.state)
     {
     default:
