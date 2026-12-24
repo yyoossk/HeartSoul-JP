@@ -141,6 +141,8 @@ Ferry_EventScript_Johto::
 	goto Ferry_EventScript_PortMenu
 
 Ferry_EventScript_Kanto::
+	@ はつでんしょを なおすまでは マサラ いき だけ
+	goto_if_unset FLAG_RETURNED_MACHINE_PART, Ferry_EventScript_KantoPalletOnly
 	call_if_ne VAR_0x8008, 13, Ferry_EventScript_Push13
 	call_if_ne VAR_0x8008, 2, Ferry_EventScript_Push2
 	goto Ferry_EventScript_PortMenu
@@ -217,6 +219,11 @@ Ferry_EventScript_Push12::
 Ferry_EventScript_Push13::
 	dynmultipush gText_FerryPallet, 13
 	return
+
+Ferry_EventScript_KantoPalletOnly::
+	msgbox Ferry_Text_KantoPalletOnly, MSGBOX_DEFAULT
+	setvar VAR_0x8009, 13
+	goto Ferry_EventScript_Go
 
 Ferry_EventScript_HoennLittlerootOnly::
 	msgbox Ferry_Text_HoennLittlerootOnly, MSGBOX_DEFAULT
@@ -338,6 +345,9 @@ Ferry_EventScript_Cancel::
 	closemessage
 	release
 	end
+
+Ferry_Text_KantoPalletOnly:
+	.string "カントーへの　ふねは　はつでんしょが\nなおるまで　マサラ　いきだけ　です$"
 
 Ferry_Text_HoennLittlerootOnly:
 	.string "ホウエンへの　ふねは　いまは\nミシロ　いきだけ　です$"
