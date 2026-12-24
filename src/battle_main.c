@@ -82,6 +82,8 @@
 #include "constants/trainers.h"
 #include "constants/weather.h"
 #include "cable_club.h"
+#include "data.h"
+#include "level_scaling.h"
 #include "test/test_runner_battle.h"
 
 extern const struct BgTemplate gBattleBgTemplates[];
@@ -2027,6 +2029,10 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
 
         u32 monIndices[monsCount];
         DoTrainerPartyPool(trainer, monIndices, monsCount, battleTypeFlags);
+#if IS_HNS
+        // 3ちほうばん: すすみぐあいに あわせて レベルを ずらす（てきだけ）
+        s32 levelShift = (party == gEnemyParty) ? LevelScale_TrainerShift(trainer, monsCount) : 0;
+#endif
 
         for (i = 0; i < monsCount; i++)
         {
@@ -2036,6 +2042,7 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
             const struct TrainerMon *partyData = trainer->party;
             struct OriginalTrainerId otId = OTID_STRUCT_RANDOM_NO_SHINY;
             u32 abilityNum = 0;
+            bool32 devolved = FALSE;
 
             if (trainer->battleType != TRAINER_BATTLE_TYPE_SINGLES)
                 personalityValue = 0x80;
@@ -2064,11 +2071,27 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
                 #if RANDOMIZER_AVAILABLE == TRUE
                 species = RandomizeTrainerMon(trainer->trainerClass, i, monsCount, species);
                 #endif
-                CreateMon(&party[i], species, partyData[monIndex].lvl, personalityValue, otId);
+                u32 level = partyData[monIndex].lvl;
+                devolved = FALSE;
+#if IS_HNS
+                if (levelShift != 0)
+                {
+                    u16 orig = species;
+                    level = LevelScale_Apply(level, levelShift);
+                    if (levelShift < 0)
+                        species = LevelScale_Devolve(species, level);
+                    else
+                        species = LevelScale_Evolve(species, level);
+                    devolved = (species != orig);
+                }
+#endif
+                CreateMon(&party[i], species, level, personalityValue, otId);
             }
             SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[monIndex].heldItem);
 
-            CustomTrainerPartyAssignMoves(&party[i], &partyData[monIndex]);
+            // しんかを かえたときは わざを レベルどおりに する
+            if (!devolved)
+                CustomTrainerPartyAssignMoves(&party[i], &partyData[monIndex]);
             SetMonData(&party[i], MON_DATA_IVS, &(partyData[monIndex].iv));
             if (partyData[monIndex].ev != NULL)
             {

@@ -20,6 +20,7 @@
 #include "script.h"
 #include "tv.h"
 #include "wild_encounter.h"
+#include "level_scaling.h"
 #include "randomizer.h"
 #include "battle_debug.h"
 #include "battle_pike.h"
@@ -654,6 +655,10 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum 
     }
 
     level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, area);
+#if IS_HNS
+    s32 levelShift = LevelScale_WildShift(wildMonInfo->wildPokemon, area);
+    level = LevelScale_Apply(level, levelShift);
+#endif
     if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
         return FALSE;
     if ((gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS_HNS) && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
@@ -664,6 +669,10 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum 
         #if RANDOMIZER_AVAILABLE == TRUE
         species = RandomizeWildEncounter(species, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, area, wildMonIndex);
         #endif
+#if IS_HNS
+        if (levelShift < 0)
+            species = LevelScale_Devolve(species, level);
+#endif
         CreateWildMon(species, level);
     }
     return TRUE;
@@ -674,12 +683,20 @@ static u16 GenerateFishingWildMon(const struct WildPokemonInfo *wildMonInfo, u8 
     u8 wildMonIndex = ChooseWildMonIndex_Fishing(rod);
     u16 wildMonSpecies = wildMonInfo->wildPokemon[wildMonIndex].species;
     u8 level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, WILD_AREA_FISHING);
+#if IS_HNS
+    s32 levelShift = LevelScale_FishingShift(wildMonInfo->wildPokemon, wildMonIndex);
+    level = LevelScale_Apply(level, levelShift);
+#endif
 
     #if RANDOMIZER_AVAILABLE == TRUE
     wildMonSpecies = RandomizeWildEncounter(wildMonSpecies, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, WILD_AREA_FISHING, wildMonIndex);
     #endif
 
     UpdateChainFishingStreak();
+#if IS_HNS
+    if (levelShift < 0)
+        wildMonSpecies = LevelScale_Devolve(wildMonSpecies, level);
+#endif
     CreateWildMon(wildMonSpecies, level);
     return wildMonSpecies;
 }

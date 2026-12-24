@@ -3,6 +3,7 @@
 #include "event_data.h"
 #include "caps.h"
 #include "pokemon.h"
+#include "level_scaling.h"
 
 static u8 GetCurrentBadgeCount(void)
 {
@@ -13,6 +14,13 @@ static u8 GetCurrentBadgeCount(void)
         if (FlagGet(i))
             badgeCount++;
     }
+#if IS_HNS
+    for (i = FLAG_HOENN_BADGE01_GET; i <= FLAG_HOENN_BADGE08_GET; i++)
+    {
+        if (FlagGet(i))
+            badgeCount++;
+    }
+#endif
     return badgeCount;
 }
 
@@ -70,11 +78,21 @@ u32 GetCurrentLevelCap(void)
             badgeCount = 8;
 
 #if IS_HNS
-        if (FlagGet(FLAG_IS_KANTO_CHAMPION))
-            return MAX_LEVEL;
-
-        if (FlagGet(FLAG_IS_CHAMPION))
-            return KANTO_MAX_LEVEL;
+        // 3ちほうばん: 3つの地方の バッジと 殿堂入りを ぜんぶ かぞえる
+        {
+            u32 leagues = LevelScale_CountLeagues();
+            u32 curve = LevelScale_Curve(), cap;
+            if (leagues >= 2)
+                return MAX_LEVEL;
+            badgeCount = GetCurrentBadgeCount();
+            if (badgeCount <= 8)
+                cap = (challengeLevelCap == 1) ? sLevelCapTable_Normal[badgeCount] : sLevelCapTable_Hard[badgeCount];
+            else
+                cap = (challengeLevelCap == 1) ? curve + 2 : curve;
+            if (leagues == 1 && cap < KANTO_MAX_LEVEL)
+                cap = KANTO_MAX_LEVEL;
+            return cap;
+        }
 #else
         if (FlagGet(FLAG_IS_CHAMPION))
             return MAX_LEVEL;
