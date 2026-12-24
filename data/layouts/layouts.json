@@ -16214,6 +16214,18 @@
       "blockdata_filepath": "data/layouts/NewSinjoh_KimonoHideout_hns/map.bin",
       "game_version": "hns",
       "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN_PORT_HNS",
+      "name": "NewBarkTown_Port_hns_Layout",
+      "width": 30,
+      "height": 18,
+      "primary_tileset": "gTileset_Johto_General_Hns",
+      "secondary_tileset": "gTileset_NewBarkTown_Hns",
+      "border_filepath": "data/layouts/NewBarkTown_Port_hns/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown_Port_hns/map.bin",
+      "game_version": "hns",
+      "layout_version": "hns"
     }
   ]
 }

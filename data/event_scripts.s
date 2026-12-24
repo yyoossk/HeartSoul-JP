@@ -1979,6 +1979,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/TestMap1_hns/scripts.inc"
 
 	.include "data/maps/NewBarkTown_hns/scripts.inc"
+	.include "data/maps/NewBarkTown_Port_hns/scripts.inc"
 	.include "data/maps/CherrygroveCity_hns/scripts.inc"
 	.include "data/maps/VioletCity_hns/scripts.inc"
 	.include "data/maps/AzaleaTown_hns/scripts.inc"

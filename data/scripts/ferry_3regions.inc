@@ -224,7 +224,7 @@ Ferry_EventScript_Go::
 	end
 
 Ferry_EventScript_Warp0::
-	warp MAP_NEW_BARK_TOWN_HNS, 10, 24
+	warp MAP_NEW_BARK_TOWN_PORT_HNS, 14, 7
 	waitstate
 	release
 	end
