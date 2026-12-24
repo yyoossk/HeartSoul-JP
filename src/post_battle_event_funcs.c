@@ -48,8 +48,11 @@ int GameClear(void)
     SetContinueGameWarpStatus();
 
 #if IS_HNS
-    if (hoennClear)
-        SetContinueGameWarpToHealLocation(HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE);
+    // 3ちほうばん: ホウエンの殿堂入りのあとは、エメラルドと同じく自分の部屋（2階）から
+    if (hoennClear && gSaveBlock2Ptr->playerGender == MALE)
+        SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
+    else if (hoennClear)
+        SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F);
     else
 #endif
     if (IS_HNS)
