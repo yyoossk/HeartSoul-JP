@@ -177,6 +177,7 @@ for c in sys.argv[3].split(';'):
         after = bytes(g.read(sb1, 0x4000)); off = [k for k in range(0x4000) if after[k] != before[k]][0] - 1
         for k in range((int(p[1]) + 7) // 8): g.w8(sb1 + off + k, 0xFF)
         print('seen at', hex(off))
+    elif p[0] == 'py': exec(c.strip()[3:])   # かくにん用：python を そのまま うごかす（; は つかえない）
     elif p[0] == 'flag': g.call(SYM['FlagSet'] | 1, int(p[1], 0)); g.run(2)
     elif p[0] == 'clr': g.call(SYM['FlagClear'] | 1, int(p[1], 0)); g.run(2)
     elif p[0] == 'gender': g.w8(g.r32(SYM['gSaveBlock2Ptr']) + 8, int(p[1])); g.run(2)

@@ -12,6 +12,8 @@
 #include "fieldmap.h"
 #include "party_menu.h"
 #include "fldeff.h"
+#include "pokemon.h"
+#include "randomizer.h"
 
 EWRAM_DATA static bool8 sIsRegisteelPuzzle = 0;
 
@@ -372,20 +374,73 @@ bool8 CheckOmanyte(void)
     return FALSE;
 }
 
+// ウツギはかせに あずかった タマゴから かえる ポケモン。
+// ランダム（タマゴの ポケモン）を オンに すると トゲピーでは なく べつの ポケモンが かえるので、
+// かえる ときと おなじ けいさん（egg_hatch.c CreateHatchedMon）で だす
+static u16 GetElmEggHatchSpecies(void)
+{
+    u16 species = SPECIES_TOGEPI;
+#if RANDOMIZER_AVAILABLE == TRUE
+    if (RandomizerFeatureEnabled(RANDOMIZE_EGG_MON))
+        species = RandomizeMon(RANDOMIZER_REASON_EGG, GetRandomizerOption(RANDOMIZER_OPTION_SPECIES_MODE), GetRandomizerSeed() ^ SPECIES_TOGEPI, SPECIES_TOGEPI);
+#endif
+    return species;
+}
+
+static bool32 IsInEvoLine(u16 base, u16 species, u32 depth)
+{
+    const struct Evolution *evo;
+    u32 i;
+
+    if (base == species)
+        return TRUE;
+    if (depth == 0 || base == SPECIES_NONE)
+        return FALSE;
+    evo = GetSpeciesEvolutions(base);
+    if (evo == NULL)
+        return FALSE;
+    for (i = 0; evo[i].method != EVOLUTIONS_END; i++)
+    {
+        if (IsInEvoLine(evo[i].targetSpecies, species, depth - 1))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// トゲピー・トゲチック・トゲキッス か、ランダムで かわりに かえる ポケモンと その しんかけい
+static bool32 IsElmEggLine(u16 species)
+{
+    if (species == SPECIES_NONE || species == SPECIES_EGG)
+        return FALSE;
+    return IsInEvoLine(SPECIES_TOGEPI, species, 2) || IsInEvoLine(GetElmEggHatchSpecies(), species, 2);
+}
+
 bool8 CheckTogepi(void)
 {
     // Elm doesn't check Togepi until the egg has been received.
     // After that, even if it's not hatched, if you somehow got a Togepi or its evolutions, Elm's script will trigger
     if (FlagGet(FLAG_RECEIVED_TOGEPI_EGG) == TRUE)
     {
-        if (   GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG, 0) == SPECIES_TOGEPI
-            || GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG, 0) == SPECIES_TOGETIC
-            || GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG, 0) == SPECIES_TOGEKISS)
-        {
+        if (IsElmEggLine(GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG, 0)))
             return TRUE;
-        }
     }
     return FALSE;
+}
+
+// ウツギはかせの けんきゅうじょ：タマゴから かえった ポケモン（ランダムでも）を てもちに つれて いるか
+void CheckElmEggHatched(void)
+{
+    u32 i;
+
+    gSpecialVar_Result = FALSE;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (IsElmEggLine(GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, 0)))
+        {
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
 }
 
 bool8 CheckCelebi(void)

@@ -511,11 +511,7 @@ NewBarkTown_Lab_EventScript_Elm_Check_WhereIsEgg::
 	end
 
 NewBarkTown_Lab_EventScript_Elm_Check_Togepi::
-	checkspecies SPECIES_TOGEPI
-	goto_if_eq VAR_RESULT, TRUE, NewBarkTown_Lab_EventScript_Elm_Togepi_Seen
-	checkspecies SPECIES_TOGETIC
-	goto_if_eq VAR_RESULT, TRUE, NewBarkTown_Lab_EventScript_Elm_Togepi_Seen
-	checkspecies SPECIES_TOGEKISS
+	special CheckElmEggHatched  @ ランダムで　トゲピー　いがいが　かえっても　わかる
 	goto_if_eq VAR_RESULT, TRUE, NewBarkTown_Lab_EventScript_Elm_Togepi_Seen
 	return
 

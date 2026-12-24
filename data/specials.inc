@@ -655,6 +655,7 @@ gSpecials::
 	def_special CheckKabuto
 	def_special CheckOmanyte
 	def_special CheckTogepi
+	def_special CheckElmEggHatched
 	def_special CheckCelebi
 	def_special HaircutBrother1
 	def_special HaircutBrother2

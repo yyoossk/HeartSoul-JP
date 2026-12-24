@@ -171,3 +171,4 @@ Extended Cut は ぜんぶの ちほうを エメラルドの タイルで つ�
 - カントーに入ったら、どの道（ふね・ワープ等）でも FLAG_VISITED_KANTO を立てる（overworld.c LoadCurrentMapData）。立っていないとポケギアのマップがジョウトだけのままで、カントーの場所がジョウトの位置に出ていた。
 - みなみのことう（HnS版）に入るとハナダシティにとべるようになっていた（FLAG_VISITED_CERULEAN_CITY を立てていた）のを FLAG_LANDMARK_SOUTHERN_ISLAND に直した。
 - 確かめ：scen_hns.py に cb2（CB2_OpenFlyMap などを直接ひらく）と seen（ずかんの みた を つける）を追加。全地方でマップ・ぶんぷ・でんわ・タイプ・そらをとぶ（L/R で地方切りかえ→着地）を確認。
+- ランダム（タマゴのポケモン）で ウツギはかせの タマゴから トゲピー いがいが かえると、はかせに みせても ほうこく できなかった（トゲピー・トゲチック・トゲキッスしか みていなかった）。かえる ときと おなじ けいさんで かわりの ポケモンを だして、その しんかけいも みる special CheckElmEggHatched に した（braille_puzzles.c。CheckTogepi も おなじ しらべかたに）。ほうこくすると FLAG_SHOWN_ELM_TOGEPI が たち、コガネの でんわも こなくなる。
