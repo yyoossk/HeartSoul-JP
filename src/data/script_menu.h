@@ -1144,42 +1144,10 @@ static const struct MenuAction MultichoiceList_KurtsBalls[] =
 };
 
 // 3ちほうばん: れんらくせん
-static const struct MenuAction MultichoiceList_FerryRegion[] =
-{
-    {gText_FerryJohto},
-    {gText_FerryKanto},
-    {gText_FerryHoenn},
-    {gText_FerrySevii},
-    {gText_Exit},
-};
-static const struct MenuAction MultichoiceList_FerryJohto[] =
-{
-    {gText_FerryWakaba},
-    {gText_FerryOlivine},
-    {gText_Exit},
-};
-static const struct MenuAction MultichoiceList_FerryHoenn[] =
-{
-    {gText_FerryLittleroot},
-    {gText_FerrySlateport},
-    {gText_FerryLilycove},
-    {gText_Exit},
-};
 static const struct MenuAction MultichoiceList_FerryShipHns[] =
 {
     {gText_FerryRenrakusen},
     {gText_FerrySSTidal},
-    {gText_Exit},
-};
-static const struct MenuAction MultichoiceList_FerrySevii[] =
-{
-    {gText_FerryIsland1},
-    {gText_FerryIsland2},
-    {gText_FerryIsland3},
-    {gText_FerryIsland4},
-    {gText_FerryIsland5},
-    {gText_FerryIsland6},
-    {gText_FerryIsland7},
     {gText_Exit},
 };
 static const struct MenuAction MultichoiceList_OlivineHarbor[] =
@@ -1470,10 +1438,6 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_GOLDSILVER]                 = MULTICHOICE(MultichoiceList_GoldSilver),
     [MULTI_OLIVINE_HARBOR]              = MULTICHOICE(MultichoiceList_OlivineHarbor),
     [MULTI_VERMILION_HARBOR]              = MULTICHOICE(MultichoiceList_VermilionHarbor),
-    [MULTI_FERRY_REGION]                  = MULTICHOICE(MultichoiceList_FerryRegion),
-    [MULTI_FERRY_JOHTO]                   = MULTICHOICE(MultichoiceList_FerryJohto),
-    [MULTI_FERRY_HOENN]                   = MULTICHOICE(MultichoiceList_FerryHoenn),
-    [MULTI_FERRY_SEVII]                   = MULTICHOICE(MultichoiceList_FerrySevii),
     [MULTI_FERRY_SHIP_HNS]                = MULTICHOICE(MultichoiceList_FerryShipHns),
     [MULTI_ELDERQUIIZ1]                 = MULTICHOICE(MultichoiceList_ElderQuiz1),
     [MULTI_ELDERQUIIZ2]                 = MULTICHOICE(MultichoiceList_ElderQuiz2),

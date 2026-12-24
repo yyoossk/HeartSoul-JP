@@ -2476,6 +2476,7 @@ extern const u8 gText_FerryJohto[];
 extern const u8 gText_FerryKanto[];
 extern const u8 gText_FerryHoenn[];
 extern const u8 gText_FerryWakaba[];
+extern const u8 gText_FerryPallet[];
 extern const u8 gText_FerryOlivine[];
 extern const u8 gText_FerryLittleroot[];
 extern const u8 gText_FerryRenrakusen[];

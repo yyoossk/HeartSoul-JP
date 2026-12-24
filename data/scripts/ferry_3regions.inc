@@ -88,17 +88,30 @@ Ferry_EventScript_SevenIsland::
 	setvar VAR_0x8008, 11
 	goto Ferry_EventScript_Main
 
+Ferry_EventScript_Pallet::
+	lock
+	faceplayer
+	setvar VAR_0x8008, 13
+	goto Ferry_EventScript_Main
+
 Ferry_EventScript_Littleroot::
 	lock
 	faceplayer
 	setvar VAR_0x8008, 12
 	goto Ferry_EventScript_Main
 
+@ 3ちほうばん: いま いる みなとは えらべない。カントーは はつでんしょが なおるまでは マサラ いき だけ、なおったら クチバも えらべる。
+@ VAR_0x8008 = いまの みなと（0 ワカバ 1 アサギ 2 クチバ 3 カイナ 4 ミナモ 5〜11 1〜7のしま 12 ミシロ 13 マサラ）
 Ferry_EventScript_Main::
 	msgbox Ferry_Text_Welcome, MSGBOX_DEFAULT
 	message Ferry_Text_WhichRegion
 	waitmessage
-	multichoice 20, 0, MULTI_FERRY_REGION, FALSE
+	dynmultipush gText_FerryJohto, 0
+	call Ferry_EventScript_PushKanto
+	call Ferry_EventScript_PushHoenn
+	dynmultipush gText_FerrySevii, 3
+	dynmultipush gText_Exit, 127
+	dynmultistack 20, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, Ferry_EventScript_Johto
 	case 1, Ferry_EventScript_Kanto
@@ -106,91 +119,104 @@ Ferry_EventScript_Main::
 	case 3, Ferry_EventScript_Sevii
 	goto Ferry_EventScript_Cancel
 
+@ カントー：マサラに いて、はつでんしょが まだなら いける みなとが ない
+Ferry_EventScript_PushKanto::
+	goto_if_ne VAR_0x8008, 13, Ferry_EventScript_PushKanto2
+	goto_if_unset FLAG_RETURNED_MACHINE_PART, Common_EventScript_NopReturn
+Ferry_EventScript_PushKanto2:
+	dynmultipush gText_FerryKanto, 1
+	return
+
+@ ホウエン：ずかんを もらうまでは ミシロ いき だけ なので、ミシロに いる ときは だせない
+Ferry_EventScript_PushHoenn::
+	goto_if_ge VAR_BIRCH_LAB_STATE, 5, Ferry_EventScript_PushHoenn2
+	goto_if_eq VAR_0x8008, 12, Common_EventScript_NopReturn
+Ferry_EventScript_PushHoenn2:
+	dynmultipush gText_FerryHoenn, 2
+	return
+
 Ferry_EventScript_Johto::
-	message Ferry_Text_WhichPort
-	waitmessage
-	multichoice 21, 0, MULTI_FERRY_JOHTO, FALSE
-	switch VAR_RESULT
-	case 0, Ferry_EventScript_To0
-	case 1, Ferry_EventScript_To1
-	goto Ferry_EventScript_Cancel
+	call_if_ne VAR_0x8008, 0, Ferry_EventScript_Push0
+	call_if_ne VAR_0x8008, 1, Ferry_EventScript_Push1
+	goto Ferry_EventScript_PortMenu
 
 Ferry_EventScript_Kanto::
-	goto Ferry_EventScript_To2
+	call_if_ne VAR_0x8008, 13, Ferry_EventScript_Push13
+	call_if_ne VAR_0x8008, 2, Ferry_EventScript_Push2
+	goto Ferry_EventScript_PortMenu
 
 Ferry_EventScript_Hoenn::
 	@ ミシロで ずかんを もらうまでは ミシロ いき だけ
 	goto_if_lt VAR_BIRCH_LAB_STATE, 5, Ferry_EventScript_HoennLittlerootOnly
-	message Ferry_Text_WhichPort
-	waitmessage
-	multichoice 21, 0, MULTI_FERRY_HOENN, FALSE
-	switch VAR_RESULT
-	case 0, Ferry_EventScript_To12
-	case 1, Ferry_EventScript_To3
-	case 2, Ferry_EventScript_To4
-	goto Ferry_EventScript_Cancel
+	call_if_ne VAR_0x8008, 12, Ferry_EventScript_Push12
+	call_if_ne VAR_0x8008, 3, Ferry_EventScript_Push3
+	call_if_ne VAR_0x8008, 4, Ferry_EventScript_Push4
+	goto Ferry_EventScript_PortMenu
 
 Ferry_EventScript_Sevii::
+	call_if_ne VAR_0x8008, 5, Ferry_EventScript_Push5
+	call_if_ne VAR_0x8008, 6, Ferry_EventScript_Push6
+	call_if_ne VAR_0x8008, 7, Ferry_EventScript_Push7
+	call_if_ne VAR_0x8008, 8, Ferry_EventScript_Push8
+	call_if_ne VAR_0x8008, 9, Ferry_EventScript_Push9
+	call_if_ne VAR_0x8008, 10, Ferry_EventScript_Push10
+	call_if_ne VAR_0x8008, 11, Ferry_EventScript_Push11
+	goto Ferry_EventScript_PortMenu
+
+Ferry_EventScript_PortMenu::
 	message Ferry_Text_WhichPort
 	waitmessage
-	multichoice 21, 0, MULTI_FERRY_SEVII, FALSE
-	switch VAR_RESULT
-	case 0, Ferry_EventScript_To5
-	case 1, Ferry_EventScript_To6
-	case 2, Ferry_EventScript_To7
-	case 3, Ferry_EventScript_To8
-	case 4, Ferry_EventScript_To9
-	case 5, Ferry_EventScript_To10
-	case 6, Ferry_EventScript_To11
-	goto Ferry_EventScript_Cancel
-
-Ferry_EventScript_To0::
-	setvar VAR_0x8009, 0
+	dynmultipush gText_Exit, 127
+	dynmultistack 21, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, 127, Ferry_EventScript_Cancel
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Ferry_EventScript_Cancel
+	copyvar VAR_0x8009, VAR_RESULT
 	goto Ferry_EventScript_Go
 
-Ferry_EventScript_To1::
-	setvar VAR_0x8009, 1
-	goto Ferry_EventScript_Go
-
-Ferry_EventScript_To2::
-	setvar VAR_0x8009, 2
-	goto Ferry_EventScript_Go
-
-Ferry_EventScript_To3::
-	setvar VAR_0x8009, 3
-	goto Ferry_EventScript_Go
-
-Ferry_EventScript_To4::
-	setvar VAR_0x8009, 4
-	goto Ferry_EventScript_Go
-
-Ferry_EventScript_To5::
-	setvar VAR_0x8009, 5
-	goto Ferry_EventScript_Go
-
-Ferry_EventScript_To6::
-	setvar VAR_0x8009, 6
-	goto Ferry_EventScript_Go
-
-Ferry_EventScript_To7::
-	setvar VAR_0x8009, 7
-	goto Ferry_EventScript_Go
-
-Ferry_EventScript_To8::
-	setvar VAR_0x8009, 8
-	goto Ferry_EventScript_Go
-
-Ferry_EventScript_To9::
-	setvar VAR_0x8009, 9
-	goto Ferry_EventScript_Go
-
-Ferry_EventScript_To10::
-	setvar VAR_0x8009, 10
-	goto Ferry_EventScript_Go
-
-Ferry_EventScript_To11::
-	setvar VAR_0x8009, 11
-	goto Ferry_EventScript_Go
+Ferry_EventScript_Push0::
+	dynmultipush gText_FerryWakaba, 0
+	return
+Ferry_EventScript_Push1::
+	dynmultipush gText_FerryOlivine, 1
+	return
+Ferry_EventScript_Push2::
+	@ クチバへは はつでんしょが なおってから
+	goto_if_unset FLAG_RETURNED_MACHINE_PART, Common_EventScript_NopReturn
+	dynmultipush gText_Vermilion, 2
+	return
+Ferry_EventScript_Push3::
+	dynmultipush gText_FerrySlateport, 3
+	return
+Ferry_EventScript_Push4::
+	dynmultipush gText_FerryLilycove, 4
+	return
+Ferry_EventScript_Push5::
+	dynmultipush gText_FerryIsland1, 5
+	return
+Ferry_EventScript_Push6::
+	dynmultipush gText_FerryIsland2, 6
+	return
+Ferry_EventScript_Push7::
+	dynmultipush gText_FerryIsland3, 7
+	return
+Ferry_EventScript_Push8::
+	dynmultipush gText_FerryIsland4, 8
+	return
+Ferry_EventScript_Push9::
+	dynmultipush gText_FerryIsland5, 9
+	return
+Ferry_EventScript_Push10::
+	dynmultipush gText_FerryIsland6, 10
+	return
+Ferry_EventScript_Push11::
+	dynmultipush gText_FerryIsland7, 11
+	return
+Ferry_EventScript_Push12::
+	dynmultipush gText_FerryLittleroot, 12
+	return
+Ferry_EventScript_Push13::
+	dynmultipush gText_FerryPallet, 13
+	return
 
 Ferry_EventScript_HoennLittlerootOnly::
 	msgbox Ferry_Text_HoennLittlerootOnly, MSGBOX_DEFAULT
@@ -201,7 +227,7 @@ Ferry_EventScript_To12::
 	goto Ferry_EventScript_Go
 
 Ferry_EventScript_Go::
-	goto_if_eq VAR_0x8009, VAR_0x8008, Ferry_EventScript_SamePort
+	call_if_eq VAR_0x8008, 13, Ferry_EventScript_PalletShipArrives
 	msgbox Ferry_Text_Depart, MSGBOX_DEFAULT
 	closemessage
 	playse SE_SHIP
@@ -220,6 +246,7 @@ Ferry_EventScript_Go::
 	case 10, Ferry_EventScript_Warp10
 	case 11, Ferry_EventScript_Warp11
 	case 12, Ferry_EventScript_Warp12
+	case 13, Ferry_EventScript_Warp13
 	release
 	end
 
@@ -295,9 +322,14 @@ Ferry_EventScript_Warp11::
 	release
 	end
 
-Ferry_EventScript_SamePort::
-	msgbox Ferry_Text_SamePort, MSGBOX_DEFAULT
-	closemessage
+@ マサラには みなとが ないので、おきに れんらくせんが きて のる
+Ferry_EventScript_PalletShipArrives::
+	msgbox Ferry_Text_PalletShipArrives, MSGBOX_DEFAULT
+	return
+
+Ferry_EventScript_Warp13::
+	warp MAP_PALLET_TOWN_HNS, 12, 18
+	waitstate
 	release
 	end
 
@@ -325,8 +357,8 @@ Ferry_Text_WhichPort:
 Ferry_Text_Depart:
 	.string "それでは　しゅっぱつ　します！$"
 
-Ferry_Text_SamePort:
-	.string "ここが　その　みなと　ですよ！$"
+Ferry_Text_PalletShipArrives:
+	.string "おきに　れんらくせんが\nとうちゃく　しました！$"
 
 Ferry_Text_ComeAgain:
 	.string "また　どうぞ！$"

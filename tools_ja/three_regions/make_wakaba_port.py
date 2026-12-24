@@ -64,8 +64,8 @@ for y in range(6, PH):
 ps(8, 7, 0x003, True, GE)
 # よこの もりの はし
 for y in range(5, PH):
-    ps(1, y, 0x023 if y == 5 else {0x015: 0x013, 0x01d: 0x01b}[tree(1, y)], True)
-    ps(28, y, 0x022 if y == 5 else {0x014: 0x012, 0x01c: 0x01a}[tree(28, y)], True)
+    ps(1, y, {0x015: 0x013, 0x01d: 0x01b}[tree(1, y)], True)
+    ps(28, y, {0x014: 0x012, 0x01c: 0x01a}[tree(28, y)], True)
 os.makedirs('data/layouts/NewBarkTown_Port_hns', exist_ok=True)
 open('data/layouts/NewBarkTown_Port_hns/map.bin', 'wb').write(bytes(pb))
 bd = bytearray(8)

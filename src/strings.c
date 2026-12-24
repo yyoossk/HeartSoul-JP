@@ -1315,6 +1315,7 @@ const u8 gText_FerryJohto[] = _("ジョウト");
 const u8 gText_FerryKanto[] = _("カントー");
 const u8 gText_FerryHoenn[] = _("ホウエン");
 const u8 gText_FerryWakaba[] = _("ワカバ");
+const u8 gText_FerryPallet[] = _("マサラ");
 const u8 gText_FerryOlivine[] = _("アサギ");
 const u8 gText_FerryLittleroot[] = _("ミシロ");
 const u8 gText_FerryRenrakusen[] = _("れんらくせん");
