@@ -25,9 +25,14 @@ CianwoodGym_Text_GymStatueCertified:
 CianwoodGym_EventScript_Chuck::
 	lock
 	faceplayer
+	@ まだ　かって　いない　ときは　かならず　ジムせん（どうじょうへ　いくのは　かって　から）
+	goto_if_unset FLAG_DEFEATED_CIANWOOD_GYM, CianwoodGym_EventScript_ChuckIntro
 	goto_if_unset FLAG_HIDE_DOJO_CHUCK, CianwoodGym_EventScript_ChuckAtDojo
 	goto_if_set FLAG_VISITED_VERMILION_CITY, CianwoodGym_EventScript_ChuckGotoDojo
-	goto_if_set FLAG_DEFEATED_CIANWOOD_GYM, CianwoodGym_EventScript_Chuck_Defeated
+	goto CianwoodGym_EventScript_Chuck_Defeated
+
+CianwoodGym_EventScript_ChuckIntro::
+	setflag FLAG_HIDE_DOJO_CHUCK
 	msgbox CianwoodGym_Text_ChuckIntro1, MSGBOX_DEFAULT
 	applymovement LOCALID_CIANWOOD_CHUCK, CianwoodGym_Movement_ChuckLeft
 	waitmovement 0

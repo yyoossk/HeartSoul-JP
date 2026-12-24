@@ -147,6 +147,7 @@ NewSinjoh_KimonoHideout_Text_MiharuAfter:
 
 NewSinjoh_KimonoHideout_EventScript_MiharuFinal::
 	msgbox NewSinjoh_KimonoHideout_Text_MiharuFinal, MSGBOX_AUTOCLOSE
+	release
 	end
 
 NewSinjoh_KimonoHideout_Text_MiharuFinal:
@@ -195,6 +196,7 @@ NewSinjoh_KimonoHideout_Text_YoukoAfter:
 
 NewSinjoh_KimonoHideout_EventScript_YoukoFinal::
 	msgbox NewSinjoh_KimonoHideout_Text_YoukoFinal, MSGBOX_AUTOCLOSE
+	release
 	end
 
 NewSinjoh_KimonoHideout_Text_YoukoFinal:
@@ -243,6 +245,7 @@ NewSinjoh_KimonoHideout_Text_ShizukoAfter:
 
 NewSinjoh_KimonoHideout_EventScript_ShizukoFinal::
 	msgbox NewSinjoh_KimonoHideout_Text_ShizukoFinal, MSGBOX_AUTOCLOSE
+	release
 	end
 
 NewSinjoh_KimonoHideout_Text_ShizukoFinal:

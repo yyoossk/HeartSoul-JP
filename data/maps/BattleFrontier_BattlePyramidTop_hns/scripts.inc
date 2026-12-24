@@ -90,6 +90,7 @@ BattleFrontier_BattlePyramidTop_EventScript_WarpToLobbyWon_hns::
 BattleFrontier_BattlePyramidTop_EventScript_StepForwardWhenReady_hns::
 	msgbox BattleFrontier_BattlePyramidTop_Text_StepForwardWhenReady_hns, MSGBOX_DEFAULT
 	closemessage
+	release
 	end
 
 BattleFrontier_BattlePyramidTop_EventScript_BrandonHereMoveAside_hns::
@@ -97,6 +98,7 @@ BattleFrontier_BattlePyramidTop_EventScript_BrandonHereMoveAside_hns::
 	applymovement LOCALID_PYRAMID_TOP_ATTENDANT, BattleFrontier_BattlePyramidTop_Movement_AttendantMoveAside_hns
 	setvar VAR_TEMP_D, 1
 	closemessage
+	release
 	end
 
 BattleFrontier_BattlePyramidTop_EventScript_BattleBrandon_hns::
