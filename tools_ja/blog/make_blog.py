@@ -2,7 +2,7 @@
 #   python3 tools_ja/blog/make_blog.py <画像の フォルダ> <ハート＆ソウルの機能の まとめ.html> <バグ報告の 注意.html> <出力.html>
 import sys, re, base64, os
 IMG, FEAT, BUG, OUT = sys.argv[1:5]
-CRC_PATCHED = os.environ.get('CRC_PATCHED', '08DFB4FB')
+CRC_PATCHED = os.environ.get('CRC_PATCHED', 'E1FE64BD')
 VER = os.environ.get('VER', 'v1.0.0')
 NAME = 'ポケットモンスター トライ ' + VER
 
