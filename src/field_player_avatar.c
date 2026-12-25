@@ -2183,7 +2183,8 @@ bool32 IsPlayerSpinExitActive(void)
     return FuncIsActiveTask(Task_DoPlayerSpinExit);
 }
 
-static const enum Direction sSpinDirections[] = {DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH};
+// ソウルフレイム: ななめの向き（5〜8）でも表の外を読まないように　足した（左下・左上は左、右下・右上は右と同じ）
+static const enum Direction sSpinDirections[] = {DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH, DIR_NORTH, DIR_SOUTH, DIR_NORTH, DIR_SOUTH};
 
 static void Task_DoPlayerSpinEntrance(u8 taskId)
 {

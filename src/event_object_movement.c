@@ -1400,6 +1400,11 @@ static const u8 sSpinMovementActions[] = {
     [DIR_NORTH] = MOVEMENT_ACTION_SPIN_UP,
     [DIR_WEST]  = MOVEMENT_ACTION_SPIN_LEFT,
     [DIR_EAST]  = MOVEMENT_ACTION_SPIN_RIGHT,
+    // ソウルフレイム: ななめの向き
+    [DIR_SOUTHWEST] = MOVEMENT_ACTION_SPIN_LEFT,
+    [DIR_SOUTHEAST] = MOVEMENT_ACTION_SPIN_RIGHT,
+    [DIR_NORTHWEST] = MOVEMENT_ACTION_SPIN_LEFT,
+    [DIR_NORTHEAST] = MOVEMENT_ACTION_SPIN_RIGHT,
 };
 
 static const u8 sOppositeDirections[] = {
@@ -5320,7 +5325,7 @@ bool8 MovementType_RotateCounterclockwise_Step2(struct ObjectEvent *objectEvent,
 bool8 MovementType_RotateCounterclockwise_Step3(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     enum Direction direction;
-    enum Direction directions[5];
+    enum Direction directions[9];
     memcpy(directions, gCounterclockwiseDirections, sizeof gCounterclockwiseDirections);
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_ANY);
     if (direction == DIR_NONE)
@@ -5360,7 +5365,7 @@ bool8 MovementType_RotateClockwise_Step2(struct ObjectEvent *objectEvent, struct
 bool8 MovementType_RotateClockwise_Step3(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     enum Direction direction;
-    enum Direction directions[5];
+    enum Direction directions[9];
     memcpy(directions, gClockwiseDirections, sizeof gClockwiseDirections);
     direction = TryGetTrainerEncounterDirection(objectEvent, RUNFOLLOW_ANY);
     if (direction == DIR_NONE)
@@ -7301,7 +7306,7 @@ u8 name(u32 idx)\
     u8 animIds[sizeof(table)];\
     direction = idx;\
     memcpy(animIds, (table), sizeof(table));\
-    if (direction > sizeof(table)) direction = 0;\
+    if (direction >= sizeof(table)) direction = 0; /* ソウルフレイム: 表の大きさちょうどの番号も外 */\
     return animIds[direction];\
 }
 

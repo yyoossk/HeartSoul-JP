@@ -183,7 +183,8 @@ u8 (*const gMovementTypeFuncs_RotateCounterclockwise[])(struct ObjectEvent *, st
     MovementType_RotateCounterclockwise_Step3,
 };
 
-const enum Direction gCounterclockwiseDirections[] = {DIR_SOUTH, DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORTH};
+// ソウルフレイム: ななめの向き（5〜8）でも表の外を読まないように　足した（左下・左上は左、右下・右上は右と同じ）
+const enum Direction gCounterclockwiseDirections[] = {DIR_SOUTH, DIR_EAST, DIR_WEST, DIR_SOUTH, DIR_NORTH, DIR_SOUTH, DIR_NORTH, DIR_SOUTH, DIR_NORTH};
 
 u8 (*const gMovementTypeFuncs_RotateClockwise[])(struct ObjectEvent *, struct Sprite *) = {
     MovementType_RotateClockwise_Step0,
@@ -192,7 +193,8 @@ u8 (*const gMovementTypeFuncs_RotateClockwise[])(struct ObjectEvent *, struct Sp
     MovementType_RotateClockwise_Step3,
 };
 
-const enum Direction gClockwiseDirections[] = {DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH};
+// ソウルフレイム: ななめの向き（5〜8）でも表の外を読まないように　足した（左下・左上は左、右下・右上は右と同じ）
+const enum Direction gClockwiseDirections[] = {DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH, DIR_NORTH, DIR_SOUTH, DIR_NORTH, DIR_SOUTH};
 
 //HnS tower beam
 u8 (*const gMovementTypeFuncs_TowerBeam[])(struct ObjectEvent *, struct Sprite *) = {
