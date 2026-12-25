@@ -2509,8 +2509,12 @@
 // カントー＆ジョウト: トレーナー番号 KJ_TRAINER_FLAG_SPLIT 以降のトレーナーフラグ
 #define KJ_TRAINER_FLAGS_START                  (ENGINE_FLAGS_END + 1)
 #include "constants/flags_kj_frlg.h"
+#include "constants/flags_kj_sevii.h"   // ソウルフレイム: ナナシマの　フラグ（SaveBlock3）
 #define FLAGS_COUNT (KJ_FRLG_FLAGS_START + KJ_FRLG_FLAGS_COUNT)
-#define TRAINER_FLAG_ID(t) ((t) < KJ_TRAINER_FLAG_SPLIT ? TRAINER_FLAGS_START + (t) : KJ_TRAINER_FLAGS_START + (t) - KJ_TRAINER_FLAG_SPLIT)
+// ソウルフレイム: KJ_MAX_TRAINERS_COUNT（1112）より　うしろの　トレーナー（ナナシマ）は　SaveBlock3 の　ナナシマの　フラグに
+#define TRAINER_FLAG_ID(t) ((t) < KJ_TRAINER_FLAG_SPLIT ? TRAINER_FLAGS_START + (t)                                \
+                          : (t) < KJ_MAX_TRAINERS_COUNT ? KJ_TRAINER_FLAGS_START + (t) - KJ_TRAINER_FLAG_SPLIT     \
+                          : KJ_SEVII_TRAINER_FLAGS_START + (t) - KJ_MAX_TRAINERS_COUNT)
 #else
 #define FLAGS_COUNT (ENGINE_FLAGS_END + 1)
 #define TRAINER_FLAG_ID(t) (TRAINER_FLAGS_START + (t))

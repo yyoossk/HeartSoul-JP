@@ -69,7 +69,12 @@ VermilionCity_EventScript_CheckHasAuroraTicket::
 	end
 
 VermilionCity_EventScript_CheckSeagallopPresent::
-	goto KJ_EventScript_ShipToJohto
+	@ ソウルフレイム（v1.2.0〜）: さんとうパスを　もらうまでは　ジョウトいきの　ふねだけ
+	goto_if_lt VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1, KJ_EventScript_ShipToJohto
+	goto_if_unset FLAG_KJ_GOT_JOHTO_TICKET, VermilionCity_EventScript_SeagallopOnly
+	msgbox KJ_Text_SailorAskSevii, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, KJ_EventScript_ShipToJohto
+VermilionCity_EventScript_SeagallopOnly::
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, VermilionCity_EventScript_ChooseSeagallopDestRainbowPass
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1, VermilionCity_EventScript_ChooseSeagallopDestTriPass
@@ -411,3 +416,8 @@ VermilionCity_Text_Route2AideHasPackageForYou::
 	.string "もし　２ばんどうろに　いったら\n"
 	.string "さがして　みてよ！$"
 
+
+KJ_Text_SailorAskSevii::
+	.string "ナナシマいきの　シーギャロップも\n"
+	.string "でて　おります\p"
+	.string "ナナシマへ　いかれますか？$"

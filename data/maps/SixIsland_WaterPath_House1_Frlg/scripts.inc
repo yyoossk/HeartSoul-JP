@@ -36,19 +36,19 @@ SixIsland_WaterPath_House1_EventScript_ShownNonHeracross::
 	end
 
 SixIsland_WaterPath_House1_EventScript_ShownSmallHeracross::
-	goto_if_unset FLAG_GOT_NEST_BALL_FROM_WATER_PATH_HOUSE_1, SixIsland_WaterPath_House1_EventScript_ShownBigHeracross
+	goto_if_unset FLAG_KJ_GOT_NEST_BALL_FROM_WATER_PATH_HOUSE_1, SixIsland_WaterPath_House1_EventScript_ShownBigHeracross
 	msgbox SixIsland_WaterPath_House1_Text_ItsXInchesYInchesWasBiggest
 	release
 	end
 
 SixIsland_WaterPath_House1_EventScript_ShownTiedHeracross::
-	goto_if_unset FLAG_GOT_NEST_BALL_FROM_WATER_PATH_HOUSE_1, SixIsland_WaterPath_House1_EventScript_ShownBigHeracross
+	goto_if_unset FLAG_KJ_GOT_NEST_BALL_FROM_WATER_PATH_HOUSE_1, SixIsland_WaterPath_House1_EventScript_ShownBigHeracross
 	msgbox SixIsland_WaterPath_House1_Text_ItsXInchesSameAsBefore
 	release
 	end
 
 SixIsland_WaterPath_House1_EventScript_ShownBigHeracross::
-	setflag FLAG_GOT_NEST_BALL_FROM_WATER_PATH_HOUSE_1
+	setflag FLAG_KJ_GOT_NEST_BALL_FROM_WATER_PATH_HOUSE_1
 	msgbox SixIsland_WaterPath_House1_Text_ItsXInchesDeserveReward
 	giveitem ITEM_NEST_BALL
 	goto_if_eq VAR_RESULT, FALSE, SixIsland_WaterPath_House1_EventScript_NoRoomForNestBall
@@ -63,7 +63,7 @@ SixIsland_WaterPath_House1_EventScript_NoRoomForNestBall::
 
 SixIsland_WaterPath_House1_EventScript_SizeRecord::
 	lockall
-	goto_if_set FLAG_GOT_NEST_BALL_FROM_WATER_PATH_HOUSE_1, SixIsland_WaterPath_House1_EventScript_SizeRecordNonEmpty
+	goto_if_set FLAG_KJ_GOT_NEST_BALL_FROM_WATER_PATH_HOUSE_1, SixIsland_WaterPath_House1_EventScript_SizeRecordNonEmpty
 	msgbox SixIsland_WaterPath_House1_Text_BlankChartOfSomeSort
 	releaseall
 	end
@@ -75,53 +75,51 @@ SixIsland_WaterPath_House1_EventScript_SizeRecordNonEmpty::
 	end
 
 SixIsland_WaterPath_House1_Text_LoveItNeedItHeracross::
-	.string "Hera, hera, HERACROSS!\n"
-	.string "Big and shiny, it's the bug boss!\l"
-	.string "Love it, need it, HERACROSS!$"
+	.string "へら　へら　ヘラクロスー\n"
+	.string "おおしい　むしポケ　ヘラクロスー\l"
+	.string "すき　すき　でっかい　ヘラクロスー$"
 
 SixIsland_WaterPath_House1_Text_MayIMeasureHeracross::
-	.string "Eeeeek!\n"
-	.string "That's a HERACROSS!\p"
-	.string "Please, please, may I measure how\n"
-	.string "big it is?$"
+	.string "きゃー！\n"
+	.string "それは　ヘラクロスねっ！\p"
+	.string "ねえねえ　おおきさ　はからせて！$"
 
 SixIsland_WaterPath_House1_Text_ItsXInchesDeserveReward::
-	.string "Eeeek, it's {STR_VAR_2} inches!\n"
-	.string "I've never seen anything like this!\l"
-	.string "You deserve a reward!$"
+	.string "やーん　{STR_VAR_2}cmよ\n"
+	.string "こんなの　はじめてよー！\l"
+	.string "もう　これ　あげちゃう！$"
 
 SixIsland_WaterPath_House1_Text_WantToSeeBiggerOne::
-	.string "I want to see a much, much bigger\n"
-	.string "HERACROSS than that one.\p"
-	.string "Oh, how I adore them, big\n"
-	.string "HERACROSS!$"
+	.string "もっと　もっと\n"
+	.string "おおきい　ヘラクロスが　みたいわー\p"
+	.string "すき　すき　でっかい　ヘラクロスー$"
 
 SixIsland_WaterPath_House1_Text_ItsXInchesSameAsBefore::
-	.string "Huh? This {STR_VAR_2}-inch measurement…\n"
-	.string "Oh, boo! It's the same as before.$"
+	.string "あれ？　{STR_VAR_2}cmって…\n"
+	.string "やだ　このまえと　おなじよー$"
 
 SixIsland_WaterPath_House1_Text_ItsXInchesYInchesWasBiggest::
-	.string "Oh, it's just {STR_VAR_2} inches.\n"
-	.string "The HERACROSS before was bigger.\p"
-	.string "It was {STR_VAR_3} inches, the biggest\n"
-	.string "HERACROSS you've brought me.$"
+	.string "あん　{STR_VAR_2}cmよ\n"
+	.string "まえの　{STR_VAR_3}cmの\l"
+	.string "ヘラクロスの　ほうが　おおきいわ$"
 
 SixIsland_WaterPath_House1_Text_ThisWontDo::
-	.string "Oh, no! This won't do!\p"
-	.string "HERACROSS looks much more macho\n"
-	.string "and cool, and has a lovely horn!$"
+	.string "あーん　ちがーう！\n"
+	.string "ヘラクロスは　もっと\l"
+	.string "つよそうで　かっこよくて\l"
+	.string "ツノが　すてきな　ポケモンなの！$"
 
 SixIsland_WaterPath_House1_Text_YourBagIsFull::
-	.string "Your BAG is full.\n"
-	.string "My reward won't fit.$"
+	.string "にもつが　いっぱいで\n"
+	.string "はいらないわよ$"
 
 SixIsland_WaterPath_House1_Text_BiggestHeracrossIsXInches::
-	.string "The biggest HERACROSS that I have\n"
-	.string "ever seen measured so far is:\p"
-	.string "{STR_VAR_3} inches!$"
+	.string "わたしが　いままでに　みた\n"
+	.string "すっごく　おおきい　ヘラクロス…\p"
+	.string "{STR_VAR_3}cm$"
 
 SixIsland_WaterPath_House1_Text_BlankChartOfSomeSort::
-	.string "It's a blank chart of some sort.\p"
-	.string "It has spaces for writing in\n"
-	.string "records of some kind.$"
+	.string "はりがみだ！\p"
+	.string "なにかの　きろくを\n"
+	.string "かきこめる　ように　なっている$"
 

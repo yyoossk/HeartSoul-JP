@@ -14,11 +14,11 @@ MtEmber_Summit_EventScript_TryRemoveMoltres::
 	return
 
 MtEmber_Summit_OnTransition::
-	call_if_unset FLAG_FOUGHT_MOLTRES, MtEmber_Summit_EventScript_ShowMoltres
+	call_if_unset FLAG_KJ_FOUGHT_MOLTRES, MtEmber_Summit_EventScript_ShowMoltres
 	end
 
 MtEmber_Summit_EventScript_ShowMoltres::
-	clearflag FLAG_HIDE_MOLTRES
+	clearflag FLAG_KJ_HIDE_MOLTRES
 	return
 
 MtEmber_Summit_EventScript_Moltres::
@@ -41,12 +41,12 @@ MtEmber_Summit_EventScript_Moltres::
 	goto_if_eq VAR_RESULT, B_OUTCOME_WON, MtEmber_Summit_EventScript_DefeatedMoltres
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, MtEmber_Summit_EventScript_RanFromMoltres
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, MtEmber_Summit_EventScript_RanFromMoltres
-	setflag FLAG_FOUGHT_MOLTRES
+	setflag FLAG_KJ_FOUGHT_MOLTRES
 	release
 	end
 
 MtEmber_Summit_EventScript_DefeatedMoltres::
-	setflag FLAG_FOUGHT_MOLTRES
+	setflag FLAG_KJ_FOUGHT_MOLTRES
 	goto EventScript_RemoveStaticMon
 	end
 

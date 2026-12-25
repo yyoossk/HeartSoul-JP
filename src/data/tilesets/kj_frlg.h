@@ -1,4 +1,26 @@
 // カントー＆ジョウト: FRLG のタイルセット（tools_kj/gen_tilesets.py で作成）
+const u32 gTilesetTiles_BerryForest[] = INCBIN_U32("data/tilesets/secondary/berry_forest_frlg/tiles.4bpp.fastSmol");
+const u16 gTilesetPalettes_BerryForest[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/palettes/15.gbapal"),
+};
+const u16 gMetatiles_BerryForest[] = INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/metatiles.bin");
+const u16 ALIGNED(4) gMetatileAttributes_BerryForest[] = INCBIN_U16("data/tilesets/secondary/berry_forest_frlg/metatile_attributes.bin");
 const u32 gTilesetTiles_BikeShop_Frlg[] = INCBIN_U32("data/tilesets/secondary/bike_shop_frlg/tiles.4bpp.fastSmol");
 const u16 gTilesetPalettes_BikeShop_Frlg[][16] =
 {
@@ -505,6 +527,28 @@ const u16 gTilesetPalettes_IndigoPlateau[][16] =
 };
 const u16 gMetatiles_IndigoPlateau[] = INCBIN_U16("data/tilesets/secondary/indigo_plateau_frlg/metatiles.bin");
 const u16 ALIGNED(4) gMetatileAttributes_IndigoPlateau[] = INCBIN_U16("data/tilesets/secondary/indigo_plateau_frlg/metatile_attributes.bin");
+const u32 gTilesetTiles_IslandHarbor_Frlg[] = INCBIN_U32("data/tilesets/secondary/island_harbor_frlg/tiles.4bpp.fastSmol");
+const u16 gTilesetPalettes_IslandHarbor_Frlg[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/palettes/15.gbapal"),
+};
+const u16 gMetatiles_IslandHarbor_Frlg[] = INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/metatiles.bin");
+const u16 ALIGNED(4) gMetatileAttributes_IslandHarbor_Frlg[] = INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/metatile_attributes.bin");
 const u32 gTilesetTiles_LavenderTown[] = INCBIN_U32("data/tilesets/secondary/lavender_town_frlg/tiles.4bpp.fastSmol");
 const u16 gTilesetPalettes_LavenderTown[][16] =
 {
@@ -549,6 +593,28 @@ const u16 gTilesetPalettes_Mart[][16] =
 };
 const u16 gMetatiles_Mart[] = INCBIN_U16("data/tilesets/secondary/mart_frlg/metatiles.bin");
 const u16 ALIGNED(4) gMetatileAttributes_Mart[] = INCBIN_U16("data/tilesets/secondary/mart_frlg/metatile_attributes.bin");
+const u32 gTilesetTiles_MtEmber[] = INCBIN_U32("data/tilesets/secondary/mt_ember_frlg/tiles.4bpp.fastSmol");
+const u16 gTilesetPalettes_MtEmber[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/palettes/15.gbapal"),
+};
+const u16 gMetatiles_MtEmber[] = INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/metatiles.bin");
+const u16 ALIGNED(4) gMetatileAttributes_MtEmber[] = INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/metatile_attributes.bin");
 const u32 gTilesetTiles_Museum[] = INCBIN_U32("data/tilesets/secondary/museum_frlg/tiles.4bpp.fastSmol");
 const u16 gTilesetPalettes_Museum[][16] =
 {
@@ -571,6 +637,28 @@ const u16 gTilesetPalettes_Museum[][16] =
 };
 const u16 gMetatiles_Museum[] = INCBIN_U16("data/tilesets/secondary/museum_frlg/metatiles.bin");
 const u16 ALIGNED(4) gMetatileAttributes_Museum[] = INCBIN_U16("data/tilesets/secondary/museum_frlg/metatile_attributes.bin");
+const u32 gTilesetTiles_NavelRock_Frlg[] = INCBIN_U32("data/tilesets/secondary/navel_rock_frlg/tiles.4bpp.fastSmol");
+const u16 gTilesetPalettes_NavelRock_Frlg[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/palettes/15.gbapal"),
+};
+const u16 gMetatiles_NavelRock_Frlg[] = INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/metatiles.bin");
+const u16 ALIGNED(4) gMetatileAttributes_NavelRock_Frlg[] = INCBIN_U16("data/tilesets/secondary/navel_rock_frlg/metatile_attributes.bin");
 const u32 gTilesetTiles_PalletTown[] = INCBIN_U32("data/tilesets/secondary/pallet_town_frlg/tiles.4bpp.fastSmol");
 const u16 gTilesetPalettes_PalletTown[][16] =
 {
@@ -945,8 +1033,118 @@ const u16 gTilesetPalettes_SeafoamIslands[][16] =
 };
 const u16 gMetatiles_SeafoamIslands[] = INCBIN_U16("data/tilesets/secondary/seafoam_islands_frlg/metatiles.bin");
 const u16 ALIGNED(4) gMetatileAttributes_SeafoamIslands[] = INCBIN_U16("data/tilesets/secondary/seafoam_islands_frlg/metatile_attributes.bin");
+const u32 gTilesetTiles_SeviiIslands123[] = INCBIN_U32("data/tilesets/secondary/sevii_islands_123_frlg/tiles.4bpp.fastSmol");
+const u16 gTilesetPalettes_SeviiIslands123[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/15.gbapal"),
+};
+const u16 gMetatiles_SeviiIslands123[] = INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/metatiles.bin");
+const u16 ALIGNED(4) gMetatileAttributes_SeviiIslands123[] = INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/metatile_attributes.bin");
+const u32 gTilesetTiles_SeviiIslands45[] = INCBIN_U32("data/tilesets/secondary/sevii_islands_45_frlg/tiles.4bpp.fastSmol");
+const u16 gTilesetPalettes_SeviiIslands45[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/palettes/15.gbapal"),
+};
+const u16 gMetatiles_SeviiIslands45[] = INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/metatiles.bin");
+const u16 ALIGNED(4) gMetatileAttributes_SeviiIslands45[] = INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/metatile_attributes.bin");
+const u32 gTilesetTiles_SeviiIslands67[] = INCBIN_U32("data/tilesets/secondary/sevii_islands_67_frlg/tiles.4bpp.fastSmol");
+const u16 gTilesetPalettes_SeviiIslands67[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/palettes/15.gbapal"),
+};
+const u16 gMetatiles_SeviiIslands67[] = INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/metatiles.bin");
+const u16 ALIGNED(4) gMetatileAttributes_SeviiIslands67[] = INCBIN_U16("data/tilesets/secondary/sevii_islands_67_frlg/metatile_attributes.bin");
 const u16 gMetatiles_SilphCo[] = INCBIN_U16("data/tilesets/secondary/silph_co_frlg/metatiles.bin");
 const u16 ALIGNED(4) gMetatileAttributes_SilphCo[] = INCBIN_U16("data/tilesets/secondary/silph_co_frlg/metatile_attributes.bin");
+const u32 gTilesetTiles_TanobyRuins[] = INCBIN_U32("data/tilesets/secondary/tanoby_ruins_frlg/tiles.4bpp.fastSmol");
+const u16 gTilesetPalettes_TanobyRuins[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/palettes/15.gbapal"),
+};
+const u16 gMetatiles_TanobyRuins[] = INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/metatiles.bin");
+const u16 ALIGNED(4) gMetatileAttributes_TanobyRuins[] = INCBIN_U16("data/tilesets/secondary/tanoby_ruins_frlg/metatile_attributes.bin");
+const u32 gTilesetTiles_TrainerTower[] = INCBIN_U32("data/tilesets/secondary/trainer_tower_frlg/tiles.4bpp.fastSmol");
+const u16 gTilesetPalettes_TrainerTower[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/palettes/15.gbapal"),
+};
+const u16 gMetatiles_TrainerTower[] = INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/metatiles.bin");
+const u16 ALIGNED(4) gMetatileAttributes_TrainerTower[] = INCBIN_U16("data/tilesets/secondary/trainer_tower_frlg/metatile_attributes.bin");
 const u32 gTilesetTiles_UndergroundPath[] = INCBIN_U32("data/tilesets/secondary/underground_path_frlg/tiles.4bpp.fastSmol");
 const u16 gTilesetPalettes_UndergroundPath[][16] =
 {
@@ -1080,6 +1278,16 @@ const u16 gTilesetPalettes_ViridianGym[][16] =
 const u16 gMetatiles_ViridianGym[] = INCBIN_U16("data/tilesets/secondary/viridian_gym_frlg/metatiles.bin");
 const u16 ALIGNED(4) gMetatileAttributes_ViridianGym[] = INCBIN_U16("data/tilesets/secondary/viridian_gym_frlg/metatile_attributes.bin");
 
+const struct Tileset gTileset_BerryForest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BerryForest,
+    .palettes = gTilesetPalettes_BerryForest,
+    .metatiles = gMetatiles_BerryForest,
+    .metatileAttributes = gMetatileAttributes_BerryForest,
+    .callback = NULL,
+};
 const struct Tileset gTileset_BikeShop_Frlg =
 {
     .isCompressed = TRUE,
@@ -1310,6 +1518,16 @@ const struct Tileset gTileset_IndigoPlateau =
     .metatileAttributes = gMetatileAttributes_IndigoPlateau,
     .callback = NULL,
 };
+const struct Tileset gTileset_IslandHarbor_Frlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IslandHarbor_Frlg,
+    .palettes = gTilesetPalettes_IslandHarbor_Frlg,
+    .metatiles = gMetatiles_IslandHarbor_Frlg,
+    .metatileAttributes = gMetatileAttributes_IslandHarbor_Frlg,
+    .callback = NULL,
+};
 const struct Tileset gTileset_LavenderTown =
 {
     .isCompressed = TRUE,
@@ -1330,6 +1548,16 @@ const struct Tileset gTileset_Mart =
     .metatileAttributes = gMetatileAttributes_Mart,
     .callback = NULL,
 };
+const struct Tileset gTileset_MtEmber =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MtEmber,
+    .palettes = gTilesetPalettes_MtEmber,
+    .metatiles = gMetatiles_MtEmber,
+    .metatileAttributes = gMetatileAttributes_MtEmber,
+    .callback = InitTilesetAnim_MtEmber,
+};
 const struct Tileset gTileset_Museum =
 {
     .isCompressed = TRUE,
@@ -1338,6 +1566,16 @@ const struct Tileset gTileset_Museum =
     .palettes = gTilesetPalettes_Museum,
     .metatiles = gMetatiles_Museum,
     .metatileAttributes = gMetatileAttributes_Museum,
+    .callback = NULL,
+};
+const struct Tileset gTileset_NavelRock_Frlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NavelRock_Frlg,
+    .palettes = gTilesetPalettes_NavelRock_Frlg,
+    .metatiles = gMetatiles_NavelRock_Frlg,
+    .metatileAttributes = gMetatileAttributes_NavelRock_Frlg,
     .callback = NULL,
 };
 const struct Tileset gTileset_PalletTown =
@@ -1510,6 +1748,36 @@ const struct Tileset gTileset_SeafoamIslands =
     .metatileAttributes = gMetatileAttributes_SeafoamIslands,
     .callback = NULL,
 };
+const struct Tileset gTileset_SeviiIslands123 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiIslands123,
+    .palettes = gTilesetPalettes_SeviiIslands123,
+    .metatiles = gMetatiles_SeviiIslands123,
+    .metatileAttributes = gMetatileAttributes_SeviiIslands123,
+    .callback = NULL,
+};
+const struct Tileset gTileset_SeviiIslands45 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiIslands45,
+    .palettes = gTilesetPalettes_SeviiIslands45,
+    .metatiles = gMetatiles_SeviiIslands45,
+    .metatileAttributes = gMetatileAttributes_SeviiIslands45,
+    .callback = NULL,
+};
+const struct Tileset gTileset_SeviiIslands67 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiIslands67,
+    .palettes = gTilesetPalettes_SeviiIslands67,
+    .metatiles = gMetatiles_SeviiIslands67,
+    .metatileAttributes = gMetatileAttributes_SeviiIslands67,
+    .callback = NULL,
+};
 const struct Tileset gTileset_SilphCo =
 {
     .isCompressed = TRUE,
@@ -1519,6 +1787,26 @@ const struct Tileset gTileset_SilphCo =
     .metatiles = gMetatiles_SilphCo,
     .metatileAttributes = gMetatileAttributes_SilphCo,
     .callback = InitTilesetAnim_SilphCo,
+};
+const struct Tileset gTileset_TanobyRuins =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TanobyRuins,
+    .palettes = gTilesetPalettes_TanobyRuins,
+    .metatiles = gMetatiles_TanobyRuins,
+    .metatileAttributes = gMetatileAttributes_TanobyRuins,
+    .callback = NULL,
+};
+const struct Tileset gTileset_TrainerTower =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TrainerTower,
+    .palettes = gTilesetPalettes_TrainerTower,
+    .metatiles = gMetatiles_TrainerTower,
+    .metatileAttributes = gMetatileAttributes_TrainerTower,
+    .callback = NULL,
 };
 const struct Tileset gTileset_UndergroundPath =
 {

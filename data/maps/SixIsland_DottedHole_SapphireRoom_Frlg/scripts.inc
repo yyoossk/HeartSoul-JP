@@ -51,7 +51,7 @@ SixIsland_DottedHole_SapphireRoom_EventScript_Sapphire::
 	playse SE_EXIT
 	delay 35
 	removeobject LOCALID_DOTTED_HOLE_THIEF
-	setflag FLAG_LEARNED_YES_NAH_CHANSEY
+	setflag FLAG_KJ_LEARNED_YES_NAH_CHANSEY
 	release
 	end
 
@@ -239,26 +239,30 @@ SixIsland_DottedHole_SapphireRoom_EventScript_BrailleMessage::
 	end
 
 SixIsland_DottedHole_SapphireRoom_Text_FoundSapphire::
-	.string "{PLAYER} found a SAPPHIRE!$"
+	.string "{PLAYER}は\n"
+	.string "サファイアを　みつけた！$"
 
 SixIsland_DottedHole_SapphireRoom_Text_IWasRightInTailingYou::
-	.string "Fufu… Fufufufu…\n"
-	.string "I guessed right.\p"
-	.string "I was right in tailing you!$"
+	.string "ふふ…　ふふふふ…\n"
+	.string "やっぱり　そうか\p"
+	.string "あんたの　あとを　つけて\n"
+	.string "せいかい　だったよ！$"
 
 SixIsland_DottedHole_SapphireRoom_Text_SellToTeamRocketTellPassword::
-	.string "I knew that there was a SAPPHIRE\n"
-	.string "here, so it belongs to me!\p"
-	.string "I'll sell it to TEAM ROCKET for\n"
-	.string "serious money.\p"
-	.string "…D-don't glare at me like that!\p"
-	.string "If you want it back, why don't you\n"
-	.string "go get it after I sell it?\p"
-	.string "I'll even tell you one of the\n"
-	.string "passwords to TEAM ROCKET's\l"
-	.string "WAREHOUSE.\p"
-	.string "The WAREHOUSE password I know is\n"
-	.string "“Yes, nah, CHANSEY.”\p"
-	.string "I'm done.\n"
-	.string "Don't think badly of me!$"
+	.string "ここに　サファイアが　あるって\n"
+	.string "しってたのは　ぼく　だからな\l"
+	.string "こいつは　ぼくの　ものさ！\p"
+	.string "ロケットだんに　うって\n"
+	.string "おおもうけ　するんだ\p"
+	.string "…そ　そんな　めで\n"
+	.string "にらむなよ！\p"
+	.string "とりかえしたけりゃ　ぼくが\n"
+	.string "うった　あとに　とりに　いけば？\p"
+	.string "ロケットだんの　そうこの\n"
+	.string "あいことばを　ひとつ\l"
+	.string "おしえて　やるよ\p"
+	.string "ぼくが　しってる　あいことばは\n"
+	.string "“ラッキー　なんて　いらない”\p"
+	.string "じゃあな！\n"
+	.string "わるく　おもうなよ！$"
 

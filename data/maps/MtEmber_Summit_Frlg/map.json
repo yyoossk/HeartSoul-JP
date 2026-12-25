@@ -29,7 +29,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MtEmber_Summit_EventScript_Moltres",
-      "flag": "FLAG_HIDE_MOLTRES"
+      "flag": "FLAG_KJ_HIDE_MOLTRES"
     },
     {
       "type": "object",

@@ -877,7 +877,8 @@
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_FRLG
 #elif IS_HNS
 #define TRAINERS_COUNT                      (KJ_TRAINERS_START + KJ_TRAINERS_COUNT)
-#define MAX_TRAINERS_COUNT                  KJ_MAX_TRAINERS_COUNT
+#define KJ_MAX_TRAINERS_COUNT_ALL           1200   // ソウルフレイム: ナナシマの　トレーナーの　ぶんまで（1112〜の　フラグは　SaveBlock3）
+#define MAX_TRAINERS_COUNT                  KJ_MAX_TRAINERS_COUNT_ALL
 #else
 #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD

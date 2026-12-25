@@ -6,7 +6,7 @@ TwoIsland_JoyfulGameCorner_Frlg_MapScripts::
 	.byte 0
 
 TwoIsland_JoyfulGameCorner_OnTransition::
-	call_if_set FLAG_GOT_MOON_STONE_FROM_JOYFUL_GAME_CORNER, TwoIsland_JoyfulGameCorner_EventScript_SetLostelleReturnedPos
+	call_if_set FLAG_KJ_GOT_MOON_STONE_FROM_JOYFUL_GAME_CORNER, TwoIsland_JoyfulGameCorner_EventScript_SetLostelleReturnedPos
 	end
 
 TwoIsland_JoyfulGameCorner_EventScript_SetLostelleReturnedPos::
@@ -86,7 +86,7 @@ TwoIsland_JoyfulGameCorner_EventScript_HelpFindLostelleScene::
 	fadedefaultbgm
 	delay 60
 	msgbox TwoIsland_JoyfulGameCorner_Text_PunkScuffedUpMyFloor
-	clearflag FLAG_HIDE_THREE_ISLAND_LONE_BIKER
+	clearflag FLAG_KJ_HIDE_THREE_ISLAND_LONE_BIKER
 	setvar VAR_MAP_SCENE_THREE_ISLAND, 2
 	setvar VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER, 1
 	releaseall
@@ -125,7 +125,7 @@ TwoIsland_JoyfulGameCorner_EventScript_InfoMan::
 	lock
 	faceplayer
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER, 4, JoyfulGameCorner_EventScript_InfoMan2_Frlg
-	goto_if_set FLAG_RESCUED_LOSTELLE, TwoIsland_JoyfulGameCorner_EventScript_GetGamesGoingSoon
+	goto_if_set FLAG_KJ_RESCUED_LOSTELLE, TwoIsland_JoyfulGameCorner_EventScript_GetGamesGoingSoon
 	msgbox TwoIsland_JoyfulGameCorner_Text_NotRunningAnyGamesToday
 	release
 	end
@@ -140,14 +140,14 @@ TwoIsland_JoyfulGameCorner_EventScript_LostellesDaddy::
 	lock
 	faceplayer
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER, 4, JoyfulGameCorner_EventScript_MinigameAttendant_Frlg
-	goto_if_set FLAG_GOT_MOON_STONE_FROM_JOYFUL_GAME_CORNER, TwoIsland_JoyfulGameCorner_EventScript_GetGameCornerRunning
+	goto_if_set FLAG_KJ_GOT_MOON_STONE_FROM_JOYFUL_GAME_CORNER, TwoIsland_JoyfulGameCorner_EventScript_GetGameCornerRunning
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER, 3, TwoIsland_JoyfulGameCorner_EventScript_GiveDaddyMeteorite
 	msgbox TwoIsland_JoyfulGameCorner_Text_PleaseGoToThreeIsland
 	release
 	end
 
 TwoIsland_JoyfulGameCorner_EventScript_GiveDaddyMeteorite::
-	goto_if_set FLAG_NO_ROOM_FOR_JOYFUL_GAME_CORNER_MOON_STONE, TwoIsland_JoyfulGameCorner_EventScript_ReceiveMoonStone
+	goto_if_set FLAG_KJ_NO_ROOM_FOR_JOYFUL_GAME_CORNER_MOON_STONE, TwoIsland_JoyfulGameCorner_EventScript_ReceiveMoonStone
 	msgbox TwoIsland_JoyfulGameCorner_Text_ThisIsForMe
 	setvar VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 2
 	textcolor NPC_TEXT_COLOR_NEUTRAL
@@ -165,7 +165,7 @@ TwoIsland_JoyfulGameCorner_EventScript_ReceiveMoonStone::
 	checkitemspace ITEM_MOON_STONE
 	goto_if_eq VAR_RESULT, FALSE, TwoIsland_JoyfulGameCorner_EventScript_NoRoomForMoonStone
 	additem ITEM_MOON_STONE
-	setflag FLAG_GOT_MOON_STONE_FROM_JOYFUL_GAME_CORNER
+	setflag FLAG_KJ_GOT_MOON_STONE_FROM_JOYFUL_GAME_CORNER
 	msgreceiveditem TwoIsland_JoyfulGameCorner_Text_ReceivedMoonStoneFromLostellesDaddy, ITEM_MOON_STONE
 	release
 	end
@@ -176,7 +176,7 @@ TwoIsland_JoyfulGameCorner_EventScript_GetGameCornerRunning::
 	end
 
 TwoIsland_JoyfulGameCorner_EventScript_NoRoomForMoonStone::
-	setflag FLAG_NO_ROOM_FOR_JOYFUL_GAME_CORNER_MOON_STONE
+	setflag FLAG_KJ_NO_ROOM_FOR_JOYFUL_GAME_CORNER_MOON_STONE
 	msgbox TwoIsland_JoyfulGameCorner_Text_NotGoingToFitInBag
 	release
 	end
@@ -189,115 +189,116 @@ TwoIsland_JoyfulGameCorner_EventScript_Lostelle::
 	end
 
 TwoIsland_JoyfulGameCorner_Text_WhereHasLostelleGottenTo::
-	.string "Now, where's LOSTELLE gotten to\n"
-	.string "today?\p"
-	.string "She always brings me lunch every\n"
-	.string "day right about now…$"
+	.string "マヨの　やつ\n"
+	.string "きょうは　どこに　いったんだ？\p"
+	.string "いつも　この　くらいの　じかんに\n"
+	.string "おべんとう　もって　くるんだが…$"
 
 TwoIsland_JoyfulGameCorner_Text_PleaseHelpFindLostelle::
-	.string "Hm? You, there!\n"
-	.string "Are you a friend of LOSTELLE's?\p"
-	.string "Have you seen LOSTELLE around?\n"
-	.string "I don't know where she might be.\l"
-	.string "She should've been here long ago.\p"
-	.string "LOSTELLE's a cutie - she got my\n"
-	.string "looks - so what if someone…\p"
-	.string "What if something's happened to\n"
-	.string "my LOSTELLE?!\p"
-	.string "Please, help me find her!\n"
-	.string "Please go search THREE ISLAND!$"
+	.string "ん？　そこの　きみ！\n"
+	.string "マヨの　ともだちか？\p"
+	.string "マヨを　みなかったか？\n"
+	.string "どこに　いるか　わからんのだ\l"
+	.string "とっくに　きてる　はずなのに\p"
+	.string "マヨは　かわいいからな\n"
+	.string "わしに　にて…\l"
+	.string "もしも　だれかが…\p"
+	.string "マヨの　みに　なにか\n"
+	.string "あったら　どうしよう！\p"
+	.string "たのむ！　マヨを　さがして　くれ！\n"
+	.string "３のしまを　さがして　くれ！$"
 
 TwoIsland_JoyfulGameCorner_Text_IsThisOnlyThreeIsland::
-	.string "Hah? What is this GAME CORNER?\n"
-	.string "How much sadder can this get?\p"
-	.string "Those clowns…\p"
-	.string "They said they'd be waiting on the\n"
-	.string "island, so where are they?\p"
-	.string "Hey, you! Is this the only THREE\n"
-	.string "ISLAND around here?$"
+	.string "はあ？　なんだ\n"
+	.string "この　ゲームコーナー\l"
+	.string "しけてんなあ\p"
+	.string "あいつら…\p"
+	.string "しまで　まってるって\n"
+	.string "いってたのに　どこ　いったんだ？\p"
+	.string "おい　おまえ！\n"
+	.string "このへんの　３のしまって\l"
+	.string "ここ　だけか？$"
 
 TwoIsland_JoyfulGameCorner_Text_ThisIsTwoIslandMoveIt::
-	.string "Try waking up before you crawl out\n"
-	.string "of bed, you punk.\p"
-	.string "This is TWO ISLAND!\p"
-	.string "Move it! Get your filthy motorbike\n"
-	.string "out of my place!$"
+	.string "ねぼけるのも　たいがいに\n"
+	.string "しやがれ　この　チンピラが！\p"
+	.string "ここは　２のしま　だ！\p"
+	.string "さっさと　きたねえ　バイクを\n"
+	.string "どけて　でていけ！$"
 
 TwoIsland_JoyfulGameCorner_Text_TheseIslandsAreConfusing::
-	.string "Huh…\n"
-	.string "Oh, oh, gotcha.\p"
-	.string "Tch…\n"
-	.string "These islands are confusing…$"
+	.string "ん…\n"
+	.string "あ　ああ　そういう　ことか\p"
+	.string "ちッ…\n"
+	.string "ややこしい　しま　だぜ…$"
 
 TwoIsland_JoyfulGameCorner_Text_PunkScuffedUpMyFloor::
-	.string "Would you look at that?\n"
-	.string "That punk scuffed up my floor.$"
+	.string "みてくれよ　これ\n"
+	.string "あの　チンピラ　ゆかを\l"
+	.string "キズだらけに　しやがった$"
 
 TwoIsland_JoyfulGameCorner_Text_PleaseGoToThreeIsland::
-	.string "Hey, but listen! I'm begging you,\n"
-	.string "you have to go to THREE ISLAND.\p"
-	.string "If anything were to happen to my\n"
-	.string "LOSTELLE…\p"
-	.string "My place is the house with the red\n"
-	.string "roof on THREE ISLAND.\p"
-	.string "She may just show up late here,\n"
-	.string "so I can't run off anywhere.\p"
-	.string "That's why I have to get you to do\n"
-	.string "me this big favor.$"
+	.string "あんた！　わりいが\n"
+	.string "はやいとこ　みてきて　くれよ！\l"
+	.string "マヨに　なにか　あったら　わしは…\p"
+	.string "うちは　３のしまに　ある\n"
+	.string "あかいやねの　いえだ\p"
+	.string "マヨが　くるかも　しれんから\n"
+	.string "こっちも　るすには　できねえんだ\l"
+	.string "たのんだよ！$"
 
 TwoIsland_JoyfulGameCorner_Text_NotRunningAnyGamesToday::
-	.string "I'm sorry.\n"
-	.string "We're not running any games today.$"
+	.string "ごめんね　きょうは\n"
+	.string "ゲーム　やって　ないんだよ$"
 
 TwoIsland_JoyfulGameCorner_Text_GetGamesGoingSoon::
-	.string "We'll get the games going soon\n"
-	.string "for you!$"
+	.string "もうすぐ　ゲームを\n"
+	.string "はじめるからね！$"
 
 TwoIsland_JoyfulGameCorner_Text_YouRescuedLostelle::
-	.string "So you rescued LOSTELLE?\n"
-	.string "How can I thank you?\p"
-	.string "LOSTELLE, darling, forgive me!\p"
-	.string "Daddy didn't know you were scared\n"
-	.string "and in trouble!$"
+	.string "マヨを　たすけて　くれたのかい\n"
+	.string "ありがとうな！\p"
+	.string "マヨ　すまねえなあ\n"
+	.string "とうちゃん　おまえが\l"
+	.string "こわがってたの　しらなくて$"
 
 TwoIsland_JoyfulGameCorner_Text_LostelleItsOkayDaddy::
-	.string "LOSTELLE: It's okay, Daddy.\n"
-	.string "I got to be friends with {PLAYER}!$"
+	.string "マヨ“いいよ　とうちゃん\n"
+	.string "だって　{PLAYER}と\l"
+	.string "おともだちに　なれたもん！$"
 
 TwoIsland_JoyfulGameCorner_Text_ThisIsForMe::
-	.string "Oh, what's that?\n"
-	.string "You're saying that this is for me?\p"
-	.string "How did you know that I love rare\n"
-	.string "rocks and gems?\p"
-	.string "You sure know how to make a guy\n"
-	.string "happy.$"
+	.string "え　なんだい　それは\n"
+	.string "わしに　くれるっての　かい？\p"
+	.string "なんで　わしが　めずらしい　いしを\n"
+	.string "すきだって　しってんだい\l"
+	.string "うれしいねえ$"
 
 TwoIsland_JoyfulGameCorner_Text_HandedMeteoriteToLostellesDaddy::
-	.string "{PLAYER} handed the METEORITE\n"
-	.string "to LOSTELLE's daddy.$"
+	.string "{PLAYER}は　マヨの　とうちゃんに\n"
+	.string "いんせきを　わたした！$"
 
 TwoIsland_JoyfulGameCorner_Text_OhThisIsFromBill::
-	.string "Oh, I see, this is from BILL!\n"
-	.string "You have to thank him for me!\p"
-	.string "You know, you've been fantastic.\n"
-	.string "I want you to have this.$"
+	.string "マサキくん　からか\n"
+	.string "れいを　いっておいて　くれ！\p"
+	.string "あんたにも　せわになった！\n"
+	.string "だちんを　もっていって　くんな！$"
 
 TwoIsland_JoyfulGameCorner_Text_ReceivedMoonStoneFromLostellesDaddy::
-	.string "{PLAYER} received a MOON STONE\n"
-	.string "from LOSTELLE's daddy.$"
+	.string "{PLAYER}は　マヨの　とうちゃんに\n"
+	.string "つきのいしを　もらった！$"
 
 TwoIsland_JoyfulGameCorner_Text_NotGoingToFitInBag::
-	.string "Your BAG's not going to fit another\n"
-	.string "thing…$"
+	.string "これいじょう　はいらねえな…$"
 
 TwoIsland_JoyfulGameCorner_Text_IllGetGameCornerRunning::
-	.string "All right, I'll get the GAME CORNER\n"
-	.string "running right away.\p"
-	.string "You have to come visit with a\n"
-	.string "friend.$"
+	.string "さあ　すぐに\n"
+	.string "ゲームコーナーを　はじめるぞ！\p"
+	.string "ぜひ　ともだちと　いっしょに\n"
+	.string "あそびに　きてくれ！$"
 
 TwoIsland_JoyfulGameCorner_Text_PleaseShowMeYouBeingCool::
-	.string "Listen, listen!\p"
-	.string "Please show me you being cool\n"
-	.string "again!$"
+	.string "ねえねえ！\n"
+	.string "また　かっこいい　とこ\l"
+	.string "みせてねー！$"
 

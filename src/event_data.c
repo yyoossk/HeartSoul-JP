@@ -191,6 +191,10 @@ u16 *GetVarPointer(u16 id)
 {
     if (id < VARS_START)
         return NULL;
+#if IS_HNS
+    else if (id >= KJ_SEVII_VARS_START && id < KJ_SEVII_VARS_START + KJ_SEVII_VARS_COUNT)
+        return &gSaveBlock3Ptr->kjSeviiVars[id - KJ_SEVII_VARS_START];   // ソウルフレイム: ナナシマ
+#endif
     else if (id < SPECIAL_VARS_START)
         return &gSaveBlock1Ptr->vars[id - VARS_START];
 #if TESTING
@@ -235,6 +239,10 @@ u8 *GetFlagPointer(u16 id)
 {
     if (id == 0)
         return NULL;
+#if IS_HNS
+    else if (id >= KJ_SEVII_FLAGS_START && id < KJ_SEVII_FLAGS_START + KJ_SEVII_FLAGS_BYTES * 8)
+        return &gSaveBlock3Ptr->kjSeviiFlags[(id - KJ_SEVII_FLAGS_START) / 8];   // ソウルフレイム: ナナシマ
+#endif
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];
 #if TESTING

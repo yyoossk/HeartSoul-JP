@@ -1,5 +1,6 @@
 InitTilesetAnim_CeladonCity
 InitTilesetAnim_CeladonGym
 InitTilesetAnim_General_Frlg
+InitTilesetAnim_MtEmber
 InitTilesetAnim_SilphCo
 InitTilesetAnim_VermilionGym

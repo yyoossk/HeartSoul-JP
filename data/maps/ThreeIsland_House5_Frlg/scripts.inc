@@ -4,7 +4,7 @@ ThreeIsland_House5_Frlg_MapScripts::
 ThreeIsland_House5_EventScript_LittleGirl::
 	lock
 	faceplayer
-	goto_if_set FLAG_RESCUED_LOSTELLE, ThreeIsland_House5_EventScript_LittleGirlLostelleFound
+	goto_if_set FLAG_KJ_RESCUED_LOSTELLE, ThreeIsland_House5_EventScript_LittleGirlLostelleFound
 	msgbox ThreeIsland_House5_Text_ImNotLostelle
 	release
 	end
@@ -15,14 +15,13 @@ ThreeIsland_House5_EventScript_LittleGirlLostelleFound::
 	end
 
 ThreeIsland_House5_Text_ImNotLostelle::
-	.string "Me?\n"
-	.string "I'm not LOSTELLE.\p"
-	.string "She's probably gone to the\n"
-	.string "BERRY FOREST, I think.\p"
-	.string "She picks BERRIES there for making\n"
-	.string "lunch.$"
+	.string "え？　あたし\n"
+	.string "マヨちゃんじゃ　ないよ\p"
+	.string "マヨちゃんなら　たぶん\n"
+	.string "おべんとうに　つかう　きのみを\l"
+	.string "もりで　ひろってるよ$"
 
 ThreeIsland_House5_Text_IllGoPlayWithLostelle::
-	.string "I think I'll go play with LOSTELLE\n"
-	.string "today.$"
+	.string "マヨちゃん　とこ\n"
+	.string "あそびに　いこっかなー$"
 

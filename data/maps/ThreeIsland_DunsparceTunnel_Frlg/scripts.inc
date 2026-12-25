@@ -22,7 +22,7 @@ ThreeIsland_DunsparceTunnel_EventScript_MoveProspectorToWall::
 ThreeIsland_DunsparceTunnel_EventScript_Prospector::
 	lock
 	faceplayer
-	goto_if_set FLAG_GOT_NUGGET_FROM_DUNSPARCE_TUNNEL, ThreeIsland_DunsparceTunnel_EventScript_ProspectorAlreadyGaveNugget
+	goto_if_set FLAG_KJ_GOT_NUGGET_FROM_DUNSPARCE_TUNNEL, ThreeIsland_DunsparceTunnel_EventScript_ProspectorAlreadyGaveNugget
 	specialvar VAR_RESULT, IsNationalPokedexEnabled
 	goto_if_eq VAR_RESULT, TRUE, ThreeIsland_DunsparceTunnel_EventScript_ProspectorStruckGold
 	msgbox ThreeIsland_DunsparceTunnel_Text_ProspectingForGold
@@ -36,7 +36,7 @@ ThreeIsland_DunsparceTunnel_EventScript_ProspectorStruckGold::
 	msgbox ThreeIsland_DunsparceTunnel_Text_StruckGoldThisIsForYou
 	giveitem ITEM_NUGGET
 	goto_if_eq VAR_RESULT, FALSE, ThreeIsland_DunsparceTunnel_EventScript_NoRoomForNugget
-	setflag FLAG_GOT_NUGGET_FROM_DUNSPARCE_TUNNEL
+	setflag FLAG_KJ_GOT_NUGGET_FROM_DUNSPARCE_TUNNEL
 	goto ThreeIsland_DunsparceTunnel_EventScript_ProspectorAlreadyGaveNugget
 	end
 
@@ -51,29 +51,29 @@ ThreeIsland_DunsparceTunnel_EventScript_ProspectorAlreadyGaveNugget::
 	end
 
 ThreeIsland_DunsparceTunnel_Text_ProspectingForGold::
-	.string "Hey, there!\n"
-	.string "How's it going?\p"
-	.string "What am I doing here, you ask?\n"
-	.string "Why, I'm prospecting for gold!\p"
-	.string "When I strike it rich, I'm buying\n"
-	.string "a house in KANTO.$"
+	.string "よう！\n"
+	.string "げんきか？\p"
+	.string "ここで　なにを　してるかって？\n"
+	.string "きんを　さがしてるのさ！\p"
+	.string "おおがねもちに　なったら\n"
+	.string "カントーに　いえを　かうんだ$"
 
 ThreeIsland_DunsparceTunnel_Text_StruckGoldThisIsForYou::
-	.string "Hey, there! How's it going?\n"
-	.string "Did you hear? I've struck gold!\p"
-	.string "You remembered that I was\n"
-	.string "prospecting, didn't you?\p"
-	.string "You can't begin to imagine just\n"
-	.string "how happy I am.\p"
-	.string "So, I'll show you!\n"
-	.string "This is for you!$"
+	.string "よう！　げんきか？\n"
+	.string "きいたか？　きんを　ほりあてたぞ！\p"
+	.string "おれが　きんを　さがしてたの\n"
+	.string "おぼえてて　くれたよな？\p"
+	.string "おれが　どれだけ　うれしいか\n"
+	.string "そうぞうも　つかないだろ\p"
+	.string "だから　わけて　やる！\n"
+	.string "これは　きみに　だ！$"
 
 ThreeIsland_DunsparceTunnel_Text_ThatsANugget::
-	.string "That's a NUGGET!\p"
-	.string "I can't give you any nuggets of\n"
-	.string "wisdom, so that'll have to do!$"
+	.string "それは　きんのたま　だ！\p"
+	.string "ありがたい　ことばは\n"
+	.string "いえないから　それで　かんべんな！$"
 
 ThreeIsland_DunsparceTunnel_Text_WhoopsBagCrammedFull::
-	.string "Whoops, your BAG is crammed full!\n"
-	.string "I'll give this to you later.$"
+	.string "おっと　バッグが　いっぱいだな\n"
+	.string "また　あとで　わたすよ$"
 

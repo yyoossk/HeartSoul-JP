@@ -143,7 +143,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_WaterPath_EventScript_ItemElixir",
-      "flag": "FLAG_HIDE_SIX_ISLAND_WATER_PATH_ELIXIR"
+      "flag": "FLAG_KJ_HIDE_SIX_ISLAND_WATER_PATH_ELIXIR"
     },
     {
       "type": "object",
@@ -157,7 +157,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_WaterPath_EventScript_ItemDragonScale",
-      "flag": "FLAG_HIDE_SIX_ISLAND_WATER_PATH_DRAGON_SCALE"
+      "flag": "FLAG_KJ_HIDE_SIX_ISLAND_WATER_PATH_DRAGON_SCALE"
     }
   ],
   "warp_events": [
@@ -192,7 +192,7 @@
       "y": 76,
       "elevation": 3,
       "item": "ITEM_ASPEAR_BERRY",
-      "flag": "FLAG_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_ASPEAR_BERRY",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_ASPEAR_BERRY",
       "quantity": 1,
       "underfoot": false
     },
@@ -202,7 +202,7 @@
       "y": 8,
       "elevation": 3,
       "item": "ITEM_ORAN_BERRY",
-      "flag": "FLAG_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_ORAN_BERRY",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_ORAN_BERRY",
       "quantity": 1,
       "underfoot": false
     },
@@ -212,7 +212,7 @@
       "y": 63,
       "elevation": 3,
       "item": "ITEM_PINAP_BERRY",
-      "flag": "FLAG_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_PINAP_BERRY",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_PINAP_BERRY",
       "quantity": 1,
       "underfoot": false
     },

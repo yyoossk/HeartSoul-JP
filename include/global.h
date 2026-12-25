@@ -369,6 +369,10 @@ struct SaveBlock3
     u16 registeredItemHold;
 #if IS_HNS
     u32 kjRoute5DayCareMon[35]; // カントー＆ジョウト: ハナダの そだてや（5ばんどうろ）の struct DaycareMon（140バイト）
+    // ソウルフレイム: ナナシマの　フラグと　へんすう（v1.2.0〜。hns の　フラグ・へんすうの　ばしょには　あきが　ないため）
+    // うしろに　たしたので　まえの　セーブでは　0（ぜんぶ　まだ）に　なる
+    u8 kjSeviiFlags[KJ_SEVII_FLAGS_BYTES];
+    u16 kjSeviiVars[KJ_SEVII_VARS_COUNT];
 #endif
 }; /* max size 1624 bytes */
 

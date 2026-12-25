@@ -1818,7 +1818,16 @@ enum RegionMapType GetRegionMapType(u32 mapSecId)
 {
 #if IS_HNS
     if (Kj_FirstKanto())
-        return REGION_MAP_KANTO;
+    {
+        // ソウルフレイム: ナナシマに　いる　ときは　ナナシマの　ちず
+        switch (GetKantoSubregion(mapSecId))
+        {
+        case KANTO_SUBREGION_SEVII123: return REGION_MAP_SEVII123;
+        case KANTO_SUBREGION_SEVII45:  return REGION_MAP_SEVII45;
+        case KANTO_SUBREGION_SEVII67:  return REGION_MAP_SEVII67;
+        default:                       return REGION_MAP_KANTO;
+        }
+    }
     if (FlagGet(FLAG_VISITED_KANTO))
         return REGION_MAP_JK;
     return REGION_MAP_JOHTO;
@@ -1856,7 +1865,15 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
 
 #if IS_HNS
     if (Kj_FirstKanto())
-        return sRegionMapSections_Kanto[y][x];
+    {
+        switch (GetKantoSubregion(gMapHeader.regionMapSectionId))
+        {
+        case KANTO_SUBREGION_SEVII123: return sRegionMapSections_Sevii123[y][x];
+        case KANTO_SUBREGION_SEVII45:  return sRegionMapSections_Sevii45[y][x];
+        case KANTO_SUBREGION_SEVII67:  return sRegionMapSections_Sevii67[y][x];
+        default:                       return sRegionMapSections_Kanto[y][x];
+        }
+    }
     if (FlagGet(FLAG_VISITED_KANTO))
         return sRegionMapSections_JK[y][x];
     return sRegionMapSections_Johto[y][x];
@@ -2254,6 +2271,14 @@ static u8 GetMapsecType_(mapsec_u16_t mapSecId)
         if (Kj_FirstKanto())
             return MAPSECTYPE_ROUTE;
         return FlagGet(FLAG_VISITED_ROUTE4) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    // ソウルフレイム: ナナシマ（1しゅうめの　カントー）
+    case MAPSEC_ONE_ISLAND:   return FlagGet(FLAG_WORLD_MAP_ONE_ISLAND)   ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_TWO_ISLAND:   return FlagGet(FLAG_WORLD_MAP_TWO_ISLAND)   ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_THREE_ISLAND: return FlagGet(FLAG_WORLD_MAP_THREE_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_FOUR_ISLAND:  return FlagGet(FLAG_WORLD_MAP_FOUR_ISLAND)  ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_FIVE_ISLAND:  return FlagGet(FLAG_WORLD_MAP_FIVE_ISLAND)  ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_SIX_ISLAND:   return FlagGet(FLAG_WORLD_MAP_SIX_ISLAND)   ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_SEVEN_ISLAND: return FlagGet(FLAG_WORLD_MAP_SEVEN_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
 #endif
 #if !IS_HNS
     case MAPSEC_ONE_ISLAND:
@@ -3389,6 +3414,13 @@ u32 FilterFlyDestination(struct RegionMap* regionMap)
         case MAPSEC_SAFFRON_CITY:       return HEAL_LOCATION_SAFFRON_CITY;
         case MAPSEC_ROUTE_4_POKECENTER: return HEAL_LOCATION_ROUTE4;
         case MAPSEC_ROUTE_10_POKECENTER:return HEAL_LOCATION_ROUTE10;
+        case MAPSEC_ONE_ISLAND:         return HEAL_LOCATION_ONE_ISLAND;   // ソウルフレイム: ナナシマ
+        case MAPSEC_TWO_ISLAND:         return HEAL_LOCATION_TWO_ISLAND;
+        case MAPSEC_THREE_ISLAND:       return HEAL_LOCATION_THREE_ISLAND;
+        case MAPSEC_FOUR_ISLAND:        return HEAL_LOCATION_FOUR_ISLAND;
+        case MAPSEC_FIVE_ISLAND:        return HEAL_LOCATION_FIVE_ISLAND;
+        case MAPSEC_SIX_ISLAND:         return HEAL_LOCATION_SIX_ISLAND;
+        case MAPSEC_SEVEN_ISLAND:       return HEAL_LOCATION_SEVEN_ISLAND;
         }
     }
 #endif

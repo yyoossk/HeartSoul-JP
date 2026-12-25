@@ -34,8 +34,8 @@ FiveIsland_LostCave_Room10_EventScript_FindSelphyScene::
 	end
 
 FiveIsland_LostCave_Room10_EventScript_SetSelphyFound::
-	setflag FLAG_HIDE_LOST_CAVE_SELPHY
-	clearflag FLAG_HIDE_RESORT_GORGEOUS_SELPHY
+	setflag FLAG_KJ_HIDE_LOST_CAVE_SELPHY
+	clearflag FLAG_KJ_HIDE_RESORT_GORGEOUS_SELPHY
 	setvar VAR_MAP_SCENE_FIVE_ISLAND_LOST_CAVE_ROOM10, 1
 	setvar VAR_MAP_SCENE_FIVE_ISLAND_RESORT_GORGEOUS, 1
 	return
@@ -62,18 +62,20 @@ FiveIsland_LostCave_Room10_Movement_SelphyApproach::
 	step_end
 
 FiveIsland_LostCave_Room10_Text_SelphyIntro::
-	.string "W-what do you intend to do with\n"
-	.string "me?$"
+	.string "な　なにを　なさる\n"
+	.string "おつもり　ですの？$"
 
 FiveIsland_LostCave_Room10_Text_SelphyDefeat::
-	.string "Oh… I was afraid that you meant to\n"
-	.string "harm me.$"
+	.string "まあ…　わたくしを\n"
+	.string "いじめに　きたのかと\l"
+	.string "おもいましたわ$"
 
 FiveIsland_LostCave_Room10_Text_MayIAskYouToTakeMeHome::
-	.string "I am so glad that you happened\n"
-	.string "here.\p"
-	.string "I grew rather bored of walking,\n"
-	.string "and I am feeling fatigued.\p"
-	.string "May I ask you to take me home\n"
-	.string "from here?$"
+	.string "あなたが　きて　くださって\n"
+	.string "ほんとうに　よかったわ\p"
+	.string "わたくし　あるくのに\n"
+	.string "あきて　しまって\l"
+	.string "つかれて　しまいましたの\p"
+	.string "ここから　おうちまで\n"
+	.string "つれて　かえって　いただける？$"
 

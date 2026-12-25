@@ -10,7 +10,7 @@ SixIsland_PokemonCenter_1F_OnTransition::
 	end
 
 SixIsland_PokemonCenter_1F_EventScript_ShowRival::
-	clearflag FLAG_HIDE_SIX_ISLAND_POKECENTER_RIVAL
+	clearflag FLAG_KJ_HIDE_SIX_ISLAND_POKECENTER_RIVAL
 	return
 
 SixIsland_PokemonCenter_1F_OnFrame::
@@ -78,38 +78,40 @@ SixIsland_PokemonCenter_1F_EventScript_OldMan::
 	end
 
 SixIsland_PokemonCenter_1F_Text_SomethingHiddenOnThisIsland::
-	.string "For ten years, I've searched for\n"
-	.string "RUINS.\p"
-	.string "No, make that twenty years.\p"
-	.string "I get this feeling that there's\n"
-	.string "something hidden on this island.$"
+	.string "いせきを　さがして　１０ねん\n"
+	.string "いや　いせきを　さがして　２０ねん\p"
+	.string "この　しまには　なにかが\n"
+	.string "あるという　よかんが　するぞ！$"
 
 SixIsland_PokemonCenter_1F_Text_SomeMonsEvolveByTradingWithHeldItem::
-	.string "You know of POKéMON that evolve\n"
-	.string "only upon trading, yes?\p"
-	.string "But did you know that there are\n"
-	.string "still others?\p"
-	.string "Some POKéMON evolve only when\n"
-	.string "traded while holding specific items.$"
+	.string "つうしん　こうかん　するだけで\n"
+	.string "しんか　する　ポケモンは\l"
+	.string "しっている　だろう\p"
+	.string "だが　なにかを　もたせて\n"
+	.string "つうしん　こうかん　すると\l"
+	.string "しんか　する　ポケモンが\l"
+	.string "いるのは　ごぞんじ　かな？$"
 
 SixIsland_PokemonCenter_1F_Text_RivalImpossibleToGetAllMonsAroundHere::
-	.string "{RIVAL}: Hey, {PLAYER}!\n"
-	.string "How's your POKéDEX filling up?\p"
-	.string "It looks like it's impossible to get\n"
-	.string "all the POKéMON by hanging around\l"
-	.string "just these parts.\p"
-	.string "Maybe there are POKéMON we don't\n"
-	.string "know about somewhere far away…\p"
-	.string "… … …  … … …  … … …\p"
-	.string "Well, if I can't do it, there's no\n"
-	.string "way for you to get it done.\p"
-	.string "I'm not going to get all desperate\n"
-	.string "over this.\p"
-	.string "I'll keep collecting POKéMON at my\n"
-	.string "own pace while I train them.\p"
-	.string "That's what I'll do.\n"
-	.string "So there's no point staying here.\l"
-	.string "I may as well leave for home.\p"
-	.string "That's that, then!\n"
-	.string "Smell ya later!$"
+	.string "{RIVAL}“よう　{PLAYER}！\n"
+	.string "ずかんは　うまってるか？\p"
+	.string "この　あたりを　うろうろ\n"
+	.string "してる　だけじゃ　ぜんぶの\l"
+	.string "ポケモンは　あつまらない　らしい\p"
+	.string "どこか　とおくに　おれたちの\n"
+	.string "しらない　ポケモンが　いるの\l"
+	.string "かもな…\p"
+	.string "…　…　…　　…　…　…\p"
+	.string "ま　おれに　できない　なら\n"
+	.string "おまえに　できる　わけが　ない\p"
+	.string "おれは　こんな　ことで\n"
+	.string "あせったり　しないぜ\p"
+	.string "ポケモンを　そだてながら\n"
+	.string "じぶんの　ペースで\l"
+	.string "あつめて　いくさ\p"
+	.string "そう　きめた\n"
+	.string "だから　ここに　いても　しかたない\l"
+	.string "いったん　いえに　かえるか\p"
+	.string "そういう　こった！\n"
+	.string "あばよ！$"
 

@@ -264,7 +264,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SevenIsland_SevaultCanyon_EventScript_ItemKingsRock",
-      "flag": "FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_KINGS_ROCK"
+      "flag": "FLAG_KJ_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_KINGS_ROCK"
     },
     {
       "type": "object",
@@ -278,7 +278,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SevenIsland_SevaultCanyon_EventScript_ItemMaxElixir",
-      "flag": "FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_MAX_ELIXIR"
+      "flag": "FLAG_KJ_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_MAX_ELIXIR"
     },
     {
       "type": "object",
@@ -292,7 +292,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SevenIsland_SevaultCanyon_EventScript_ItemNugget",
-      "flag": "FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_NUGGET"
+      "flag": "FLAG_KJ_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_NUGGET"
     },
     {
       "type": "object",
@@ -333,7 +333,7 @@
       "y": 66,
       "elevation": 3,
       "item": "ITEM_CHERI_BERRY",
-      "flag": "FLAG_HIDDEN_ITEM_SEVEN_ISLAND_SEVAULT_CANYON_CHERI_BERRY",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_SEVEN_ISLAND_SEVAULT_CANYON_CHERI_BERRY",
       "quantity": 1,
       "underfoot": false
     },

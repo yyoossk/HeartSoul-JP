@@ -1,10 +1,7 @@
 # FRLG のマップのうち、カントー編（マサラ〜殿堂入り）で使うものを選ぶ
 import json, re, sys
-EXCLUDE = re.compile(r'(One|Two|Three|Four|Five|Six|Seven)Island|NavelRock|BirthIsland|TrainerTower|'
-                     r'AlteringCave|Tanoby|PatternBush|DottedHole|LostCave|'
-                     r'BerryForest|BondBridge|CapeBrink|TreasureBeach|KindleRoad|MtEmber|IcefallCave|RuinValley|'
-                     r'WaterLabyrinth|ResortGorgeous|WaterPath|GreenPath|OutcastIsland|SevaultCanyon|TrainerTower|'
-                     r'MemorialPillar|FiveIsle|Meadow|Warehouse|RocketWarehouse|MonEan|Liptoo|Weepth|Dilford|Scufib|Rixy|Viapois|'
+# ナナシマも　1しゅうめの　カントーで　いける（v1.2.0〜）。チケットが　ないと　いけない　しま（へそのいわ・たんじょうのしま）と　つうしんの　へやは　いれない
+EXCLUDE = re.compile(r'NavelRock|BirthIsland|'
                      r'Colosseum|TradeCenter|RecordCorner|UnionRoom|DesertResort|PokemonTower_DUMMY')
 def kanto_maps():
     g = json.load(open('data/maps/map_groups.json'))

@@ -29,7 +29,7 @@ FiveIsland_ResortGorgeous_EventScript_SelphyReturnHomeScene::
 	closedoor 39, 8
 	waitdooranim
 	removeobject LOCALID_RESORT_GORGEOUS_SELPHY
-	clearflag FLAG_HIDE_RESORT_GORGEOUS_INSIDE_SELPHY
+	clearflag FLAG_KJ_HIDE_RESORT_GORGEOUS_INSIDE_SELPHY
 	setvar VAR_MAP_SCENE_FIVE_ISLAND_RESORT_GORGEOUS, 2
 	releaseall
 	end
@@ -44,95 +44,94 @@ FiveIsland_ResortGorgeous_EventScript_SelphysHouseSign::
 	end
 
 FiveIsland_ResortGorgeous_Text_DaisyIntro::
-	.string "With these hands, I will create\n"
-	.string "my victory!$"
+	.string "このてで　しょうりを　えがくわ！$"
 
 FiveIsland_ResortGorgeous_Text_DaisyDefeat::
-	.string "The shame of this…\n"
-	.string "I'm red-faced…$"
+	.string "くやしくて\n"
+	.string "かおが　まっかだわ！$"
 
 FiveIsland_ResortGorgeous_Text_DaisyPostBattle::
-	.string "Uh-oh, my paint tubes have\n"
-	.string "scattered everywhere!$"
+	.string "やだ\n"
+	.string "えのぐが　とんじゃった$"
 
 FiveIsland_ResortGorgeous_Text_CelinaIntro::
-	.string "Excuse me!\n"
-	.string "I'm trying to paint.\l"
-	.string "Please keep out of my sight!$"
+	.string "ちょっと！\n"
+	.string "えを　かいてるのよ\l"
+	.string "しかいに　はいって　こないで！$"
 
 FiveIsland_ResortGorgeous_Text_CelinaDefeat::
-	.string "This loss…\n"
-	.string "I feel like I'm whiting out…$"
+	.string "まけたわ…\n"
+	.string "めのまえが　まっしろに…$"
 
 FiveIsland_ResortGorgeous_Text_CelinaPostBattle::
-	.string "GILLIAN?\n"
-	.string "Please tilt your head slightly…\l"
-	.string "There! That's the look I want!$"
+	.string "ユキノさーん\n"
+	.string "すこし　くびを　かたむけて…\l"
+	.string "あっ　ステキですー！$"
 
 FiveIsland_ResortGorgeous_Text_RaynaIntro::
-	.string "Hmm…\n"
-	.string "The angle, it is not quite there…$"
+	.string "うーん\n"
+	.string "アングルが　いまいち$"
 
 FiveIsland_ResortGorgeous_Text_RaynaDefeat::
-	.string "Oh…\n"
-	.string "My feelings, they are blue…$"
+	.string "ああ\n"
+	.string "いまの　きもちは　ブルー…$"
 
 FiveIsland_ResortGorgeous_Text_RaynaPostBattle::
-	.string "The sky and the sea…\n"
-	.string "They are so fickle.\p"
-	.string "Their changing expressions make\n"
-	.string "them difficult to capture.$"
+	.string "うみ　とか　そらって\n"
+	.string "すぐに　かたちが　かわるから\l"
+	.string "かきにくいわ$"
 
 FiveIsland_ResortGorgeous_Text_JackiIntro::
-	.string "I am visiting my friend's retreat,\n"
-	.string "if you must know.$"
+	.string "おともだちの　べっそうに\n"
+	.string "きて　いますの$"
 
 FiveIsland_ResortGorgeous_Text_JackiDefeat::
-	.string "Oh, my, so strong.$"
+	.string "おつよいん　ですのね$"
 
 FiveIsland_ResortGorgeous_Text_JackiPostBattle::
-	.string "I find it pleasurable to leisurely\n"
-	.string "battle in the gentle sea breeze.$"
+	.string "しおかぜに　ふかれ　ながら\n"
+	.string "のんびり　ポケモン　というのも\l"
+	.string "すてき　ですわね$"
 
 FiveIsland_ResortGorgeous_Text_GillianIntro::
-	.string "I'm thinking of having a pool\n"
-	.string "made specially for POKéMON.$"
+	.string "おにわに　ポケモン　せんようの\n"
+	.string "プールを　つくろうかしら…？$"
 
 FiveIsland_ResortGorgeous_Text_GillianDefeat::
-	.string "Oh, my goodness gracious!$"
+	.string "まあ　すごい！$"
 
 FiveIsland_ResortGorgeous_Text_GillianPostBattle::
-	.string "A pool would be nice, but I must\n"
-	.string "say, a sun-room may be sublime.$"
+	.string "プールも　いいけど\n"
+	.string "サンルームも　いいわねえ…$"
 
 FiveIsland_ResortGorgeous_Text_DestinIntro::
-	.string "I'm a good runner.\n"
-	.string "I'm really fast!$"
+	.string "ぼく　かけっこ\n"
+	.string "こんなに　はやいんだ！$"
 
 FiveIsland_ResortGorgeous_Text_DestinDefeat::
-	.string "Oops!\n"
-	.string "I rushed things!$"
+	.string "いきおい　つけすぎた　かな？$"
 
 FiveIsland_ResortGorgeous_Text_DestinPostBattle::
-	.string "When I run with the wind, it feels\n"
-	.string "like I could fly!$"
+	.string "かぜに　のって\n"
+	.string "はしってたら　とべそう！$"
 
 FiveIsland_ResortGorgeous_Text_TobyIntro::
-	.string "I say, this marine life here at\n"
-	.string "this resort agrees with me.$"
+	.string "リゾートちでの　マリンライフを\n"
+	.string "エンジョイ　してるのさ$"
 
 FiveIsland_ResortGorgeous_Text_TobyDefeat::
-	.string "That's a shocker!\n"
-	.string "You must be joking.$"
+	.string "ショック！\n"
+	.string "そりゃ　ないぜ$"
 
 FiveIsland_ResortGorgeous_Text_TobyPostBattle::
-	.string "Getting so serious over this…\n"
-	.string "How nonsensical.$"
+	.string "そんなに　むきに　なるのは\n"
+	.string "ナンセンスだな$"
 
 FiveIsland_ResortGorgeous_Text_SelphyThanksYouMayGoNow::
-	.string "SELPHY: Thank you.\p"
-	.string "You may go now.$"
+	.string "アキホ“ありがとう\p"
+	.string "もう　おかえりに　なっても\n"
+	.string "よろしくてよ$"
 
 FiveIsland_ResortGorgeous_Text_SelphysHouse::
-	.string "SELPHY'S HOUSE$"
+	.string "ここは　アキホの　おうち$"
 

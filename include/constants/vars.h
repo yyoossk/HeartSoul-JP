@@ -341,6 +341,7 @@
 
 #ifdef POKEMON_HNS // カントー＆ジョウト（IS_HNS より前に読まれることがあるため）
 #include "constants/vars_kj.h"
+#include "constants/vars_kj_sevii.h"   // ソウルフレイム: ナナシマの　へんすう（SaveBlock3）
 #endif
 
 #endif // GUARD_CONSTANTS_VARS_H

@@ -61,7 +61,7 @@
       "y": 20,
       "elevation": 3,
       "item": "ITEM_STARDUST",
-      "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STARDUST",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STARDUST",
       "quantity": 1,
       "underfoot": false
     },
@@ -71,7 +71,7 @@
       "y": 27,
       "elevation": 3,
       "item": "ITEM_STARDUST",
-      "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STARDUST_2",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STARDUST_2",
       "quantity": 1,
       "underfoot": false
     },
@@ -81,7 +81,7 @@
       "y": 31,
       "elevation": 3,
       "item": "ITEM_PEARL",
-      "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_PEARL",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_PEARL",
       "quantity": 1,
       "underfoot": false
     },
@@ -91,7 +91,7 @@
       "y": 34,
       "elevation": 3,
       "item": "ITEM_PEARL",
-      "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_PEARL_2",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_PEARL_2",
       "quantity": 1,
       "underfoot": false
     },
@@ -101,7 +101,7 @@
       "y": 22,
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
-      "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL",
       "quantity": 1,
       "underfoot": false
     },
@@ -111,7 +111,7 @@
       "y": 33,
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
-      "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL_2",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL_2",
       "quantity": 1,
       "underfoot": false
     },
@@ -121,7 +121,7 @@
       "y": 29,
       "elevation": 3,
       "item": "ITEM_STAR_PIECE",
-      "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STAR_PIECE",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STAR_PIECE",
       "quantity": 1,
       "underfoot": false
     },
@@ -131,7 +131,7 @@
       "y": 27,
       "elevation": 3,
       "item": "ITEM_BIG_PEARL",
-      "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_BIG_PEARL",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_BIG_PEARL",
       "quantity": 1,
       "underfoot": false
     }

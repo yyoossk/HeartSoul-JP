@@ -36,7 +36,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_RuinValley_EventScript_Scientist",
-      "flag": "FLAG_HIDE_RUIN_VALLEY_SCIENTIST"
+      "flag": "FLAG_KJ_HIDE_RUIN_VALLEY_SCIENTIST"
     },
     {
       "type": "object",
@@ -232,7 +232,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_RuinValley_EventScript_ItemHPUp",
-      "flag": "FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_HP_UP"
+      "flag": "FLAG_KJ_HIDE_SIX_ISLAND_RUIN_VALLEY_HP_UP"
     },
     {
       "type": "object",
@@ -246,7 +246,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_RuinValley_EventScript_ItemFullRestore",
-      "flag": "FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_FULL_RESTORE"
+      "flag": "FLAG_KJ_HIDE_SIX_ISLAND_RUIN_VALLEY_FULL_RESTORE"
     },
     {
       "type": "object",
@@ -260,7 +260,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_RuinValley_EventScript_ItemSunStone",
-      "flag": "FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_SUN_STONE"
+      "flag": "FLAG_KJ_HIDE_SIX_ISLAND_RUIN_VALLEY_SUN_STONE"
     }
   ],
   "warp_events": [

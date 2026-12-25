@@ -128,7 +128,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FourIsland_EventScript_ItemStarPiece",
-      "flag": "FLAG_HIDE_FOUR_ISLAND_STAR_PIECE"
+      "flag": "FLAG_KJ_HIDE_FOUR_ISLAND_STAR_PIECE"
     },
     {
       "type": "object",
@@ -142,7 +142,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FourIsland_EventScript_ItemStardust",
-      "flag": "FLAG_HIDE_FOUR_ISLAND_STARDUST"
+      "flag": "FLAG_KJ_HIDE_FOUR_ISLAND_STARDUST"
     },
     {
       "local_id": "LOCALID_FOUR_ISLAND_RIVAL",
@@ -157,7 +157,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_HIDE_FOUR_ISLAND_RIVAL"
+      "flag": "FLAG_KJ_HIDE_FOUR_ISLAND_RIVAL"
     },
     {
       "type": "object",
@@ -262,7 +262,7 @@
       "y": 34,
       "elevation": 3,
       "item": "ITEM_PEARL",
-      "flag": "FLAG_HIDDEN_ITEM_FOUR_ISLAND_PEARL",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_FOUR_ISLAND_PEARL",
       "quantity": 1,
       "underfoot": false
     },
@@ -272,7 +272,7 @@
       "y": 21,
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
-      "flag": "FLAG_HIDDEN_ITEM_FOUR_ISLAND_ULTRA_BALL",
+      "flag": "FLAG_KJ_HIDDEN_ITEM_FOUR_ISLAND_ULTRA_BALL",
       "quantity": 1,
       "underfoot": false
     },
