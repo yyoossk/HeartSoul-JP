@@ -250,6 +250,10 @@ rebl((0x1e6cf4,0x1e6cfe),0x1de200,'GenderD')
 rebl((0x1e7778,0x1e7786),0x1df4e4,'TypeD')
 rebl((0x139046,),0x146f6c,'MonGfx')
 rebl((0x1f12c4,0x1f069a),0x26883c,'SendSp')
+rebl((0x1f3398,),0x1dde60,'MapBackBlack')
+rebl((0x1f99d2,0x1f9cc8,0x1fa2f6),0x1dde60,'MapBack')
+rebl((0x1da57a,),0x196698,'MapPal')
+rebl((0x1da5a4,),0x244fa4,'MapPalEnd')
 
 # 複数の英語の s を付けない（ボールなど）
 p16(0x1aa436,'e7230b7018334b70481c','ff230b7018334b70081c')

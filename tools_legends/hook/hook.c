@@ -313,3 +313,23 @@ __attribute__((used)) void Revert(u8 *act)
 
 /* 「○○は △△を　くりだした！」の名前 */
 __attribute__((used)) u32 SendSp(u8 *mon,s32 f,void *b){return GMD(pick(1,mon,natab(mon)),f,b);}
+
+/* マップを組み直している間は、色を画面に送らない（1コマだけ乱れるのを防ぐ） */
+#define NOPAL (*(volatile u8*)(0x20012D8+0x12))
+
+static void unquiet(u32 old){NOPAL=(NOPAL&~1)|old;}
+__attribute__((used)) void MapBack(u32 a,u32 b)
+{
+    u32 o=NOPAL&1;NOPAL|=1;
+    ((void(*)(u32,u32))0x81DDE61)(a,b);
+    unquiet(o);
+}
+__attribute__((used)) void MapBackBlack(u32 a,u32 b)
+{
+    u32 o=NOPAL&1;NOPAL|=1;
+    ((void(*)(u32,u32))0x81DDE61)(a,b);
+    ((void(*)(u32,u32,u32))0x8245821)(0xFFFFFFFF,16,0);
+    unquiet(o);
+}
+__attribute__((used)) void MapPal(void *lay){NOPAL|=1;((void(*)(void*))0x8196699)(lay);}
+__attribute__((used)) void MapPalEnd(u32 sel,u32 a,u32 b,u32 c,u32 d){((void(*)(u32,u32,u32,u32,u32))0x8244FA5)(sel,a,b,c,d);NOPAL&=~1;}
