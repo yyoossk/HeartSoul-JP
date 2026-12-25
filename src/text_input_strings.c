@@ -1,10 +1,10 @@
 #include "global.h"
 
 // Easy Chat keyboard
-const u8 gText_EasyChatKeyboard_ABCDEFothers[] = _("{CLEAR 11}A{CLEAR 6}B{CLEAR 6}C{CLEAR 26}D{CLEAR 6}E{CLEAR 6}F{CLEAR 26}others");
-const u8 gText_EasyChatKeyboard_GHIJKL[] = _("{CLEAR 11}G{CLEAR 6}H{CLEAR 6}I{CLEAR 26}J{CLEAR 6}K{CLEAR 6}L");
-const u8 gText_EasyChatKeyboard_MNOPQRS[] = _("{CLEAR 11}M{CLEAR 6}N{CLEAR 6}O{CLEAR 26}P{CLEAR 6}Q{CLEAR 6}R{CLEAR 6}S{CLEAR 26} ");
-const u8 gText_EasyChatKeyboard_TUVWXYZ[] = _("{CLEAR 11}T{CLEAR 6}U{CLEAR 6}V{CLEAR 26}W{CLEAR 6}X{CLEAR 6}Y{CLEAR 6}Z{CLEAR 26} ");
+const u8 gText_EasyChatKeyboard_ABCDEFothers[] = _("{CLEAR 11}あ{CLEAR 4}い{CLEAR 4}う{CLEAR 24}え{CLEAR 4}お{CLEAR 4}か{CLEAR 24}そのほか");
+const u8 gText_EasyChatKeyboard_GHIJKL[] = _("{CLEAR 11}き{CLEAR 4}く{CLEAR 4}け{CLEAR 24}こ{CLEAR 4}さ{CLEAR 4}し");
+const u8 gText_EasyChatKeyboard_MNOPQRS[] = _("{CLEAR 11}す{CLEAR 4}せ{CLEAR 4}そ{CLEAR 24}た{CLEAR 4}ち{CLEAR 4}つ{CLEAR 4}て");
+const u8 gText_EasyChatKeyboard_TUVWXYZ[] = _("{CLEAR 11}な{CLEAR 4}は{CLEAR 4}ふ{CLEAR 24}ま{CLEAR 4}や{CLEAR 4}ら{CLEAR 4}わ");
 
 // Naming Screen keyboard
 const u8 gText_NamingScreenKeyboard_abcdef[] = _("{CLEAR_TO 10}ア{CLEAR_TO 18}イ{CLEAR_TO 26}ウ{CLEAR_TO 34}エ{CLEAR_TO 42}オ{CLEAR_TO 56}ナ{CLEAR_TO 64}ニ{CLEAR_TO 72}ヌ{CLEAR_TO 80}ネ{CLEAR_TO 88}ノ{CLEAR_TO 102}ヤ{CLEAR_TO 110}ユ{CLEAR_TO 118}ヨ{CLEAR_TO 126}！{CLEAR_TO 134}？");
