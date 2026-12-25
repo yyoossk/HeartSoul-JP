@@ -69,11 +69,12 @@ VermilionCity_EventScript_CheckHasAuroraTicket::
 	end
 
 VermilionCity_EventScript_CheckSeagallopPresent::
-	@ ソウルフレイム（v1.2.0〜）: さんとうパスを　もらうまでは　ジョウトいきの　ふねだけ
+	@ ソウルフレイム（v1.2.0〜）: トライパスを　もらうまでは　ジョウトいきの　ふねだけ。
+	@ パスが　あるときは　ジョウトいきに　のらないと　こたえると　ファイアレッドと　おなじ　シーギャロップの　はなし
 	goto_if_lt VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1, KJ_EventScript_ShipToJohto
 	goto_if_unset FLAG_KJ_GOT_JOHTO_TICKET, VermilionCity_EventScript_SeagallopOnly
-	msgbox KJ_Text_SailorAskSevii, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, KJ_EventScript_ShipToJohto
+	call KJ_EventScript_AskBoard
+	goto_if_eq VAR_RESULT, YES, KJ_EventScript_SailToJohto
 VermilionCity_EventScript_SeagallopOnly::
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, VermilionCity_EventScript_ChooseSeagallopDestRainbowPass
@@ -211,7 +212,12 @@ VermilionCity_EventScript_DontHaveSSTicket::
 	end
 
 VermilionCity_EventScript_CheckSeagallopPresentTrigger::
-	goto KJ_EventScript_ShipToJohtoTrigger
+	@ ソウルフレイム（v1.2.0〜）: はなしかけた　ときと　おなじ　ながれ
+	goto_if_lt VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1, KJ_EventScript_ShipToJohtoTrigger
+	goto_if_unset FLAG_KJ_GOT_JOHTO_TICKET, VermilionCity_EventScript_SeagallopOnlyTrigger
+	call KJ_EventScript_AskBoard
+	goto_if_eq VAR_RESULT, YES, KJ_EventScript_SailToJohto
+VermilionCity_EventScript_SeagallopOnlyTrigger::
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, VermilionCity_EventScript_ChooseSeagallopDestRainbowPass
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1, VermilionCity_EventScript_ChooseSeagallopDestTriPass
@@ -415,9 +421,3 @@ VermilionCity_Text_Route2AideHasPackageForYou::
 	.string "いってたから　そのへんかな？\p"
 	.string "もし　２ばんどうろに　いったら\n"
 	.string "さがして　みてよ！$"
-
-
-KJ_Text_SailorAskSevii::
-	.string "ナナシマいきの　シーギャロップも\n"
-	.string "でて　おります\p"
-	.string "ナナシマへ　いかれますか？$"

@@ -26,14 +26,6 @@ REPL = {
     'CROBAT': ('GOLBAT', 'GOLBAT'), 'AMBIPOM': ('PRIMEAPE', 'PRIMEAPE'), 'HERACROSS': ('PINSIR', 'PINSIR'),
     'DELIBIRD': ('SEEL', 'JYNX'), 'SLOWKING': ('SLOWBRO', 'SLOWBRO'),
     'MAGNEZONE': ('MAGNETON', 'MAGNETON'), 'ANNIHILAPE': ('PRIMEAPE', 'PRIMEAPE'),
-    # ナナシマ（v1.2.0〜）
-    'AIPOM': ('MANKEY', 'MEOWTH'), 'DUNSPARCE': ('DIGLETT', 'DIGLETT'), 'LARVITAR': ('ONIX', 'ONIX'),
-    'MANTINE': ('TENTACRUEL', 'TENTACRUEL'), 'MAREEP': ('PIKACHU', 'VOLTORB'), 'MARILL': ('PSYDUCK', 'POLIWAG'),
-    'NATU': ('SPEAROW', 'DROWZEE'), 'PHANPY': ('RHYHORN', 'SANDSHREW'), 'QWILFISH': ('TENTACOOL', 'TENTACOOL'),
-    'REMORAID': ('HORSEA', 'HORSEA'), 'SKARMORY': ('FEAROW', 'FEAROW'), 'SMEARGLE': ('DITTO', 'DITTO'),
-    'SNEASEL': ('SEEL', 'JYNX'), 'STANTLER': ('TAUROS', 'PONYTA'), 'SWINUB': ('SEEL', 'SEEL'),
-    'TEDDIURSA': ('SANDSHREW', 'MEOWTH'), 'YANMA': ('SCYTHER', 'VENONAT'),
-    'UNOWN': ('UNOWN', 'UNOWN'),   # アスカナいせきは　アンノーンの　いせき　なので　そのまま
     # ホウエン
     'LUVDISC': ('GOLDEEN', 'STARYU'), 'CORPHISH': ('KRABBY', 'KRABBY'), 'BARBOACH': ('GOLDEEN', 'POLIWAG'),
     'WHISCASH': ('SEAKING', 'POLIWHIRL'), 'CARVANHA': ('GOLDEEN', 'TENTACOOL'), 'CLAMPERL': ('SHELLDER', 'SHELLDER'),
@@ -79,14 +71,15 @@ def kanto_map_ids():
     sec, byname = {}, {}
     for f in glob.glob('data/maps/*/map.json'):
         m = json.load(open(f)); sec[m['id']] = m.get('region_map_section') or ''; byname[f.split('/')[-2]] = m['id']
-    frlg = {byname[n] for n in open('data/maps/kj_frlg_maps.txt').read().split() if n in byname}
+    # ナナシマ（kj_frlg_maps.txt の　254ぎょうめ　から）は　ファイアレッドと　おなじ　ポケモンの　まま　にする
+    frlg = {byname[n] for n in open('data/maps/kj_frlg_maps.txt').read().split()[:253] if n in byname}
     hns = {i for i, s in sec.items() if i.endswith('_HNS') and s[7:] in KANTO_SEC}
     return frlg | hns
 
 def main():
     dex = species_dex()
     for k, v in REPL.items():
-        assert k == 'UNOWN' or all((dex('SPECIES_' + x) or 999) <= 151 for x in v), k
+        assert all((dex('SPECIES_' + x) or 999) <= 151 for x in v), k
     kanto = kanto_map_ids()
     text = open(JSON).read()
     data = json.loads(text)
