@@ -1,0 +1,171 @@
+// ソウルフレイム: 『ファイアレッド』の　ふっかつする　かくしどうぐ（renewable_hidden_items.c と　おなじ　しくみ）
+//  1500ぽ　あるいたあと　この　マップに　はいると　かくしどうぐが　また　でてくる（まれ10%・ときどき30%・よく60%）
+#include "global.h"
+#include "event_data.h"
+#include "random.h"
+#include "constants/maps.h"
+#include "kj_renewable_hidden_items.h"
+
+#if IS_HNS
+#define MAX_HIDDEN_ITEMS_PER_GROUP 8
+
+struct KjRenewableHiddenItemData
+{
+    u16 map;
+    u16 rare[MAX_HIDDEN_ITEMS_PER_GROUP];
+    u16 uncommon[MAX_HIDDEN_ITEMS_PER_GROUP];
+    u16 common[MAX_HIDDEN_ITEMS_PER_GROUP];
+};
+
+static const struct KjRenewableHiddenItemData sKjRenewableHiddenItems[] = {
+    {
+        .map = MAP_ROUTE20,
+        .rare = {0},
+        .uncommon = {FLAG_KJ_HIDDEN_ITEM_ROUTE20_STARDUST},
+        .common = {0},
+    },
+    {
+        .map = MAP_ROUTE21_NORTH,
+        .rare = {0},
+        .uncommon = {FLAG_KJ_HIDDEN_ITEM_ROUTE21_NORTH_PEARL},
+        .common = {0},
+    },
+    {
+        .map = MAP_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL,
+        .rare = {FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_ETHER},
+        .uncommon = {FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_POTION, FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_ANTIDOTE, FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_PARALYZE_HEAL, FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_AWAKENING, FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_BURN_HEAL, FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_ICE_HEAL},
+        .common = {0},
+    },
+    {
+        .map = MAP_UNDERGROUND_PATH_EAST_WEST_TUNNEL,
+        .rare = {FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_ETHER},
+        .uncommon = {FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_POTION, FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_ANTIDOTE, FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_PARALYZE_HEAL, FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_AWAKENING, FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_BURN_HEAL, FLAG_KJ_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_ICE_HEAL},
+        .common = {0},
+    },
+    {
+        .map = MAP_SEVEN_ISLAND_TANOBY_RUINS,
+        .rare = {FLAG_KJ_HIDDEN_ITEM_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_4, FLAG_KJ_HIDDEN_ITEM_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE, FLAG_KJ_HIDDEN_ITEM_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_2, FLAG_KJ_HIDDEN_ITEM_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_3},
+        .uncommon = {0},
+        .common = {0},
+    },
+    {
+        .map = MAP_MT_MOON_B1F,
+        .rare = {FLAG_KJ_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM, FLAG_KJ_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM_2, FLAG_KJ_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM_3, FLAG_KJ_HIDDEN_ITEM_MT_MOON_B1F_BIG_MUSHROOM, FLAG_KJ_HIDDEN_ITEM_MT_MOON_B1F_BIG_MUSHROOM_2, FLAG_KJ_HIDDEN_ITEM_MT_MOON_B1F_BIG_MUSHROOM_3},
+        .uncommon = {FLAG_KJ_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM, FLAG_KJ_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM_2, FLAG_KJ_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM_3},
+        .common = {0},
+    },
+    {
+        .map = MAP_THREE_ISLAND_BERRY_FOREST,
+        .rare = {FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_BLUK_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_WEPEAR_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ORAN_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHERI_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ASPEAR_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PERSIM_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PINAP_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_LUM_BERRY},
+        .uncommon = {FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_BLUK_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_WEPEAR_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ORAN_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHERI_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ASPEAR_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PERSIM_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PINAP_BERRY},
+        .common = {FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_RAZZ_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_NANAB_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHESTO_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PECHA_BERRY, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_RAWST_BERRY},
+    },
+    {
+        .map = MAP_ONE_ISLAND_TREASURE_BEACH,
+        .rare = {FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL, FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL_2, FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STAR_PIECE, FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_BIG_PEARL},
+        .uncommon = {FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STARDUST, FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STARDUST_2, FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_PEARL, FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_PEARL_2, FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL, FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL_2},
+        .common = {FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL, FLAG_KJ_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL_2},
+    },
+    {
+        .map = MAP_THREE_ISLAND_BOND_BRIDGE,
+        .rare = {0},
+        .uncommon = {FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BOND_BRIDGE_PEARL, FLAG_KJ_HIDDEN_ITEM_THREE_ISLAND_BOND_BRIDGE_STARDUST},
+        .common = {0},
+    },
+    {
+        .map = MAP_FOUR_ISLAND,
+        .rare = {0},
+        .uncommon = {FLAG_KJ_HIDDEN_ITEM_FOUR_ISLAND_PEARL},
+        .common = {FLAG_KJ_HIDDEN_ITEM_FOUR_ISLAND_ULTRA_BALL},
+    },
+    {
+        .map = MAP_FIVE_ISLAND_MEMORIAL_PILLAR,
+        .rare = {FLAG_KJ_HIDDEN_ITEM_FIVE_ISLAND_MEMORIAL_PILLAR_BIG_PEARL},
+        .uncommon = {0},
+        .common = {0},
+    },
+    {
+        .map = MAP_FIVE_ISLAND_RESORT_GORGEOUS,
+        .rare = {FLAG_KJ_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_NEST_BALL, FLAG_KJ_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STAR_PIECE},
+        .uncommon = {FLAG_KJ_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STARDUST, FLAG_KJ_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STARDUST_2},
+        .common = {0},
+    },
+    {
+        .map = MAP_SIX_ISLAND_OUTCAST_ISLAND,
+        .rare = {FLAG_KJ_HIDDEN_ITEM_SIX_ISLAND_OUTCAST_ISLAND_STAR_PIECE, FLAG_KJ_HIDDEN_ITEM_SIX_ISLAND_OUTCAST_ISLAND_NET_BALL},
+        .uncommon = {0},
+        .common = {0},
+    },
+    {
+        .map = MAP_SIX_ISLAND_GREEN_PATH,
+        .rare = {0},
+        .uncommon = {0},
+        .common = {FLAG_KJ_HIDDEN_ITEM_SIX_ISLAND_GREEN_PATH_ULTRA_BALL},
+    },
+    {
+        .map = MAP_SEVEN_ISLAND_TRAINER_TOWER,
+        .rare = {FLAG_KJ_HIDDEN_ITEM_SEVEN_ISLAND_TRAINER_TOWER_BIG_PEARL},
+        .uncommon = {FLAG_KJ_HIDDEN_ITEM_SEVEN_ISLAND_TRAINER_TOWER_PEARL},
+        .common = {0},
+    },
+};
+
+void KjSetAllRenewableItemFlags(void)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sKjRenewableHiddenItems); i++)
+    {
+        for (u32 j = 0; j < MAX_HIDDEN_ITEMS_PER_GROUP; j++)
+        {
+            if (sKjRenewableHiddenItems[i].rare[j])     FlagSet(sKjRenewableHiddenItems[i].rare[j]);
+            if (sKjRenewableHiddenItems[i].uncommon[j]) FlagSet(sKjRenewableHiddenItems[i].uncommon[j]);
+            if (sKjRenewableHiddenItems[i].common[j])   FlagSet(sKjRenewableHiddenItems[i].common[j]);
+        }
+    }
+}
+
+void KjIncrementRenewableHiddenItemStepCounter(void)
+{
+    u16 steps = VarGet(VAR_RENEWABLE_ITEM_STEP_COUNTER);
+    if (steps < 1500)
+        VarSet(VAR_RENEWABLE_ITEM_STEP_COUNTER, steps + 1);
+}
+
+static void KjSampleRenewableItemFlags(void)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sKjRenewableHiddenItems); i++)
+    {
+        const u16 *flags;
+        u32 rval = Random() % 100;
+        if (rval >= 90)
+            flags = sKjRenewableHiddenItems[i].rare;
+        else if (rval >= 60)
+            flags = sKjRenewableHiddenItems[i].uncommon;
+        else
+            flags = sKjRenewableHiddenItems[i].common;
+        for (u32 j = 0; j < MAX_HIDDEN_ITEMS_PER_GROUP; j++)
+        {
+            if (flags[j])
+                FlagClear(flags[j]);
+        }
+    }
+}
+
+void KjTryRegenerateRenewableHiddenItems(void)
+{
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    bool32 found = FALSE;
+    for (u32 i = 0; i < ARRAY_COUNT(sKjRenewableHiddenItems); i++)
+    {
+        if (sKjRenewableHiddenItems[i].map == map)
+            found = TRUE;
+    }
+    if (!found)
+        return;
+    if (VarGet(VAR_RENEWABLE_ITEM_STEP_COUNTER) >= 1500)
+    {
+        VarSet(VAR_RENEWABLE_ITEM_STEP_COUNTER, 0);
+        KjSetAllRenewableItemFlags();
+        KjSampleRenewableItemFlags();
+    }
+}
+#endif

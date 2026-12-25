@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj_renewable_hidden_items.h"
 #include "new_game.h"
 #include "random.h"
 #include "config/randomizer.h"
@@ -262,6 +263,9 @@ void NewGameInitData(void)
     ClearPlayerLinkBattleRecords();
     InitSeedotSizeRecord();
     InitLotadSizeRecord();
+#if IS_HNS
+    KjSetAllRenewableItemFlags(); // ソウルフレイム: ファイアレッドと　おなじく　さいしょは　ぜんぶ　かくれて　いる
+#endif
     gPlayerPartyCount = 0;
     ZeroPlayerPartyMons();
     ResetPokemonStorageSystem();

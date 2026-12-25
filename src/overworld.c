@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj_renewable_hidden_items.h"
 #include "kj.h"
 #include "overworld.h"
 #include "constants/heal_locations.h"
@@ -940,6 +941,9 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
     RunOnTransitionMapScript();
+#if IS_HNS
+    KjTryRegenerateRenewableHiddenItems(); // ソウルフレイム: ふっかつする　かくしどうぐ（ファイアレッドと　おなじ）
+#endif
     InitMap();
     CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
     LoadSecondaryTilesetPalette(gMapHeader.mapLayout, TRUE); // skip copying to Faded, gamma shift will take care of it
@@ -1010,6 +1014,9 @@ static void LoadMapFromWarp(bool32 a1)
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
     RunOnTransitionMapScript();
+#if IS_HNS
+    KjTryRegenerateRenewableHiddenItems(); // ソウルフレイム: ふっかつする　かくしどうぐ（ファイアレッドと　おなじ）
+#endif
     UpdateLocationHistoryForRoamer();
     MoveAllRoamersToOtherLocationSets();
     gChainFishingDexNavStreak = 0;

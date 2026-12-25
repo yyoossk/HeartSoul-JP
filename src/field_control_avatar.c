@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj_renewable_hidden_items.h"
 #include "kj.h"
 #include "hns_outbreak.h"
 #include "battle_setup.h"
@@ -204,6 +205,7 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         IncrementBirthIslandRockStepCount();
 #if IS_HNS
         IncrementResortGorgeousStepCounter();
+        KjIncrementRenewableHiddenItemStepCounter();
 #endif
         if (TryStartStepBasedScript(&position, metatileBehavior, playerDirection) == TRUE)
             return TRUE;
