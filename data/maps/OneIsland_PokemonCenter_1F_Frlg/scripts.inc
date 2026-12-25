@@ -743,8 +743,9 @@ OneIsland_PokemonCenter_1F_Text_YoullBeTradingFromTrainersFarAway::
 	.string "ネットワークマシンを\l"
 	.string "かいりょう　して　いるんです\p"
 	.string "マシンが　かんせい　したら\n"
-	.string "めずらしい　ポケモンを\l"
-	.string "こうかん　して　もらえますよ！$"
+	.string "ジョウトちほうの\l"
+	.string "マサキさんの　ふるさと　とも\l"
+	.string "つうしん　できるんですよ！$"
 
 OneIsland_PokemonCenter_1F_Text_NeedsSpecialGemstone::
 	.string "ただ…　つうしんが　うまくいくには\n"
@@ -834,7 +835,7 @@ OneIsland_PokemonCenter_1F_Text_LinkedUpWithLanette::
 OneIsland_PokemonCenter_1F_Text_ManagedToLinkWithHoennThankYou::
 	.string "{PLAYER}さん…　{PLAYER}さん\n"
 	.string "できました！\p"
-	.string "ホウエンちほうの　トレーナーと\n"
+	.string "ジョウトちほうの　トレーナーと\n"
 	.string "つうしんが　できるんです！\p"
 	.string "これで　ネットワークマシンは\n"
 	.string "かんせい　です……！\p"
@@ -917,7 +918,7 @@ OneIsland_PokemonCenter_1F_Text_MachineLinkedWithKanto::
 OneIsland_PokemonCenter_1F_Text_MachineLinkedWithKantoAndHoenn::
 	.string "ネットワークマシン\n"
 	.string "つうしん　レベル　２\p"
-	.string "カントーちほう　ホウエンちほうとの\n"
+	.string "カントーちほう　ジョウトちほうとの\n"
 	.string "つうしん　じゅんび　かんりょう$"
 
 OneIsland_PokemonCenter_1F_Text_ObtainedTriPass::

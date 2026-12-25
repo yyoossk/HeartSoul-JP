@@ -186,6 +186,7 @@ Route34_EventScript_DaycareMan::
 	faceplayer
 	specialvar VAR_RESULT, IsPartyLimitChallengeActive @ tx_randomizer_and_challenges
 	goto_if_eq VAR_RESULT, TRUE, Route34_DayCare_EventScript_ClosedForChallenge
+	call_if_set FLAG_KJ_DAYCARE_FROM_FOUR_ISLAND, Route34_DayCare_EventScript_KjFromFourIsland @ ソウルフレイム
 	special GetDaycareMonNicknames
 	specialvar VAR_RESULT, GetDaycareState
 	goto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, Route34_EventScript_DaycareEggWaiting
@@ -266,6 +267,7 @@ Route34_DayCare_EventScript_DaycareWoman::
 	faceplayer
 	specialvar VAR_RESULT, IsPartyLimitChallengeActive @ tx_randomizer_and_challenges
 	goto_if_eq VAR_RESULT, TRUE, Route34_DayCare_EventScript_ClosedForChallenge
+	call_if_set FLAG_KJ_DAYCARE_FROM_FOUR_ISLAND, Route34_DayCare_EventScript_KjFromFourIsland @ ソウルフレイム
 	specialvar VAR_RESULT, GetDaycareState
 	goto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, Route34_DayCare_EventScript_EggWaiting
 	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, Route34_DayCare_EventScript_OneMonInDaycare
@@ -557,3 +559,13 @@ Route34_DayCare_Text_WhatWillYouBattleWith:
 
 Route34_DayCare_Text_YoullBeLeftWithJustOne:
 	.string "あら？\nまあ　まあ\pその　ポケモンを　あずけたら\n1ぴきに　なっちゃうわよ\pもっと　つかまえて　きた\nほうが　いいと　おもうわ$"
+
+@ ソウルフレイム: 3ねんまえに　4のしまの　そだてやに　あずけた　ポケモンは　ここで　うけとれる
+Route34_DayCare_EventScript_KjFromFourIsland::
+	msgbox Route34_DayCare_Text_KjFromFourIsland, MSGBOX_DEFAULT
+	clearflag FLAG_KJ_DAYCARE_FROM_FOUR_ISLAND
+	return
+
+Route34_DayCare_Text_KjFromFourIsland::
+	.string "4のしまの　しんせきから\n"
+	.string "あずかって　おったよ$"

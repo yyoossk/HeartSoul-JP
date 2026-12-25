@@ -16,12 +16,26 @@ Route36_EventScript_RockSmashGuy::
 	release
 	end
 Route36_EventScript_RockSmashGuy2::
+	goto_if_set FLAG_KJ_ROUTE36_GOT_HARD_STONE, Route36_EventScript_KjHardStoneAfter
+	goto_if_set FLAG_KJ_GOT_HM06, Route36_EventScript_KjGiveHardStone @ ソウルフレイム: ともしびおんせんで　いわくだきを　もらって　いる
 	goto_if_set FLAG_RECEIVED_HM_ROCK_SMASH, Route36_EventScript_RockSmashGuy3
 	msgbox Route36_Text_RockSmashGuy2, MSGBOX_DEFAULT
 	giveitem ITEM_HM_ROCK_SMASH
 	setflag FLAG_RECEIVED_HM_ROCK_SMASH
 Route36_EventScript_RockSmashGuy3::
 	msgbox Route36_Text_RockSmashGuy3
+	closemessage
+	release
+	end
+
+@ ソウルフレイム: いわくだきを　もう　もって　いるときは　かわりに　かたいいし
+Route36_EventScript_KjGiveHardStone::
+	msgbox Route36_Text_KjAlreadyHaveRockSmash, MSGBOX_DEFAULT
+	giveitem ITEM_HARD_STONE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_KJ_ROUTE36_GOT_HARD_STONE
+Route36_EventScript_KjHardStoneAfter::
+	msgbox Route36_Text_KjHardStoneAfter
 	closemessage
 	release
 	end
@@ -324,3 +338,10 @@ Route36_Text_AlanGaveItem:
 
 Route36_Text_AlanNoRoom:
 	.string "うーん　バッグが　いっぱいだね\pあきを　つくってから\nまた　きて$"
+
+Route36_Text_KjAlreadyHaveRockSmash:
+	.string "あの　にくい　きを\nどかしたのか？\pたいしたもんだ！\p…なんだ　いわくだきは\nもう　もってるのか！\pじゃあ　かわりに\nこれを　やるよ$"
+
+Route36_Text_KjHardStoneAfter:
+	.string "かたいいしを　もたせると\nいわタイプの　わざが\lつよく　なるんだ！$"
+

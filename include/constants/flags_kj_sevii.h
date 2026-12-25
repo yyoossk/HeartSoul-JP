@@ -3,7 +3,7 @@
 // ソウルフレイム: ナナシマの　フラグ（tools_kj/add_sevii.py で作成。手で直さない）
 // セーブの　SaveBlock3 の　kjSeviiFlags に　はいる（hns の　フラグの　ばしょには　あきが　ない）
 #define KJ_SEVII_FLAGS_START 0x2000
-#define KJ_SEVII_FLAGS_COUNT 168
+#define KJ_SEVII_FLAGS_COUNT 170
 #define KJ_SEVII_FLAGS_BYTES 64
 // 0x2100〜: トレーナーの　ばんごう KJ_MAX_TRAINERS_COUNT〜KJ_MAX_TRAINERS_COUNT_ALL の　たたかった　フラグ（TRAINER_FLAG_ID）
 #define KJ_SEVII_TRAINER_FLAGS_START 0x2100
@@ -135,7 +135,7 @@
 #define FLAG_KJ_NO_ROOM_FOR_JOYFUL_GAME_CORNER_MOON_STONE                    0x207D
 #define FLAG_KJ_NO_ROOM_FOR_TM42_AT_MEMORIAL_PILLAR                          0x207E
 #define FLAG_KJ_NO_ROOM_FOR_TOGEPI_EGG                                       0x207F
-#define FLAG_KJ_RECEIVED_HM_ROCK_SMASH                                       0x2080
+#define FLAG_KJ_UNUSED_SEVII_80                                              0x2080
 #define FLAG_KJ_RECOVERED_SAPPHIRE                                           0x2081
 #define FLAG_KJ_RESCUED_LOSTELLE                                             0x2082
 #define FLAG_KJ_SEVII_DETOUR_FINISHED                                        0x2083
@@ -175,6 +175,8 @@
 #define FLAG_KJ_WORLD_MAP_THREE_ISLAND_DUNSPARCE_TUNNEL                      0x20A5
 #define FLAG_KJ_WORLD_MAP_TRAINER_TOWER_LOBBY                                0x20A6
 #define FLAG_KJ_WORLD_MAP_TWO_ISLAND                                         0x20A7
+#define FLAG_KJ_DAYCARE_FROM_FOUR_ISLAND                                     0x20A8
+#define FLAG_KJ_ROUTE36_GOT_HARD_STONE                                       0x20A9
 #undef FLAG_SYS_SEVII_MAP_123
 #define FLAG_SYS_SEVII_MAP_123 FLAG_KJ_SYS_SEVII_MAP_123
 #undef FLAG_SYS_SEVII_MAP_4567

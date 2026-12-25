@@ -30,6 +30,7 @@ FourIsland_PokemonDayCare_GiveMonToRaise::
 	msgbox DayCare_Text_WellRaiseYourMon
 	waitmoncry
 	special StoreSelectedPokemonInDaycare
+	setflag FLAG_KJ_DAYCARE_FROM_FOUR_ISLAND @ ソウルフレイム: 34ばんどうろの　そだてやで　「4のしまの　しんせきから」と　はなす
 	callnative UpdateFollowingPokemon
 	incrementgamestat GAME_STAT_USED_DAYCARE
 	specialvar VAR_RESULT, GetDaycareState
@@ -124,9 +125,15 @@ FourIsland_PokemonDayCare_RetrieveMon::
 	call EventScript_RestorePrevTextColor
 	waitmoncry
 	specialvar VAR_RESULT, GetDaycareState
+	call_if_eq VAR_RESULT, DAYCARE_NO_MONS, FourIsland_PokemonDayCare_EventScript_KjEmpty
 	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, FourIsland_PokemonDayCare_AskRetrieveOtherMon
 	goto FourIsland_PokemonDayCare_ComeAgain
 	end
+
+@ ソウルフレイム: ぜんぶ　ひきとったら　34ばんどうろの　はなしは　しない
+FourIsland_PokemonDayCare_EventScript_KjEmpty::
+	clearflag FLAG_KJ_DAYCARE_FROM_FOUR_ISLAND
+	return
 
 FourIsland_PokemonDayCare_AskRetrieveOtherMon::
 	msgbox DayCare_Text_TakeOtherOneBackToo, MSGBOX_YESNO

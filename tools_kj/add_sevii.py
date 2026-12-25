@@ -19,8 +19,9 @@ def rd(f): return open(f).read()
 
 # ---------- フラグ ----------
 kanto = rd('tools_kj/kj_flags.txt').split()
-KEEP = re.compile(r'FLAG_(TEMP_|BADGE|KJ_|UNUSED|HIDE_MAP_NAME_POPUP|DONT_TRANSITION_MUSIC|PENDING_DAYCARE_EGG\b|SYS_(?!SEVII_MAP|UNLOCKED_TANOBY))')
-# ↑ そだてやの　タマゴは　hns の　そだてや（C の　daycare.c）と　おなじ　フラグ
+KEEP = re.compile(r'FLAG_(TEMP_|BADGE|KJ_|UNUSED|HIDE_MAP_NAME_POPUP|DONT_TRANSITION_MUSIC|PENDING_DAYCARE_EGG\b|RECEIVED_HM_ROCK_SMASH\b|SYS_(?!SEVII_MAP|UNLOCKED_TANOBY))')
+# ↑ そだてやの　タマゴは　hns の　そだてや（C の　daycare.c）と　おなじ　フラグ。
+#   いわくだきの　フラグも　hns の　フラグ（hns の　いわくだきの　スクリプトが　みる）
 # ちずの　フラグ（C の　ちずの　プログラムも　つかう）は　なまえを　かえずに　FLAG_KJ_ へ　つなぐ
 ALIAS = re.compile(r'FLAG_(WORLD_MAP_\w+|SYS_SEVII_MAP_\w+|SYS_UNLOCKED_TANOBY_RUINS|USED_CUT_ON_RUIN_VALLEY_BRAILLE|TUTOR_(?:FRENZY_PLANT|BLAST_BURN|HYDRO_CANNON))$')
 rm = rd('src/region_map.c')

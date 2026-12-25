@@ -144,7 +144,7 @@ OneIsland_Text_HavePCLinkageWithKanto::
 
 OneIsland_Text_HavePCLinkageWithHoenn::
 	.string "なにか…　ついに\n"
-	.string "ホウエンちほうの　ひとと\l"
+	.string "ジョウトちほうの　ひとと\l"
 	.string "パソコンが　つながった　とか\l"
 	.string "マゴが　さわいで　おった\p"
 	.string "わしには　よう　わからんが\n"
