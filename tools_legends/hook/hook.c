@@ -1,0 +1,130 @@
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed int s32;
+#define ARRAY_COUNT(a) (sizeof(a)/sizeof((a)[0]))
+#define TRUE 1
+#define FALSE 0
+#include "kana.inc"
+#include "chars.inc"
+#define EOS 0xFF
+u32 KbChar(u8 *ns,u32 idx,s32 x)
+{
+    u8 c=sKb[idx*16+x];
+    if(c==0xF2||c==0xF3)
+    {
+        u8 *t=ns+0x1800;int i=0;
+        while(i<15&&t[i+1]!=EOS)i++;
+        if(t[0]==EOS)return EOS;
+        u8 r=(c==0xF2)?GetDakuten(t[i]):GetHandakuten(t[i]);
+        t[i]=EOS;
+        return r;
+    }
+    return c;
+}
+__attribute__((naked,used,section(".text.a"))) void KbHook(void)
+{
+    asm("push {r0,r4,r5,lr}\n movs r1,r3\n bl KbChar\n movs r6,r0\n pop {r0,r4,r5}\n pop {r3}\n bx r3\n");
+}
+/* ---- narrow digits in the Japanese font: 0xA1-0xAA, '/', spacer 0xF6, Lv 0xF5 */
+#include "wfn.inc"
+static inline u32 conv(u32 *g)
+{
+    u32 c=*g;
+    if((c>=0xA1&&c<=0xAA)||c==0xBA)return 1;
+    if(c==0xF6){*g=0x77;return 1;}
+    if(c==0xF5){*g=0x34;return 1;}
+    return 0;
+}
+#define W(n) __attribute__((used)) u32 W##n(u16 gg,int j){u32 g=gg;if(conv(&g))j=0;return ((u32(*)(u16,int))F##n)(g,j);}
+W(0) W(1) W(2) W(3) W(4) W(5) W(6) W(7) W(8) W(9) W(10) W(11) W(12)
+
+/* ---- 小さい字（バトルの表示） */
+#include "tiny.inc"
+#define KW(c) (tB2G[c]!=0xFF&&tB2G[c]&&tGlw[c])
+static void tinydraw(s32 x,s32 y,const u8 *s,u32 col,u32 w,u32 h,u32 *buf)
+{
+    for(;*s;s++)
+    {
+        u32 c=*s;s32 r,i;
+        if(tGlw[c])
+        {
+            for(r=0;r<7;r++){u32 b=tGl[c*8+r];s32 yy=y-1+r;
+                if(b&&(u32)yy<h)for(i=0;i<8;i++)if(b&(0x80>>i)){s32 xx=x+i;if((u32)xx<w*8){u32 *p=buf+((yy>>3)*w+(xx>>3))*8+(yy&7);u32 q=(xx&7)*4;*p=(*p&~(15u<<q))|(col<<q);}}}
+            x+=8;
+        }
+        else
+        {
+            u32 b=tSm[c];
+            for(r=0;r<5&&b;r++)for(i=0;i<3;i++,b>>=1)if(b&1){s32 xx=x+i,yy=y+r;if((u32)xx<w*8&&(u32)yy<h){u32 *p=buf+((yy>>3)*w+(xx>>3))*8+(yy&7);u32 q=(xx&7)*4;*p=(*p&~(15u<<q))|(col<<q);}}
+            x+=4;
+        }
+    }
+}
+__attribute__((used)) void TinyA(s32 x,s32 y,const u8 *s,u32 col){tinydraw(x,y,s,col,*(u32*)0x3002614,*(u32*)0x3002618,*(u32**)0x3002610);}
+__attribute__((used)) void TinyB(s32 x,s32 y,const u8 *s,u32 col){tinydraw(x,y,s,col,*(u32*)0x3001920,*(u32*)0x3001924,*(u32**)0x3001928);}
+__attribute__((used)) u32 TinyLen(const u8 *s){u32 n=0;if(tGlw[s[-1]])n=1;for(;*s;s++)n+=tGlw[*s]?2:1;return n;}
+__attribute__((used)) void TinyEnc(u8 *d,const u8 *s,u32 n)
+{
+    const u8 *t=tG2B;u32 i=0;
+    while(*s!=0xFF&&i+1<n)
+    {
+        u32 c=*s++;
+        if(c==0xFC){c=*s;if(c==0xFF)break;if(c==0x15)t=tG2B;if(c==0x16)t=tG2A;if(c<=28){u32 k=tFc[c];while(k--){if(*s==0xFF)goto e;s++;}}else s++;continue;}
+        if(c==0xFD){if(*s==0xFF)break;s++;continue;}
+        c=t[c];if(c)d[i++]=c;
+    }
+e:  d[i]=0;
+}
+__attribute__((used)) u8 *TinyDec(u8 *d,const u8 *s,u32 n)
+{
+    u32 i=0;for(;*s&&i+1<n;s++){u32 c=tB2G[*s];if(c!=0xFF)d[i++]=c;}
+    d[i]=0xFF;return d;
+}
+
+__attribute__((used)) unsigned long long TinySplit(u8 *s)
+{
+    s32 len=0,w=0,best=-1,bd=999,x=0,i;
+    for(i=0;s[i];i++)w+=tGlw[s[i]]?2:1;
+    len=i;
+    if(w<=28)return ((unsigned long long)0xFFFFFFFFu<<32)|(u32)(len?len:1);
+    for(i=0;i<len;i++)
+    {
+        if(s[i]==' '&&i){s32 d=x>28?99+x:(w-x-1>28?50+w-x:(2*x>w?2*x-w:w-2*x));if(d<bd){bd=d;best=i;}}
+        x+=tGlw[s[i]]?2:1;
+    }
+    if(best<0||(bd>=50&&w<=56))
+    {
+        for(i=0,x=0;i<len&&x<(w+1)/2;i++)x+=tGlw[s[i]]?2:1;
+        if(len<57){s32 k;for(k=len;k>=i;k--)s[k+1]=s[k];s[i]=' ';len++;}
+        best=i;
+    }
+    return ((unsigned long long)(u32)best<<32)|(u32)(len<29?29:len);
+}
+
+__attribute__((used)) void Tiny2(u8 *d,u8 *s)
+{
+    unsigned long long r=TinySplit(s);s32 k=(s32)(r>>32),i,j=0;
+    d[58]=0;
+    if(k<0){for(i=0;i<57&&s[i];i++)d[i]=s[i];d[i]=0;return;}
+    for(i=0;i<k&&i<57;i++)d[i]=s[i];
+    d[i]=0;
+    for(i=k+1;s[i]&&j<56;i++)d[58+j++]=s[i];
+    d[58+j]=0;
+}
+
+#define GSW ((s32(*)(u32,const u8*,s32))0x82cd77d)
+#define ATP ((void(*)(u32,u32,u32,u32,const u8*,s32,const u8*))0x81c2f29)
+__attribute__((used)) s32 FitText(u32 win,u32 x,u32 y,u32 col,const u8 *s,s32 mw)
+{
+    u8 c[4];s32 w=GSW(0,s,0),n,i,cum=0,lw;u8 b[2];
+    c[0]=0;c[1]=col;c[2]=2;c[3]=0;
+    for(n=0;s[n]!=0xFF;n++)if(s[n]>=0xF7)mw=0;
+    if(mw<=0||w<=mw||n<2){ATP(win,0,(u8)x,(u8)y,c,-1,s);return w;}
+    b[1]=0xFF;b[0]=s[n-1];lw=GSW(0,b,0);if(lw>7)lw=7;
+    for(i=0;i<n;i++)
+    {
+        b[0]=s[i];
+        ATP(win,0,(u8)(x+cum*(mw-lw)/(w-lw)),(u8)y,c,-1,b);
+        cum+=GSW(0,b,0);
+    }
+    return mw;
+}
+__attribute__((used)) void TinyCtr(s32 x,s32 y,const u8 *s,u32 col){const u8 *t=s;while(*t)if(tGlw[*t++])x-=2;TinyA(x,s[0]&&tGlw[s[0]]?y-2:y,s,col);}

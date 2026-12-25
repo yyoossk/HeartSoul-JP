@@ -1,0 +1,207 @@
+def p16(o,old,new):
+    assert bytes(R[o:o+len(old)//2])==bytes.fromhex(old),(hex(o),bytes(R[o:o+len(old)//2]).hex())
+    R[o:o+len(new)//2]=bytes.fromhex(new)
+# GetStringWidth isJapanese=1
+p16(0x2cd7f0,'0023002400259846'+'0093','002400250094012398 46'.replace(' ',''))
+# AddTextPrinter japanese=1
+p16(0x314ca8,'4022','6022') if bytes(R[0x314ca8:0x314caa]).hex()=='4022' else print('ATP',bytes(R[0x314ca0:0x314cb4]).hex())
+# spacer
+for o,r in((0x2cb828,0x23),(0x1b7d44,0x22),(0x1bfe60,0x20),(0x1c48fa,0x21),(0x25ef1a,0x22),(0x25ef28,0x23),(0x2846b8,0x22),(0x314b08,0x23),(0x304f02,0x22),(0xbe0c4,0x21),(0x30e4a2,0x21),(0x30e530,0x21)):
+    p16(o,'77%02x'%r,'f6%02x'%r)
+# fonts
+jb=byname(syms('jp.sym'))
+for n,o in(('gFontNormalJapaneseGlyphs',0x105a784),('gFontSmallJapaneseGlyphs',0x1066984),('gFontShortJapaneseGlyphs',0x107af84),('gFontShortJapaneseGlyphWidths',0x107ad84)):
+    a,z,_=jb[n];R[o:o+z]=J[a-0x8000000:a-0x8000000+z]
+# ---- naming screen
+import hook
+def sj(n):
+    a,z,_=jb[n];return J[a-0x8000000:a-0x8000000+z]
+kb=sj('sKeyboardChars');open('hook/chars.inc','w').write('static const u8 sKb[]={%s};'%','.join(map(str,kb)))
+wt=[struct.unpack_from('<I',M,0xce0e34+8*i)[0] for i in range(13)]
+open('hook/wfn.inc','w').write('\n'.join('#define F%d %#x'%(i,v) for i,v in enumerate(wt)))
+base=(FREE[0]+15)&~15
+import tiny;open('hook/tiny.inc','w').write(tiny.tables(M))
+hb,hs=hook.build(base+0x8000000)
+FREE[0]=base;alloc(hb,16)
+xp=alloc(sj('sPageColumnXPos'),4)
+R[0xd1bc94:0xd1bc97]=b'\x10\x10\x10'
+p16(0x1d13a4,'d200','1201')
+R[0x1d13e4:0x1d13e8]=struct.pack('<I',xp+0x8000000-0x40)
+R[0x1d1ca8:0x1d1cac]=struct.pack('<I',hs['KbHook']|1)
+def bl(src,dst):
+    o=(dst-(src+4))>>1;return struct.pack('<HH',0xF000|(o>>11&0x7ff),0xF800|(o&0x7ff))
+assert R[0x1d1b5e:0x1d1b60]==b'\x08\x47'
+p16(0x1d1b88,'db005b189e5c','000000000000')
+R[0x1d1b88:0x1d1b8c]=bl(0x1d1b88,0x1d1b5e);R[0x1d1b8c:0x1d1b8e]=b'\xc0\x46'
+# nickname 5
+tt=enc('{FD02}の　ニックネームは？')
+i=R.find(tt)
+print('nick title',hex(i))
+if i>0:
+    for r in refs(bytes(R),0x8000000+i):
+        print('tmpl',hex(r),bytes(R[r-8:r]).hex())
+        if R[r-7]==12:R[r-7]=5
+# ---- graphics
+SK=('bag.gbapal','press_start','fonts/normal','fonts/small','fonts/short')
+G='/home/claude/heartsoul-jp/';ngf=0
+for n,la,lb,h in pickle.load(open('gfx.pkl','rb')):
+    if any(k in n for k in SK):continue
+    if 'battle_interface/hns/' in n:pass
+    elif 'battle_interface/status' in n:continue
+    b=open(G+n,'rb').read()
+    for o in h:
+        if len(b)<=la:R[o:o+la]=b+bytes(la-len(b))
+        else:
+            q=alloc(b,4);rs=[r for r in refs(M,o+0x8000000)]
+            if not rs:print('noref',n)
+            for r in rs:R[r:r+4]=struct.pack('<I',q+0x8000000)
+        ngf+=1
+print('gfx',ngf)
+# ---- challenge menu: choices start at x=88 (kana are wider)
+p16(0x1010fc,'5e3d','6e3d');p16(0x101108,'6830','5830')
+for o in(0x1011c8,0x10129e,0x1012e4):p16(o,'6821','5821')
+# ---- start menu clock window: 8 tiles wide
+assert R[0xe2748f]==6;R[0xe2748f]=8
+# ---- folded first characters of strings reached through a base pointer
+fx={int(k,16):v for k,v in json.load(open('fold2.json')).items()}
+fx.update({0x188852:0xca7d54,0x1a67ee:0xcca988,0x2e6b28:0x115b914,0x2e6c54:0x115b914,0x638ec:0xa5c5fc,0x63932:0xa5c604,0x639a0:0xa5c60c,0x2ef506:0x115c220,0x2ff962:0x117ae4c})
+fx[0x2dd3e6]=M.index(enc('NAME: ',eos=False))
+for o,a in fx.items():
+    assert M[o]==M[a],hex(o);R[o]=R[a]
+R[0xcd066]=0xFF   # plural "s"
+# ---- keyboard text of the third page
+eb=byname(syms('en.sym'))
+ea=eb['sNamingScreenKeyboardText'][0]&0x1ffffff;ja=jb['sNamingScreenKeyboardText'][0]&0x1ffffff
+for i in range(12):
+    pe=struct.unpack_from('<I',E,ea+4*i)[0]&0x1ffffff;pj=struct.unpack_from('<I',J,ja+4*i)[0]&0x1ffffff
+    be=E[pe:E.index(b'\xff',pe)+1];bj=J[pj:J.index(b'\xff',pj)+1]
+    hits=[];p=M.find(be)
+    while p>=0:
+        rr=[r for r in refs(M,p+0x8000000) if 0x300000<r]
+        hits+=rr;p=M.find(be,p+1)
+    if not hits:print('kbtext miss',i);continue
+    q=alloc(bj,1)
+    for r in hits:R[r:r+4]=struct.pack('<I',q+0x8000000)
+
+# ---- narrow digits: width table + glyph drawing
+for i in range(13):
+    if wt[i]:R[0xce0e34+8*i:0xce0e38+8*i]=struct.pack('<I',hs['W%d'%i]|1)
+import subprocess
+X=hook.X
+subprocess.check_call([X+'as','-mcpu=arm7tdmi','-o','hook/near.o','hook/near.s']);subprocess.check_call([X+'objcopy','-O','binary','hook/near.o','hook/near.bin'])
+nb=open('hook/near.bin','rb').read()
+# room for it: original text of a sentence that has been moved elsewhere
+near=next((a+3)&~3 for a,l in moved if l>=len(nb)+8 and 0x380000<a<0x600000)
+R[near:near+len(nb)]=nb
+for o in(0x2d044c,0x2d0534,0x2d0548,0x2d055c,0x2d059a,0x2d05d8,0x2d05ec,0x2d0600,0x2d063e):
+    p16(o,'2323e35c9b06','2323e35c9b06')
+    assert R[o+7] in(0xd4,0xd5),hex(o)
+    R[o:o+4]=bl(o,near);R[o+4:o+6]=b'\xc0\x46'
+    R[o+4:o+6]=b'\x00\x2b'   # cmp r3,#0
+# ---- Lv sign
+p16(0x717c4,'3423','f523')
+for o in(0xaf06fc,0xdd256c):
+    assert R[o]==0x34;R[o]=0xF5
+for o in(0x11c056,0x24e2fc,0x284a64):
+    assert R[o]==0xCC;R[o]=0x0B   # 0xFF34 -> 0xFFF5
+
+# ---- 小さい字（バトルの表示）
+def ven(o,t):
+    assert o%4==0
+    R[o:o+16]=bytes.fromhex('7847c046')+struct.pack('<3I',0xE59FC000,0xE12FFF1C,t|1)
+def endof(o):pass
+for o,n in((0x319604,'TinyA'),(0x14e444,'TinyB'),(0x207dcc,'TinyDec'),(0x2081e0,'TinyEnc'),(0x20e028,'FitText')):ven(o,hs[n])
+TL=0x2081f0;ven(TL,hs['TinyLen'])
+TB=0x208210
+for o in(0x14e4e6,0x151878,0x151890,0x151a3e,0x15203c,0x1e7a4a,0x207e64,0x207ffa,0x208010,0x23fdb6,0x23fe04,0x23fe38,0x240210,0x2402a8,0x303fec,0x309f8e,0x309fa6,0x30a06a,0x30a15a,0x30a2da,0x30a2f0,0x30a3ce,0x30a400,0x30a464,0x30a4ce,0x30a4e8,0x30a518,0x30a536,0x30a560,0x30a586,0x30a68e,0x30bab8,0x30bb28):
+    assert bytes(R[o:o+4])==bl(o,0x21e0),hex(o)
+    R[o:o+4]=bl(o,TL)
+import re as _re
+FD=set()
+for l in open('hud.txt',encoding='utf8').read().split('\n'):
+    if not l:continue
+    a,s=l.split('|',1);a=int(a,16);e=M.find(b'\0',a);b=tiny.enc(s);assert len(b)<=e-a,l
+    # 途中から参照される文字列は後ろをそのまま残す
+    ins=[v for v in range(a+1,e) if refs(M,0x8000000+v)] if e-a>5 else []
+    ins=[v for v in ins if v in(0x127c764,0x127c7cc,0x127c91c)]
+    if ins:
+        k=ins[0]-a;q=(tiny.enc(s.split('  B:')[0]) if 'B:' in s else b)
+        if 'B:' in s:q=q.ljust(k,b' ');R[a:a+k]=q[:k];assert len(q)==k,l
+        else:v=alloc(b+b'\0',1);[R.__setitem__(slice(r,r+4),struct.pack('<I',v+0x8000000)) for r in refs(M,0x8000000+a)]
+        continue
+    if a==0x127c91c:R[a:a+5]=(b+b'\0').ljust(5,b'\0')[:5];continue
+    R[a:e]=b.ljust(e-a,b'\0')
+    # 先頭の文字がコードに埋めこまれている所
+    for r in refs(M,0x8000000+a):
+        if r>=0x340000:continue
+        lo=max(0,r-0x420)&~1
+        for i in md.disasm(M[lo:r+4],lo):pass
+        for p in range(max(0,(r-1024))&~1,r,2):
+            h=struct.unpack_from('<H',M,p)[0]
+            if h>>11==9 and ((p+4)&~3)+(h&255)*4==r:
+                for q in range(p-16,p+18,2):
+                    g=struct.unpack_from('<H',M,q)[0]
+                    if g>>11 in(4,6) and g&255==M[a] and b[0]!=M[a]:
+                        nx=[struct.unpack_from('<H',M,q+2*z)[0] for z in range(1,8)]
+                        if any(x>>11==0xe for x in nx) or abs(q-p)<=4:
+                            if q not in FD:print('  fold',hex(q),hex(p),M[a:e],s)
+                            FD.add(q);R[q]=b[0]
+print('hud folds',len(FD))
+
+# 2行に分ける位置を文字の幅で決める・2行目を下げる
+TS=0x208200;ven(TS,hs['TinySplit'])
+q=0x30a210
+for h in(0x46a2,0x1c08):R[q:q+2]=struct.pack('<H',h);q+=2
+R[q:q+4]=bl(q,TS);q+=4
+for h in(0x4684,0x4688,0x1c21,0x3179,0xE000|(((0x30a256-(q+4+4))>>1)&0x7ff)):R[q:q+2]=struct.pack('<H',h);q+=2
+q=0x208522;T2=0x208220;ven(T2,hs['Tiny2'])
+for h in(0x1c28,0x3654,0x1c31):R[q:q+2]=struct.pack('<H',h);q+=2
+R[q:q+4]=bl(q,T2);q+=4
+R[q:q+2]=struct.pack('<H',0xE000|(((0x208580-(q+4))>>1)&0x7ff))
+p16(0x309fde,'0921','0b21')
+p16(0x309fc2,'0d33','0f33')
+p16(0x30a30a,'0d33','0f33')
+# 矢印（かなと同じ番号）
+R[0x117ed1c:0x117ed23]=bytes.fromhex('fc136efc167cff')
+for a,b in((0xaf0728,'fc167cfc15ff'),(0xaf072c,'fc1679fc15ff'),(0xaf0730,'fc167afc15ff')):
+    assert M[a+1]==0xFF;b='fc16%02xfc15ff'%M[a]
+    v=alloc(bytes.fromhex(b),1);rr=[r for r in refs(M,0x8000000+a) if r<0x332000];print('arrow',hex(a),[hex(x) for x in rr])
+    for r in rr:R[r:r+4]=struct.pack('<I',v+0x8000000)
+for a in(0xdf72c8,0x117f330):R[a]=0xF6
+
+# タイプの札を上下に1ドットずつ広げる
+p16(0x207e6c,'2100','611e');p16(0x207e70,'0723','0923')
+
+# 先頭の文字がコードに埋めこまれている所（残り）
+import json as _j
+EVO=[(0x1277eef,'f5ff')]
+nf=0
+R[19365616:19365619]=bytes.fromhex('f5ffff')
+_ms=_j.load(open('m9s2.json'))
+_all=[(int(h,16),v[2]) for h,v in _ms.items()]+[(19365616,refs(M,0x8000000+19365616))]
+for a,rf in _all:
+    if a in(0xcc8bc8,0x1179024):continue
+    for r in rf:
+        if r>=0x332000 or r%4:continue
+        v=struct.unpack_from('<I',R,r)[0]-0x8000000
+        if not 0<=v<len(R) or R[v]==M[a]:continue
+        for p in range(max(0,r-1024)&~1,r,2):
+            x=struct.unpack_from('<H',M,p)[0]
+            if x>>11==9 and ((p+4)&~3)+(x&255)*4==r:
+                for q in range(p-24,p+26,2):
+                    g=struct.unpack_from('<H',R,q)[0]
+                    if g>>11 in(4,6) and g&255==M[a] and M[q]==R[q]:
+                        rr=g>>8&7;nx=[struct.unpack_from('<H',R,q+2*z)[0] for z in range(1,14)]
+                        if any((y>>11==0xe or y>>9==0x2a) and y&7==rr for y in nx):
+                            nf+=1;R[q]=R[v]
+                            if g>>11==6:print('  adds',hex(q),hex(a))
+print('fold3',nf)
+TC=0x208230;ven(TC,hs["TinyCtr"])
+for o in(0x240162,0x23ff58):assert bytes(R[o:o+4])==bl(o,0x319604);R[o:o+4]=bl(o,TC)
+for o in(0x1a12e6,0x25eed6,0x318468,0x18b528,0x11aecc):
+    if R[o]==0xAD:R[o]=0xB8
+    else:print("dot",hex(o),bytes(R[o:o+2]).hex())
+_t=enc('どんな　ちょうせんを　する')[:-1];_i=R.find(_t);_e=R.find(b'\xff',_i)
+_b=bytes(R[_i:_e]);print('ask',hex(_i),_b.hex(),[hex(x) for x in refs(bytes(R),0x8000000+_i)])
+_v=alloc(_b.replace(b'\xac\xfb',b'\xac'+b'\0'*9+b'\xfb',1)+b'\xff',1)
+for r in refs(bytes(R),0x8000000+_i):R[r:r+4]=struct.pack('<I',_v+0x8000000)

@@ -1,0 +1,25 @@
+# HnS Legends M9.17f 日本語版の作業環境
+
+HuyMai0509 さんの HnS Legends（ソース非公開）の ROM に、このリポジトリの日本語訳を入れるための道具です。ROM は入っていません。
+
+## 用意するもの
+- 作業場所は `/home/claude/w`（道具の中のパスがこの場所になっています）。このフォルダの中身をそのまま置く
+- `out/m9.gba`：英語版エメラルド（CRC 1F1C08FB）に M9.17f の BPS を当てたもの（CRC F9BDB7F0）
+- `jp/`：日本版エメラルド（CRC 4881F3F8）
+- `en.sym` / `jp.sym`：pokehns-expansion v2.0.6 と、このリポジトリの ELF の `readelf -sW` の出力
+- arm-none-eabi-gcc 14.2.1（場所は `tools/hook.py`）
+- 小さい字のかな：`dl/mk` に https://github.com/Tamakichi/Arduino-misakiUTF16（美咲フォント）
+
+## 作り方
+`python3 tools/build.py` で `out/jp.gba` ができる（今回の版は CRC F9CD3DEC）。
+パッチは `python3 tools_hns/bps.py 日本版ROM out/jp.gba 出力.bps`。
+
+## 訳のファイル
+- `tr/a.txt` `b.txt` `mv.txt` `extra.json`：Legends で新しく増えた文
+- `tr_addr.txt`：番地を指定して書きかえる文
+- `hud.txt`：マップ上のバトルの小さい字
+- `hook/hook.c`：名前入力・字の幅・小さい字のかなを描く処理
+- `tools/code.py`：プログラムの書きかえ
+
+## 確認
+`tools/t*.py` が画面の確認用（mGBA のハーネスは `tools_hns/harness`）。
