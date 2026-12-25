@@ -42,14 +42,13 @@ SixIsland_RuinValley_EventScript_IgnoreDottedHoleDoor::
 	end
 
 SixIsland_RuinValley_Text_CantFigureOutHowToGetInside::
-	.string "どうやったら　なかに\n"
-	.string "はいれるのか　わからない$"
+	.string "いったい　どうやって\n"
+	.string "はいるんだ　ここは…？$"
 
 SixIsland_RuinValley_Text_IFoundThisPlace::
-	.string "いっておくけど　ここを\n"
-	.string "みつけたのは　ぼく　だからね\p"
-	.string "そんな　うらやましそうな\n"
-	.string "かおを　しないでよ$"
+	.string "ここは　ぼくが\n"
+	.string "みつけた　ばしょだぞ！\l"
+	.string "ものほしそうに　みんなよ$"
 
 SixIsland_RuinValley_Text_CheckDoorMoreThoroughly::
 	.string "とびらは　びくとも　しない！\n"

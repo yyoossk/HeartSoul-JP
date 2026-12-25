@@ -3,7 +3,7 @@
 // ソウルフレイム: ナナシマの　フラグ（tools_kj/add_sevii.py で作成。手で直さない）
 // セーブの　SaveBlock3 の　kjSeviiFlags に　はいる（hns の　フラグの　ばしょには　あきが　ない）
 #define KJ_SEVII_FLAGS_START 0x2000
-#define KJ_SEVII_FLAGS_COUNT 170
+#define KJ_SEVII_FLAGS_COUNT 171
 #define KJ_SEVII_FLAGS_BYTES 64
 // 0x2100〜: トレーナーの　ばんごう KJ_MAX_TRAINERS_COUNT〜KJ_MAX_TRAINERS_COUNT_ALL の　たたかった　フラグ（TRAINER_FLAG_ID）
 #define KJ_SEVII_TRAINER_FLAGS_START 0x2100
@@ -177,6 +177,7 @@
 #define FLAG_KJ_WORLD_MAP_TWO_ISLAND                                         0x20A7
 #define FLAG_KJ_DAYCARE_FROM_FOUR_ISLAND                                     0x20A8
 #define FLAG_KJ_ROUTE36_GOT_STAR_PIECE                                       0x20A9
+#define FLAG_KJ_SYS_PC_STORAGE_DISABLED                                      0x20AA
 #undef FLAG_SYS_SEVII_MAP_123
 #define FLAG_SYS_SEVII_MAP_123 FLAG_KJ_SYS_SEVII_MAP_123
 #undef FLAG_SYS_SEVII_MAP_4567
@@ -229,4 +230,6 @@
 #define FLAG_WORLD_MAP_TRAINER_TOWER_LOBBY FLAG_KJ_WORLD_MAP_TRAINER_TOWER_LOBBY
 #undef FLAG_WORLD_MAP_TWO_ISLAND
 #define FLAG_WORLD_MAP_TWO_ISLAND FLAG_KJ_WORLD_MAP_TWO_ISLAND
+#undef FLAG_SYS_PC_STORAGE_DISABLED
+#define FLAG_SYS_PC_STORAGE_DISABLED FLAG_KJ_SYS_PC_STORAGE_DISABLED
 #endif

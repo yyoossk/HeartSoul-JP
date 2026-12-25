@@ -228,44 +228,43 @@ SevenIsland_House_Room1_Text_StrVar1_1::
 	.string "{STR_VAR_1}$"
 
 SevenIsland_House_Room2_Text_MatchEndedUpDraw::
-	.string "しょうぶは　ひきわけに　なった$"
+	.string "しょうぶは　ひきわけに　おわった！$"
 
 SevenIsland_House_Room1_Text_DrawWasIt::
-	.string "ひきわけ　でしたか\p"
-	.string "しかし　みごたえの　ある\n"
-	.string "しょうぶ　でしたよ\p"
-	.string "おくの　ふかい\n"
-	.string "すばらしい　たたかい　でした！$"
+	.string "ひきわけ　じゃったか！\p"
+	.string "しかし！\p"
+	.string "みどころの　ある\n"
+	.string "じつに　ないようの　ふかい\p"
+	.string "すばらしい\n"
+	.string "たたかい　じゃったな！$"
 
 @ Unused
 SevenIsland_House_Room1_Text_StrVar1_2::
 	.string "{STR_VAR_1}$"
 
 SevenIsland_House_Room1_Text_AstoundingBattle::
-	.string "ブラボー！\p"
-	.string "いやあ　ブラボー！\n"
-	.string "なんと　すばらしい　たたかい！\p"
-	.string "あまりに　すばらしくて\n"
-	.string "なみだが　とまりません！\p"
-	.string "たくみに　くりだされる　わざの\n"
-	.string "かけひき！\p"
-	.string "ちからと　ちからの\n"
+	.string "すばらしい\p"
+	.string "すばらしい\n"
+	.string "しょうぶ　じゃった！！\l"
+	.string "すごすぎて\l"
+	.string "なみだが　とまらんのじゃ！\p"
+	.string "わざ　と　わざ！\p"
+	.string "ちから　と　ちから　の\n"
 	.string "ぶつかりあい！\p"
-	.string "そう！\n"
-	.string "まさに　かんぺき　でした！$"
+	.string "うむ！\n"
+	.string "みごと　じゃったー！$"
 
 @ Unused
 SevenIsland_House_Room1_Text_StrVar1_3::
 	.string "{STR_VAR_1}$"
 
 SevenIsland_House_Room1_Text_FeelYourDisappointment::
-	.string "ざんねん！\n"
-	.string "その　くやしさ　わかります\p"
-	.string "ですが　その　くやしさが\n"
-	.string "あなたを　つよく　するのです\p"
-	.string "くやしさを　ばねに　まなび\n"
-	.string "さらなる　たかみを　めざして\l"
-	.string "ください\p"
+	.string "うむ\n"
+	.string "ざんねん　じゃったのう\p"
+	.string "じゃが　しかし！\n"
+	.string "その　くやしさこそが！\l"
+	.string "おのれを　つよくする\l"
+	.string "げんどうりょく　に　なるのじゃ！\p"
 	.string "この　くやしさを　わすれず\n"
-	.string "いっそう　しゅぎょう　なさい！$"
+	.string "しゅぎょうに　はげむのじゃー！$"
 

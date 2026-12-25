@@ -373,6 +373,8 @@ struct SaveBlock3
     // うしろに　たしたので　まえの　セーブでは　0（ぜんぶ　まだ）に　なる
     u8 kjSeviiFlags[KJ_SEVII_FLAGS_BYTES];
     u16 kjSeviiVars[KJ_SEVII_VARS_COUNT];
+    // ソウルフレイム: トレーナータワーの　きろく（v1.2.4〜。ファイアレッドの　SaveBlock1 の　かわり）
+    u32 kjTowerData[13];
 #endif
 }; /* max size 1624 bytes */
 

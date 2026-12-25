@@ -119,16 +119,15 @@ FiveIsland_MemorialPillar_Text_HaroldPostBattle::
 	.string "しあわせ…$"
 
 FiveIsland_MemorialPillar_Text_ScrubScrub::
-	.string "ゴシゴシ…　ゴシゴシ…$"
+	.string "よいしょ　よいしょ$"
 
 FiveIsland_MemorialPillar_Text_YourMonsLookHealthy::
 	.string "こんにちは…\n"
-	.string "げんきそうな　ポケモン　ですね…$"
+	.string "きみの　ポケモン　げんきそうだね$"
 
 FiveIsland_MemorialPillar_Text_ThisIsWhereIBuriedMyOnix::
-	.string "ここに　わたしの　イワークを\n"
-	.string "うめたのです…\l"
-	.string "…なまえは　イワキチ…$"
+	.string "これは　ボクの　イワークの…\n"
+	.string "イワキチの　おはか　なんだ$"
 
 FiveIsland_MemorialPillar_Text_HereLiesTectonixLemonadeOffering::
 	.string "“イワキチ　ここに　ねむる”と\n"

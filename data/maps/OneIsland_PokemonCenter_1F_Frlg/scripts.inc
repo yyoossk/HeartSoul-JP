@@ -277,7 +277,7 @@ OneIsland_PokemonCenter_1F_EventScript_GiveCelioSapphire::
 	setflag FLAG_KJ_HIDE_CERULEAN_CAVE_GUARD
 	setflag FLAG_KJ_HIDE_LORELEI_IN_HER_HOUSE
 	setvar VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 6
-	special InitRoamer
+	@ ソウルフレイム: InitRoamer は　ハート＆ソウルでは　ジョウトの　やけたとうの　ライコウ・エンテイ　なので　よばない
 	release
 	end
 
@@ -566,91 +566,78 @@ OneIsland_PokemonCenter_1F_Text_BillHeyThereCelio::
 	.string "マサキ“よッ　ニシキ！$"
 
 OneIsland_PokemonCenter_1F_Text_CelioCantBelieveYouCameOut::
-	.string "ニシキ“マサキさん！\n"
-	.string "ほんとうに　きて　くれたんですね$"
+	.string "ニシキ“マサキさん\n"
+	.string "きて　くれたんですね！$"
 
 OneIsland_PokemonCenter_1F_Text_BillHowsYourResearchComing::
-	.string "マサキ“あったりまえや！\n"
-	.string "けんきゅうの　ほうは　どないや？\p"
-	.string "…あ　ちょい　まち$"
+	.string "マサキ“とうぜんや！\n"
+	.string "どや　けんきゅうの　ほうは\p"
+	.string "……っと　そのまえに$"
 
 OneIsland_PokemonCenter_1F_Text_ThisIsMyBuddyCelio::
-	.string "{PLAYER}　こいつが　わいの\n"
-	.string "なかまの　ニシキや\l"
-	.string "すごい　パソコンマニア　なんやで！$"
+	.string "{PLAYER}！　こいつが　ニシキ！\n"
+	.string "がんばる　パソコンマニアや！$"
 
 OneIsland_PokemonCenter_1F_Text_PlayerIsRisingPokemonChamp::
 	.string "ニシキ！　こいつが　{PLAYER}！\n"
-	.string "チャンピオンを　めざしとる\l"
-	.string "トレーナーや！$"
+	.string "ポケモンチャンピオン　こうほや！$"
 
 OneIsland_PokemonCenter_1F_Text_PlayerIsReigningPokemonChamp::
 	.string "ニシキ！　こいつが　{PLAYER}！\n"
 	.string "ポケモンチャンピオンや！$"
 
 OneIsland_PokemonCenter_1F_Text_CelioThatsReallyImpressive::
-	.string "ニシキ“それは　すごいですね\p"
-	.string "ぼくは　はずかしながら\n"
-	.string "ポケモン　しょうぶは\l"
-	.string "からっきし　なんです\p"
-	.string "とにかく　よろしく\n"
-	.string "おねがい　しますね$"
+	.string "ニシキ“すごいんですね！\n"
+	.string "オレ　しょうぶは　さっぱり\l"
+	.string "かてない　から…\p"
+	.string "よろしく　おねがいします！$"
 
 OneIsland_PokemonCenter_1F_Text_BillBringMeUpToSpeed::
 	.string "マサキ“で　どないなん？\n"
 	.string "マシンの　ほうは$"
 
 OneIsland_PokemonCenter_1F_Text_CelioPCsCantLinkWithYours::
-	.string "ニシキ“うごいては　いるんですが\n"
-	.string "ここは　とおすぎて…\p"
-	.string "この　しまの　パソコンは\n"
-	.string "マサキさんの　パソコンと\l"
-	.string "つながらないんです$"
+	.string "ニシキ“やはり　とおすぎます…\p"
+	.string "このしまの　パソコン　からは\n"
+	.string "マサキさんの　パソコンには\l"
+	.string "なかなか　つながらない　です…$"
 
 OneIsland_PokemonCenter_1F_Text_BillLetMeHelpYou::
-	.string "マサキ“ほう　そうか\n"
-	.string "ほな　ちょっと　みせてみ\p"
-	.string "…ちょっと　まってや…\n"
-	.string "なんとか　なりそうや\l"
-	.string "わいも　てつだうわ！$"
+	.string "マサキ“どれ　みせてみい\p"
+	.string "………なんや　これなら\n"
+	.string "なんとか　なりそうやないか！\l"
+	.string "ちっと　てつだったるわ$"
 
 OneIsland_PokemonCenter_1F_Text_CanYouDeliverThisMeteoritePlayer::
 	.string "{PLAYER}　ちょっとだけ\n"
-	.string "まってて　くれるか？\p"
-	.string "…いや　それより\n"
-	.string "たのみが　あるんや\p"
-	.string "となりの　しまは\n"
-	.string "２のしま　いうんやけど\p"
-	.string "そこで　ゲームコーナーを\n"
-	.string "やっとる　おっちゃんが　おる\p"
-	.string "めずらしい　いしに\n"
-	.string "めが　ない　ひとでな\p"
-	.string "マニア　どうし\n"
-	.string "つきあいが　あるんや\p"
-	.string "この　いんせきを　その\n"
-	.string "おっちゃんに　とどけて\l"
-	.string "くれへんか？$"
+	.string "まっといて　くれる？\p"
+	.string "……せや　ひとつ　たのまれて！\p"
+	.string "おとなりに　２のしま　ちゅう\n"
+	.string "しまが　あって\l"
+	.string "ゲームコーナーを　やってる\l"
+	.string "おっさんが　いてるんや\p"
+	.string "めずらしい　いしが　すきでな…\n"
+	.string "マニアどうし　つきあいが　あるんや\p"
+	.string "そのおっさんに\n"
+	.string "この　いんせき　あげたって$"
 
 OneIsland_PokemonCenter_1F_Text_AcceptedMeteoriteFromBill::
-	.string "{PLAYER}は　マサキから\n"
-	.string "いんせきを　あずかった！$"
+	.string "{PLAYER}は　いんせきを\n"
+	.string "マサキから　あずかった！$"
 
 OneIsland_PokemonCenter_1F_Text_CelioPleaseTakeThis::
 	.string "ニシキ“{PLAYER}さん\n"
-	.string "２のしまに　いくなら\l"
-	.string "これを　どうぞ$"
+	.string "２のしまに　いかれる　なら\l"
+	.string "これを　さしあげます$"
 
 OneIsland_PokemonCenter_1F_Text_PassLetsYouTravelBetweenIslands::
-	.string "この　あたりの　しまを\n"
-	.string "むすぶ　ふねの　パスです\p"
-	.string "これで　１のしま　２のしま\n"
-	.string "３のしまを　いききできます\p"
-	.string "あ　これも\n"
-	.string "もって　いって　ください$"
+	.string "２のしまと　３のしまに\n"
+	.string "ふねで　いける　パスポートです\p"
+	.string "それと　これもどうぞ！$"
 
 OneIsland_PokemonCenter_1F_Text_ReceivedExtraPageForTownMap::
 	.string "{PLAYER}は　タウンマップの\n"
-	.string "ついかの　ページを　もらった！$"
+	.string "あたらしいページを　もらった！$"
 
 OneIsland_PokemonCenter_1F_Text_ReceivedTownMap::
 	.string "{PLAYER}は\n"
@@ -658,7 +645,7 @@ OneIsland_PokemonCenter_1F_Text_ReceivedTownMap::
 
 OneIsland_PokemonCenter_1F_Text_BillCatchYouLater::
 	.string "マサキ“ほな　また　あとでな！\n"
-	.string "おっちゃんに　よろしゅう！$"
+	.string "おっさんに　よろしゅう！$"
 
 OneIsland_PokemonCenter_1F_Text_HmmHowAboutLikeThis::
 	.string "うーん\p"

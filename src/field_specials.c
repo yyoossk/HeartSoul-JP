@@ -3522,6 +3522,27 @@ static void WaitForDeoxysRockMovement(u8 taskId)
     }
 }
 
+#if IS_HNS
+// ソウルフレイム: ゴージャスリゾートの　セルフィの　おねがい（ファイアレッドと　おなじ。250ぽ　あるくと　かわる）
+void IncrementResortGorgeousStepCounter(void)
+{
+    u16 steps = VarGet(VAR_RESORT_GOREGEOUS_STEP_COUNTER);
+    if (VarGet(VAR_RESORT_GORGEOUS_REQUESTED_MON) != SPECIES_NONE)
+    {
+        steps++;
+        if (steps >= 250)
+        {
+            VarSet(VAR_RESORT_GORGEOUS_REQUESTED_MON, 0xFFFF);
+            VarSet(VAR_RESORT_GOREGEOUS_STEP_COUNTER, 0);
+        }
+        else
+        {
+            VarSet(VAR_RESORT_GOREGEOUS_STEP_COUNTER, steps);
+        }
+    }
+}
+#endif
+
 void IncrementBirthIslandRockStepCount(void)
 {
     u16 stepCount = VarGet(VAR_DEOXYS_ROCK_STEP_COUNT);

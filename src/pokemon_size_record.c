@@ -221,6 +221,11 @@ void InitHeracrossSizeRecord(void)
 void GetHeracrossSizeRecordInfo(void)
 {
     u16 *sizeRecord = GetVarPointer(VAR_HERACROSS_SIZE_RECORD);
+#if IS_HNS
+    // ソウルフレイム: さいしょの　きろくを　ファイアレッドと　おなじに（あたらしい　ばしょの　へんすうは　0 から）
+    if (*sizeRecord == 0)
+        *sizeRecord = DEFAULT_MAX_SIZE;
+#endif
 
     GetMonSizeRecordInfo(SPECIES_HERACROSS, sizeRecord);
 }
@@ -228,6 +233,11 @@ void GetHeracrossSizeRecordInfo(void)
 void CompareHeracrossSize(void)
 {
     u16 *sizeRecord = GetVarPointer(VAR_HERACROSS_SIZE_RECORD);
+#if IS_HNS
+    // ソウルフレイム: さいしょの　きろくを　ファイアレッドと　おなじに（あたらしい　ばしょの　へんすうは　0 から）
+    if (*sizeRecord == 0)
+        *sizeRecord = DEFAULT_MAX_SIZE;
+#endif
 
     gSpecialVar_Result = CompareMonSize(SPECIES_HERACROSS, sizeRecord);
 }
@@ -240,6 +250,11 @@ void InitMagikarpSizeRecord(void)
 void GetMagikarpSizeRecordInfo(void)
 {
     u16 *sizeRecord = GetVarPointer(VAR_MAGIKARP_SIZE_RECORD);
+#if IS_HNS
+    // ソウルフレイム: さいしょの　きろくを　ファイアレッドと　おなじに（あたらしい　ばしょの　へんすうは　0 から）
+    if (*sizeRecord == 0)
+        *sizeRecord = DEFAULT_MAX_SIZE_MAGIKARP;
+#endif
 
     GetMonSizeRecordInfo(SPECIES_MAGIKARP, sizeRecord);
 }
@@ -247,6 +262,11 @@ void GetMagikarpSizeRecordInfo(void)
 void CompareMagikarpSize(void)
 {
     u16 *sizeRecord = GetVarPointer(VAR_MAGIKARP_SIZE_RECORD);
+#if IS_HNS
+    // ソウルフレイム: さいしょの　きろくを　ファイアレッドと　おなじに（あたらしい　ばしょの　へんすうは　0 から）
+    if (*sizeRecord == 0)
+        *sizeRecord = DEFAULT_MAX_SIZE_MAGIKARP;
+#endif
 
     gSpecialVar_Result = CompareMonSize(SPECIES_MAGIKARP, sizeRecord);
 }

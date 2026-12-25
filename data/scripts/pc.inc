@@ -1,5 +1,6 @@
 EventScript_PC::
 	lockall
+	goto_if_set FLAG_SYS_PC_STORAGE_DISABLED, EventScript_PCDisabled @ ソウルフレイム: 1のしまに　ついた　ときは　ファイアレッドと　おなじく　つかえない
 #if IS_HNS
 	setvar VAR_0x8004, PC_LOCATION_HNS
 #else
@@ -21,6 +22,12 @@ EventScript_FakePC::
 	playse SE_PC_ON
 	msgbox Text_BootUpPC, MSGBOX_DEFAULT
 	goto EventScript_FakePCMainMenu
+	end
+
+@ ソウルフレイム: ファイアレッドと　おなじ（3のしまの　みなとに　つくまで）
+EventScript_PCDisabled::
+	msgbox OneIsland_PokemonCenter_1F_Text_UsualPCServicesUnavailable
+	releaseall
 	end
 
 EventScript_PCMainMenu::

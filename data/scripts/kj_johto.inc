@@ -60,6 +60,7 @@ KJ_EventScript_SailToJohto::
 	waitse
 	delay 30
 	setflag FLAG_KJ_JOHTO_STARTED
+	clearflag FLAG_SYS_PC_STORAGE_DISABLED @ ソウルフレイム: 3のしまへ　いかずに　ジョウトへ　いっても　パソコンを　つかえる　ように
 	removeitem ITEM_SS_TICKET
 	special KJ_StartJohto
 	call_if_set FLAG_SET_WALL_CLOCK, KJ_EventScript_JohtoClockAlreadySet

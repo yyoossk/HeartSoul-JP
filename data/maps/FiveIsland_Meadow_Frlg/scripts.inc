@@ -53,7 +53,7 @@ FiveIsland_Meadow_EventScript_Rocket3::
 @ Unused
 FiveIsland_Meadow_Text_DoorNeedsTwoPasswords::
 	.string "とびらを　あけるには\n"
-	.string "パスワードが　2つ　いるようだ$"
+	.string "パスワードが　２つ　いるようだ$"
 
 FiveIsland_Meadow_Text_EnteredPasswordAnotherNeeded::
 	.string "{PLAYER}は　パスワードを\n"

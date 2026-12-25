@@ -22,7 +22,21 @@
 #include "constants/trainer_tower.h"
 
 #define CURR_FLOOR sTrainerTowerState->data.floors[sTrainerTowerState->floorIdx]
-#define TRAINER_TOWER gSaveBlock1Ptr->trainerTower[gSaveBlock1Ptr->towerChallengeId]
+#if IS_HNS
+// ソウルフレイム: トレーナータワーの　きろくは　SaveBlock3 に　おく（ファイアレッドと　おなじ　うごき）
+struct KjTowerSave
+{
+    u32 towerChallengeId;
+    struct TrainerTower trainerTower[NUM_TOWER_CHALLENGE_TYPES];
+};
+STATIC_ASSERT(sizeof(struct KjTowerSave) <= sizeof(gSaveBlock3Ptr->kjTowerData), KjTowerSaveSize);
+#define TOWER_CHALLENGE_ID (((struct KjTowerSave *)gSaveBlock3Ptr->kjTowerData)->towerChallengeId)
+#define TOWER_RECORDS      (((struct KjTowerSave *)gSaveBlock3Ptr->kjTowerData)->trainerTower)
+#else
+#define TOWER_CHALLENGE_ID (TOWER_CHALLENGE_ID)
+#define TOWER_RECORDS      (TOWER_RECORDS)
+#endif
+#define TRAINER_TOWER TOWER_RECORDS[TOWER_CHALLENGE_ID]
 
 struct TrainerTowerOpponent
 {
@@ -90,12 +104,12 @@ static void HasSpokenToOwner(void);
 static void BuildEnemyParty(void);
 static s32 GetPartyMaxLevel(void);
 static void ValidateOrResetCurTrainerTowerRecord(void);
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
 static u32 GetTrainerTowerRecordTime(u32 *);
 static void SetTrainerTowerRecordTime(u32 *, u32);
 #endif //FREE_TRAINER_TOWER
 
-const u8 gText_XMinYZSec[] = _("{STR_VAR_1}MIN. {STR_VAR_2}.{STR_VAR_3}SEC.");
+const u8 gText_XMinYZSec[] = _("{STR_VAR_1}ふん　{STR_VAR_2}びょう　{STR_VAR_3}"); // ソウルフレイム: にほんごばん　ファイアレッドと　おなじ
 
 extern const u8 gText_TimeBoard[];
 
@@ -400,7 +414,7 @@ void InitTrainerTowerBattleStruct(void)
     sTrainerTowerOpponent->battleType = CURR_FLOOR.challengeType;
     sTrainerTowerOpponent->facilityClass = CURR_FLOOR.trainers[trainerId].facilityClass;
     sTrainerTowerOpponent->textColor = CURR_FLOOR.trainers[trainerId].textColor;
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     SetTrainerHillVBlankCounter(&TRAINER_TOWER.timer);
 #endif //FREE_TRAINER_TOWER
     FreeTrainerTowerDataStruct();
@@ -433,8 +447,8 @@ void GetTrainerTowerOpponentLoseText(u8 *dest, u8 opponentIdx)
 
 static void SetUpTrainerTowerDataStruct(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
-    u32 challengeType = gSaveBlock1Ptr->towerChallengeId;
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
+    u32 challengeType = TOWER_CHALLENGE_ID;
 #else
     u32 challengeType = CHALLENGE_TYPE_SINGLE;
 #endif // FREE_TRAINER_TOWER
@@ -676,7 +690,7 @@ static void TrainerTowerGetChallengeType(void)
 
 static void TrainerTowerAddFloorCleared(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     TRAINER_TOWER.floorsCleared++;
 #endif //FREE_TRAINER_TOWER
 }
@@ -684,7 +698,7 @@ static void TrainerTowerAddFloorCleared(void)
 // So the player can safely go back through defeated floors to use the Poke Center (or exit challenge)
 static void GetFloorAlreadyCleared(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     u16 mapLayoutId = gMapHeader.mapLayoutId;
     if (mapLayoutId - LAYOUT_TRAINER_TOWER_1F == TRAINER_TOWER.floorsCleared 
      && mapLayoutId - LAYOUT_TRAINER_TOWER_LOBBY <= CURR_FLOOR.floorIdx)
@@ -698,10 +712,10 @@ static void GetFloorAlreadyCleared(void)
 
 static void StartTrainerTowerChallenge(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
-    gSaveBlock1Ptr->towerChallengeId = gSpecialVar_0x8005;
-    if (gSaveBlock1Ptr->towerChallengeId >= NUM_TOWER_CHALLENGE_TYPES)
-        gSaveBlock1Ptr->towerChallengeId = 0;
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
+    TOWER_CHALLENGE_ID = gSpecialVar_0x8005;
+    if (TOWER_CHALLENGE_ID >= NUM_TOWER_CHALLENGE_TYPES)
+        TOWER_CHALLENGE_ID = 0;
     ValidateOrResetCurTrainerTowerRecord();
     TRAINER_TOWER.validated = TRUE;
     TRAINER_TOWER.floorsCleared = 0;
@@ -714,7 +728,7 @@ static void StartTrainerTowerChallenge(void)
 
 static void GetOwnerState(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     ClearTrainerHillVBlankCounter();
     gSpecialVar_Result = 0;
 
@@ -731,7 +745,7 @@ static void GetOwnerState(void)
 
 static void GiveChallengePrize(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     u16 itemId = sPrizeList[sTrainerTowerState->data.floors->prize];
 
     if (TRAINER_TOWER.receivedPrize)
@@ -755,7 +769,7 @@ static void GiveChallengePrize(void)
 
 static void CheckFinalTime(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     if (TRAINER_TOWER.checkedFinalTime)
     {
         gSpecialVar_Result = 2;
@@ -778,7 +792,7 @@ static void CheckFinalTime(void)
 
 static void TrainerTowerResumeTimer(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     if (!TRAINER_TOWER.spokeToOwner)
     {
         if (TRAINER_TOWER.timer >= TRAINER_TOWER_MAX_TIME)
@@ -791,14 +805,14 @@ static void TrainerTowerResumeTimer(void)
 
 static void TrainerTowerSetPlayerLost(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     TRAINER_TOWER.hasLost = TRUE;
 #endif //FREE_TRAINER_TOWER
 }
 
 static void GetTrainerTowerChallengeStatus(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     if (TRAINER_TOWER.hasLost)
     {
         TRAINER_TOWER.hasLost = FALSE;
@@ -836,7 +850,7 @@ static void GetTrainerTowerChallengeStatus(void)
 
 static void GetCurrentTime(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     if (TRAINER_TOWER.timer >= TRAINER_TOWER_MAX_TIME)
     {
         ClearTrainerHillVBlankCounter();
@@ -853,7 +867,7 @@ static void GetCurrentTime(void)
 
 static void ShowResultsBoard(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     u8 windowId;
     s32 i;
 
@@ -880,7 +894,7 @@ static void ShowResultsBoard(void)
 
 static void CloseResultsBoard(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     u8 windowId = VarGet(VAR_TEMP_1);
     ClearStdWindowAndFrameToTransparent(windowId, TRUE);
     RemoveWindow(windowId);
@@ -941,7 +955,7 @@ static void PlayTrainerTowerEncounterMusic(void)
 
 static void HasSpokenToOwner(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     gSpecialVar_Result = TRAINER_TOWER.spokeToOwner;
 #endif //FREE_TRAINER_TOWER
 }
@@ -950,7 +964,7 @@ static void BuildEnemyParty(void)
 {
     u16 trainerIdx = VarGet(VAR_TEMP_1);
     s32 level = GetPartyMaxLevel();
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     u8 floorIdx = TRAINER_TOWER.floorsCleared;
 #else
     u8 floorIdx = gMapHeader.mapLayoutId - LAYOUT_TRAINER_TOWER_1F;
@@ -986,6 +1000,15 @@ static void BuildEnemyParty(void)
         CreateBattleTowerMon(&gEnemyParty[0], &CURR_FLOOR.trainers[trainerIdx].mons[monIdx]);
         break;
     }
+#if IS_HNS
+    // ソウルフレイム: データの　ニックネームが　えいご（"FERALIGATR" など）なので　にほんごの　しゅぞくめいに　する
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u16 species = GetMonData(&gEnemyParty[i], MON_DATA_SPECIES);
+        if (species != SPECIES_NONE)
+            SetMonData(&gEnemyParty[i], MON_DATA_NICKNAME, GetSpeciesName(species));
+    }
+#endif
 }
 
 static s32 GetPartyMaxLevel(void)
@@ -1008,7 +1031,7 @@ static s32 GetPartyMaxLevel(void)
 
 static void ValidateOrResetCurTrainerTowerRecord(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     if (TRAINER_TOWER.unk9 != sTrainerTowerState->data.id)
     {
         TRAINER_TOWER.unk9 = sTrainerTowerState->data.id;
@@ -1020,7 +1043,7 @@ static void ValidateOrResetCurTrainerTowerRecord(void)
 
 void PrintTrainerTowerRecords(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     s32 i;
     u8 windowId = 0;
 
@@ -1031,7 +1054,7 @@ void PrintTrainerTowerRecords(void)
 
     for (i = 0; i < NUM_TOWER_CHALLENGE_TYPES; i++)
     {
-        PRINT_TOWER_TIME(GetTrainerTowerRecordTime(&gSaveBlock1Ptr->trainerTower[i].bestTime));
+        PRINT_TOWER_TIME(GetTrainerTowerRecordTime(&TOWER_RECORDS[i].bestTime));
         StringExpandPlaceholders(gStringVar4, gText_XMinYZSec);
         AddTextPrinterParameterized3(windowId, FONT_NORMAL, 0x18, 0x24 + 0x14 * i, sTextColors, 0, gTrainerTowerChallengeTypeTexts[i]);
         AddTextPrinterParameterized3(windowId, FONT_NORMAL, 0x60, 0x24 + 0x14 * i, sTextColors, 0, gStringVar4);
@@ -1043,7 +1066,7 @@ void PrintTrainerTowerRecords(void)
 #endif //FREE_TRAINER_TOWER
 }
 
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
 static u32 GetTrainerTowerRecordTime(u32 *counter)
 {
     return *counter;
@@ -1057,12 +1080,12 @@ static void SetTrainerTowerRecordTime(u32 *counter, u32 value)
 
 void ResetTrainerTowerResults(void)
 {
-#if FREE_TRAINER_TOWER == FALSE && IS_FRLG
+#if FREE_TRAINER_TOWER == FALSE && (IS_FRLG || IS_HNS)
     s32 i;
 
     for (i = 0; i < NUM_TOWER_CHALLENGE_TYPES; i++)
     {
-        SetTrainerTowerRecordTime(&gSaveBlock1Ptr->trainerTower[i].bestTime, TRAINER_TOWER_MAX_TIME);
+        SetTrainerTowerRecordTime(&TOWER_RECORDS[i].bestTime, TRAINER_TOWER_MAX_TIME);
     }
 #endif //FREE_TRAINER_TOWER
 }

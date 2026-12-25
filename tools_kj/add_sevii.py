@@ -19,11 +19,11 @@ def rd(f): return open(f).read()
 
 # ---------- フラグ ----------
 kanto = rd('tools_kj/kj_flags.txt').split()
-KEEP = re.compile(r'FLAG_(TEMP_|BADGE|KJ_|UNUSED|HIDE_MAP_NAME_POPUP|DONT_TRANSITION_MUSIC|PENDING_DAYCARE_EGG\b|RECEIVED_HM_ROCK_SMASH\b|SYS_(?!SEVII_MAP|UNLOCKED_TANOBY))')
+KEEP = re.compile(r'FLAG_(TEMP_|BADGE|KJ_|UNUSED|HIDE_MAP_NAME_POPUP|DONT_TRANSITION_MUSIC|PENDING_DAYCARE_EGG\b|RECEIVED_HM_ROCK_SMASH\b|SYS_(?!SEVII_MAP|UNLOCKED_TANOBY|PC_STORAGE_DISABLED))')
 # ↑ そだてやの　タマゴは　hns の　そだてや（C の　daycare.c）と　おなじ　フラグ。
 #   いわくだきの　フラグも　hns の　フラグ（hns の　いわくだきの　スクリプトが　みる）
 # ちずの　フラグ（C の　ちずの　プログラムも　つかう）は　なまえを　かえずに　FLAG_KJ_ へ　つなぐ
-ALIAS = re.compile(r'FLAG_(WORLD_MAP_\w+|SYS_SEVII_MAP_\w+|SYS_UNLOCKED_TANOBY_RUINS|USED_CUT_ON_RUIN_VALLEY_BRAILLE|TUTOR_(?:FRENZY_PLANT|BLAST_BURN|HYDRO_CANNON))$')
+ALIAS = re.compile(r'FLAG_(WORLD_MAP_\w+|SYS_SEVII_MAP_\w+|SYS_UNLOCKED_TANOBY_RUINS|SYS_PC_STORAGE_DISABLED|USED_CUT_ON_RUIN_VALLEY_BRAILLE|TUTOR_(?:FRENZY_PLANT|BLAST_BURN|HYDRO_CANNON))$')
 rm = rd('src/region_map.c')
 KJH = rd('include/constants/flags_kj.h')
 found = set()
@@ -38,7 +38,7 @@ fr_hdr = rd('include/constants/flags_frlg.h')
 for n in re.findall(r'\bFLAG_WORLD_MAP_\w+', rm):
     if re.search(r'(ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN)_ISLAND|MT_EMBER|TANOBY|SEVAULT|ALTERING|DOTTED|ICEFALL|LOST_CAVE|ROCKET_WAREHOUSE|TRAINER_TOWER|BERRY_FOREST|KINDLE|CAPE_BRINK|BOND|RESORT|WATER_LAB|MEADOW|MEMORIAL|OUTCAST|GREEN_PATH|WATER_PATH|RUIN_VALLEY|CANYON|PATTERN', n):
         found.add(n)
-found |= {'FLAG_SYS_SEVII_MAP_123', 'FLAG_SYS_SEVII_MAP_4567', 'FLAG_SYS_UNLOCKED_TANOBY_RUINS', 'FLAG_TUTOR_FRENZY_PLANT', 'FLAG_TUTOR_BLAST_BURN', 'FLAG_TUTOR_HYDRO_CANNON'}
+found |= {'FLAG_SYS_PC_STORAGE_DISABLED', 'FLAG_SYS_SEVII_MAP_123', 'FLAG_SYS_SEVII_MAP_4567', 'FLAG_SYS_UNLOCKED_TANOBY_RUINS', 'FLAG_TUTOR_FRENZY_PLANT', 'FLAG_TUTOR_BLAST_BURN', 'FLAG_TUTOR_HYDRO_CANNON'}
 LIST = 'tools_kj/kj_sevii_flags.txt'
 names = rd(LIST).split() if os.path.exists(LIST) else []
 names += sorted(found - set(names))
@@ -75,10 +75,10 @@ VLIST = 'tools_kj/kj_sevii_vars.txt'
 vnames = rd(VLIST).split() if os.path.exists(VLIST) else []
 vnames += [v for v in found if v not in vnames]
 open(VLIST, 'w').write('\n'.join(vnames) + '\n')
-assert len(vnames) <= 24
+assert len(vnames) <= 48
 vh = ['#ifndef GUARD_CONSTANTS_VARS_KJ_SEVII_H', '#define GUARD_CONSTANTS_VARS_KJ_SEVII_H',
       '// ソウルフレイム: ナナシマの　へんすう（tools_kj/add_sevii.py で作成。手で直さない）',
-      '// セーブの　SaveBlock3 の　kjSeviiVars に　はいる', '#define KJ_SEVII_VARS_START 0x4100', '#define KJ_SEVII_VARS_COUNT 24']
+      '// セーブの　SaveBlock3 の　kjSeviiVars に　はいる（v1.2.4〜 48こ。C だけが　つかう　ファイアレッドの　へんすうも　ここ）', '#define KJ_SEVII_VARS_START 0x4100', '#define KJ_SEVII_VARS_COUNT 48']
 for i, v in enumerate(vnames): vh.append(f'#undef {v}\n#define {v} 0x{0x4100 + i:X}')
 vh += ['#endif', '']
 open('include/constants/vars_kj_sevii.h', 'w').write('\n'.join(vh))

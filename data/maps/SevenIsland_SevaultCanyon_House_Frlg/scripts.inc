@@ -81,25 +81,23 @@ SevenIsland_SevaultCanyon_House_EventScript_Chansey::
 	end
 
 SevenIsland_SevaultCanyon_House_Text_ChanseyDanceJoinIn::
-	.string "おどれ　おどれ！\n"
-	.string "ラッキー　おどり！\p"
-	.string "あなたも　いっしょに！\n"
-	.string "おどれ　おどれ！$"
+	.string "おどって　おどって\n"
+	.string "ラッキーダンス！\p"
+	.string "はい　おどって　おどって！$"
 
 SevenIsland_SevaultCanyon_House_Text_WouldYouLikeToDance::
-	.string "いっしょに　おどる？$"
+	.string "おどりますか？$"
 
 SevenIsland_SevaultCanyon_House_Text_ComeOnDance::
-	.string "さあ　おどって！$"
+	.string "おどれよ！$"
 
 SevenIsland_SevaultCanyon_House_Text_DancedChanseyDance::
 	.string "{PLAYER}は\n"
-	.string "ラッキー　おどりを　おどった！$"
+	.string "ラッキーダンスを　おどった！$"
 
 SevenIsland_SevaultCanyon_House_Text_YoureAllChipperNow::
-	.string "あははははは！\p"
-	.string "ほら　すっかり\n"
-	.string "げんきに　なったでしょ！\l"
+	.string "あっはっはっはっは\p"
+	.string "はい　げんきに　なったね\n"
 	.string "ラッキー！$"
 
 SevenIsland_SevaultCanyon_House_Text_Chansey::

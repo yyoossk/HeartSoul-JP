@@ -106,20 +106,16 @@ OneIsland_EventScript_PokemonNetCenterSign::
 	end
 
 OneIsland_Text_BillLetsGoSeeCelio::
-	.string "マサキ“さあ　ついたで！\n"
-	.string "ここが　１のしま　や\p"
-	.string "この　あたりには　しまが\n"
-	.string "いくつも　あって\l"
-	.string "ここは　その　ひとつ　なんや\p"
-	.string "わいの　ともだちの　ニシキが\n"
-	.string "むかえの　ふねを　よこして\l"
-	.string "くれたんや\p"
-	.string "あいつ　ひとりで　しまの\n"
-	.string "パソコンの　ネットワークを\l"
-	.string "まかされとるんや\p"
-	.string "…て　なんで　いま　そんな\n"
-	.string "はなし　しとんのや？\l"
-	.string "とにかく　ニシキに　あいに　いこ！$"
+	.string "マサキ“ここが　１のしまや！\p"
+	.string "このへんには　いくつか\n"
+	.string "しまが　あるんやけど\l"
+	.string "まあ　そのなかの　ひとつや\p"
+	.string "きょう　ふねを　よこしたのは\n"
+	.string "しまの　パソコンつうしんを\l"
+	.string "ひとりで　かんりしとる\l"
+	.string "ニシキ　っちゅう　やつや！\p"
+	.string "…ここで　いってても　しゃーない\n"
+	.string "まずは　ニシキに　あいに　いこか！$"
 
 Text_WhereDoYouWantToSail::
 	.string "おつかれさん！\n"

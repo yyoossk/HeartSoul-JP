@@ -191,71 +191,63 @@ FourIsland_IcefallCave_Back_EventScript_Lorelei::
 	end
 
 FourIsland_IcefallCave_Back_Text_LoreleiKeepHandsOffMons::
-	.string "カンナ“どうくつの　ポケモンに\n"
-	.string "きたない　てを　ださないで！\p"
-	.string "いう　ことを　きかないなら\n"
-	.string "わたしが　あいてに　なるわよ！$"
+	.string "カンナ“ここの　どうくつの\n"
+	.string "ポケモンに　てを　だしたら\l"
+	.string "ただじゃ　おかないわよッ！$"
 
 FourIsland_IcefallCave_Back_Text_ShutItLadyLeaveUsBe::
-	.string "うるせえな　ねえちゃん\n"
-	.string "ほっといて　くれよ\p"
-	.string "メガネが　くもっちまうぜ！$"
+	.string "うるせえ　メガネの\n"
+	.string "ねえちゃんだな\l"
+	.string "おれらの　じゃま　すんな！$"
 
 FourIsland_IcefallCave_Back_Text_LoreleiPlayerHelpMeKickPoachersOut::
-	.string "カンナ“{PLAYER}！？\n"
-	.string "どうして　ここに？\p"
-	.string "いいえ　はなしは　あとね\n"
-	.string "いまは　てを　かして\p"
-	.string "この　みつりょうしゃたちを\n"
-	.string "おいだすのを　てつだって\p"
-	.string "ここで　ポケモンを\n"
-	.string "つかまえては　うって\l"
-	.string "いるのよ！\p"
-	.string "じゅんびは　いい？\n"
-	.string "あっちを　おねがい！$"
+	.string "カンナ“{PLAYER}…！\n"
+	.string "なぜ　ここに？\l"
+	.string "いえ　はなしは　あとよ\p"
+	.string "わたしと　いっしょに\n"
+	.string "こいつらを　たおして　ちょうだい\p"
+	.string "しまの　ポケモンを　つかまえて\n"
+	.string "うりさばく　ひどい　やつらよ！\p"
+	.string "いいわね？\n"
+	.string "あなたは　そいつを　おねがい！$"
 
 FourIsland_IcefallCave_Back_Text_GruntIntro::
-	.string "な　なんだと！？\p"
+	.string "な　なんだよ！\p"
 	.string "つかまえた　ポケモンを\n"
-	.string "どうしようと　おれたちの\l"
-	.string "かって　だろうが！$"
+	.string "どうしようと　かってだろ！$"
 
 FourIsland_IcefallCave_Back_Text_GruntDefeat::
-	.string "こんな　はずじゃ…！$"
+	.string "こんな　はずじゃ…$"
 
 FourIsland_IcefallCave_Back_Text_LoreleiWhereHaveYouTakenMons::
-	.string "カンナ“ふん\n"
-	.string "なさけない　ほど　よわいわね\p"
-	.string "あなた！\n"
-	.string "いいなさい！\p"
-	.string "つかまえた　ポケモンを\n"
-	.string "どこへ　つれて　いったの？\p"
-	.string "あなたたちの　なかまごと\n"
-	.string "つぶして　あげるわ！$"
+	.string "カンナ“はんッ\n"
+	.string "だらしない　わね！\p"
+	.string "あんたたち　おしえなさい！\n"
+	.string "ポケモン　たちは\l"
+	.string "どこに　とじこめて　いるのッ？\p"
+	.string "ぶっつぶして　やるわ！$"
 
 FourIsland_IcefallCave_Back_Text_NotTellingYouThat::
-	.string "い　いえるか　そんなこと！$"
+	.string "そ　そんなの\n"
+	.string "おしえる　わけ　ねえだろ！$"
 
 FourIsland_IcefallCave_Back_Text_LoreleiWellDeepFreezeYou::
-	.string "カンナ“はかないなら\n"
-	.string "こおりづけに　するわよ\p"
-	.string "わたしの　ラプラスは\n"
-	.string "なかまに　ひどい　ことを\l"
-	.string "されて　おこって　いるの\p"
-	.string "いけ　ラプラス！\n"
-	.string "れいとうビーム…$"
+	.string "カンナ“いわない　なら\n"
+	.string "こおりづけに　なるわよ…！\p"
+	.string "なかまを　いじめられて\n"
+	.string "この　わたしの　ラプラスも\l"
+	.string "おこって　いるわ\p"
+	.string "いきなさい！\n"
+	.string "ラプラス　れいとうビー…$"
 
 FourIsland_IcefallCave_Back_Text_OkayRocketWareHouseFiveIsland::
-	.string "ひえええ！　わかった！\n"
-	.string "いう！　いうよ！\p"
-	.string "ポケモンは　５のしまの\n"
-	.string "ロケットだんの　そうこだ！\p"
-	.string "ほら　いったぞ！\n"
-	.string "おれたちは　かえるからな！\p"
-	.string "…だが　ロケットだんの\n"
-	.string "そうこには　はいれっこ\l"
-	.string "ないぜ！\p"
-	.string "へへへへへ！$"
+	.string "わッわーッ！　わかった！\n"
+	.string "ポケモンは　５のしまの　そうこだ！\l"
+	.string "も　もう　おしえて　やったから\l"
+	.string "おれら　かえるぜ！\p"
+	.string "…そうこに　はいれるか\n"
+	.string "どうかは　わかんねえ　けどな！\l"
+	.string "へっへっへっへ$"
 
 FourIsland_IcefallCave_Back_Text_ThankYouThisIsAwful::
 	.string "{PLAYER}　ありがとう\n"

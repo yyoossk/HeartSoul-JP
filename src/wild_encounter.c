@@ -384,6 +384,48 @@ static u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIn
     }
 }
 
+#if IS_HNS
+// ソウルフレイム: ナナシマの　アスカナいせきの　へや（ファイアレッドと　おなじ）
+//  へやごとに　でる　アンノーンの　もじが　きまって　いる。しかけを　とくまでは　やせいの　ポケモンは　でない
+static const u8 sKjTanobyUnownLetters[][LAND_WILD_COUNT] = {
+  //  A   A   A   A   A   A   A   A   A   A   A   ?
+    { 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 27},
+  //  C   C   C   D   D   D   H   H   H   U   U   O
+    { 2,  2,  2,  3,  3,  3,  7,  7,  7, 20, 20, 14},
+  //  N   N   N   N   S   S   S   S   I   I   E   E
+    {13, 13, 13, 13, 18, 18, 18, 18,  8,  8,  4,  4},
+  //  P   P   L   L   J   J   R   R   R   Q   Q   Q
+    {15, 15, 11, 11,  9,  9, 17, 17, 17, 16, 16, 16},
+  //  Y   Y   T   T   G   G   G   F   F   F   K   K
+    {24, 24, 19, 19,  6,  6,  6,  5,  5,  5, 10, 10},
+  //  V   V   V   W   W   W   X   X   M   M   B   B
+    {21, 21, 21, 22, 22, 22, 23, 23, 12, 12,  1,  1},
+  //  Z   Z   Z   Z   Z   Z   Z   Z   Z   Z   Z   !
+    {25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 26},
+};
+
+static const u16 sKjTanobyChambers[] = {
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER,
+    MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER,
+};
+
+static s32 KjGetTanobyChamber(void)
+{
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    for (u32 i = 0; i < ARRAY_COUNT(sKjTanobyChambers); i++)
+    {
+        if (sKjTanobyChambers[i] == map)
+            return i;
+    }
+    return -1;
+}
+#endif
+
 u16 GetCurrentMapWildMonHeaderId(void)
 {
     u16 i;
@@ -397,6 +439,10 @@ u16 GetCurrentMapWildMonHeaderId(void)
         if (gWildMonHeaders[i].mapGroup == gSaveBlock1Ptr->location.mapGroup &&
             gWildMonHeaders[i].mapNum == gSaveBlock1Ptr->location.mapNum)
         {
+#if IS_HNS
+            if (KjGetTanobyChamber() >= 0 && !FlagGet(FLAG_SYS_UNLOCKED_TANOBY_RUINS))
+                break;
+#endif
             if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ALTERING_CAVE) &&
                 gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ALTERING_CAVE))
             {
@@ -664,6 +710,17 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum 
         #if RANDOMIZER_AVAILABLE == TRUE
         species = RandomizeWildEncounter(species, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, area, wildMonIndex);
         #endif
+    #if IS_HNS
+        if (species == SPECIES_UNOWN && area == WILD_AREA_LAND && KjGetTanobyChamber() >= 0 && wildMonIndex < LAND_WILD_COUNT)
+        {
+            ZeroEnemyPartyMons();
+            u8 letter = sKjTanobyUnownLetters[KjGetTanobyChamber()][wildMonIndex];
+            u32 personality = GetMonPersonality(species, MON_GENDER_RANDOM, PickWildMonNature(species), letter + 1);
+            CreateMonWithIVs(&gEnemyParty[0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
+            GiveMonInitialMoveset(&gEnemyParty[0]);
+            return TRUE;
+        }
+    #endif
         CreateWildMon(species, level);
     }
     return TRUE;

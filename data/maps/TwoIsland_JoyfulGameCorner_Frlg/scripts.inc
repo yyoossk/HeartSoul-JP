@@ -189,53 +189,47 @@ TwoIsland_JoyfulGameCorner_EventScript_Lostelle::
 	end
 
 TwoIsland_JoyfulGameCorner_Text_WhereHasLostelleGottenTo::
-	.string "マヨの　やつ\n"
-	.string "きょうは　どこに　いったんだ？\p"
-	.string "いつも　この　くらいの　じかんに\n"
-	.string "おべんとう　もって　くるんだが…$"
+	.string "なんだ　マヨのやつ　きょうは\n"
+	.string "どうした　ってんだ？\p"
+	.string "まいにち　この　じかんには\n"
+	.string "べんとうを　もって　くるのに…$"
 
 TwoIsland_JoyfulGameCorner_Text_PleaseHelpFindLostelle::
-	.string "ん？　そこの　きみ！\n"
-	.string "マヨの　ともだちか？\p"
-	.string "マヨを　みなかったか？\n"
-	.string "どこに　いるか　わからんのだ\l"
-	.string "とっくに　きてる　はずなのに\p"
-	.string "マヨは　かわいいからな\n"
-	.string "わしに　にて…\l"
-	.string "もしも　だれかが…\p"
-	.string "マヨの　みに　なにか\n"
-	.string "あったら　どうしよう！\p"
-	.string "たのむ！　マヨを　さがして　くれ！\n"
-	.string "３のしまを　さがして　くれ！$"
+	.string "ん　あんた！\n"
+	.string "マヨの　ともだちかい？\p"
+	.string "なあ　マヨを　みなかった　かい？\n"
+	.string "どこへ　いっちまったんだか\l"
+	.string "ぜんぜん　こねえんだよ！\p"
+	.string "マヨは　わしに　にて　かわいいから\n"
+	.string "あぶないめに　あってたら……！\p"
+	.string "あんたさ！　わりいが\n"
+	.string "３のしま　まで　いって\l"
+	.string "みて　きて　くれよ！$"
 
 TwoIsland_JoyfulGameCorner_Text_IsThisOnlyThreeIsland::
-	.string "はあ？　なんだ\n"
-	.string "この　ゲームコーナー\l"
-	.string "しけてんなあ\p"
-	.string "あいつら…\p"
-	.string "しまで　まってるって\n"
-	.string "いってたのに　どこ　いったんだ？\p"
-	.string "おい　おまえ！\n"
-	.string "このへんの　３のしまって\l"
-	.string "ここ　だけか？$"
+	.string "なんだあ？\n"
+	.string "この　シケた　ゲームコーナーは？\p"
+	.string "あいつら\n"
+	.string "しまで　まってる　とかいって\l"
+	.string "だれも　いねー　じゃねーか！\p"
+	.string "オイ　おっさん！\n"
+	.string "３のしまって　ここだけ　かよ？$"
 
 TwoIsland_JoyfulGameCorner_Text_ThisIsTwoIslandMoveIt::
-	.string "ねぼけるのも　たいがいに\n"
-	.string "しやがれ　この　チンピラが！\p"
-	.string "ここは　２のしま　だ！\p"
-	.string "さっさと　きたねえ　バイクを\n"
-	.string "どけて　でていけ！$"
+	.string "ねぼけた　こと\n"
+	.string "いってんじゃねえ　わかぞう！\l"
+	.string "ここは　２のしま　だよ！\p"
+	.string "ほら　バイクで\n"
+	.string "はいって　くんなよ！$"
 
 TwoIsland_JoyfulGameCorner_Text_TheseIslandsAreConfusing::
-	.string "ん…\n"
-	.string "あ　ああ　そういう　ことか\p"
-	.string "ちッ…\n"
-	.string "ややこしい　しま　だぜ…$"
+	.string "え…\n"
+	.string "あ　ああ　そうかよ\p"
+	.string "ちッ　わかりづれえ　しまだな$"
 
 TwoIsland_JoyfulGameCorner_Text_PunkScuffedUpMyFloor::
-	.string "みてくれよ　これ\n"
-	.string "あの　チンピラ　ゆかを\l"
-	.string "キズだらけに　しやがった$"
+	.string "あーあー　もう\n"
+	.string "ゆかが　よごれちまったよ$"
 
 TwoIsland_JoyfulGameCorner_Text_PleaseGoToThreeIsland::
 	.string "あんた！　わりいが\n"
@@ -264,7 +258,7 @@ TwoIsland_JoyfulGameCorner_Text_YouRescuedLostelle::
 
 TwoIsland_JoyfulGameCorner_Text_LostelleItsOkayDaddy::
 	.string "マヨ“いいよ　とうちゃん\n"
-	.string "だって　{PLAYER}と\l"
+	.string "だって　{STR_VAR_1}と\l"
 	.string "おともだちに　なれたもん！$"
 
 TwoIsland_JoyfulGameCorner_Text_ThisIsForMe::

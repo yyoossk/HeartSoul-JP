@@ -62,20 +62,17 @@ FiveIsland_LostCave_Room10_Movement_SelphyApproach::
 	step_end
 
 FiveIsland_LostCave_Room10_Text_SelphyIntro::
-	.string "な　なにを　なさる\n"
-	.string "おつもり　ですの？$"
+	.string "わ　わたくしを\n"
+	.string "どう　なさる　おつもり？$"
 
 FiveIsland_LostCave_Room10_Text_SelphyDefeat::
-	.string "まあ…　わたくしを\n"
-	.string "いじめに　きたのかと\l"
-	.string "おもいましたわ$"
+	.string "あ…\n"
+	.string "へんな　かた　では　なかったのね$"
 
 FiveIsland_LostCave_Room10_Text_MayIAskYouToTakeMeHome::
-	.string "あなたが　きて　くださって\n"
-	.string "ほんとうに　よかったわ\p"
-	.string "わたくし　あるくのに\n"
-	.string "あきて　しまって\l"
-	.string "つかれて　しまいましたの\p"
-	.string "ここから　おうちまで\n"
-	.string "つれて　かえって　いただける？$"
+	.string "あなたが　いらして　よかったわ！\n"
+	.string "おさんぽにも　あきたし\l"
+	.string "わたくし　つかれて　いたの\p"
+	.string "つれて　かえって\n"
+	.string "くださらない？$"
 

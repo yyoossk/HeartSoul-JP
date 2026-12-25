@@ -224,43 +224,42 @@ TrainerTower_Lobby_EventScript_BaldingMan::
 
 TrainerTower_Lobby_Text_WelcomeToTrainerTower::
 	.string "こんにちは！\p"
-	.string "せかいじゅうから　トレーナーが\n"
-	.string "あつまる　トレーナータワーへ\l"
-	.string "ようこそ！$"
+	.string "トレーナーさんたちが　あつまる\n"
+	.string "トレーナータワーです！$"
 
 TrainerTower_Lobby_Text_TrainersUpToFloorNum::
-	.string "せかいじゅうの　トレーナーが\n"
-	.string "ここに　あつまって\l"
-	.string "しょうぶ　して　います\p"
-	.string "ええと…\p"
-	.string "いまは　{STR_VAR_1}かいまで\n"
-	.string "トレーナーが　います$"
+	.string "こちらには　いろんな　ところから\n"
+	.string "トレーナーさんたちが　あつまります\p"
+	.string "いまは……\p"
+	.string "{STR_VAR_1}かい　までしか\n"
+	.string "いない　みたいです$"
 
 TrainerTower_Lobby_Text_TrainersUpEighthFloor::
-	.string "８かいまで\n"
-	.string "トレーナーが　ちょうせんを\l"
-	.string "まって　います$"
+	.string "こちらには　いろんな　ところから\n"
+	.string "トレーナーさんたちが　やってきます\p"
+	.string "いまは……\p"
+	.string "ぜんぶ　へやが　うまってる\n"
+	.string "みたいです！$"
 
 TrainerTower_Lobby_Text_LikeToChallengeTrainers::
-	.string "まって　いる　トレーナーに\n"
-	.string "ちょうせん　しますか？$"
+	.string "トレーナーさんたちと\n"
+	.string "しょうぶ　しますか？$"
 
 TrainerTower_Lobby_Text_StartClockGetSetGo::
-	.string "では　タイムを　はかり　はじめます\n"
-	.string "ぜんりょくで　がんばって　ください\p"
-	.string "いちに　ついて…\p"
-	.string "よーい…\p"
-	.string "スタート！$"
+	.string "それでは　じかんを　はかりますので\n"
+	.string "がんばってくださいね！\n"
+	.string "いちについて…………………\p"
+	.string "ようい……\p"
+	.string "ドン！！$"
 
 TrainerTower_Lobby_Text_PleaseVisitUsAgain::
-	.string "また　おこし　ください！$"
+	.string "また　おこしくださいね！$"
 
 TrainerTower_Lobby_Text_TooBadComeBackTryAgain::
-	.string "ざんねん　でした\p"
-	.string "でも　すばらしい　たたかい\n"
-	.string "ぶり　だったと　おもいます\p"
-	.string "また　ちょうせん　しに\n"
-	.string "きて　くださいね！$"
+	.string "ざんねん　でしたね！\p"
+	.string "とっても　いい　しょうぶ\n"
+	.string "だったと　おもいます\p"
+	.string "また　きてくださいね！$"
 
 TrainerTower_Lobby_Text_GiveItYourBest::
 	.string "がんばってくださいね！$"

@@ -51,29 +51,26 @@ ThreeIsland_DunsparceTunnel_EventScript_ProspectorAlreadyGaveNugget::
 	end
 
 ThreeIsland_DunsparceTunnel_Text_ProspectingForGold::
-	.string "よう！\n"
-	.string "げんきか？\p"
-	.string "ここで　なにを　してるかって？\n"
-	.string "きんを　さがしてるのさ！\p"
-	.string "おおがねもちに　なったら\n"
-	.string "カントーに　いえを　かうんだ$"
+	.string "やあやあ　こんにちは！\n"
+	.string "なに　して　いるかって？\l"
+	.string "きんを　ほって　いるのさ！\p"
+	.string "きんが　いっぱい　でたら\n"
+	.string "カントーに　マイホームを　かうぞ！$"
 
 ThreeIsland_DunsparceTunnel_Text_StruckGoldThisIsForYou::
-	.string "よう！　げんきか？\n"
-	.string "きいたか？　きんを　ほりあてたぞ！\p"
-	.string "おれが　きんを　さがしてたの\n"
-	.string "おぼえてて　くれたよな？\p"
-	.string "おれが　どれだけ　うれしいか\n"
-	.string "そうぞうも　つかないだろ\p"
-	.string "だから　わけて　やる！\n"
-	.string "これは　きみに　だ！$"
+	.string "やあやあ　よく　きたね！\n"
+	.string "おかげさまで　きんが　でたよ！\p"
+	.string "おじさんが　きんを　ほってたこと\n"
+	.string "おぼえて　いて　くれたんだね\l"
+	.string "おじさん　すごく　うれしいよ！\p"
+	.string "これ　きみに　あげよう！$"
 
 ThreeIsland_DunsparceTunnel_Text_ThatsANugget::
-	.string "それは　きんのたま　だ！\p"
-	.string "ありがたい　ことばは\n"
-	.string "いえないから　それで　かんべんな！$"
+	.string "それは　おじさんの　きんのたま！\n"
+	.string "ゆうこうに　かつようして　くれ！\l"
+	.string "おじさんの　きんのたま　だからね！$"
 
 ThreeIsland_DunsparceTunnel_Text_WhoopsBagCrammedFull::
-	.string "おっと　バッグが　いっぱいだな\n"
-	.string "また　あとで　わたすよ$"
+	.string "おっと　にもつが　いっぱいだね\n"
+	.string "また　あとで　あげよう！$"
 

@@ -14,9 +14,9 @@ ThreeIsland_House1_EventScript_DisplayCase::
 	end
 
 ThreeIsland_House1_Text_YoureAlwaysSoCool::
-	.string "マヨ“わー　{PLAYER}だ\n"
+	.string "マヨ“わー　{STR_VAR_1}だ\n"
 	.string "いっつも　かっこいいねえ\p"
-	.string "いつか　{PLAYER}　にも\n"
+	.string "いつか　{STR_VAR_1}　にも\n"
 	.string "おべんとう　つくって　あげる！$"
 
 ThreeIsland_House1_Text_RareRocksGemsDisplayed::
