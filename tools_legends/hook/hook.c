@@ -44,6 +44,12 @@ static void tinydraw(s32 x,s32 y,const u8 *s,u32 col,u32 w,u32 h,u32 *buf)
     for(;*s;s++)
     {
         u32 c=*s;s32 r,i;
+        if(c==0x0F&&s[1])
+        {
+            c=*++s;
+            for(r=0;r<7;r++){u32 b=tWb[c*7+r];s32 yy=y-1+r;if((u32)yy<h)for(i=0;b;i++,b>>=1)if(b&1){s32 xx=x+i;if((u32)xx<w*8){u32 *p=buf+((yy>>3)*w+(xx>>3))*8+(yy&7);u32 q=(xx&7)*4;*p=(*p&~(15u<<q))|(col<<q);}}}
+            x+=tWu[c]*4;continue;
+        }
         if(tGlw[c])
         {
             for(r=0;r<7;r++){u32 b=tGl[c*8+r];s32 yy=y-1+r;
@@ -60,7 +66,8 @@ static void tinydraw(s32 x,s32 y,const u8 *s,u32 col,u32 w,u32 h,u32 *buf)
 }
 __attribute__((used)) void TinyA(s32 x,s32 y,const u8 *s,u32 col){tinydraw(x,y,s,col,*(u32*)0x3002614,*(u32*)0x3002618,*(u32**)0x3002610);}
 __attribute__((used)) void TinyB(s32 x,s32 y,const u8 *s,u32 col){tinydraw(x,y,s,col,*(u32*)0x3001920,*(u32*)0x3001924,*(u32**)0x3001928);}
-__attribute__((used)) u32 TinyLen(const u8 *s){u32 n=0;if(tGlw[s[-1]])n=1;for(;*s;s++)n+=tGlw[*s]?2:1;return n;}
+static u32 units(const u8 *s){u32 n=0;for(;*s;s++){if(*s==0x0F&&s[1]){s++;n+=tWu[*s];}else n+=tGlw[*s]?2:1;}return n;}
+__attribute__((used)) u32 TinyLen(const u8 *s){return units(s-1)-1;}
 __attribute__((used)) void TinyEnc(u8 *d,const u8 *s,u32 n)
 {
     const u8 *t=tG2B;u32 i=0;

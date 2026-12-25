@@ -120,7 +120,7 @@ import re as _re
 FD=set()
 for l in open('hud.txt',encoding='utf8').read().split('\n'):
     if not l:continue
-    a,s=l.split('|',1);a=int(a,16);e=M.find(b'\0',a);b=tiny.enc(s);assert len(b)<=e-a,l
+    a,s=l.split('|',1);a=int(a,16);e=M.find(b'\0',a);b=tiny.enc(s) if a not in tiny.WORDS else bytes([tiny.ESC,tiny.WID[tiny.WORDS[a]]]);assert len(b)<=e-a,l
     # 途中から参照される文字列は後ろをそのまま残す
     ins=[v for v in range(a+1,e) if refs(M,0x8000000+v)] if e-a>5 else []
     ins=[v for v in ins if v in(0x127c764,0x127c7cc,0x127c91c)]
@@ -205,3 +205,21 @@ _t=enc('どんな　ちょうせんを　する')[:-1];_i=R.find(_t);_e=R.find(b
 _b=bytes(R[_i:_e]);print('ask',hex(_i),_b.hex(),[hex(x) for x in refs(bytes(R),0x8000000+_i)])
 _v=alloc(_b.replace(b'\xac\xfb',b'\xac'+b'\0'*9+b'\xfb',1)+b'\xff',1)
 for r in refs(bytes(R),0x8000000+_i):R[r:r+4]=struct.pack('<I',_v+0x8000000)
+
+# ---- タイトル画面のロゴ
+import title
+_c,_d,_m=title.build(M)
+assert len(_d)%4==0
+for lit,src in((0x2d20b0,0x1135b6c),(0x2d21fc,0x1140aec)):
+    v=alloc(M[src:src+602*64]+_d,4)
+    for r in refs(M,0x8000000+src):R[r:r+4]=struct.pack('<I',v+0x8000000)
+R[0x2d2b50:0x2d2b54]=struct.pack('<I',0x80000000|(602*64+len(_d))//2)
+v=alloc(_m,4)
+for r in refs(M,0x910796c-0x70000):R[r:r+4]=struct.pack('<I',v+0x8000000)
+for pb in(0x113576c,0x113596c):
+    for i,k in enumerate(_c):struct.pack_into('<H',R,pb+2*(186+i),k)
+
+# にげる・バッグの見出し・ずかんの進化の字の位置
+p16(0x1e802a,'d820','d220')
+assert bytes(R[0x1d8cd4:0x1d8cd8])==b'BAG\0';R[0x1d8cd4:0x1d8cd7]=tiny.enc('バッグ')
+p16(0x32a794,'00210020','0920c046');R[0x32a798:0x32a79c]=bytes.fromhex('c046c046')

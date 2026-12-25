@@ -11,7 +11,7 @@ HuyMai0509 さんの HnS Legends（ソース非公開）の ROM に、このリ�
 - 小さい字のかな：`dl/mk` に https://github.com/Tamakichi/Arduino-misakiUTF16（美咲フォント）
 
 ## 作り方
-`python3 tools/build.py` で `out/jp.gba` ができる（今回の版は CRC F9CD3DEC）。
+`python3 tools/build.py` で `out/jp.gba` ができる（今回の版は CRC B006071D）。
 パッチは `python3 tools_hns/bps.py 日本版ROM out/jp.gba 出力.bps`。
 
 ## 訳のファイル
@@ -20,6 +20,7 @@ HuyMai0509 さんの HnS Legends（ソース非公開）の ROM に、このリ�
 - `hud.txt`：マップ上のバトルの小さい字
 - `hook/hook.c`：名前入力・字の幅・小さい字のかなを描く処理
 - `tools/code.py`：プログラムの書きかえ
+- `tools/title.py`：タイトル画面のロゴ
 
 ## 確認
 `tools/t*.py` が画面の確認用（mGBA のハーネスは `tools_hns/harness`）。

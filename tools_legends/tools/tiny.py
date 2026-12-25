@@ -18,6 +18,30 @@ def enc(s):
         else:
             assert ord(c)<128 and ord(c) in ASC,(c,s);o.append(ord(c))
     return bytes(o)
+WORDS={0x127c864:'ﾉｰﾏﾙ',0x127c868:'ｶｸﾄｳ',0x127c86c:'ﾋｺｳ',0x127c870:'ｼﾞﾒﾝ',0x127c874:'ｲﾜ',0x127c878:'ﾑｼ',0x127c87c:'ｺﾞｰｽﾄ',0x127c880:'ﾊｶﾞﾈ',0x127c884:'ﾎﾉｵ',0x127c888:'ﾐｽﾞ',0x127c88c:'ｸｻ',0x127c890:'ﾃﾞﾝｷ',0x127c894:'ｴｽﾊﾟｰ',0x127c898:'ｺｵﾘ',0x127c89c:'ﾄﾞﾗｺﾞﾝ',0x127c8a0:'ｱｸ',0x127c8a4:'ﾌｪｱﾘｰ',
+0x127c1bc:'ﾄﾞｸ',0x127c1c0:'ﾏﾋ',0x127c1c4:'ﾔｹﾄﾞ',0x127c1c8:'ﾈﾑﾘ',0x127c1cc:'ｺｵﾘ',0x127c1d0:'ｼﾓﾔｹ',0x127c4ac:'ｹｲｹﾝ',
+0x127c1a0:'ｺｳｹﾞｷ',0x127c1a4:'ﾎﾞｳｷﾞｮ',0x127c1a8:'ｽﾊﾞﾔｻ',0x127c1ac:'ﾄｸｺｳ',0x127c1b0:'ﾄｸﾎﾞｳ',0x127c1b4:'ﾒｲﾁｭｳ',0x127c1b8:'ｶｲﾋ'}
+PR=()
+ESC=0x0F
+def words(f,ft):
+    U=[0];B=[0]*7;r={}
+    for w in sorted(set(WORDS.values())):
+        rows=[0]*7;x=0
+        for c in w:
+            i=ft.index(ord(c));g=[v>>4 for v in f[i*7:i*7+7]]
+            if c=='ﾙ':g=[0b1010,0b1010,0b1010,0b1010,0b1010,0b1011,0b1010]
+            o=0
+            for v in g:o|=v
+            l=next(k for k in range(4) if o&(8>>k));e=max(k for k in range(4) if o&(8>>k))
+            if c in 'ﾞﾟ' and x:x-=1
+            for y in range(7):
+                for k in range(l,e+1):
+                    if g[y]&(8>>k):rows[y]|=1<<(x+k-l)
+            x+=e-l+(1 if c in 'ﾞﾟ' or (c=='ｰ' and w=='ｺﾞｰｽﾄ') else 2)
+        P=x if w[-1] in 'ﾞﾟ' else x-1
+        if w in PR:print(w,P)
+        U.append((P+3)//4);B+=rows;r[w]=len(U)-1;assert P<=24
+    return U,B,r
 def tables(M):
     t=open('/home/claude/w/dl/mk/src/misakiUTF16FontData.h',encoding='utf8').read()
     f=[int(x,16) for x in re.findall(r'0x([0-9a-fA-F]{2})\b',t.split('uint8_t fdata[]')[-1].split('uint16_t ftable[]')[0])]
@@ -47,11 +71,12 @@ def tables(M):
     while M[sq+i]:x.append(M[sq+i]);i+=1
     for i,c in enumerate(x):
         s2[c]=struct.unpack_from('<H',M,sp+2*i)[0]
+    U,B,r=words(f,ft);global WID;WID=r;print({w:U[i] for w,i in r.items()})
     print('fclen',list(fc),'same',[chr(c) for c in range(128) if sm[c]!=s2[c]])
     for c in range(128):
         if not sm[c]:sm[c]=s2[c]
     d=lambda n,v,ty='u8':'static const %s %s[]={%s};\n'%(ty,n,','.join(map(str,v)))
-    return d('tG2B',g2b)+d('tG2A',a)+d('tB2G',b2g)+d('tGl',gl)+d('tGlw',[int(c in E_.values()) for c in range(256)])+d('tSm',sm,'u16')+d('tFc',fc)
+    return d('tG2B',g2b)+d('tG2A',a)+d('tB2G',b2g)+d('tGl',gl)+d('tGlw',[int(c in E_.values()) for c in range(256)])+d('tSm',sm,'u16')+d('tFc',fc)+d('tWu',U)+d('tWb',B,'u32')
 if __name__=='__main__':
     import sys;M=open('/home/claude/w/out/m9.gba','rb').read();tables(M);print(len(free),len(CODE))
     from capstone import *
