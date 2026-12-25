@@ -3,7 +3,7 @@
 import sys, re, base64, os
 IMG, FEAT, BUG, OUT = sys.argv[1:5]
 CRC_PATCHED = os.environ.get('CRC_PATCHED', '2561EA9F')
-VER = os.environ.get('VER', 'v1.0.0')
+VER = os.environ.get('VER', 'v1.1.0')
 NAME = 'ポケットモンスター トライ ' + VER
 
 # 色：色ちがいの レックウザ（くろ・きいろ・あか）
@@ -173,7 +173,11 @@ H.append(f'<div style="border:2px solid {GOLD};border-radius:6px;padding:10px 14
 H.append(h2('パッチ後のROMの確認用の値'))
 H.append(f'<table style="border-collapse:collapse;margin:0.5em 0 1em;font-size:95%;">{TH}<th style="padding:6px 4px;border:1px solid #ccc;">パッチ</th><th style="padding:6px 4px;border:1px solid #ccc;">パッチ後のROMのCRC32</th></tr><tr>{TD}{NAME}.bps</td>{TD}<code>{CRC_PATCHED}</code></td></tr></table>\n')
 H.append(h2('更新履歴'))
-H.append(ul([f'<b>{VER}</b>（2026年12月24日）：公開']))
+H.append(ul(['<b>v1.1.0</b>（2026年12月25日）<br />・ホウエンのトレーナーも、勝ったあとにポケギアに電話番号を登録できるようにしました（電話・再戦もできます）<br />'
+  '・不具合修正：ホウエンのジムバッジでは、ひでんわざ（いあいぎり など）が使えず、レポートの「バッジ」の数も 00 のままでした（カントーのバッジも同じでした）<br />'
+  '・不具合修正：ホウエンとナナシマの家に入るとき、扉が開きませんでした<br />'
+  '・不具合修正：ホウエンのトレーナーに電話番号を登録しても、ポケギアに入りませんでした',
+  '<b>v1.0.0</b>（2026年12月24日）：公開']))
 H.append(h2('クレジット・注意事項'))
 H.append(ul(['<b>Pokémon Heart &amp; Soul</b>：Lil Dill さんと PokemonHnS-Development のみなさん（<a href="https://github.com/PokemonHnS-Development/pokemonHnS" style="color:%s;">GitHub</a>）' % LINK,
   '<b>Pokémon Emerald Extended Cut</b>（地方のつなぎ方・物語の参考）',
