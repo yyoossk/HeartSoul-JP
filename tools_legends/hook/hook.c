@@ -161,3 +161,155 @@ __attribute__((used)) void MyStatus2(s32 x,s32 y,const u8 *s,const u8 *hud)
 }
 __attribute__((naked,used)) void MyStatus(void){asm("mov r3,r10\n push {lr}\n bl MyStatus2\n pop {r0}\n bx r0\n");}
 __attribute__((used)) s32 FitLen(const u8 *s,s32 mw){s32 w=GSW(0,s,0);return mw>0&&w>mw?mw:w;}
+
+/* ==== 元パッチのバグの修正 ==== */
+#include "msg.inc"
+#define ZB ((u8*)0x201FDB4)
+#define ZMON(s) (*(u8**)(ZB+0xA4+4*(s)))
+#define GMD ((u32(*)(void*,s32,void*))0x826883D)
+#define ABIL ((u32(*)(u32))0x81DF729)
+#define CHFORM ((void(*)(void*,u32))0x81E8D9D)
+#define REOBJ ((void(*)(void*,void*))0x8139031)
+#define PARTY ((u8*)0x20002D8)
+#define OBJS ((u8*)0x20009A8)
+#define NTILE 1024
+/* 画像をほどく前に、入る場所があるかを確かめる（サファリなどの処理落ち） */
+static u32 room(u32 n)
+{
+    const u8 *bm=(const u8*)0x202330C;u32 i=*(u16*)0x203BC74,r=0;
+    while(i<NTILE)
+    {
+        u32 b;
+        if(!(i&7))
+        {
+            b=bm[i>>3];
+            if(b==0xFF){r=0;i+=8;continue;}
+            if(!b){r+=8;if(r>=n)return 1;i+=8;continue;}
+        }
+        else b=bm[i>>3];
+        if(b>>(i&7)&1)r=0;else if(++r>=n)return 1;
+        i++;
+    }
+    return 0;
+}
+__attribute__((used)) u32 SheetLoad(void *t,u32 off)
+{
+    const u32 *src=**(const u32***)((u8*)t+12);u32 h=*src,sz=0;
+    if(((u32(*)(const void*))0x8121D0D)(src))
+    {
+        u32 k=h&15;
+        sz=k==0?(h>>8)&0xFFFF:k==8?(h<<14)>>18:((h<<14)>>18)<<2;
+        if(sz&&!room(((sz+off)&0xFFFF)>>5))return 0xFFFF;
+    }
+    return ((u32(*)(void*,u32))0x8123A65)(t,off);
+}
+/* バトルのポケモンの、歩いている姿 */
+static u8 *objof(u32 side)
+{
+    u32 i;
+    if(side){i=ZB[0xAC];return i<16&&(OBJS[i*0x24]&1)&&(*(u16*)(OBJS+i*0x24+4)&0x4000)?OBJS+i*0x24:0;}
+    for(i=0;i<16;i++)if((OBJS[i*0x24]&1)&&OBJS[i*0x24+8]==0xFE)return OBJS+i*0x24;
+    return 0;
+}
+static void refresh(u32 side,u8 *mon){u8 *o=objof(side);u8 *q;if(!o)return;REOBJ(o,mon);if(o[0x23]<64){q=(u8*)0x201D9F4+o[0x23]*0x44+0x3F;*q=(*q&~0x10)|4;}}
+struct Ill{u8 *mon,*cur;const u8 *txt;u16 hp;u8 msg,pad;};
+#define IL ((struct Ill*)0x203F800)
+static u8 *Disg(u8 *mon)
+{
+    u32 s;if(!mon||!ZB[0])return mon;
+    for(s=0;s<2;s++)if(ZMON(s)==mon&&IL[s].mon==mon&&IL[s].cur)return IL[s].cur;
+    return mon;
+}
+static u32 natab(u8 *m){return ((u32(*)(u32,u32))0x8264C45)(GMD(m,0x12,0)&0xFFFF,GMD(m,0x37,0)&0xFF)&0xFFFF;}
+static u8 *pick(u32 side,u8 *mon,u32 ab)
+{
+    u8 *p=PARTY+(side?600:0);s32 i;
+    if(mon<p||mon>=p+600||ab!=149)return mon;
+    for(i=5;i>=0;i--)
+    {
+        u8 *m=p+100*i;u32 sp=GMD(m,0x12,0);
+        if(!sp||!*(u16*)(m+0x56)||GMD(m,0x36,0))continue;
+        return m;
+    }
+    return mon;
+}
+static u32 strl(const u8*s){u32 n=0;while(s[n]!=0xFF)n++;return n;}
+__attribute__((used)) void BName(u32 side,u8 *d)
+{
+    u8 *mon=ZMON(side==1),*q=Disg(mon);u32 i;
+    if(ZB[0]&&mon&&IL[side==1].mon!=mon)q=pick(side==1,mon,natab(mon)); /* くりだした直後 */
+    if(side!=1)
+    {
+        GMD(q,0x10,d);
+        for(i=0;i<12;i++)if(d[i]==0xFF)return;
+        d[12]=0xFF;return;
+    }
+    i=*(u16*)(ZB+0x1C0);
+    if(q!=mon||!i||mon!=*(u8**)(ZB+0x1C8))i=GMD(q,0x12,0)&0xFFFF;
+    if(i>0x625)i=0;
+    {const u8 *s=(const u8*)0x894F92C+i*0x10C+0x2C;while(*s!=0xFF)*d++=*s++;*d=0xFF;}
+}
+#define SAY ((void(*)(const u8*))0x81DE84D)
+static void tick(void)
+{
+    u32 s;
+    for(s=0;s<2;s++)
+    {
+        struct Ill *p=IL+s;u8 *m=ZMON(s);u32 hp;
+        if(!m)continue;
+        hp=*(u16*)(m+0x56);
+        if(p->mon!=m)
+        {
+            p->mon=m;p->hp=hp;p->msg=0;p->cur=pick(s,m,ABIL(s));
+            if(p->cur!=m)refresh(s,m);
+        }
+        else if(p->cur!=m&&((hp<p->hp&&ZB[2]==9&&ZB[0xBD]!=s)||!hp||ABIL(s)!=149))
+        {
+            p->cur=m;refresh(s,m);if(hp){p->msg=50;p->txt=sIllEnd;}
+        }
+        p->hp=hp;
+        if(p->msg&&!--p->msg&&hp){BName(s,(u8*)0x20010E0);SAY(p->txt);}
+    }
+}
+__attribute__((used)) u32 MonDataD(u8 *mon,s32 f,void *b)
+{
+    if(f==0x10&&ZB[0]&&mon==ZMON(0))tick();
+    return GMD(Disg(mon),f,b);
+}
+__attribute__((used)) u32 GenderD(u8 *mon){return ((u32(*)(void*))0x81DE201)(Disg(mon));}
+__attribute__((used)) u32 TypeD(u8 *mon,u32 k){return ((u32(*)(void*,u32))0x81DF4E5)(Disg(mon),k);}
+__attribute__((used)) u32 MonGfx(u8 *mon,void *a,void *b,void *c){u32 r=((u32(*)(void*,void*,void*,void*))0x8146F6D)(Disg(mon),a,b,c);if(*(u32*)a==1156)*(u32*)a=681;return r;}
+/* ギルガルド */
+#define SHIELD 681
+#define BLADE 1156
+static void bench(u8 *act){u32 i;for(i=0;i<6;i++){u8 *m=PARTY+100*i;if(m!=act&&(GMD(m,0x12,0)&0xFFFF)==BLADE)CHFORM(m,SHIELD);}}
+__attribute__((used)) void DeductPP(u32 side,u32 move)
+{
+    u8 *m=ZMON(side);
+    if(m)
+    {
+        u32 sp=GMD(m,0x12,0)&0xFFFF,to=0;
+        if(sp==SHIELD||sp==BLADE)
+        {
+            u32 st=(((const u8*)0x89B68F4)[move*0x44+2]>>5)&3;
+            if(sp==SHIELD&&move&&move<=0x3A6&&st!=2)to=BLADE;
+            if(sp==BLADE&&move==588)to=SHIELD;
+            if(to&&ABIL(side)==176){CHFORM(m,to);IL[side].msg=60;IL[side].txt=to==BLADE?sBlade:sShield;}
+        }
+        bench(ZMON(0));
+    }
+    ((void(*)(u32,u32))0x81E8B59)(side,move);
+}
+__attribute__((used)) void Revert(u8 *act)
+{
+    u32 s,ill=IL[0].mon&&IL[0].cur!=IL[0].mon;
+    for(s=0;s<2;s++){IL[s].mon=0;IL[s].cur=0;IL[s].msg=0;}
+    {u8 *f=ZMON(1);if(f&&(GMD(f,0x12,0)&0xFFFF)==BLADE)CHFORM(f,SHIELD);}
+    if(ZMON(0)&&(ill||(GMD(ZMON(0),0x12,0)&0xFFFF)==BLADE))ill=1;
+    bench(0);
+    ((void(*)(u8*))0x81E8DE5)(act);
+    if(ill)refresh(0,ZMON(0));
+}
+
+/* 「○○は △△を　くりだした！」の名前 */
+__attribute__((used)) u32 SendSp(u8 *mon,s32 f,void *b){return GMD(pick(1,mon,natab(mon)),f,b);}

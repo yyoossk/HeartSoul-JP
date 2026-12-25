@@ -21,6 +21,7 @@ wt=[struct.unpack_from('<I',M,0xce0e34+8*i)[0] for i in range(13)]
 open('hook/wfn.inc','w').write('\n'.join('#define F%d %#x'%(i,v) for i,v in enumerate(wt)))
 base=(FREE[0]+15)&~15
 import tiny;open('hook/tiny.inc','w').write(tiny.tables(M))
+open('hook/msg.inc','w').write('\n'.join('static const u8 %s[]={%s};'%(n,','.join(map(str,enc(t)))) for n,t in(('sIllEnd','{FD02}の　イリュージョンが\\nとけた！'),('sBlade','{FD02}は　ブレード\\nフォルムに　チェンジ！'),('sShield','{FD02}は　シールド\\nフォルムに　チェンジ！'))))
 hb,hs=hook.build(base+0x8000000)
 FREE[0]=base;alloc(hb,16)
 xp=alloc(sj('sPageColumnXPos'),4)
@@ -232,3 +233,27 @@ R[0x30a374:0x30a376]=b'\x20\x1c';R[0x30a376:0x30a37a]=bl(0x30a376,V1);R[0x30a37a
 assert bytes(R[0x1e7a9c:0x1e7aa0]).hex()=='00d0cde3';R[0x1e7a9e:0x1e7aa0]=b'\xc0\x46'
 assert bytes(R[0x1e7ae0:0x1e7ae4])==bl(0x1e7ae0,0x319604);R[0x1e7ae0:0x1e7ae4]=bl(0x1e7ae0,V2)
 ven(0x20e0b4,hs['FitLen'])
+
+# ==== 元パッチのバグの修正 ====
+# 1d8004 の本体（BName に置きかえて使わなくなる）を中継の置き場にする
+_sl=[0x1d8014+16*i for i in range(12)]
+def rebl(sites,old,name):
+    t=_sl.pop(0);assert t+16<=0x1d80dc;ven(t,hs[name])
+    for o in sites:
+        assert bytes(R[o:o+4])==bl(o,old),hex(o);R[o:o+4]=bl(o,t)
+ven(0x1d8004,hs['BName'])
+rebl((0x13013a,0x130168,0x130358),0x123a64,'SheetLoad')
+rebl((0x1f4e9e,0x1f5aa6,0x1f5ba2,0x1f5cac,0x1f5e98,0x1f5f8a),0x1e8b58,'DeductPP')
+rebl((0x1f1584,0x1f2cc6),0x1e8de4,'Revert')
+rebl((0x1e6b56,0x1e6cea,0x1e6d0c),0x26883c,'MonDataD')
+rebl((0x1e6cf4,0x1e6cfe),0x1de200,'GenderD')
+rebl((0x1e7778,0x1e7786),0x1df4e4,'TypeD')
+rebl((0x139046,),0x146f6c,'MonGfx')
+rebl((0x1f12c4,0x1f069a),0x26883c,'SendSp')
+
+# 複数の英語の s を付けない（ボールなど）
+p16(0x1aa436,'e7230b7018334b70481c','ff230b7018334b70081c')
+R[0x1aa43c:0x1aa43e]=b'\xc0\x46';R[0x1aa43a:0x1aa43c]=b'\xc0\x46'
+
+# 「ふらふら」の札がレベルの字に重ならないようにする
+assert bytes(R[0x30a430:0x30a432])==b'\xd3\x20';R[0x30a430]=0xD3-11

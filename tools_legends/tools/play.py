@@ -3,7 +3,7 @@ from gba import GBA
 from PIL import Image
 class S:
     def __init__(s,rom,name,st=None):
-        s.g=GBA(rom);s.n=name;s.i=[]
+        s.g=GBA(rom,exe='/home/claude/w/tools/gbah');s.n=name;s.i=[]
         if st:s.g.load_state(st)
     def shot(s):
         p='/tmp/_%s.png'%s.n;s.g.shot(p);s.i.append(Image.open(p).convert('RGB').copy())
