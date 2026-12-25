@@ -9,9 +9,10 @@ HuyMai0509 さんの HnS Legends（ソース非公開）の ROM に、このリ�
 - `en.sym` / `jp.sym`：pokehns-expansion v2.0.6 と、このリポジトリの ELF の `readelf -sW` の出力
 - arm-none-eabi-gcc 14.2.1（場所は `tools/hook.py`）
 - 小さい字のかな：`dl/mk` に https://github.com/Tamakichi/Arduino-misakiUTF16（美咲フォント）
+- 札のひらがな：`dl/k6x8/JF-Dot-k6x8.ttf`（npm の `@fontpkg/jf-dot-k6x8`、k6x8 フォント）
 
 ## 作り方
-`python3 tools/build.py` で `out/jp.gba` ができる（今回の版は CRC B006071D）。
+`python3 tools/build.py` で `out/jp.gba` ができる（今回の版は CRC 445B1568）。
 パッチは `python3 tools_hns/bps.py 日本版ROM out/jp.gba 出力.bps`。
 
 ## 訳のファイル

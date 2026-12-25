@@ -135,3 +135,29 @@ __attribute__((used)) s32 FitText(u32 win,u32 x,u32 y,u32 col,const u8 *s,s32 mw
     return mw;
 }
 __attribute__((used)) void TinyCtr(s32 x,s32 y,const u8 *s,u32 col){const u8 *t=s;while(*t)if(tGlw[*t++])x-=2;TinyA(x,s[0]&&tGlw[s[0]]?y-2:y,s,col);}
+/* タイプの札2つが入る分だけ、相手の名前の幅をせまくする */
+__attribute__((used)) u32 TagNeed(const u8 *hud)
+{
+    u32 n=0,i;
+    for(i=110;i<112;i++){u32 t=hud[i];if(t&&t<=19)n+=units(((const u8*const*)0x917e248)[t-1]);}
+    return 18+4*n;
+}
+__attribute__((naked,used)) void NameMax(void)
+{
+    asm("push {r3,lr}\n movs r0,r4\n bl TagNeed\n pop {r3}\n sub r3,r3,r0\n pop {r1}\n str r3,[sp,#8]\n bx r1\n");
+}
+/* 状態の札：相手は名前の枠の左、自分は「けいけん」の場所に出す */
+#define LABEL ((s32(*)(s32,s32,const u8*,u32))0x8207e4d)
+__attribute__((used)) void FoeStatus(const u8 *hud)
+{
+    u32 t=hud[19];const u8 *s=((const u8*const*)0x8d88348)[t];
+    LABEL(120-(4*units(s)+3),15,s,((const u8*)0x8d88340)[t]);
+}
+__attribute__((used)) void MyStatus2(s32 x,s32 y,const u8 *s,const u8 *hud)
+{
+    u32 t=hud[20];const u8 *b=*(const u8*const*)0x81e83c8;
+    if(t)LABEL(4,26,*(const u8*const*)(b+116+4*t),b[108+t]);
+    else TinyA(x,y,s,6);
+}
+__attribute__((naked,used)) void MyStatus(void){asm("mov r3,r10\n push {lr}\n bl MyStatus2\n pop {r0}\n bx r0\n");}
+__attribute__((used)) s32 FitLen(const u8 *s,s32 mw){s32 w=GSW(0,s,0);return mw>0&&w>mw?mw:w;}

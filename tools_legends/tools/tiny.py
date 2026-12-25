@@ -18,16 +18,28 @@ def enc(s):
         else:
             assert ord(c)<128 and ord(c) in ASC,(c,s);o.append(ord(c))
     return bytes(o)
-WORDS={0x127c864:'ﾉｰﾏﾙ',0x127c868:'ｶｸﾄｳ',0x127c86c:'ﾋｺｳ',0x127c870:'ｼﾞﾒﾝ',0x127c874:'ｲﾜ',0x127c878:'ﾑｼ',0x127c87c:'ｺﾞｰｽﾄ',0x127c880:'ﾊｶﾞﾈ',0x127c884:'ﾎﾉｵ',0x127c888:'ﾐｽﾞ',0x127c88c:'ｸｻ',0x127c890:'ﾃﾞﾝｷ',0x127c894:'ｴｽﾊﾟｰ',0x127c898:'ｺｵﾘ',0x127c89c:'ﾄﾞﾗｺﾞﾝ',0x127c8a0:'ｱｸ',0x127c8a4:'ﾌｪｱﾘｰ',
-0x127c1bc:'ﾄﾞｸ',0x127c1c0:'ﾏﾋ',0x127c1c4:'ﾔｹﾄﾞ',0x127c1c8:'ﾈﾑﾘ',0x127c1cc:'ｺｵﾘ',0x127c1d0:'ｼﾓﾔｹ',0x127c4ac:'ｹｲｹﾝ',
-0x127c1a0:'ｺｳｹﾞｷ',0x127c1a4:'ﾎﾞｳｷﾞｮ',0x127c1a8:'ｽﾊﾞﾔｻ',0x127c1ac:'ﾄｸｺｳ',0x127c1b0:'ﾄｸﾎﾞｳ',0x127c1b4:'ﾒｲﾁｭｳ',0x127c1b8:'ｶｲﾋ'}
+WORDS={0x127c864:'ﾉｰﾏﾙ',0x127c868:'かくとう',0x127c86c:'ひこう',0x127c870:'じめん',0x127c874:'いわ',0x127c878:'むし',0x127c87c:'ｺﾞｰｽﾄ',0x127c880:'はがね',0x127c884:'ほのお',0x127c888:'みず',0x127c88c:'くさ',0x127c890:'でんき',0x127c894:'ｴｽﾊﾟｰ',0x127c898:'こおり',0x127c89c:'ﾄﾞﾗｺﾞﾝ',0x127c8a0:'あく',0x127c8a4:'ﾌｪｱﾘｰ',
+0x127c1bc:'どく',0x127c1c0:'まひ',0x127c1c4:'やけど',0x127c1c8:'ねむり',0x127c1cc:'こおり',0x127c1d0:'しもやけ',0x127c4ac:'けいけん',
+0x127c1a0:'こうげき',0x127c1a4:'ぼうぎょ',0x127c1a8:'すばやさ',0x127c1ac:'とくこう',0x127c1b0:'とくぼう',0x127c1b4:'めいちゅう',0x127c1b8:'かいひ'}
 PR=()
 ESC=0x0F
+def k6(c):
+    # かな1文字（k6x8、5ドット幅）→ 7段のビット（左が下位）
+    from PIL import Image,ImageDraw,ImageFont
+    fo=ImageFont.truetype('/home/claude/w/dl/k6x8/JF-Dot-k6x8.ttf',8)
+    im=Image.new('1',(8,10),0);ImageDraw.Draw(im).text((0,0),c,fill=1,font=fo)
+    r=[sum(1<<x for x in range(8) if im.getpixel((x,y))) for y in range(10)]
+    while r and not r[-1] and len(r)>7:r.pop()
+    while len(r)>7:assert not r[0];r.pop(0)
+    o=0
+    for v in r:o|=v
+    l=(o&-o).bit_length()-1
+    return [v>>l for v in r],(o>>l).bit_length()
 def words(f,ft):
     U=[0];B=[0]*7;r={}
     for w in sorted(set(WORDS.values())):
         rows=[0]*7;x=0
-        for c in w:
+        for c in w if w[0]>='ｦ' else ():
             i=ft.index(ord(c));g=[v>>4 for v in f[i*7:i*7+7]]
             if c=='ﾙ':g=[0b1010,0b1010,0b1010,0b1010,0b1010,0b1011,0b1010]
             o=0
@@ -38,9 +50,14 @@ def words(f,ft):
                 for k in range(l,e+1):
                     if g[y]&(8>>k):rows[y]|=1<<(x+k-l)
             x+=e-l+(1 if c in 'ﾞﾟ' or (c=='ｰ' and w=='ｺﾞｰｽﾄ') else 2)
+        if w[0]<'ｦ':
+            for c in w:
+                g,n=k6(c)
+                for y in range(7):rows[y]|=g[y]<<x
+                x+=n+1
         P=x if w[-1] in 'ﾞﾟ' else x-1
         if w in PR:print(w,P)
-        U.append((P+3)//4);B+=rows;r[w]=len(U)-1;assert P<=24
+        U.append((P+3)//4);B+=rows;r[w]=len(U)-1;assert P<=32
     return U,B,r
 def tables(M):
     t=open('/home/claude/w/dl/mk/src/misakiUTF16FontData.h',encoding='utf8').read()
