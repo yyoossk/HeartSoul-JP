@@ -204,3 +204,10 @@ Extended Cut は ぜんぶの ちほうを エメラルドの タイルで つ�
 - ミシロの ライバルの ママの「103ばんどうろへ でかけた」は、ホウエンで はかせを たすけた あと（FLAG_RESCUED_BIRCH）だけ。
 - ミシロ：オダマキはかせを たすけた あとに ライバルに あうと VAR_LITTLEROOT_TOWN_STATE が 1 に もどり、きたの でぐちで その場に いない ふたごの イベント（「ねえ ねえ！」）が おきて とまる ことが あった。ライバルに あった ときは はかせを たすけた あとなら 2 に する。トリガーも はかせを たすけた あとは なにもせず 2 に する（まえの セーブも なおる）。
 - 103ばんどうろの ライバルは オダマキはかせに ポケモンを もらってから でる（ほかの みちから さきに いけるため）。
+
+## テストの どうぐ（2026-12-25 に たした もの）
+- `tools_ja/harness/play/ev_hns.py 名前...`：フラグ・変数の 番号（ext も ふくむ）
+- `tools_ja/harness/play/tri_status.py`：scen_hns.py で `py exec(open('tri_status.py').read())`。マップ・いち・ミシロまわりの すすみぐあい・まわりの ひと
+- `tools_ja/harness/play/boot_sav.py ROM user.sav out.ss`：ユーザーの セーブから ステートを つくる（バグ報告の さいげん）
+- `tools_ja/harness/play/tri_newgame_hoenn_first.sh`：あたらしい ゲームから おつかい・ワカバの みなと・ミシロ・はかせを たすける まで
+- じゅんび：`sh tools_ja/harness/build.sh` で gbah を つくる。ROM（日本版エメラルド）は リポジトリに いれない
