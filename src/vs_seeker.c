@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tri_rematch.h"
 #include "task.h"
 #include "event_object_movement.h"
 #include "item_use.h"
@@ -482,7 +483,7 @@ static u8 GetVsSeekerResponseInArea(void)
             continue;
         }
 
-        gSaveBlock1Ptr->trainerRematches[VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[vsSeekerIdx].localId)] = rematchTrainerIdx;
+        TRAINER_REMATCH(VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[vsSeekerIdx].localId)) = rematchTrainerIdx;
         ShiftStillObjectEventCoords(&gObjectEvents[sVsSeeker->trainerInfo[vsSeekerIdx].objectEventId]);
         StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerRematch);
         sVsSeeker->trainerIdxArray[sVsSeeker->numRematchableTrainers] = vsSeekerIdx;
@@ -573,9 +574,9 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
         return 0;
     if (tableId == -1)
         return 0;
-    if (tableId >= REMATCH_ELITE_FOUR_ENTRIES)
+    if (IS_ELITE_FOUR_REMATCH(tableId))
         return 0;
-    if (tableId >= REMATCH_SPECIAL_TRAINER_START)
+    if (!IS_REGULAR_REMATCH(tableId))
         return GetCurrentGymLeaderRematchLevel();
 
     while (!HasTrainerBeenFought(gRematchTable[tableId].trainerIds[rematchTrainerIdx-1]))
@@ -758,8 +759,8 @@ static void ClearAllTrainerRematchStates(void)
     if (!CheckBagHasItem(ITEM_VS_SEEKER, 1))
         return;
 
-    for (i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches); i++)
-        gSaveBlock1Ptr->trainerRematches[i] = 0;
+    for (i = 0; i < (REMATCH_TABLE_ENTRIES > MAX_REMATCH_ENTRIES ? REMATCH_TABLE_ENTRIES : MAX_REMATCH_ENTRIES); i++)
+        TRAINER_REMATCH(i) = 0;
 #endif //FREE_MATCH_CALL
 }
 
@@ -831,7 +832,7 @@ static void StartAllRespondantIdleMovements(void)
                 SetTrainerMovementType(objectEvent, sVsSeeker->runningBehaviourEtcArray[i]);
             TryOverrideTemplateCoordsForObjectEvent(objectEvent, sVsSeeker->runningBehaviourEtcArray[i]);
         }
-        gSaveBlock1Ptr->trainerRematches[VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[j].localId)] = GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[j].trainerIdx);
+        TRAINER_REMATCH(VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[j].localId)) = GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[j].trainerIdx);
     }
 #endif //FREE_MATCH_CALL
 }

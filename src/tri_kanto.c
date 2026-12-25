@@ -145,6 +145,12 @@ static bool32 HasKantoProgress(void)
 
 void Tri_TryKantoFirstArrival(u16 mapSecId)
 {
+    // 3ちほうばん: ふえた さいせんの じょうたいの ばしょは、まえの セーブでは ごみが はいって いる ことが あるので いちどだけ 0 に する
+    if (!FlagGet(FLAG_TRI_REMATCH_EXT_INIT))
+    {
+        memset(gSaveBlock3Ptr->triRematches, 0, sizeof(gSaveBlock3Ptr->triRematches));
+        FlagSet(FLAG_TRI_REMATCH_EXT_INIT);
+    }
     // チャンピオンロードの ライバルは イベントの ときだけ だす（addobject）。まえの セーブで
     // 27ばんどうろを とおらずに きて、ライバルが かたまって たって いたのを なおす
     if (!FlagGet(FLAG_HIDE_VICTORY_ROAD_SILVER))

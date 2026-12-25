@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tri_rematch.h"
 #include "agb_flash.h"
 #include "gba/flash_internal.h"
 #include "fieldmap.h"
@@ -964,8 +965,8 @@ u8 LoadGameSave(u8 saveType)
 
         for (i = 0; i < ARRAY_COUNT(sRematchIdsToReset); i++)
         {
-            if (gSaveBlock1Ptr->trainerRematches[sRematchIdsToReset[i]] != 0)
-                gSaveBlock1Ptr->trainerRematches[sRematchIdsToReset[i]] = 1;
+            if (TRAINER_REMATCH(sRematchIdsToReset[i]) != 0)
+                TRAINER_REMATCH(sRematchIdsToReset[i]) = 1;
         }
 #endif //FREE_MATCH_CALL
         gSaveBlock1Ptr->saveVersion = 4;

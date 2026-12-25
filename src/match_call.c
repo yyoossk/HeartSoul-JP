@@ -1,5 +1,6 @@
 
 #include "global.h"
+#include "tri_rematch.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_setup.h"
@@ -240,6 +241,9 @@ static u32 GetCurrentTotalMinutes(struct Time *);
 static u32 GetNumRegisteredTrainers(void);
 static u32 GetActiveMatchCallTrainerId(u32);
 static int GetTrainerMatchCallId(int);
+#if IS_HNS
+static bool32 TriSelectHoennMatchCallMessage(int, u8 *);
+#endif
 static mapsec_u16_t GetRematchTrainerLocation(int);
 static bool32 TrainerIsEligibleForRematch(int);
 static void StartMatchCall(void);
@@ -1177,14 +1181,16 @@ bool32 HnsUpdateRouteStepCounter(void)
     {
         u16 mapGroup = gSaveBlock1Ptr->location.mapGroup;
         u16 mapNum = gSaveBlock1Ptr->location.mapNum;
-        u16 candidates[REMATCH_SPECIAL_TRAINER_START];
+        u16 candidates[REMATCH_TABLE_ENTRIES];
         u32 numCandidates = 0;
         s32 i;
 
         VarSet(VAR_ROUTE_STEP_COUNTER_HNS, 0);
 
-        for (i = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
+        for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
         {
+            if (!IS_REGULAR_REMATCH(i))
+                continue;
             if (gRematchTable[i].mapGroup != mapGroup || gRematchTable[i].mapNum != mapNum)
                 continue;
             if (!TrainerIsMatchCallRegistered(i))
@@ -1356,9 +1362,9 @@ static bool32 SelectMatchCallTrainer(void)
 static u32 GetNumRegisteredTrainers(void)
 {
     u32 i, count;
-    for (i = 0, count = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
+    for (i = 0, count = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
-        if (FlagGet(TRAINER_REGISTERED_FLAGS_START + i))
+        if (IS_REGULAR_REMATCH(i) && FlagGet(TRAINER_REGISTERED_FLAG(i)))
             count++;
     }
 
@@ -1368,9 +1374,9 @@ static u32 GetNumRegisteredTrainers(void)
 static u32 GetActiveMatchCallTrainerId(u32 activeMatchCallId)
 {
     u32 i;
-    for (i = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
+    for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
-        if (FlagGet(TRAINER_REGISTERED_FLAGS_START + i))
+        if (IS_REGULAR_REMATCH(i) && FlagGet(TRAINER_REGISTERED_FLAG(i)))
         {
             if (!activeMatchCallId)
                 return gRematchTable[i].trainerIds[0];
@@ -1756,7 +1762,7 @@ static void Task_SpinPokenavIcon(u8 taskId)
 static bool32 TrainerIsEligibleForRematch(int matchCallId)
 {
 #if FREE_MATCH_CALL == FALSE
-    return gSaveBlock1Ptr->trainerRematches[matchCallId] > 0;
+    return TRAINER_REMATCH(matchCallId) > 0;
 #else
     return FALSE;
 #endif //FREE_MATCH_CALL
@@ -1771,9 +1777,9 @@ static mapsec_u16_t GetRematchTrainerLocation(int matchCallId)
 static u32 GetNumRematchTrainersFought(void)
 {
     u32 i, count;
-    for (i = 0, count = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
+    for (i = 0, count = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
-        if (HasTrainerBeenFought(gRematchTable[i].trainerIds[0]))
+        if (IS_REGULAR_REMATCH(i) && HasTrainerBeenFought(gRematchTable[i].trainerIds[0]))
             count++;
     }
 
@@ -1813,7 +1819,7 @@ bool32 SelectMatchCallMessage(int trainerId, u8 *str)
     {
         if (sHnsMatchCallTrainers[i].trainerId == trainerId)
         {
-            if (rematchIdx >= 0 && gSaveBlock1Ptr->trainerRematches[rematchIdx] != 0)
+            if (rematchIdx >= 0 && TRAINER_REMATCH(rematchIdx) != 0)
             {
                 text = sHnsMatchCallTrainers[i].battleRequestText;
                 newRematchRequest = TRUE;
@@ -1830,6 +1836,9 @@ bool32 SelectMatchCallMessage(int trainerId, u8 *str)
             break;
         }
     }
+
+    if (i == ARRAY_COUNT(sHnsMatchCallTrainers))
+        return TriSelectHoennMatchCallMessage(trainerId, str);
 
     if (text != NULL)
     {
@@ -1890,15 +1899,57 @@ bool32 SelectMatchCallMessage(int trainerId, u8 *str)
 
 static int GetTrainerMatchCallId(int trainerId)
 {
-    int i = 0;
-    while (1)
+    int i;
+    for (i = 0; i < (int)ARRAY_COUNT(sMatchCallTrainers); i++)
     {
         if (sMatchCallTrainers[i].trainerId == trainerId)
             return i;
-        else
-            i++;
     }
+    return -1;
 }
+
+#if IS_HNS
+// 3ちほうばん: エメラルドの でんわの ぶんしょうの ばんごう（sMatchCallTrainers）から さいせんの ひょうの ばんごうへ
+static int TriMatchCallIdToRematchIdx(int matchCallId)
+{
+    s32 idx = GetRematchIdxByTrainerIdx(sMatchCallTrainers[matchCallId].trainerId);
+    return idx < 0 ? 0 : idx;
+}
+
+// 3ちほうばん: ホウエンの トレーナーの でんわ（エメラルドの ぶんしょう）
+static bool32 TriSelectHoennMatchCallMessage(int trainerId, u8 *str)
+{
+    const struct MatchCallText *matchCallText;
+    bool32 newRematchRequest = FALSE;
+    int matchCallId = GetTrainerMatchCallId(trainerId);
+    s32 rematchIdx = GetRematchIdxByTrainerIdx(trainerId);
+
+    if (matchCallId < 0 || rematchIdx < 0)
+    {
+        str[0] = EOS;
+        return FALSE;
+    }
+    sBattleFrontierStreakInfo.facilityId = 0;
+    if (TRAINER_REMATCH(rematchIdx) != 0)
+    {
+        if (GetRematchTrainerLocation(rematchIdx) == gMapHeader.regionMapSectionId)
+            matchCallText = GetSameRouteMatchCallText(matchCallId, str);
+        else
+            matchCallText = GetDifferentRouteMatchCallText(matchCallId, str);
+        newRematchRequest = TRUE;
+    }
+    else if (Random() % 3)
+    {
+        matchCallText = GetBattleMatchCallText(matchCallId, str);
+    }
+    else
+    {
+        matchCallText = GetGeneralMatchCallText(matchCallId, str);
+    }
+    BuildMatchCallString(matchCallId, matchCallText, str);
+    return newRematchRequest;
+}
+#endif
 
 static const struct MatchCallText *GetSameRouteMatchCallText(int matchCallId, u8 *str)
 {
@@ -2040,6 +2091,9 @@ static void PopulateTrainerName(int matchCallId, u8 *destStr)
 
 static void PopulateMapName(int matchCallId, u8 *destStr)
 {
+#if IS_HNS
+    matchCallId = TriMatchCallIdToRematchIdx(matchCallId);
+#endif
     GetMapName(destStr, GetRematchTrainerLocation(matchCallId), 0);
 }
 
@@ -2095,6 +2149,9 @@ static void PopulateSpeciesFromTrainerLocation(int matchCallId, u8 *destStr)
     int i = 0;
     enum TimeOfDay timeOfDay;
 
+#if IS_HNS
+    matchCallId = TriMatchCallIdToRematchIdx(matchCallId);
+#endif
     if (gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED)) // ??? This check is nonsense.
     {
         while (gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED))
@@ -2422,7 +2479,7 @@ void SetTrainerRematchStepCounter(u32 value)
 u32 GetActiveTrainerRematches(u32 matchCallId)
 {
 #if FREE_MATCH_CALL == FALSE
-    return gSaveBlock1Ptr->trainerRematches[matchCallId];
+    return TRAINER_REMATCH(matchCallId);
 #else
     return 0;
 #endif
@@ -2431,6 +2488,6 @@ u32 GetActiveTrainerRematches(u32 matchCallId)
 void SetActiveTrainerRematches(u32 matchCallId, u32 value)
 {
 #if FREE_MATCH_CALL == FALSE
-    gSaveBlock1Ptr->trainerRematches[matchCallId] = value;
+    TRAINER_REMATCH(matchCallId) = value;
 #endif
 }

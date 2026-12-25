@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tri_rematch.h"
 #include "battle_setup.h"
 #include "data.h"
 #include "event_data.h"
@@ -1379,9 +1380,9 @@ static bool32 MatchCall_IsRematchable_NPC(match_call_t matchCall)
 static bool32 MatchCall_IsRematchable_Trainer(match_call_t matchCall)
 {
 #if FREE_MATCH_CALL == FALSE
-    if (matchCall.trainer->rematchTableIdx >= REMATCH_ELITE_FOUR_ENTRIES)
+    if (IS_ELITE_FOUR_REMATCH(matchCall.trainer->rematchTableIdx))
         return FALSE;
-    return gSaveBlock1Ptr->trainerRematches[matchCall.trainer->rematchTableIdx] ? TRUE : FALSE;
+    return TRAINER_REMATCH(matchCall.trainer->rematchTableIdx) ? TRUE : FALSE;
 #else
     return FALSE;
 #endif //FREE_MATCH_CALL
@@ -1390,7 +1391,7 @@ static bool32 MatchCall_IsRematchable_Trainer(match_call_t matchCall)
 static bool32 MatchCall_IsRematchable_Wally(match_call_t matchCall)
 {
 #if FREE_MATCH_CALL == FALSE
-    return gSaveBlock1Ptr->trainerRematches[matchCall.wally->rematchTableIdx] ? TRUE : FALSE;
+    return TRAINER_REMATCH(matchCall.wally->rematchTableIdx) ? TRUE : FALSE;
 #else
     return FALSE;
 #endif //FREE_MATCH_CALL
@@ -1573,7 +1574,7 @@ static void MatchCall_BufferCallMessageTextByRematchTeam(const match_call_text_d
         {
             do
             {
-                if (gSaveBlock1Ptr->trainerRematches[idx])
+                if (TRAINER_REMATCH(idx))
                     i += 2;
                 else if (CountBattledRematchTeams(idx) >= 2)
                     i += 3;
@@ -1686,5 +1687,5 @@ void SetMatchCallRegisteredFlag(void)
 {
     int index = GetRematchIdxByTrainerIdx(gSpecialVar_0x8004);
     if (index >= 0)
-        FlagSet(TRAINER_REGISTERED_FLAGS_START + index);
+        FlagSet(TRAINER_REGISTERED_FLAG(index));
 }

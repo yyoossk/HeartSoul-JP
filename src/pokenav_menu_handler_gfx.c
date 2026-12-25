@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tri_rematch.h"
 #include "region_map.h"
 #include "malloc.h"
 #include "decompress.h"
@@ -491,7 +492,7 @@ static bool32 AreAnyTrainerRematchesNearby(void)
     {
         if (GetMatchTableMapSectionId(i) == gMapHeader.regionMapSectionId
             && IsRematchEntryRegistered(i)
-            && gSaveBlock1Ptr->trainerRematches[i])
+            && TRAINER_REMATCH(i))
             return TRUE;
     }
 #endif //FREE_MATCH_CALL

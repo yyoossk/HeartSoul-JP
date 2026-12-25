@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tri_rematch.h"
 #include "battle_setup.h"
 #include "data.h"
 #include "event_data.h"
@@ -25,7 +26,7 @@ struct Pokenav_MatchCallMenu
     bool32 initFinished;
     u32 loopedTaskId;
     u32 (*callback)(struct Pokenav_MatchCallMenu *);
-    struct PokenavMatchCallEntry matchCallEntries[MAX_REMATCH_ENTRIES - 1];
+    struct PokenavMatchCallEntry matchCallEntries[REMATCH_TABLE_ENTRIES + MC_HEADER_COUNT];
 };
 
 static u32 CB2_HandleMatchCallInput(struct Pokenav_MatchCallMenu *);
@@ -213,7 +214,7 @@ static u32 CB2_HandleMatchCallOptionsInput(struct Pokenav_MatchCallMenu *state)
         {
             int selection = PokenavList_GetSelectedIndex();
             if (!state->matchCallEntries[selection].isSpecialTrainer)
-                FlagClear(TRAINER_REGISTERED_FLAGS_START + state->matchCallEntries[selection].headerId);
+                FlagClear(TRAINER_REGISTERED_FLAG(state->matchCallEntries[selection].headerId));
             state->callback = CB2_HandleDeleteMsgInput;
             return POKENAV_MC_FUNC_DELETE_MSG;
         }
@@ -330,7 +331,7 @@ static u32 LoopedTask_BuildMatchCallList(s32 taskState)
 bool32 IsRematchEntryRegistered(int rematchIndex)
 {
     if (rematchIndex < REMATCH_TABLE_ENTRIES)
-        return FlagGet(TRAINER_REGISTERED_FLAGS_START + rematchIndex);
+        return FlagGet(TRAINER_REGISTERED_FLAG(rematchIndex));
 
     return FALSE;
 }
@@ -395,7 +396,7 @@ bool32 ShouldDrawRematchPokeballIcon(int index)
     if (index == REMATCH_TABLE_ENTRIES)
         return FALSE;
 
-    return gSaveBlock1Ptr->trainerRematches[index] != 0;
+    return TRAINER_REMATCH(index) != 0;
 #else
     return FALSE;
 #endif //FREE_MATCH_CALL
@@ -573,7 +574,7 @@ static bool32 UNUSED HasRematchEntry(void)
 
     for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
-        if (IsRematchEntryRegistered(i) && gSaveBlock1Ptr->trainerRematches[i])
+        if (IsRematchEntryRegistered(i) && TRAINER_REMATCH(i))
             return TRUE;
     }
 
@@ -582,7 +583,7 @@ static bool32 UNUSED HasRematchEntry(void)
         if (MatchCall_GetEnabled(i))
         {
             int index = MatchCall_GetRematchTableIdx(i);
-            if (gSaveBlock1Ptr->trainerRematches[index])
+            if (TRAINER_REMATCH(index))
                 return TRUE;
         }
     }
@@ -600,7 +601,7 @@ static bool32 ShouldDoNearbyMessage(void)
     {
         if (GetMatchCallMapSec(selection) == gMapHeader.regionMapSectionId)
         {
-            if (!gSaveBlock1Ptr->trainerRematches[state->matchCallEntries[selection].headerId])
+            if (!TRAINER_REMATCH(state->matchCallEntries[selection].headerId))
                 return TRUE;
         }
     }

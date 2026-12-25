@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tri_rematch.h"
 #include "random.h"
 #include "event_data.h"
 #include "battle_setup.h"
@@ -71,7 +72,7 @@ static void UpdateGymLeaderRematchFromArray(const u16 *data, size_t size, u32 ma
 
     for (i = 0; i < size; i++)
     {
-        if (!gSaveBlock1Ptr->trainerRematches[data[i]])
+        if (!TRAINER_REMATCH(data[i]))
         {
             rematchIndex = GetRematchIndex(data[i]);
             if (lowestRematchIndex > rematchIndex)
@@ -84,7 +85,7 @@ static void UpdateGymLeaderRematchFromArray(const u16 *data, size_t size, u32 ma
         whichLeader = 0;
         for (i = 0; i < size; i++)
         {
-            if (!gSaveBlock1Ptr->trainerRematches[data[i]])
+            if (!TRAINER_REMATCH(data[i]))
             {
                 rematchIndex = GetRematchIndex(data[i]);
                 if (rematchIndex == lowestRematchIndex)
@@ -96,14 +97,14 @@ static void UpdateGymLeaderRematchFromArray(const u16 *data, size_t size, u32 ma
             whichLeader = Random() % whichLeader;
             for (i = 0; i < size; i++)
             {
-                if (!gSaveBlock1Ptr->trainerRematches[data[i]])
+                if (!TRAINER_REMATCH(data[i]))
                 {
                     rematchIndex = GetRematchIndex(data[i]);
                     if (rematchIndex == lowestRematchIndex)
                     {
                         if (whichLeader == 0)
                         {
-                            gSaveBlock1Ptr->trainerRematches[data[i]] = lowestRematchIndex;
+                            TRAINER_REMATCH(data[i]) = lowestRematchIndex;
                             break;
                         }
                         whichLeader--;

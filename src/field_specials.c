@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tri_rematch.h"
 #include "debug.h"
 #include "malloc.h"
 #include "battle.h"
@@ -3788,7 +3789,7 @@ bool32 IsTrainerRegistered(void)
     int index = GetRematchIdxByTrainerIdx(gSpecialVar_0x8004);
     if (index >= 0)
     {
-        if (FlagGet(TRAINER_REGISTERED_FLAGS_START + index) == TRUE)
+        if (FlagGet(TRAINER_REGISTERED_FLAG(index)) == TRUE)
             return TRUE;
     }
     return FALSE;

@@ -213,3 +213,7 @@ Extended Cut は ぜんぶの ちほうを エメラルドの タイルで つ�
 - じゅんび：`sh tools_ja/harness/build.sh` で gbah を つくる。ROM（日本版エメラルド）は リポジトリに いれない
 - ひでんわざの バッジ（src/field_move.c と data/scripts/field_move_scripts_hns.inc の Tri_IsFieldMoveUnlocked）：ジョウトの バッジに くわえて、ホウエンは エメラルドと おなじ バッジ（いあいぎり＝ストーン など）、カントーは ファイアレッドと おなじ バッジでも つかえる。いうことを きく レベルも 3ちほうの n こめの バッジの どれでも。レポートと つづきからの「バッジ」の かずに ホウエンの バッジも たす。
 - ドアの うごき（src/field_door.c）：ホウエンと ナナシマの ドアが ひらかなかった（ハート＆ソウルの ひょうに なかった）ので エメラルド・ファイアレッドの ドアを たした。
+- ホウエンの トレーナーを ポケギアの でんわちょうに：さいせんの ひょう（gRematchTable）に エメラルドの 64にんを たした。JERRY〜KIRA_AND_DAN は あいて いた ばしょ、ROSE〜KAREN は REMATCH_TRI_* として WALLACE の うしろに たした（REMATCH_TABLE_ENTRIES 118）。ふつうの トレーナーかは IS_REGULAR_REMATCH、してんのうかは IS_ELITE_FOUR_REMATCH（include/constants/rematches.h）。
+  - とうろくの フラグは 90こめ から さきは ext フラグ（EXT+0xF40〜）、さいせんの じょうたいは 100こめ から さきは SaveBlock3 の triRematches（include/tri_rematch.h の TRAINER_REGISTERED_FLAG / TRAINER_REMATCH）。まえの セーブの ごみは FLAG_TRI_REMATCH_EXT_INIT で いちどだけ 0 に する。
+  - でんわの ぶんしょうは ハート＆ソウルの トレーナーは いままでどおり、ホウエンの トレーナーは エメラルドの ぶんしょう（TriSelectHoennMatchCallMessage）。
+  - ためし：カズキ（102ばんどうろ）と ハツミ（116ばんどうろ、ふえた ばしょ）を とうろく → ポケギアの でんわちょうに でる → でんわ → さいせん。

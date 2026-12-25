@@ -1377,6 +1377,7 @@
 #define FLAG_HOENN_MR_STONE_CONTACT                 (EXT_FLAGS_START + 0xF0B)
 #define FLAG_TRI_KANTO_ARRIVED                      (EXT_FLAGS_START + 0xF0C)
 #define FLAG_TRI_GOT_KANTO_STARTER                  (EXT_FLAGS_START + 0xF0D)  // オーキドから カントーの ごさんけを もらった  // はじめて カントーに はいった ときの じゅんびを した
+#define FLAG_TRI_REMATCH_EXT_INIT                   (EXT_FLAGS_START + 0xF0E)  // さいせんの じょうたい（100こめ から さき）を はじめに 0 に した
 
 // Emerald/FRLG stubs (unused in HnS, required by shared engine code)
 

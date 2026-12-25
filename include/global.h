@@ -370,6 +370,7 @@ struct SaveBlock3
 #if IS_HNS
     u8 extFlags[NUM_EXT_FLAGS / 8];   // 3ちほうばん: エメラルド・FRLG のフラグ
     u16 extVars[NUM_EXT_VARS];        // 3ちほうばん: エメラルドの変数
+    u8 triRematches[32];              // 3ちほうばん: さいせんの じょうたい（100こめ から さき）
 #endif
 }; /* max size 1624 bytes */
 
