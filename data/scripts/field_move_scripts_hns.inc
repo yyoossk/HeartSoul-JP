@@ -2,7 +2,9 @@
 EventScript_CutTree::
 	lockall
 	goto_if_unset FLAG_RECEIVED_HM_CUT, EventScript_CheckTreeCantCut
-	goto_if_unset FLAG_BADGE02_GET, EventScript_CheckTreeCantCut
+	setvar VAR_0x8004, FIELD_MOVE_CUT
+	specialvar VAR_RESULT, Tri_IsFieldMoveUnlocked @ 3ちほうばん: ホウエン・カントーの バッジでも
+	goto_if_eq VAR_RESULT, FALSE, EventScript_CheckTreeCantCut
 	checkpartymove MOVE_CUT
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CheckTreeCantCut
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -63,8 +65,10 @@ EventScript_UseRockSmash::
 @ Interact with smashable rock
 EventScript_RockSmash::
 	lockall
+	setvar VAR_0x8004, FIELD_MOVE_ROCK_SMASH
+	specialvar VAR_RESULT, Tri_IsFieldMoveUnlocked @ 3ちほうばん: ホウエン・カントーの バッジでも
+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantSmashRock
 	checkpartymove MOVE_ROCK_SMASH
-	goto_if_unset FLAG_BADGE01_GET, EventScript_CantSmashRock
 	goto_if_unset FLAG_RECEIVED_HM_ROCK_SMASH, EventScript_CantSmashRock
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSmashRock
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -316,7 +320,9 @@ Text_CantHeadbutt:
 
 EventScript_StrengthBoulder::
 	lockall
-	goto_if_unset FLAG_BADGE03_GET, EventScript_CantStrength
+	setvar VAR_0x8004, FIELD_MOVE_STRENGTH
+	specialvar VAR_RESULT, Tri_IsFieldMoveUnlocked @ 3ちほうばん: ホウエン・カントーの バッジでも
+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantStrength
 	checkitem ITEM_HM_STRENGTH
 	goto_if_eq VAR_RESULT, FALSE, EventScript_CantStrength
 	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_CheckActivatedBoulder
@@ -374,7 +380,9 @@ Text_StrengthActivated:
 
 EventScript_UseWaterfall::
 	lockall
-	goto_if_unset FLAG_BADGE08_GET, EventScript_CantWaterfall
+	setvar VAR_0x8004, FIELD_MOVE_WATERFALL
+	specialvar VAR_RESULT, Tri_IsFieldMoveUnlocked @ 3ちほうばん: ホウエン・カントーの バッジでも
+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantWaterfall
 	checkpartymove MOVE_WATERFALL
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantWaterfall
 	bufferpartymonnick STR_VAR_1, VAR_RESULT

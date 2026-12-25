@@ -2233,6 +2233,13 @@ static void MainMenu_FormatSavegameBadges(void)
         if (FlagGet(i))
             badgeCount++;
     }
+#if IS_HNS
+    for (i = FLAG_HOENN_BADGE01_GET; i <= FLAG_HOENN_BADGE08_GET; i++) // 3ちほうばん: ホウエンの バッジも かぞえる
+    {
+        if (FlagGet(i))
+            badgeCount++;
+    }
+#endif
     StringExpandPlaceholders(gStringVar4, gText_ContinueMenuBadges);
     AddTextPrinterParameterized3(2, FONT_NORMAL, 0x6C, 33, sTextColor_MenuInfo, TEXT_SKIP_DRAW, gStringVar4);
     ConvertIntToDecimalStringN(str, badgeCount, STR_CONV_MODE_LEFT_ALIGN, 2);

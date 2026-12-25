@@ -5640,6 +5640,13 @@ void HandleAction_RunBattleScript(void) // identical to RunBattleScriptCommands
 u32 SetRandomTarget(enum BattlerId battlerAtk)
 {
     enum BattlerId target;
+#if IS_HNS
+// 3ちほうばん: いうことを きく レベルは ジョウト・ホウエン・カントーの n こめの バッジの どれでも
+#define TRI_HAS_BADGE(n) (FlagGet(FLAG_BADGE01_GET + (n) - 1) || FlagGet(FLAG_HOENN_BADGE01_GET + (n) - 1) || FlagGet(FLAG_BADGE09_GET + (n) - 1))
+#else
+#define TRI_HAS_BADGE(n) FlagGet(FLAG_BADGE01_GET + (n) - 1)
+#endif
+
     static const u8 targets[NUM_BATTLE_SIDES][MAX_BATTLERS_COUNT / 2] =
     {
         [B_SIDE_PLAYER] = {B_POSITION_OPPONENT_LEFT, B_POSITION_OPPONENT_RIGHT},
@@ -5727,24 +5734,24 @@ enum Obedience GetAttackerObedienceForAction(void)
         return OBEYS;
     if (B_OBEDIENCE_MECHANICS < GEN_8 && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
         return OBEYS;
-    if (FlagGet(FLAG_BADGE08_GET)) // Rain Badge, ignore obedience altogether
+    if (TRI_HAS_BADGE(8)) // Rain Badge, ignore obedience altogether
         return OBEYS;
 
     obedienceLevel = 10;
 
-    if (FlagGet(FLAG_BADGE01_GET)) // Stone Badge
+    if (TRI_HAS_BADGE(1)) // Stone Badge
         obedienceLevel = 20;
-    if (FlagGet(FLAG_BADGE02_GET)) // Knuckle Badge
+    if (TRI_HAS_BADGE(2)) // Knuckle Badge
         obedienceLevel = 30;
-    if (FlagGet(FLAG_BADGE03_GET)) // Dynamo Badge
+    if (TRI_HAS_BADGE(3)) // Dynamo Badge
         obedienceLevel = 40;
-    if (FlagGet(FLAG_BADGE04_GET)) // Heat Badge
+    if (TRI_HAS_BADGE(4)) // Heat Badge
         obedienceLevel = 50;
-    if (FlagGet(FLAG_BADGE05_GET)) // Balance Badge
+    if (TRI_HAS_BADGE(5)) // Balance Badge
         obedienceLevel = 60;
-    if (FlagGet(FLAG_BADGE06_GET)) // Feather Badge
+    if (TRI_HAS_BADGE(6)) // Feather Badge
         obedienceLevel = 70;
-    if (FlagGet(FLAG_BADGE07_GET)) // Mind Badge
+    if (TRI_HAS_BADGE(7)) // Mind Badge
         obedienceLevel = 80;
 
     if (B_OBEDIENCE_MECHANICS >= GEN_8

@@ -13,7 +13,7 @@
 static bool32 IsFieldMoveUnlocked_Cut(void)
 {
     if (IS_HNS)
-        return FlagGet(FLAG_BADGE02_GET);
+        return FlagGet(FLAG_BADGE02_GET) || FlagGet(FLAG_HOENN_BADGE01_GET) || FlagGet(FLAG_BADGE10_GET); // 3ちほうばん: ジョウト・ホウエン（エメラルドと おなじ バッジ）・カントー（ファイアレッドと おなじ バッジ）の どれでも
     if (IS_FRLG)
         return FlagGet(FLAG_BADGE02_GET);
 
@@ -23,7 +23,7 @@ static bool32 IsFieldMoveUnlocked_Cut(void)
 static bool32 IsFieldMoveUnlocked_Flash(void)
 {
     if (IS_HNS)
-        return FlagGet(FLAG_BADGE01_GET);
+        return FlagGet(FLAG_BADGE01_GET) || FlagGet(FLAG_HOENN_BADGE02_GET) || FlagGet(FLAG_BADGE09_GET); // 3ちほうばん: ジョウト・ホウエン（エメラルドと おなじ バッジ）・カントー（ファイアレッドと おなじ バッジ）の どれでも
     if (IS_FRLG)
         return FlagGet(FLAG_BADGE01_GET);
 
@@ -33,7 +33,7 @@ static bool32 IsFieldMoveUnlocked_Flash(void)
 static bool32 IsFieldMoveUnlocked_RockSmash(void)
 {
     if (IS_HNS)
-        return FlagGet(FLAG_BADGE01_GET);
+        return FlagGet(FLAG_BADGE01_GET) || FlagGet(FLAG_HOENN_BADGE03_GET) || FlagGet(FLAG_BADGE13_GET); // 3ちほうばん: ジョウト・ホウエン（エメラルドと おなじ バッジ）・カントー（ファイアレッドと おなじ バッジ）の どれでも
     if (IS_FRLG)
         return FlagGet(FLAG_BADGE06_GET);
 
@@ -43,7 +43,7 @@ static bool32 IsFieldMoveUnlocked_RockSmash(void)
 static bool32 IsFieldMoveUnlocked_Strength(void)
 {
     if (IS_HNS)
-        return FlagGet(FLAG_BADGE03_GET);
+        return FlagGet(FLAG_BADGE03_GET) || FlagGet(FLAG_HOENN_BADGE04_GET) || FlagGet(FLAG_BADGE12_GET); // 3ちほうばん: ジョウト・ホウエン（エメラルドと おなじ バッジ）・カントー（ファイアレッドと おなじ バッジ）の どれでも
 
     return FlagGet(FLAG_BADGE04_GET);
 }
@@ -51,7 +51,7 @@ static bool32 IsFieldMoveUnlocked_Strength(void)
 static bool32 IsFieldMoveUnlocked_Surf(void)
 {
     if (IS_HNS)
-        return FlagGet(FLAG_BADGE04_GET);
+        return FlagGet(FLAG_BADGE04_GET) || FlagGet(FLAG_HOENN_BADGE05_GET) || FlagGet(FLAG_BADGE14_GET); // 3ちほうばん: ジョウト・ホウエン（エメラルドと おなじ バッジ）・カントー（ファイアレッドと おなじ バッジ）の どれでも
 
     return FlagGet(FLAG_BADGE05_GET);
 }
@@ -59,7 +59,7 @@ static bool32 IsFieldMoveUnlocked_Surf(void)
 static bool32 IsFieldMoveUnlocked_Fly(void)
 {
     if (IS_HNS) // ひでんマシン02（そらをとぶ）を　もって　いる　ときだけ（まえは　バッジだけで　ひでんマシンが　なくても　えらべた）
-        return FlagGet(FLAG_BADGE05_GET) && CheckBagHasItem(ITEM_HM02, 1);
+        return (FlagGet(FLAG_BADGE05_GET) || FlagGet(FLAG_HOENN_BADGE06_GET) || FlagGet(FLAG_BADGE11_GET)) && CheckBagHasItem(ITEM_HM02, 1); // 3ちほうばん: ホウエン・カントーの バッジでも
     if (IS_FRLG)
         return FlagGet(FLAG_BADGE03_GET);
 
@@ -69,7 +69,7 @@ static bool32 IsFieldMoveUnlocked_Fly(void)
 static bool32 IsFieldMoveUnlocked_Dive(void)
 {
     if (IS_HNS)
-        return FlagGet(FLAG_BADGE07_GET);
+        return FlagGet(FLAG_BADGE07_GET) || FlagGet(FLAG_HOENN_BADGE07_GET); // 3ちほうばん: ジョウト・ホウエン（エメラルドと おなじ バッジ）・カントー（ファイアレッドと おなじ バッジ）の どれでも
 
     return FlagGet(FLAG_BADGE07_GET);
 }
@@ -77,7 +77,7 @@ static bool32 IsFieldMoveUnlocked_Dive(void)
 static bool32 IsFieldMoveUnlocked_Waterfall(void)
 {
     if (IS_HNS)
-        return FlagGet(FLAG_BADGE08_GET);
+        return FlagGet(FLAG_BADGE08_GET) || FlagGet(FLAG_HOENN_BADGE08_GET) || FlagGet(FLAG_BADGE15_GET); // 3ちほうばん: ジョウト・ホウエン（エメラルドと おなじ バッジ）・カントー（ファイアレッドと おなじ バッジ）の どれでも
     if (IS_FRLG)
         return FlagGet(FLAG_BADGE07_GET);
 
@@ -260,3 +260,9 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     },
 #endif
 };
+
+// 3ちほうばん: スクリプトから ひでんわざが つかえるか（バッジ）を しらべる。VAR_0x8004 = FIELD_MOVE_*
+bool32 Tri_IsFieldMoveUnlocked(void)
+{
+    return IsFieldMoveUnlocked(gSpecialVar_0x8004);
+}

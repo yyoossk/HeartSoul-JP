@@ -211,3 +211,5 @@ Extended Cut は ぜんぶの ちほうを エメラルドの タイルで つ�
 - `tools_ja/harness/play/boot_sav.py ROM user.sav out.ss`：ユーザーの セーブから ステートを つくる（バグ報告の さいげん）
 - `tools_ja/harness/play/tri_newgame_hoenn_first.sh`：あたらしい ゲームから おつかい・ワカバの みなと・ミシロ・はかせを たすける まで
 - じゅんび：`sh tools_ja/harness/build.sh` で gbah を つくる。ROM（日本版エメラルド）は リポジトリに いれない
+- ひでんわざの バッジ（src/field_move.c と data/scripts/field_move_scripts_hns.inc の Tri_IsFieldMoveUnlocked）：ジョウトの バッジに くわえて、ホウエンは エメラルドと おなじ バッジ（いあいぎり＝ストーン など）、カントーは ファイアレッドと おなじ バッジでも つかえる。いうことを きく レベルも 3ちほうの n こめの バッジの どれでも。レポートと つづきからの「バッジ」の かずに ホウエンの バッジも たす。
+- ドアの うごき（src/field_door.c）：ホウエンと ナナシマの ドアが ひらかなかった（ハート＆ソウルの ひょうに なかった）ので エメラルド・ファイアレッドの ドアを たした。
