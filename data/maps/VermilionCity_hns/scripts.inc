@@ -5,7 +5,6 @@ VermilionCity_hns_MapScripts::
 
 VermilionCity_MapScript_OnTransition::
 	setflag FLAG_VISITED_VERMILION_CITY
-	setflag FLAG_VISITED_KANTO   @ ソウルフレイム: 27ばんどうろの　イベントが　とばされて　いても　カントーの　ちずを　だす
 	goto_if_eq VAR_SUICUNE_ENCOUNTERS, 3, VermilionCity_EventScript_SetSuicuneScene
 	setflag FLAG_HIDE_VERMILION_EUSINE_SUICUNE
 	callnative SetTimeBasedEncounters
