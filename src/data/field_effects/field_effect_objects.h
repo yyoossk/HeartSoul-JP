@@ -488,6 +488,11 @@ static const union AnimCmd *const sAnimTable_SandFootprints[] =
     sSandFootprintsAnim_North,
     sSandFootprintsAnim_West,
     sSandFootprintsAnim_East,
+    // Diagonal directions (sideways stairs): without these the table is read out of bounds and the game freezes
+    sSandFootprintsAnim_West, // DIR_SOUTHWEST
+    sSandFootprintsAnim_East, // DIR_SOUTHEAST
+    sSandFootprintsAnim_West, // DIR_NORTHWEST
+    sSandFootprintsAnim_East, // DIR_NORTHEAST
 };
 
 const struct SpriteTemplate gFieldEffectObjectTemplate_SandFootprints = {
@@ -535,6 +540,11 @@ static const union AnimCmd *const sAnimTable_DeepSandFootprints[] =
     sDeepSandFootprintsAnim_North,
     sDeepSandFootprintsAnim_West,
     sDeepSandFootprintsAnim_East,
+    // Diagonal directions (sideways stairs): without these the table is read out of bounds and the game freezes
+    sDeepSandFootprintsAnim_West, // DIR_SOUTHWEST
+    sDeepSandFootprintsAnim_East, // DIR_SOUTHEAST
+    sDeepSandFootprintsAnim_West, // DIR_NORTHWEST
+    sDeepSandFootprintsAnim_East, // DIR_NORTHEAST
 };
 
 const struct SpriteTemplate gFieldEffectObjectTemplate_DeepSandFootprints = {
