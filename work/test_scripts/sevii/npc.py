@@ -8,14 +8,14 @@ def flag(f):
 which=sys.argv[1]
 if which=='r36':
     t.script(t.sf(0x2003)+t.sf(0x036)+t.sf(0x1F7)+t.warp('MAP_ROUTE36_HNS',255,46,21)); g.run(400)
-    print('はじめ', t.loc(), 'かたいいし', has_item(437))
+    print('はじめ', t.loc(), 'かたいいし', has_item(144))
     for n in range(2):
         t.press('UP',20); t.press('A',60); g.shot(f'/tmp/sev/{which}_{n}_first.png')
         for i in range(40):
             t.press('A',16)
             if i%8==0: g.shot(f'/tmp/sev/r36_{n}_{i:02d}.png')
         for i in range(5): t.press('B',16)
-        print(n,'かたいいし',has_item(437),'フラグ',flag(0x20A9))
+        print(n,'かたいいし',has_item(144),'フラグ',flag(0x20A9))
 else:
     t.script(t.sf(0x20A8)+t.warp('MAP_ROUTE34_HNS',255,31,35)); g.run(400)
     print('はじめ', t.loc(), 'フラグ',flag(0x20A8))

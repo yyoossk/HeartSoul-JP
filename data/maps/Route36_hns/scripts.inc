@@ -16,8 +16,8 @@ Route36_EventScript_RockSmashGuy::
 	release
 	end
 Route36_EventScript_RockSmashGuy2::
-	goto_if_set FLAG_KJ_ROUTE36_GOT_HARD_STONE, Route36_EventScript_KjHardStoneAfter
-	goto_if_set FLAG_KJ_GOT_HM06, Route36_EventScript_KjGiveHardStone @ ソウルフレイム: ともしびおんせんで　いわくだきを　もらって　いる
+	goto_if_set FLAG_KJ_ROUTE36_GOT_STAR_PIECE, Route36_EventScript_KjStarPieceAfter
+	goto_if_set FLAG_KJ_GOT_HM06, Route36_EventScript_KjGiveStarPiece @ ソウルフレイム: ともしびおんせんで　いわくだきを　もらって　いる
 	goto_if_set FLAG_RECEIVED_HM_ROCK_SMASH, Route36_EventScript_RockSmashGuy3
 	msgbox Route36_Text_RockSmashGuy2, MSGBOX_DEFAULT
 	giveitem ITEM_HM_ROCK_SMASH
@@ -28,14 +28,14 @@ Route36_EventScript_RockSmashGuy3::
 	release
 	end
 
-@ ソウルフレイム: いわくだきを　もう　もって　いるときは　かわりに　かたいいし
-Route36_EventScript_KjGiveHardStone::
+@ ソウルフレイム: いわくだきを　もう　もって　いるときは　かわりに　ほしのかけら
+Route36_EventScript_KjGiveStarPiece::
 	msgbox Route36_Text_KjAlreadyHaveRockSmash, MSGBOX_DEFAULT
-	giveitem ITEM_HARD_STONE
+	giveitem ITEM_STAR_PIECE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_KJ_ROUTE36_GOT_HARD_STONE
-Route36_EventScript_KjHardStoneAfter::
-	msgbox Route36_Text_KjHardStoneAfter
+	setflag FLAG_KJ_ROUTE36_GOT_STAR_PIECE
+Route36_EventScript_KjStarPieceAfter::
+	msgbox Route36_Text_KjStarPieceAfter
 	closemessage
 	release
 	end
@@ -342,6 +342,6 @@ Route36_Text_AlanNoRoom:
 Route36_Text_KjAlreadyHaveRockSmash:
 	.string "あの　にくい　きを\nどかしたのか？\pたいしたもんだ！\p…なんだ　いわくだきは\nもう　もってるのか！\pじゃあ　かわりに\nこれを　やるよ$"
 
-Route36_Text_KjHardStoneAfter:
-	.string "かたいいしを　もたせると\nいわタイプの　わざが\lつよく　なるんだ！$"
+Route36_Text_KjStarPieceAfter:
+	.string "その　ほしのかけらは\nいわを　くだいた　ときに\lでてきた　ものだ\pたかく　うれるぞ！$"
 

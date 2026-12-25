@@ -176,7 +176,7 @@
 #define FLAG_KJ_WORLD_MAP_TRAINER_TOWER_LOBBY                                0x20A6
 #define FLAG_KJ_WORLD_MAP_TWO_ISLAND                                         0x20A7
 #define FLAG_KJ_DAYCARE_FROM_FOUR_ISLAND                                     0x20A8
-#define FLAG_KJ_ROUTE36_GOT_HARD_STONE                                       0x20A9
+#define FLAG_KJ_ROUTE36_GOT_STAR_PIECE                                       0x20A9
 #undef FLAG_SYS_SEVII_MAP_123
 #define FLAG_SYS_SEVII_MAP_123 FLAG_KJ_SYS_SEVII_MAP_123
 #undef FLAG_SYS_SEVII_MAP_4567
