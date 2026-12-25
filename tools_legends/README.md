@@ -12,7 +12,7 @@ HuyMai0509 さんの HnS Legends（ソース非公開）の ROM に、このリ�
 - 札のひらがな：`dl/k6x8/JF-Dot-k6x8.ttf`（npm の `@fontpkg/jf-dot-k6x8`、k6x8 フォント）
 
 ## 作り方
-`python3 tools/build.py` で `out/jp.gba` ができる（今回の版は CRC 445B1568）。
+`python3 tools/build.py` で `out/jp.gba` ができる（今回の版は CRC 061A4A69）。
 パッチは `python3 tools_hns/bps.py 日本版ROM out/jp.gba 出力.bps`。
 
 ## 訳のファイル
@@ -36,3 +36,15 @@ HuyMai0509 さんの HnS Legends（ソース非公開）の ROM に、このリ�
 - 全イベントのテスト：`tools/ev.py ロム 何番目 全部でいくつ 出力 [番号の一覧]`（人・看板・踏む・入るの約4160個を実際に動かす）、`tools/evcmp.py` で元パッチとフラグ・変数・場所を比べる
 - 文章の検査：`tools/txtchk.py`→`tools/txtchk2.py`（英語の残り・幅・変数）、`tools/engleft.py`、`tools/mvchk.py`（歩き方のデータを壊していないか）
 - ダブルバトル：`tools/t_double.py jp`
+
+## 最初から順番に歩く通しプレイ（tools/adv.py）
+- `python3 tools/adv.py jp 最初の.ss 名前 目標の数 秒`。`-` を渡すと前回の続きから。話に関係する人・踏む所・入る所を自動で選んで歩く。
+- `adv_plan.py`（場所を指定して歩く）、`adv_holes.py`（岩を穴に落とす）、`adv_soak.py`（同じ場所を何度も歩く）、`adv_rep.py`（止まる場面の再現）
+- 最初から、ジョウトのバッジ8個・殿堂入り・カントーのバッジ8個・シロガネやまのレッドまで歩いて通した。
+- 手持ちは強いポケモンにして、相手の HP は1にしている（難しさは確かめていない）。
+
+## 通しプレイで見つけて直した不具合（tools/code.py）
+- 砂の上から横向きの階段をななめにのぼると止まる：足あとの表にななめの向きを足した（元パッチの不具合）
+- タッグバトルの名前と文が出ない：字を変えるもう1つの処理（0x14e138）も日本語用にし、文を2行に分ける
+- 「ロケットだん　かんぶ」などの空白が「ぐ」になる：0x39 を書かないようにした
+- 会話入力の画面：カーソルの枠を元の絵に戻し、ことばを五十音で並べ直した（tools/kana.py）

@@ -117,6 +117,28 @@ __attribute__((used)) void Tiny2(u8 *d,u8 *s)
     d[58+j]=0;
 }
 
+/* タッグバトルの文を2行に分ける（1行 58 = 232ドットまで） */
+__attribute__((used)) void TagSplit(u8 *d,const u8 *s)
+{
+    s32 n,w=0,x=0,i,best=-1,bd=9999,j=0;
+    for(n=0;s[n];n++){if(s[n]==0x0F&&s[n+1]){n++;w+=tWu[s[n]];}else w+=tGlw[s[n]]?2:1;}
+    if(w>58)
+    {
+        for(i=0;i<n;i++)
+        {
+            if(s[i]==' '){s32 a=x,b=w-x-1,k=a>b?a-b:b-a;if(a>58)k+=1000+a;if(b>58)k+=500+b;if(k<bd){bd=k;best=i;}}
+            x+=tGlw[s[i]]?2:1;
+        }
+        if(bd>=500){for(i=0,x=0;i<n&&x<57;i++)x+=tGlw[s[i]]?2:1;best=i;}
+    }
+    if(best<0)best=n;
+    for(i=0;i<best&&i<59;i++)d[i]=s[i];
+    d[i]=0;
+    if(s[best]==' ')best++;
+    for(i=best;i<n&&j<59;i++)d[60+j++]=s[i];
+    d[60+j]=0;
+}
+
 #define GSW ((s32(*)(u32,const u8*,s32))0x82cd77d)
 #define ATP ((void(*)(u32,u32,u32,u32,const u8*,s32,const u8*))0x81c2f29)
 __attribute__((used)) s32 FitText(u32 win,u32 x,u32 y,u32 col,const u8 *s,s32 mw)

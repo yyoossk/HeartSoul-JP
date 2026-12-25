@@ -43,7 +43,7 @@ if i>0:
         print('tmpl',hex(r),bytes(R[r-8:r]).hex())
         if R[r-7]==12:R[r-7]=5
 # ---- graphics
-SK=('bag.gbapal','press_start','fonts/normal','fonts/small','fonts/short')
+SK=('rectangle_cursor','bag.gbapal','press_start','fonts/normal','fonts/small','fonts/short')
 G='/home/claude/heartsoul-jp/';ngf=0
 for n,la,lb,h in pickle.load(open('gfx.pkl','rb')):
     if any(k in n for k in SK):continue
@@ -111,7 +111,7 @@ def ven(o,t):
     assert o%4==0
     R[o:o+16]=bytes.fromhex('7847c046')+struct.pack('<3I',0xE59FC000,0xE12FFF1C,t|1)
 def endof(o):pass
-for o,n in((0x319604,'TinyA'),(0x14e444,'TinyB'),(0x207dcc,'TinyDec'),(0x2081e0,'TinyEnc'),(0x20e028,'FitText')):ven(o,hs[n])
+for o,n in((0x319604,'TinyA'),(0x14e444,'TinyB'),(0x207dcc,'TinyDec'),(0x2081e0,'TinyEnc'),(0x14e138,'TinyEnc'),(0x20e028,'FitText')):ven(o,hs[n])
 TL=0x2081f0;ven(TL,hs['TinyLen'])
 TB=0x208210
 for o in(0x14e4e6,0x151878,0x151890,0x151a3e,0x15203c,0x1e7a4a,0x207e64,0x207ffa,0x208010,0x23fdb6,0x23fe04,0x23fe38,0x240210,0x2402a8,0x303fec,0x309f8e,0x309fa6,0x30a06a,0x30a15a,0x30a2da,0x30a2f0,0x30a3ce,0x30a400,0x30a464,0x30a4ce,0x30a4e8,0x30a518,0x30a536,0x30a560,0x30a586,0x30a68e,0x30bab8,0x30bb28):
@@ -197,6 +197,21 @@ for a,rf in _all:
                             nf+=1;R[q]=R[v]
                             if g>>11==6:print('  adds',hex(q),hex(a))
 print('fold3',nf)
+# タッグバトルの文（2行に分ける・表示の長さ）
+TG=0x208280;ven(TG,hs['TagSplit'])
+assert bytes(M[0x152bd8:0x152bdc]).hex()=='3a2c47d9'
+R[0x152bd8:0x152bdc]=bytes.fromhex('281c6946');R[0x152bdc:0x152be0]=bl(0x152bdc,TG);R[0x152be0:0x152be2]=struct.pack('<H',0xE000|(((0x152c38-0x152be4)>>1)&0x7ff))
+for o in(0x152c40,0x152c4a):
+    assert bytes(R[o:o+4])==bl(o,0x21e0);R[o:o+4]=bl(o,TL)
+_v=alloc(tiny.enc('バッグ')+b'\0',1);R[0x152818:0x15281c]=struct.pack('<I',_v+0x8000000);assert R[0x1527a8]==0xd8;R[0x1527a8]=0xd6
+# 砂の上から横向きの階段をななめに走ると止まる（足あとの向きの表に、ななめの向きがない）
+for t_,n_ in((0xbf9fa0,3),(0xbfa160,1)):
+    e_=struct.unpack_from('<5I',M,t_);v_=alloc(struct.pack('<9I',*e_,e_[3],e_[4],e_[3],e_[4]),4)
+    q_=[a for a in range(0xbfa000,0xbfb000,4) if struct.unpack_from('<I',M,a)[0]==0x8000000+t_ and struct.unpack_from('<I',M,a+12)[0]==0x8178329]
+    assert len(q_)==n_,(hex(t_),q_)
+    for a in q_:R[a:a+4]=struct.pack('<I',v_+0x8000000)
+# 名前の中の空白が「ぐ」になる（英語版の 0x39 は改行しない空白）
+assert bytes(M[0x321870:0x321872])==b'\x39\x33';R[0x321870:0x321872]=b'\xc0\x46'
 TC=0x208230;ven(TC,hs["TinyCtr"])
 for o in(0x240162,0x23ff58):assert bytes(R[o:o+4])==bl(o,0x319604);R[o:o+4]=bl(o,TC)
 for o in(0x1a12e6,0x25eed6,0x318468,0x18b528,0x11aecc):
@@ -262,3 +277,7 @@ R[0x1aa43c:0x1aa43e]=b'\xc0\x46';R[0x1aa43a:0x1aa43c]=b'\xc0\x46'
 
 # 「ふらふら」の札がレベルの字に重ならないようにする
 assert bytes(R[0x30a430:0x30a432])==b'\xd3\x20';R[0x30a430]=0xD3-11
+
+# 会話入力の「あいうえおモード」を五十音で引けるようにする
+import kana
+kana.build(M,R,alloc,enc,byname(syms('en.sym')),E)
