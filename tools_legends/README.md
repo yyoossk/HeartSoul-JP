@@ -33,3 +33,6 @@ HuyMai0509 さんの HnS Legends（ソース非公開）の ROM に、このリ�
 - ボス戦の確かめ：`tools/bw.py 番号 jp win|catch`、処理落ち：`tools/lag.py jp マップ名`
 - 負けて戻るときの1コマの乱れ：マップを組み直す間は色を送らない（MapBack ほか）。確かめ：`tools/flash.py win|lose|run|boss jp`
 - 条件つきのボス（ソルガレオ・ルナアーラ・ラティアス・ミュウ）の確かめ：`tools/bw2.py 2|9|18|19 jp win|catch`
+- 全イベントのテスト：`tools/ev.py ロム 何番目 全部でいくつ 出力 [番号の一覧]`（人・看板・踏む・入るの約4160個を実際に動かす）、`tools/evcmp.py` で元パッチとフラグ・変数・場所を比べる
+- 文章の検査：`tools/txtchk.py`→`tools/txtchk2.py`（英語の残り・幅・変数）、`tools/engleft.py`、`tools/mvchk.py`（歩き方のデータを壊していないか）
+- ダブルバトル：`tools/t_double.py jp`

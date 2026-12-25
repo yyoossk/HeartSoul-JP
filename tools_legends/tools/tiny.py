@@ -68,6 +68,7 @@ def tables(M):
     for k,c in CODE:
         g2b[k]=E_[c];b2g[E_[c]]=k
         i=ft.index(ord(c));gl[E_[c]*8:E_[c]*8+7]=bytes(f[i*7:i*7+7])
+    gl[E_['れ']*8:E_['れ']*8+7]=bytes((0x20,0xE8,0x34,0x24,0x68,0xA9,0x26)) # わ と見分けにくいので右をはねる
     for i in range(10):g2b[0xA1+i]=0x30+i
     for i in range(26):g2b[0xBB+i]=0x41+i;g2b[0xD5+i]=0x41+i
     for k,c in((0,' '),(0xAB,'!'),(0xAC,'?'),(0xB0,'.'),(0xB8,'.'),(0xB9,'x'),(0xBA,'/'),(0xF0,':'),(0xF6,' '),(0xFA,' '),(0xFB,' '),(0xFE,' ')):g2b[k]=ord(c)

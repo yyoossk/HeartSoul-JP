@@ -236,9 +236,9 @@ ven(0x20e0b4,hs['FitLen'])
 
 # ==== 元パッチのバグの修正 ====
 # 1d8004 の本体（BName に置きかえて使わなくなる）を中継の置き場にする
-_sl=[0x1d8014+16*i for i in range(12)]
+_sl=[0x1d8014+16*i for i in range(12)]+[0x207ddc+16*i for i in range(6)]
 def rebl(sites,old,name):
-    t=_sl.pop(0);assert t+16<=0x1d80dc;ven(t,hs[name])
+    t=_sl.pop(0);assert t+16<=0x1d80dc or 0x207ddc<=t<=0x207e3c;ven(t,hs[name])
     for o in sites:
         assert bytes(R[o:o+4])==bl(o,old),hex(o);R[o:o+4]=bl(o,t)
 ven(0x1d8004,hs['BName'])
@@ -248,12 +248,13 @@ rebl((0x1f1584,0x1f2cc6),0x1e8de4,'Revert')
 rebl((0x1e6b56,0x1e6cea,0x1e6d0c),0x26883c,'MonDataD')
 rebl((0x1e6cf4,0x1e6cfe),0x1de200,'GenderD')
 rebl((0x1e7778,0x1e7786),0x1df4e4,'TypeD')
-rebl((0x139046,),0x146f6c,'MonGfx')
+rebl((0x139046,0x139c98,0x1470d8),0x146f6c,'MonGfx')
 rebl((0x1f12c4,0x1f069a),0x26883c,'SendSp')
 rebl((0x1f3398,),0x1dde60,'MapBackBlack')
 rebl((0x1f99d2,0x1f9cc8,0x1fa2f6),0x1dde60,'MapBack')
 rebl((0x1da57a,),0x196698,'MapPal')
 rebl((0x1da5a4,),0x244fa4,'MapPalEnd')
+rebl((0x1e94dc,),0x240800,'PickOpen')
 
 # 複数の英語の s を付けない（ボールなど）
 p16(0x1aa436,'e7230b7018334b70481c','ff230b7018334b70081c')

@@ -212,12 +212,14 @@ static u8 *objof(u32 side)
     return 0;
 }
 static void refresh(u32 side,u8 *mon){u8 *o=objof(side);u8 *q;if(!o)return;REOBJ(o,mon);if(o[0x23]<64){q=(u8*)0x201D9F4+o[0x23]*0x44+0x3F;*q=(*q&~0x10)|4;}}
-struct Ill{u8 *mon,*cur;const u8 *txt;u16 hp;u8 msg,pad;};
+struct Ill{u8 *mon,*cur;const u8 *txt;u16 hp;u8 msg,pad;u32 pid;};
 #define IL ((struct Ill*)0x203F800)
+/* 自分の側は交代で中身だけ入れかわるので、個体の番号も見る */
+#define SAME(s,m) (IL[s].mon==(m)&&IL[s].pid==*(u32*)(m))
 static u8 *Disg(u8 *mon)
 {
     u32 s;if(!mon||!ZB[0])return mon;
-    for(s=0;s<2;s++)if(ZMON(s)==mon&&IL[s].mon==mon&&IL[s].cur)return IL[s].cur;
+    for(s=0;s<2;s++)if(ZMON(s)==mon&&SAME(s,mon)&&IL[s].cur)return IL[s].cur;
     return mon;
 }
 static u32 natab(u8 *m){return ((u32(*)(u32,u32))0x8264C45)(GMD(m,0x12,0)&0xFFFF,GMD(m,0x37,0)&0xFF)&0xFFFF;}
@@ -237,7 +239,7 @@ static u32 strl(const u8*s){u32 n=0;while(s[n]!=0xFF)n++;return n;}
 __attribute__((used)) void BName(u32 side,u8 *d)
 {
     u8 *mon=ZMON(side==1),*q=Disg(mon);u32 i;
-    if(ZB[0]&&mon&&IL[side==1].mon!=mon)q=pick(side==1,mon,natab(mon)); /* くりだした直後 */
+    if(ZB[0]&&mon&&!SAME(side==1,mon))q=pick(side==1,mon,natab(mon)); /* くりだした直後 */
     if(side!=1)
     {
         GMD(q,0x10,d);
@@ -250,6 +252,24 @@ __attribute__((used)) void BName(u32 side,u8 *d)
     {const u8 *s=(const u8*)0x894F92C+i*0x10C+0x2C;while(*s!=0xFF)*d++=*s++;*d=0xFF;}
 }
 #define SAY ((void(*)(const u8*))0x81DE84D)
+/* ダブルバトルで後ろに立っているゾロアーク（0xE7=相手 0xE8=自分） */
+static void partner(u32 s)
+{
+    u32 i,k;u8 *p=PARTY+(s?600:0);
+    for(i=0;i<16;i++)
+    {
+        u8 *o=OBJS+i*0x24,*q;
+        if(!(o[0]&1)||o[8]!=(s?0xE7:0xE8)||(*(u16*)(o+4)&0x7FF)!=571)continue;
+        for(k=0;k<6;k++)
+        {
+            u8 *m=p+100*k;
+            if(m==ZMON(s)||(GMD(m,0x12,0)&0xFFFF)!=571||!*(u16*)(m+0x56)||pick(s,m,natab(m))==m)continue;
+            REOBJ(o,m);
+            if(o[0x23]<64){q=(u8*)0x201D9F4+o[0x23]*0x44+0x3F;*q=(*q&~0x10)|4;}
+            break;
+        }
+    }
+}
 static void tick(void)
 {
     u32 s;
@@ -258,10 +278,11 @@ static void tick(void)
         struct Ill *p=IL+s;u8 *m=ZMON(s);u32 hp;
         if(!m)continue;
         hp=*(u16*)(m+0x56);
-        if(p->mon!=m)
+        if(!SAME(s,m))
         {
-            p->mon=m;p->hp=hp;p->msg=0;p->cur=pick(s,m,ABIL(s));
+            p->mon=m;p->pid=*(u32*)m;p->hp=hp;p->msg=0;p->cur=pick(s,m,natab(m));
             if(p->cur!=m)refresh(s,m);
+            partner(s);
         }
         else if(p->cur!=m&&((hp<p->hp&&ZB[2]==9&&ZB[0xBD]!=s)||!hp||ABIL(s)!=149))
         {
@@ -278,7 +299,15 @@ __attribute__((used)) u32 MonDataD(u8 *mon,s32 f,void *b)
 }
 __attribute__((used)) u32 GenderD(u8 *mon){return ((u32(*)(void*))0x81DE201)(Disg(mon));}
 __attribute__((used)) u32 TypeD(u8 *mon,u32 k){return ((u32(*)(void*,u32))0x81DF4E5)(Disg(mon),k);}
-__attribute__((used)) u32 MonGfx(u8 *mon,void *a,void *b,void *c){u32 r=((u32(*)(void*,void*,void*,void*))0x8146F6D)(Disg(mon),a,b,c);if(*(u32*)a==1156)*(u32*)a=681;return r;}
+/* 後ろに控えるゾロアークも化けて見せる */
+static u8 *Disg2(u8 *mon)
+{
+    u32 s;
+    if(!mon||!ZB[0]||mon==ZMON(0)||mon==ZMON(1))return Disg(mon);
+    for(s=0;s<2;s++){u8 *p=PARTY+(s?600:0);if(mon>=p&&mon<p+600)return pick(s,mon,natab(mon));}
+    return mon;
+}
+__attribute__((used)) u32 MonGfx(u8 *mon,void *a,void *b,void *c){u32 r=((u32(*)(void*,void*,void*,void*))0x8146F6D)(Disg2(mon),a,b,c);if(*(u32*)a==1156)*(u32*)a=681;return r;}
 /* ギルガルド */
 #define SHIELD 681
 #define BLADE 1156
@@ -333,3 +362,15 @@ __attribute__((used)) void MapBackBlack(u32 a,u32 b)
 }
 __attribute__((used)) void MapPal(void *lay){NOPAL|=1;((void(*)(void*))0x8196699)(lay);}
 __attribute__((used)) void MapPalEnd(u32 sel,u32 a,u32 b,u32 c,u32 d){((void(*)(u32,u32,u32,u32,u32))0x8244FA5)(sel,a,b,c,d);NOPAL&=~1;}
+
+/* 入れかえの画面を開く間は、枠の面を消しておく（並びだけ先に変わり、数コマ乱れて見えるのを防ぐ） */
+#define VBCB (*(volatile u32*)(0x3003698+0xC))
+__attribute__((used)) void PickOpen(void *a,u32 b,u32 c,u32 d)
+{
+    volatile u16 *io=(volatile u16*)0x4000000;u32 cb=VBCB;VBCB=0;*io&=~0x100;
+    ((void(*)(void*,u32,u32,u32))0x8240801)(a,b,c,d);
+    VBCB=cb;
+    while(io[3]>=160);
+    while(io[3]<160); /* 新しい絵が入るのを待ってから出す */
+    *io|=0x100;
+}
