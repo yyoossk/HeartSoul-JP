@@ -206,7 +206,9 @@ class Bot:
             if D.get(q,1e9)<c:continue
             n+=1
             if n>maxn:break
-            mid,x,y,z=q;fresh=z<16;z&=15;m=getmap(mid)
+            mid,x,y,z=q;fresh=z<16;z&=15
+            if getattr(b,'only',None) and mid!=b.only:continue
+            m=getmap(mid)
             if mid not in P:P[mid]=b.prep(m,mid==id)
             blk,ob,tg=P[mid]
             if goal:
