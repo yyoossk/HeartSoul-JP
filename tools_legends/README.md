@@ -2,18 +2,17 @@
 
 HuyMai0509 さんの HnS Legends（ソース非公開）の ROM に、このリポジトリの日本語訳を入れるための道具です。ROM は入っていません。
 
-## 用意するもの
-- 作業場所は `/home/claude/w`（道具の中のパスがこの場所になっています）。このフォルダの中身をそのまま置く
-- `out/m9.gba`：英語版エメラルド（CRC 1F1C08FB）に M9.17f の BPS を当てたもの（CRC F9BDB7F0）
-- `jp/`：日本版エメラルド（CRC 4881F3F8）
-- `en.sym` / `jp.sym`：pokehns-expansion v2.0.6 と、このリポジトリの ELF の `readelf -sW` の出力
-- arm-none-eabi-gcc 14.2.1（場所は `tools/hook.py`）
-- 小さい字のかな：`dl/mk` に https://github.com/Tamakichi/Arduino-misakiUTF16（美咲フォント）
-- 札のひらがな：`dl/k6x8/JF-Dot-k6x8.ttf`（npm の `@fontpkg/jf-dot-k6x8`、k6x8 フォント）
+## 作り方（まっさらな Linux から）
+自分で用意するもの（リポジトリには入っていない）：英語版エメラルド（CRC 1F1C08FB）、日本版エメラルド（CRC 4881F3F8）、元のパッチ `HnS_M9_17f_release.bps`
 
-## 作り方
-`python3 tools/build.py` で `out/jp.gba` ができる（今回の版は CRC 061A4A69）。
-パッチは `python3 tools_hns/bps.py 日本版ROM out/jp.gba 出力.bps`。
+```
+git clone -b legends-m9 https://github.com/yyoossk/HeartSoul-JP
+bash HeartSoul-JP/tools_legends/setup.sh 英語版.gba 日本版.gba HnS_M9_17f_release.bps
+```
+
+コンパイラ・フォント・もとのソース2つ・mGBA の道具をそろえ、`/home/claude/w/out/jp.gba` とパッチができる（今回の版は CRC 22A6CD6E）。
+作業場所は `/home/claude/w` に決まっている（道具の中のパスがこの場所）。
+訳や道具を直したあとは、`/home/claude/w` で `python3 tools/build.py` だけでよい。直したファイルは `tools_legends` に写してプッシュする。
 
 ## 訳のファイル
 - `tr/a.txt` `b.txt` `mv.txt` `extra.json`：Legends で新しく増えた文
@@ -48,3 +47,13 @@ HuyMai0509 さんの HnS Legends（ソース非公開）の ROM に、このリ�
 - タッグバトルの名前と文が出ない：字を変えるもう1つの処理（0x14e138）も日本語用にし、文を2行に分ける
 - 「ロケットだん　かんぶ」などの空白が「ぐ」になる：0x39 を書かないようにした
 - 会話入力の画面：カーソルの枠を元の絵に戻し、ことばを五十音で並べ直した（tools/kana.py）
+
+## 通しプレイで行かなかった場所の確認
+- `python3 tools/adv_zone.py jp 状態の名前 出力の名前 秒 マップ名...`：1つずつ入って、人・物・看板・踏む所を全部さわる。しかけで行けない所はテレポートで越える
+- `python3 tools/scene.py jp 状態の名前 出力の名前 マップ名の一部...`：踏むと始まる場面を、条件をそろえて本当に踏む
+- `python3 tools/legend.py jp 状態の名前 0|1|2`：ルギア・ホウオウ・アルセウスに歩いて近づいて戦う
+- `tools/run/`：通しプレイのときの小さな道具（`reg.sh` は、直したあとに毎回まわす確認）
+- 状態（セーブステート）はリポジトリに入れていない。`tools/adv.py` で最初から歩かせて作る
+
+## 1文字目だけ英語のまま残る文
+短い文は、1文字目だけがプログラムの命令の中に書かれていることがある。`python3 tools/firstch.py` で残りを探せる。直した所は `tools/code.py` の最後。

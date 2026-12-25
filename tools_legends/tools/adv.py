@@ -229,6 +229,7 @@ class Bot:
                             if t<=want:
                                 kk=b.key(m,o)
                                 if b.done.get(kk,0)<1 and b.done.get((kk,d),0)<1 and b.fail.get((m.k,o['i']),0)<4:return b.path(pr,q),('obj',mid,o,d,kk)
+            if not 0<=y*m.w+x<len(m.g):continue   # マップの外
             v=m.g[y*m.w+x];bh=m.beh(v)
             if q!=s and pr[q][1][0]!='w' and (x,y) in m.wt and (bh in AUTO or v>>10&3):continue
             for d,(dx,dy) in DV.items():

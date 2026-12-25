@@ -11,7 +11,7 @@ W=/home/claude/w; HS=/home/claude/heartsoul-jp; UP=/home/claude/up/hnsx
 HS_VER=ce9ad2dc                      # 訳をとる元（ハート＆ソウル日本版 v1.8.12）。変えると出来上がりも変わる
 UP_TAG=Release-v2.0.6                # 英語の元ソース
 MISAKI=99a3f91abef2f708eeafffc3caa9010d4ad18ee6
-WANT=061A4A69                        # いまの版の CRC
+WANT=22A6CD6E                        # いまの版の CRC
 GCCV=14.2.1-1.1; GCC=/tmp/xpack-arm-none-eabi-gcc-$GCCV
 say(){ echo "== $*"; }
 crc(){ python3 -c 'import sys,zlib;print("%08X"%zlib.crc32(open(sys.argv[1],"rb").read()))' "$1"; }
@@ -38,20 +38,21 @@ need $W/out/m9.gba F9BDB7F0 "元のパッチを当てたROM"
 
 say "4/7 小さい字のフォント"
 [ -d $W/dl/mk ] || git clone -q https://github.com/Tamakichi/Arduino-misakiUTF16 $W/dl/mk
-git -C $W/dl/mk checkout -q $MISAKI
+git -C $W/dl/mk -c advice.detachedHead=false checkout -q $MISAKI
 [ -f $W/dl/k6x8/JF-Dot-k6x8.ttf ] || { T=$(mktemp -d); curl -fsSL https://registry.npmjs.org/@fontpkg/jf-dot-k6x8/-/jf-dot-k6x8-1.0.20150527.tgz | tar xz -C $T; find $T -name 'JF-Dot-k6x8.ttf' -exec cp {} $W/dl/k6x8/ \; -quit; rm -r $T; }
 [ -f $W/dl/k6x8/JF-Dot-k6x8.ttf ] || { echo "k6x8 フォントが取れませんでした"; exit 1; }
 
 say "5/7 元のソース2つを組む（時間がかかります）"
-[ -d $UP ] || git clone -q --depth 1 -b $UP_TAG https://github.com/PokemonHnS-Development/pokehns-expansion $UP
-[ -d $HS ] || { git clone -q --no-checkout "$REPO" $HS; git -C $HS checkout -q $HS_VER; }
+[ -d $UP ] || git -c advice.detachedHead=false clone -q --depth 1 -b $UP_TAG https://github.com/PokemonHnS-Development/pokehns-expansion $UP
+[ -d $HS ] || { git clone -q --no-checkout "$REPO" $HS; git -C $HS -c advice.detachedHead=false checkout -q $HS_VER; }
 for d in $UP $HS; do [ -f $d/pokehns.gba ] || make -C $d hns -j"$(nproc)" >/tmp/make_$(basename $d).log 2>&1 || { tail -20 /tmp/make_$(basename $d).log; exit 1; }; done
-[ -f $W/en.sym ] || readelf -sW $UP/pokehns.elf > $W/en.sym
-[ -f $W/jp.sym ] || readelf -sW $HS/pokehns.elf > $W/jp.sym
+[ -f $W/en.sym ] || readelf -sW $UP/pokehns.elf | awk '{print $2,$3,$4,$5,$7,$8}' > $W/en.sym
+[ -f $W/jp.sym ] || readelf -sW $HS/pokehns.elf | awk '{print $2,$3,$4,$5,$7,$8}' > $W/jp.sym
 
 say "6/7 画面なしで動かす道具（mGBA）"
-[ -f $HS/tools_hns/harness/gbah ] || sh $HS/tools_hns/harness/build.sh /tmp/mgba
 M=/tmp/mgba
+[ -f $M/CMakeLists.txt ] || { mkdir -p $M; find $M -mindepth 1 -delete; } && [ -f $M/CMakeLists.txt ] || git clone -q --depth 1 -b 0.10.3 https://github.com/mgba-emu/mgba $M
+[ -f $HS/tools_hns/harness/gbah ] || sh $HS/tools_hns/harness/build.sh $M
 [ -x $W/tools/gbah ] || cc -O2 -o $W/tools/gbah $W/tools/gbah.c -I$M/include -I$M/build/include -DM_CORE_GBA -DUSE_PNG -DUSE_ZLIB $M/build/libmgba.a -lpng -lz -lm -lpthread
 
 say "7/7 ROM とパッチ"

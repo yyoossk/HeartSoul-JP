@@ -33,9 +33,12 @@ def check(k):
     if v.count(P_)>8:b.say('!! 絵が壊れた',k,b.pos());b.shot('bad_'+k);return True
 for k in maps:
     if time.time()-T0>float(secs):b.say('時間切れ',k);break
-    m=getmap(MP[k]);n0=b.N;tp=set();r0=[];t1=time.time()
-    w=m.warp[0][:2] if m.warp else (m.w//2,m.h//2)
-    if not m.warp:
+    if not k.endswith('_hns'):continue
+    try:m=getmap(MP[k])
+    except Exception:b.say('マップがない',k);continue
+    n0=b.N;tp=set();r0=[];t1=time.time()
+    w=next((z[:2] for z in m.warp if 0<=z[0]<m.w and 0<=z[1]<m.h),None);nw=w is None;w=w or (m.w//2,m.h//2)
+    if nw:
         F_=[(abs(x-m.w//2)+abs(y-m.h//2),x,y) for y in range(m.h) for x in range(m.w) if not m.g[y*m.w+x]>>10&3 and m.beh(m.g[y*m.w+x]) not in WATER and m.g[y*m.w+x]>>12==3]
         if F_:w=min(F_)[1:]
     b.g.save_state('/tmp/adv_%s_pre.ss'%tag)
