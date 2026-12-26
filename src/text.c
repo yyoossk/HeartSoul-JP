@@ -613,6 +613,39 @@ bool32 IsTextPrinterActiveOnWindow(u32 windowId)
     return FALSE;
 }
 
+// ソウルフレイム: そのウインドウの　プリンターが　どれか　ひとつでも　うごいていれば TRUE（ボイスチェッカー　よう）
+bool32 IsAnyTextPrinterActiveOnWindow(u32 windowId)
+{
+    struct TextPrinter *currentPrinter = sFirstTextPrinter;
+
+    while (currentPrinter != NULL)
+    {
+        if (currentPrinter->printerTemplate.type == WINDOW_TEXT_PRINTER
+         && currentPrinter->printerTemplate.windowId == windowId
+         && currentPrinter->active)
+            return TRUE;
+        currentPrinter = currentPrinter->nextPrinter;
+    }
+    return FALSE;
+}
+
+// ソウルフレイム: そのウインドウの　プリンターを　ぜんぶ　とめる（ファイアレッドの　「おなじ　ウインドウは　うわがき」の　かわり）
+void StopTextPrintersOnWindow(u32 windowId)
+{
+    struct TextPrinter *currentPrinter = sFirstTextPrinter;
+
+    while (currentPrinter != NULL)
+    {
+        if (currentPrinter->printerTemplate.type == WINDOW_TEXT_PRINTER
+         && currentPrinter->printerTemplate.windowId == windowId)
+        {
+            currentPrinter->active = FALSE;
+            currentPrinter->isInUse = FALSE;
+        }
+        currentPrinter = currentPrinter->nextPrinter;
+    }
+}
+
 bool32 IsTextPrinterActiveOnSprite(u32 spriteId)
 {
     struct TextPrinter *currentPrinter = sFirstTextPrinter;

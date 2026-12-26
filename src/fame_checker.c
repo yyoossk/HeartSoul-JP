@@ -421,6 +421,7 @@ static void Task_DestroyAssetsAndCloseFameChecker(u8 taskId);
 static void FC_DestroyWindow(u8 windowId);
 static void PrintUIHelp(u8 state);
 static bool8 CreateAllFlavorTextIcons(u8 who);
+static void DestroyAllFlavorTextIcons(void);
 static void FCSetup_ClearVideoRegisters(void);
 static void FCSetup_ResetTasksAndSpriteResources(void);
 static void FCSetup_TurnOnDisplay(void);
@@ -1105,12 +1106,12 @@ static void Task_TopMenuHandleInput(u8 taskId)
         }
         else if (JOY_NEW(A_BUTTON))
         {
-            cursorPos = ListMenu_ProcessInput(0);
+            cursorPos = ListMenu_ProcessInput(sFameCheckerData->listMenuTaskId);
             if (cursorPos == sFameCheckerData->numUnlockedPersons - 1) // CANCEL
                 task->func = Task_StartToCloseFameChecker;
             else if (sFameCheckerData->inPickMode)
             {
-                if (!IsTextPrinterActiveOnWindow(2) && HasUnlockedAllFlavorTextsForCurrentPerson() == TRUE)
+                if (!IsAnyTextPrinterActiveOnWindow(FCWINDOWID_MSGBOX) && HasUnlockedAllFlavorTextsForCurrentPerson() == TRUE)
                     GetPickModeText();
             }
             else if (sFameCheckerData->personHasUnlockedPanels)
@@ -1140,7 +1141,14 @@ static void Task_TopMenuHandleInput(u8 taskId)
                 task->func = Task_StartToCloseFameChecker;
         }
         else
-            ListMenu_ProcessInput(0);
+        {
+            // ソウルフレイム: ファイアレッドと　おなじく　リストの　はしで　はんたいがわへ　まわらない
+            u16 scroll, row;
+            ListMenuGetScrollAndRow(sFameCheckerData->listMenuTaskId, &scroll, &row);
+            if (!(JOY_NEW(DPAD_DOWN) && scroll + row >= sFameCheckerData->numUnlockedPersons - 1)
+             && !(JOY_NEW(DPAD_UP) && scroll + row == 0))
+                ListMenu_ProcessInput(sFameCheckerData->listMenuTaskId);
+        }
     }
 }
 
@@ -1164,6 +1172,7 @@ static bool8 TryExitPickMode(u8 taskId)
 
 static void MessageBoxPrintEmptyText(void)
 {
+    StopTextPrintersOnWindow(FCWINDOWID_MSGBOX);
     AddTextPrinterParameterized2(FCWINDOWID_MSGBOX, FONT_NORMAL, gFameCheckerText_ClearTextbox, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
 }
 
@@ -1206,7 +1215,7 @@ static void Task_FlavorTextDisplayHandleInput(u8 taskId)
     s16 *data = gTasks[taskId].data;
 
     RunTextPrinters();
-    if (JOY_NEW(A_BUTTON) && !IsTextPrinterActiveOnWindow(2))
+    if (JOY_NEW(A_BUTTON) && !IsAnyTextPrinterActiveOnWindow(FCWINDOWID_MSGBOX))
     {
         u8 spriteId = sFameCheckerData->spriteIds[data[1]];
         if (gSprites[spriteId].data[1] != 0xFF)
@@ -1304,7 +1313,8 @@ static void GetPickModeText(void)
         if (HasUnlockedAllFlavorTextsForCurrentPerson() == TRUE)
             whichText = NUM_FAMECHECKER_PERSONS;
         StringExpandPlaceholders(gStringVar4, sFameCheckerNameAndQuotesPointers[sFameCheckerData->unlockedPersons[who] + whichText]);
-        AddTextPrinterParameterized2(FCWINDOWID_MSGBOX, FONT_NORMAL, gStringVar4, GetPlayerTextSpeedDelay(), NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
+        StopTextPrintersOnWindow(FCWINDOWID_MSGBOX);
+    AddTextPrinterParameterized2(FCWINDOWID_MSGBOX, FONT_NORMAL, gStringVar4, GetPlayerTextSpeedDelay(), NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
         FC_PutWindowTilemapAndCopyWindowToVramMode3(FCWINDOWID_MSGBOX);
     }
 }
@@ -1315,6 +1325,7 @@ static void PrintSelectedNameInBrightGreen(u8 taskId)
     u16 cursorPos = FameCheckerGetCursorY();
     FillWindowPixelRect(FCWINDOWID_MSGBOX, PIXEL_FILL(1), 0, 0, 0xd0, 0x20);
     StringExpandPlaceholders(gStringVar4, sFameCheckerFlavorTextPointers[sFameCheckerData->unlockedPersons[cursorPos] * 6 + data[1]]);
+    StopTextPrintersOnWindow(FCWINDOWID_MSGBOX);
     AddTextPrinterParameterized2(FCWINDOWID_MSGBOX, FONT_NORMAL, gStringVar4, GetPlayerTextSpeedDelay(), NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
     FC_PutWindowTilemapAndCopyWindowToVramMode3(FCWINDOWID_MSGBOX);
 }
@@ -1368,10 +1379,7 @@ static void Task_DestroyAssetsAndCloseFameChecker(u8 taskId)
             FreeSpriteOamMatrix(&gSprites[gTasks[taskId].data[3]]);
             DestroySprite(&gSprites[gTasks[taskId].data[3]]);
         }
-        for (i = 0; i < 6; i++)
-        {
-            DestroySprite(&gSprites[sFameCheckerData->spriteIds[i]]);
-        }
+        DestroyAllFlavorTextIcons();
         FreeNonTrainerPicTiles();
         FreeSpinningPokeballSpriteResources();
         FreeSelectionCursorSpriteResources();
@@ -1429,12 +1437,31 @@ static void PrintUIHelp(u8 state)
     FC_PutWindowTilemapAndCopyWindowToVramMode3(FCWINDOWID_UIHELP);
 }
 
+// ソウルフレイム: ひとの　アイコン（あっしゅくした　フィールドの　え）は　タイルと　いろも　かえす
+// （?の　アイコンは　data[1] が 0xFF で、タイルを　みんなで　つかうので　かえさない）
+static void DestroyFlavorTextIcon(u8 spriteId)
+{
+    struct Sprite *sprite = &gSprites[spriteId];
+    u16 tileTag = TAG_NONE, paletteTag = TAG_NONE;
+
+    if (sprite->data[1] != 0xFF)
+    {
+        tileTag = sprite->data[2];
+        paletteTag = sprite->data[3];
+    }
+    DestroySprite(sprite);
+    if (tileTag != TAG_NONE)
+        FreeSpriteTilesByTag(tileTag);
+    if (paletteTag != TAG_NONE)
+        FreeSpritePaletteByTag(paletteTag);
+}
+
 static void DestroyAllFlavorTextIcons(void)
 {
     u8 i;
     for (i = 0; i < 6; i++)
     {
-        DestroySprite(&gSprites[sFameCheckerData->spriteIds[i]]);
+        DestroyFlavorTextIcon(sFameCheckerData->spriteIds[i]);
     }
 }
 
@@ -1449,6 +1476,9 @@ static u8 CreateFameCheckerObject(u16 graphicsId, u8 localId, s16 x, s16 y)
         sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
         sprite->y += sprite->centerToCornerVecY;
         sprite->data[0] = localId;
+        // けすときに　かえす　タイルと　いろの　しるし（あっしゅくした　え　だけ　タイルを　かりている）
+        sprite->data[2] = graphicsInfo->compressed ? GetSpriteTileTagByTileStart(sprite->sheetTileStart) : TAG_NONE;
+        sprite->data[3] = GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum);
     }
     return spriteId;
 }
@@ -1874,8 +1904,15 @@ static void Task_SwitchToPickMode(u8 taskId)
 static void PrintCancelDescription(void)
 {
     FillWindowPixelRect(FCWINDOWID_MSGBOX, PIXEL_FILL(1), 0, 0, 0xd0, 0x20);
+    StopTextPrintersOnWindow(FCWINDOWID_MSGBOX);
     AddTextPrinterParameterized2(FCWINDOWID_MSGBOX, FONT_NORMAL, gFameCheckerText_FameCheckerWillBeClosed, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
     FC_PutWindowTilemapAndCopyWindowToVramMode3(FCWINDOWID_MSGBOX);
+}
+
+// ソウルフレイム: リストの　1ぎょうの　たかさ（リストと　おなじ　けいさん。日本語の　フォントは　14 では　ない）
+static u32 FCListRowHeight(void)
+{
+    return GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT) + gFameChecker_ListMenuTemplate.itemVerticalPadding;
 }
 
 static void FC_DoMoveCursor(s32 itemIndex, bool8 onInit)
@@ -1885,14 +1922,14 @@ static void FC_DoMoveCursor(s32 itemIndex, bool8 onInit)
     u16 who;
     ListMenuGetScrollAndRow(sFameCheckerData->listMenuTaskId, &listY, &cursorY);
     who = listY + cursorY;
-    AddTextPrinterParameterized4(FCWINDOWID_LIST, FONT_NORMAL, 8, 14 * cursorY + 4, 0, 0, sTextColor_Green, 0, sListMenuItems[itemIndex].name);
+    AddTextPrinterParameterized4(FCWINDOWID_LIST, FONT_NORMAL, 8, FCListRowHeight() * cursorY + 4, 0, 0, sTextColor_Green, 0, sListMenuItems[itemIndex].name);
     if (!onInit)
     {
         if (listY < sFameCheckerData->listMenuTopIdx2)
             sFameCheckerData->listMenuDrawnSelIdx++;
         else if (listY > sFameCheckerData->listMenuTopIdx2 && who != sFameCheckerData->numUnlockedPersons - 1)
             sFameCheckerData->listMenuDrawnSelIdx--;
-        AddTextPrinterParameterized4(FCWINDOWID_LIST, FONT_NORMAL, 8, 14 * sFameCheckerData->listMenuDrawnSelIdx + 4, 0, 0, sTextColor_DkGrey, 0, sListMenuItems[sFameCheckerData->listMenuCurIdx].name);
+        AddTextPrinterParameterized4(FCWINDOWID_LIST, FONT_NORMAL, 8, FCListRowHeight() * sFameCheckerData->listMenuDrawnSelIdx + 4, 0, 0, sTextColor_DkGrey, 0, sListMenuItems[sFameCheckerData->listMenuCurIdx].name);
 
     }
     sFameCheckerData->listMenuCurIdx = itemIndex;
