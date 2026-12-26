@@ -1269,7 +1269,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_DISABLE] =
     {
         .name = COMPOUND_STRING("かなしばり"),
-        .description = COMPOUND_STRING("4ターンの　あいだ　あいてが\nさいごに　つかった　わざを　ふうじる"),
+        .description = COMPOUND_STRING("4ターンの　あいだ　さいごに\nつかった　わざを　ふうじる"),
         #if B_UPDATED_MOVE_DATA >= GEN_5
             .accuracy = 100,
         #elif B_UPDATED_MOVE_DATA == GEN_4
@@ -2193,7 +2193,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_EARTHQUAKE] =
     {
         .name = COMPOUND_STRING("じしん"),
-        .description = COMPOUND_STRING("つよい　じしんで\nまわりの　ポケモン　すべてを　うつ"),
+        .description = COMPOUND_STRING("つよい　じしんで\nまわりに　いる　すべてを　うつ"),
         .effect = EFFECT_EARTHQUAKE,
         .power = 100,
         .type = TYPE_GROUND,
@@ -2798,7 +2798,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_HAZE] =
     {
         .name = COMPOUND_STRING("くろいきり"),
-        .description = COMPOUND_STRING("くろい　きりで\nのうりょくへんかを　もとに　もどす"),
+        .description = COMPOUND_STRING("くろい　きりで　のうりょくの\nへんかを　もとに　もどす"),
         .effect = EFFECT_HAZE,
         .power = 0,
         .type = TYPE_ICE,
@@ -2871,7 +2871,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_BIDE] =
     {
         .name = COMPOUND_STRING("がまん"),
-        .description = COMPOUND_STRING("2ターン　がまんして\nうけた　ダメージを　2ばいで　かえす"),
+        .description = COMPOUND_STRING("2ターン　がまん　してから\nダメージを　2ばいで　かえす"),
         .effect = EFFECT_BIDE,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -11328,7 +11328,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_WONDER_ROOM] =
     {
         .name = COMPOUND_STRING("ワンダールーム"),
-        .description = COMPOUND_STRING("5ターン\nぼうぎょと　とくぼうが　いれかわる"),
+        .description = COMPOUND_STRING("5ターン　ぼうぎょと\nとくぼうが　いれかわる"),
         .effect = EFFECT_WONDER_ROOM,
         .power = 0,
         .type = TYPE_PSYCHIC,
@@ -12035,7 +12035,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_SHELL_SMASH] =
     {
         .name = COMPOUND_STRING("からをやぶる"),
-        .description = COMPOUND_STRING("こうげき　とくこう　すばやさが\nぐーんと　あがり　ぼうぎょが　さがる"),
+        .description = COMPOUND_STRING("こうげき　とくこう　すばやさが\nあがり　ぼうぎょが　さがる"),
         .effect = EFFECT_SHELL_SMASH,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -12693,7 +12693,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_RAZOR_SHELL] =
     {
         .name = COMPOUND_STRING("シェルブレード"),
-        .description = COMPOUND_STRING("するどい　かいがらで\nひきさく　ぼうぎょを　さげる　ことも"),
+        .description = COMPOUND_STRING("かいがらで　ひきさく\nぼうぎょを　さげる　ことも"),
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_WATER,
@@ -13475,7 +13475,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_TRICK_OR_TREAT] =
     {
         .name = COMPOUND_STRING("ハロウィン"),
-        .description = COMPOUND_STRING("ハロウィンで\nあいてに　ゴーストタイプを　くわえる"),
+        .description = COMPOUND_STRING("あいてに　ゴーストの\nタイプを　くわえる"),
         .effect = EFFECT_THIRD_TYPE,
         .power = 0,
         .type = TYPE_GHOST,
@@ -13785,7 +13785,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_MISTY_TERRAIN] =
     {
         .name = COMPOUND_STRING("ミストフィールド"),
-        .description = COMPOUND_STRING("5ターン　ミストフィールドに\nして　じょうたいいじょうを　ふせぐ"),
+        .description = COMPOUND_STRING("5ターン　ミストフィールドで\nじょうたいいじょうを　ふせぐ"),
         .effect = EFFECT_MISTY_TERRAIN,
         .power = 0,
         .type = TYPE_FAIRY,
@@ -14903,7 +14903,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_FLORAL_HEALING] =
     {
         .name = COMPOUND_STRING("フラワーヒール"),
-        .description = COMPOUND_STRING("みかたの　HPを　かいふく\nグラスフィールドで　よく　かいふく"),
+        .description = COMPOUND_STRING("みかたの　HPを　かいふく\nグラスフィールドで　ふえる"),
         .effect = EFFECT_HEAL_PULSE,
         .power = 0,
         .type = TYPE_FAIRY,
@@ -14947,7 +14947,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_STRENGTH_SAP] =
     {
         .name = COMPOUND_STRING("ちからをすいとる"),
-        .description = COMPOUND_STRING("こうげきを　すいとって\nHPを　かいふく　こうげきを　さげる"),
+        .description = COMPOUND_STRING("あいての　こうげきを　さげて\nその　ぶん　HPを　かいふく"),
         .effect = EFFECT_STRENGTH_SAP,
         .power = 0,
         .type = TYPE_GRASS,
@@ -16045,7 +16045,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_PIKA_PAPOW] =
     {
         .name = COMPOUND_STRING("ピカピカサンダー"),
-        .description = COMPOUND_STRING("ピカチュウの　あいで\nいりょくが　あがる　かならず　あたる"),
+        .description = COMPOUND_STRING("なつくほど　いりょくが　あがる\nかならず　あたる"),
         .effect = EFFECT_RETURN,
         .power = 1,
         .type = TYPE_ELECTRIC,
@@ -16224,7 +16224,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_VEEVEE_VOLLEY] =
     {
         .name = COMPOUND_STRING("ブイブイブレイク"),
-        .description = COMPOUND_STRING("イーブイの　あいで\nいりょくが　あがる　かならず　あたる"),
+        .description = COMPOUND_STRING("なつくほど　いりょくが　あがる\nかならず　あたる"),
         .effect = EFFECT_RETURN,
         .power = 1,
         .type = TYPE_NORMAL,
@@ -17727,7 +17727,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_EERIE_SPELL] =
     {
         .name = COMPOUND_STRING("ぶきみなじゅもん"),
-        .description = COMPOUND_STRING("ねんりきで　こうげき\nさいごの　わざの　PPを　3へらす"),
+        .description = COMPOUND_STRING("ねんりきで　こうげき　さいごの\nわざの　PPを　3へらす"),
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_PSYCHIC,
@@ -18449,7 +18449,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_GLAIVE_RUSH] =
     {
         .name = COMPOUND_STRING("きょけんとつげき"),
-        .description = COMPOUND_STRING("つぎの　ターン　あいての\nこうげきが　かならず　あたり　2ばい"),
+        .description = COMPOUND_STRING("つぎに　うける　こうげきが\nかならず　あたり　2ばいになる"),
         .effect = EFFECT_HIT,
         .power = 120,
         .type = TYPE_DRAGON,
@@ -19576,7 +19576,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_PSYCHIC_NOISE] =
     {
         .name = COMPOUND_STRING("サイコノイズ"),
-        .description = COMPOUND_STRING("おとの　なみで　うち\n2ターン　かいふく　できなく　する"),
+        .description = COMPOUND_STRING("おとの　なみで　こうげき\n2ターン　かいふく　できない"),
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_PSYCHIC,
@@ -20075,7 +20075,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_GUARDIAN_OF_ALOLA] =
     {
         .name = COMPOUND_STRING("ガーディアン・デ・アローラ"),
-        .description = COMPOUND_STRING("とちがみの　ちからで\nあいての　HPを　おおきく　へらす"),
+        .description = COMPOUND_STRING("とちがみの　ちからで　あいての\nHPを　おおきく　へらす"),
         .effect = EFFECT_FIXED_PERCENT_DAMAGE,
         .power = 1,
         .type = TYPE_FAIRY,
