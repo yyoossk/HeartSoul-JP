@@ -282,9 +282,8 @@ static const u8 sText_RPM[] = _("RPM");
 static const u8 sText_Dot[] = _(".");
 static const u8 sText_NewLine[] = _("\n");
 static const u8 sText_Ranking[] = _("じゅんい");
-static const u8 sText_TheLevelIs[] = _("レベル");
-static const u8 sText_TheFeelIs[] = _("なめらかさ");
-static const u8 sText_Dot2[] = _(".");
+static const u8 sText_TheLevelIs[] = _("レベル　");
+static const u8 sText_TheFeelIs[] = _("　なめらかさ　");
 
 static const u8 sText_SavingDontTurnOff2[] = _("レポートを　かいています…\nでんげんを　きらないで　ください");
 static const u8 sText_BlenderMaxSpeedRecord[] = _("きのみブレンダー\nさいこう　かいてんすう　きろく！");
@@ -3496,7 +3495,7 @@ static bool8 PrintBlendingResults(void)
                 StringCopy(sBerryBlender->stringVar, sBerryBlender->blendedBerries[place].name);
                 ConvertInternationalString(sBerryBlender->stringVar, gLinkPlayers[place].language);
                 StringAppend(sBerryBlender->stringVar, sText_SpaceBerry);
-                Blender_AddTextPrinter(WIN_RESULTS, sBerryBlender->stringVar, 0x54, yPos, TEXT_SKIP_DRAW, 3);
+                Blender_AddTextPrinter(WIN_RESULTS, sBerryBlender->stringVar, 0x60, yPos, TEXT_SKIP_DRAW, 3);
             }
 
             Blender_AddTextPrinter(WIN_RESULTS, sText_MaximumSpeed, 0, 0x51, TEXT_SKIP_DRAW, 3);
@@ -3594,7 +3593,6 @@ static void PrintMadePokeblockString(struct Pokeblock *pokeblock, u8 *dst)
     ConvertIntToDecimalStringN(text, feel, STR_CONV_MODE_LEFT_ALIGN, 3);
     StringAppend(dst, text);
 
-    StringAppend(dst, sText_Dot2);
     StringAppend(dst, sText_NewParagraph);
 }
 
