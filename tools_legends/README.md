@@ -10,7 +10,7 @@ git clone -b legends-m9 https://github.com/yyoossk/HeartSoul-JP
 bash HeartSoul-JP/tools_legends/setup.sh 英語版.gba 日本版.gba HnS_M9_17f_release.bps
 ```
 
-コンパイラ・フォント・もとのソース2つ・mGBA の道具をそろえ、`/home/claude/w/out/jp.gba` とパッチができる（今回の版は CRC E320A224）。
+コンパイラ・フォント・もとのソース2つ・mGBA の道具をそろえ、`/home/claude/w/out/jp.gba` とパッチができる（今回の版は CRC A3F1E44C）。
 作業場所は `/home/claude/w` に決まっている（道具の中のパスがこの場所）。
 訳や道具を直したあとは、`/home/claude/w` で `python3 tools/build.py` だけでよい。直したファイルは `tools_legends` に写してプッシュする。
 
@@ -58,3 +58,10 @@ bash HeartSoul-JP/tools_legends/setup.sh 英語版.gba 日本版.gba HnS_M9_17f_
 
 ## 1文字目だけ英語のまま残る文
 短い文は、1文字目だけがプログラムの命令の中に書かれていることがある。`python3 tools/firstch.py` で残りを探せる。直した所は `tools/code.py` の最後。
+
+## フィールド以外の画面を調べる道具
+日本語版と元の英語版を同じ操作で動かし、上下に並べた写真を作る。
+- `tools/ui.py` 画面を自動で隅々まで操作する／`tools/tour.py`・`tours.py` 決めた手順で画面を開く（図鑑・ポケギア・パソコン・店・戦闘など）
+- `tools/batst.py` 戦闘の始まりの状態を作る／`tools/rich.py` 図鑑を全部うめた状態を作る／`tools/title_t.py` 電源を入れてから新しく始めるまで
+- `tools/widths.py`・`tools/hudw.py` 説明文・戦闘の文が枠に入るかを調べる／`tools/fs.py` 文字列の場所をさがす
+- `tools/uifix.py` この調べで見つけた画面の直し（build.py から呼ばれる）
