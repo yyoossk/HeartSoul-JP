@@ -497,7 +497,8 @@ static void LoadContestMonName(u8 monIndex)
     AddContestTextPrinterFitWidth(monIndex, gDisplayedStringBattle, 0, 49);
     StringCopy(str, gText_Slash);
     StringAppend(str, mon->trainerName);
-    AddContestTextPrinter(monIndex, gDisplayedStringBattle, 50);
+    // ながい なまえが みぎの ほしの したに かくれないようにする
+    AddContestTextPrinter(monIndex, gDisplayedStringBattle, min(50, 96 - 8 - GetStringWidth(FONT_NARROW, mon->trainerName, 0)));
 }
 
 static void LoadAllContestMonNames(void)
