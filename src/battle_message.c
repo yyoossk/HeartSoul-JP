@@ -73,7 +73,7 @@ static const u8 sText_EmptyString4[] = _("");
 const u8 gText_PkmnShroudedInMist[] = _("{B_ATK_TEAM1}　チームは　しろい　きりに　つつまれた！");
 const u8 gText_PkmnGettingPumped[] = _("{B_DEF_NAME_WITH_PREFIX}は　はりきっている！");
 const u8 gText_PkmnsXPreventsSwitching[] = _("{B_BUFF1}の　{B_LAST_ABILITY}で　いれかえが　できない！\p");
-const u8 gText_StatSharply[] = _("おおきく");
+const u8 gText_StatSharply[] = _("ぐーんと　");
 const u8 gText_StatRose[] = _("あがった！");
 const u8 gText_StatFell[] = _("さがった！");
 const u8 gText_DefendersStatRose[] = _("{B_DEF_NAME_WITH_PREFIX}の　{B_BUFF1}が　{B_BUFF2}あがった！");
@@ -186,8 +186,8 @@ const u8 gText_EmptyString3[] = _("");
 static const u8 sText_TwoInGameTrainersDefeated[] = _("{B_TRAINER1_NAME_WITH_CLASS}と　{B_TRAINER2_NAME_WITH_CLASS}に　かった！\p");
 
 // New battle strings.
-const u8 gText_drastically[] = _("ぐぐーんと");
-const u8 gText_severely[] = _("がくーんと");
+const u8 gText_drastically[] = _("ぐぐーんと　");
+const u8 gText_severely[] = _("がくーんと　");
 static const u8 sText_TerrainReturnedToNormal[] = _("あしもとが　もとに　もどった！"); // Unused
 
 const u8 *const gBattleStringsTable[STRINGID_COUNT] =
@@ -379,7 +379,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PKMNHURTSWITH]                        = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}は　{B_DEF_NAME_WITH_PREFIX2}の　{B_BUFF1}で　ダメージを　うけた！"),
     [STRINGID_PKMNTRACED]                           = COMPOUND_STRING("{B_BUFF1}の　{B_BUFF2}を　トレースした！"),
     [STRINGID_STATSHARPLY]                          = gText_StatSharply,
-    [STRINGID_STATHARSHLY]                          = COMPOUND_STRING("がくっと"),
+    [STRINGID_STATHARSHLY]                          = COMPOUND_STRING("がくっと　"),
     [STRINGID_ATTACKERSSTATROSE]                    = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}の　{B_BUFF1}が　{B_BUFF2}あがった！"),
     [STRINGID_DEFENDERSSTATROSE]                    = gText_DefendersStatRose,
     [STRINGID_SCRIPTINGSTATROSE]                    = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}の　{B_BUFF1}が　{B_BUFF2}あがった！"),
@@ -782,7 +782,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_COULDNTFULLYPROTECT]                  = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX}は　まもりきれずに　ダメージを　うけた！"),
     [STRINGID_STOCKPILEDEFFECTWOREOFF]              = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}の　たくわえた　こうかが　きえた！"),
     [STRINGID_PKMNREVIVEDREADYTOFIGHT]              = COMPOUND_STRING("{B_BUFF1}は　ふっかつして　たたかえるように　なった！"),
-    [STRINGID_ITEMRESTOREDSPECIESHEALTH]            = COMPOUND_STRING("{B_BUFF1}の　HPが　かいふくした"),
+    [STRINGID_ITEMRESTOREDSPECIESHEALTH]            = COMPOUND_STRING("{B_BUFF1}の　HPが　かいふくした！"),
     [STRINGID_ITEMCUREDSPECIESSTATUS]               = COMPOUND_STRING("{B_BUFF1}の　じょうたいいじょうが　なおった！"),
     [STRINGID_ITEMRESTOREDSPECIESPP]                = COMPOUND_STRING("{B_BUFF1}の　PPが　かいふくした！"),
     [STRINGID_THUNDERCAGETRAPPED]                   = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}は　{B_DEF_NAME_WITH_PREFIX2}を　とじこめた！"),
