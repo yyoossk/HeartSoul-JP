@@ -450,14 +450,14 @@ static const u8 *const sDesc_NewBattleUI[] = {
     COMPOUND_STRING("だい4せだいの\nバトルがめん　です"),
 };
 static const u8 *const sDesc_BallPrompt[] = {
-    COMPOUND_STRING("バトルで　{R_BUTTON}を　おすと　ボールを\nなげます　{L_BUTTON}{R_BUTTON}で　ボールを　かえる"),
+    COMPOUND_STRING("バトルで　Rボタンを　おすと　ボールを\nなげます　LかRで　ボールを　かえる"),
     COMPOUND_STRING("ボールを　すばやく　なげる\nひょうじを　だしません"),
 };
 static const u8 *const sDesc_RunType[] = {
     COMPOUND_STRING("バトルから　すばやく\nにげられません"),
-    COMPOUND_STRING("{L_BUTTON}と{R_BUTTON}を　おしたまま　{A_BUTTON}で\nバトルの　まえに　にげます"),
-    COMPOUND_STRING("バトルが　はじまったら　{B_BUTTON}で\nカーソルが　にげるに　うごく"),
-    COMPOUND_STRING("{B_BUTTON}で　バトルの　まえに\nにげます"),
+    COMPOUND_STRING("LとRを　おしたまま　Aボタンで\nバトルの　まえに　にげます"),
+    COMPOUND_STRING("バトルが　はじまったら　Bボタンで\nカーソルが　にげるに　うごく"),
+    COMPOUND_STRING("Bボタンで　バトルの　まえに\nにげます"),
 };
 static const u8 *const sDesc_LRRun[] = {
     COMPOUND_STRING("バトルから　にげられる\nことを　ひょうじ　します"),
