@@ -2,8 +2,8 @@
 #   python3 tools_ja/blog/make_blog.py <画像の フォルダ> <ハート＆ソウルの機能の まとめ.html> <バグ報告の 注意.html> <出力.html>
 import sys, re, base64, os
 IMG, FEAT, BUG, OUT = sys.argv[1:5]
-CRC_PATCHED = os.environ.get('CRC_PATCHED', '698EAB31')
-VER = os.environ.get('VER', 'v1.1.3')
+CRC_PATCHED = os.environ.get('CRC_PATCHED', '1B2F604C')
+VER = os.environ.get('VER', 'v1.1.4')
 NAME = 'ポケットモンスター トライ ' + VER
 
 # 色：色ちがいの レックウザ（くろ・きいろ・あか）
@@ -173,7 +173,11 @@ H.append(f'<div style="border:2px solid {GOLD};border-radius:6px;padding:10px 14
 H.append(h2('パッチ後のROMの確認用の値'))
 H.append(f'<table style="border-collapse:collapse;margin:0.5em 0 1em;font-size:95%;">{TH}<th style="padding:6px 4px;border:1px solid #ccc;">パッチ</th><th style="padding:6px 4px;border:1px solid #ccc;">パッチ後のROMのCRC32</th></tr><tr>{TD}{NAME}.bps</td>{TD}<code>{CRC_PATCHED}</code></td></tr></table>\n')
 H.append(h2('更新履歴'))
-H.append(ul(['<b>v1.1.3</b>（2026年12月26日）<br />'
+H.append(ul(['<b>v1.1.4</b>（2026年12月26日）<br />'
+  '・不具合修正：コンテストで優勝したポケモンの絵の下の文が化けていました（「○○の　ポケモン」と出るようにしました）<br />'
+  '・不具合修正：戦闘で、のうりょくが2段階上がったときの文を「ぐーんと　あがった！」にしました。「がくっと」などの後ろの間がなく、文がくっついていたのも直しました<br />'
+  '・不具合修正：道具でHPを回復したときの文に「！」がぬけていました',
+  '<b>v1.1.3</b>（2026年12月26日）<br />'
   '・不具合修正：コンテストで、わざの種類（かっこいい など）・アピール・ぼうがい・エキサイト・つぎの番・結果の見出しが英語のままでした<br />'
   '・不具合修正：コンテストで、名前が長いとポケモンの名前とトレーナーの名前が重なり、結果の画面では名前の最後がかくれていました<br />'
   '・不具合修正：きのみブレンダーの結果で、名前の最後がきのみの名前にかくれていたのと、「レベル」「なめらかさ」と数字がくっついていたのを直しました<br />'
