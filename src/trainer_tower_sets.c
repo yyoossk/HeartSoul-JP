@@ -95,6 +95,8 @@
 
 // Dummy strings must be declared explicitly for the sake of modern gcc
 #define DUMMY_TOWER_MON(iv) {.hpIV = iv, .attackIV = iv, .defenseIV = iv, .speedIV = iv, .spAttackIV = iv, .spDefenseIV = iv, .nickname = _("$$$$$$$$$$")}
+// ソウルフレイム: セリフは　かんいかいわで　なく　日本語の　ぶんしょう（src/data/kj_trainer_tower_texts.h の　ばんごう）
+#define KJ_TT_SPEECH(n) {KJ_TT_SPEECH_MARK, (n), 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}
 #define DUMMY_TOWER_TEAM(iv) {.name = _(""), .textColor = 1, .speechBefore = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}, .speechWin = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}, .speechLose = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}, .speechAfter = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}, .mons = {DUMMY_TOWER_MON(iv), DUMMY_TOWER_MON(iv), DUMMY_TOWER_MON(iv), DUMMY_TOWER_MON(iv), DUMMY_TOWER_MON(iv), DUMMY_TOWER_MON(iv)}}
 
 static const struct TrainerTowerFloor sTrainerTowerFloor_Single_4 =
@@ -106,13 +108,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Single_4 =
     .trainers =
     {
         {
-            .name = _("COLE"),
+            .name = _("コール"),
             .facilityClass = FACILITY_CLASS_YOUNGSTER_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_AHAHA, EC_WORD_YOU_RE, EC_WORD_NOT, EC_WORD_GOING, EC_WORD_ANYWHERE, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_ALL_RIGHT, EC_WORD_EXCL, EC_WORD_BYE_BYE, EC_WORD_EXCL, 0xFFFF, 0xFFFF},
-            .speechLose = {EC_WORD_HIYAH, EC_WORD_EXCL_EXCL, EC_WORD_DONE, EC_WORD_IN, EC_WORD_TOTALLY, EC_WORD_EXCL_EXCL},
-            .speechAfter = {EC_WORD_TCH, EC_WORD_TCH, EC_WORD_YOU_RE, EC_WORD_TOO_STRONG, 0xFFFF, 0xFFFF},
+            .speechBefore = KJ_TT_SPEECH(0),
+            .speechWin = KJ_TT_SPEECH(1),
+            .speechLose = KJ_TT_SPEECH(2),
+            .speechAfter = KJ_TT_SPEECH(3),
             .mons =
             {
                 {
@@ -264,13 +266,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Single_7 =
     .trainers =
     {
         {
-            .name = _("JAC"),
+            .name = _("ジャック"),
             .facilityClass = FACILITY_CLASS_BURGLAR_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_A, EC_MOVE2(THIEF), EC_WORD_EXCL, EC_WORD_GIVE_ME, EC_WORD_SOMETHING},
-            .speechWin = {EC_WORD_YOU_VE, EC_WORD_GOT, EC_WORD_NOTHING, EC_WORD_THAT, EC_WORD_I, EC_WORD_WANT},
-            .speechLose = {EC_WORD_EEK, EC_WORD_EXCL_EXCL, EC_WORD_I_AM, EC_WORD_SORRY, EC_WORD_I, EC_WORD_SURRENDER},
-            .speechAfter = {EC_WORD_I, EC_WORD_WILL, EC_WORD_STOP, EC_WORD_BEING, EC_WORD_A, EC_MOVE2(THIEF)},
+            .speechBefore = KJ_TT_SPEECH(4),
+            .speechWin = KJ_TT_SPEECH(5),
+            .speechLose = KJ_TT_SPEECH(6),
+            .speechAfter = KJ_TT_SPEECH(7),
             .mons =
             {
                 {
@@ -422,13 +424,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Single_Unused =
     .trainers =
     {
         {
-            .name = _("MILY"),
+            .name = _("ミリー"),
             .facilityClass = FACILITY_CLASS_PSYCHIC_F_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_LOOK, EC_WORD_AT, EC_WORD_MY, EC_WORD_POKEMON, EC_MOVE2(SUPERPOWER), EC_WORD_EXCL},
-            .speechWin = {EC_WORD_ISN_T, EC_WORD_IT, EC_WORD_INCREDIBLE, EC_WORD_QUES, EC_WORD_POKEMON, EC_WORD_POWER},
-            .speechLose = {EC_WORD_THIS, EC_WORD_IS, EC_WORD_AN, EC_WORD_AWFUL, EC_MOVE(NIGHTMARE), EC_WORD_ELLIPSIS_EXCL},
-            .speechAfter = {EC_WORD_THIS, EC_WORD_IS, EC_WORD_A, EC_WORD_DREAM, EC_WORD_NOTHING, EC_WORD_MORE},
+            .speechBefore = KJ_TT_SPEECH(8),
+            .speechWin = KJ_TT_SPEECH(9),
+            .speechLose = KJ_TT_SPEECH(10),
+            .speechAfter = KJ_TT_SPEECH(11),
             .mons =
             {
                 {
@@ -579,13 +581,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_5 = {
     .trainers =
     {
         {
-            .name = _("JOS & ANNE"),
+            .name = _("ジョスとアン"),
             .facilityClass = FACILITY_CLASS_COOL_COUPLE_FRLG,
             .textColor = 7,
-            .speechBefore = {EC_WORD_I, EC_WORD_CAN_T, EC_WORD_LOSE, EC_WORD_TO, EC_WORD_YOU, EC_WORD_HERE},
-            .speechWin = {EC_WORD_VERY, EC_WORD_WELL, EC_WORD_DONE, EC_WORD_EXCL, EC_WORD_GOOD, EC_WORD_BATTLE},
-            .speechLose = {EC_WORD_UNBELIEVABLE, EC_WORD_ELLIPSIS, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF},
-            .speechAfter = {EC_WORD_I_AM, EC_WORD_DISAPPOINTED, EC_WORD_BUT, EC_WORD_YOU, EC_WORD_WIN, EC_WORD_ELLIPSIS},
+            .speechBefore = KJ_TT_SPEECH(12),
+            .speechWin = KJ_TT_SPEECH(13),
+            .speechLose = KJ_TT_SPEECH(14),
+            .speechAfter = KJ_TT_SPEECH(15),
             .mons =
             {
                 {
@@ -723,13 +725,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_5 = {
             }
         },
         {
-            .name = _("JOS & ANNE"),
+            .name = _("ジョスとアン"),
             .facilityClass = FACILITY_CLASS_COOL_COUPLE_FRLG,
             .textColor = 7,
-            .speechBefore = {EC_WORD_HERE_GOES, EC_WORD_EXCL_EXCL, EC_WORD_GET, EC_WORD_READY, EC_WORD_TO, EC_WORD_LOSE},
-            .speechWin = {EC_WORD_PERFECT, EC_WORD_EXCL, EC_WORD_WE, EC_WORD_GET, EC_WORD_THE, EC_WORD_WIN},
-            .speechLose = {EC_WORD_LOST, EC_WORD_QUES_EXCL, EC_WORD_YOU, EC_WORD_MUST_BE, EC_WORD_JOKING, EC_WORD_EXCL},
-            .speechAfter = {EC_WORD_HOW, EC_WORD_COULD, EC_WORD_I, EC_WORD_LOSE, EC_WORD_THIS, EC_WORD_QUES},
+            .speechBefore = KJ_TT_SPEECH(16),
+            .speechWin = KJ_TT_SPEECH(17),
+            .speechLose = KJ_TT_SPEECH(18),
+            .speechAfter = KJ_TT_SPEECH(19),
             .mons =
             {
                 {
@@ -879,13 +881,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_6 = {
     .trainers =
     {
         {
-            .name = _("EMY & ALEK"),
+            .name = _("エミーとアレク"),
             .facilityClass = FACILITY_CLASS_YOUNG_COUPLE_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_SO, EC_WORD_LOST, EC_WORD_IN, EC_WORD_LOVEY_DOVEY, EC_WORD_HAPPINESS},
-            .speechWin = {EC_WORD_OH, EC_WORD_OH, EC_WORD_HE, EC_WORD_IS, EC_WORD_REALLY, EC_WORD_AWESOME},
-            .speechLose = {EC_WORD_AIYEEH, EC_WORD_EXCL_EXCL, EC_WORD_YOU_RE, EC_WORD_NOT, EC_WORD_SERIOUS, EC_WORD_QUES},
-            .speechAfter = {EC_WORD_WHO, EC_WORD_ARE, EC_WORD_YOU, EC_WORD_QUES, 0xFFFF, 0xFFFF},
+            .speechBefore = KJ_TT_SPEECH(20),
+            .speechWin = KJ_TT_SPEECH(21),
+            .speechLose = KJ_TT_SPEECH(22),
+            .speechAfter = KJ_TT_SPEECH(23),
             .mons =
             {
                 {
@@ -1023,13 +1025,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_6 = {
             }
         },
         {
-            .name = _("EMY & ALEK"),
+            .name = _("エミーとアレク"),
             .facilityClass = FACILITY_CLASS_YOUNG_COUPLE_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_GIDDY, EC_WORD_WITH, EC_WORD_LOVEY_DOVEY, EC_WORD_JOY, EC_WORD_EXCL_EXCL},
-            .speechWin = {EC_WORD_SIGH, EC_WORD_ELLIPSIS, EC_WORD_MY, EC_WORD_GIRL, EC_WORD_IS, EC_WORD_CUTE},
-            .speechLose = {EC_WORD_WAAAH, EC_WORD_EXCL_EXCL, EC_WORD_YOU, EC_WORD_CAN_T, EC_WORD_BE, EC_WORD_SERIOUS},
-            .speechAfter = {EC_WORD_WAIT, EC_WORD_ELLIPSIS, EC_WORD_WHO, EC_WORD_ARE, EC_WORD_YOU, EC_WORD_QUES},
+            .speechBefore = KJ_TT_SPEECH(24),
+            .speechWin = KJ_TT_SPEECH(25),
+            .speechLose = KJ_TT_SPEECH(26),
+            .speechAfter = KJ_TT_SPEECH(27),
             .mons =
             {
                 {
@@ -1179,13 +1181,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_2 = {
     .trainers =
     {
         {
-            .name = _("JO & HALEY"),
+            .name = _("ジョーとヘイリー"),
             .facilityClass = FACILITY_CLASS_CRUSH_KIN_FRLG,
             .textColor = 5,
-            .speechBefore = {EC_WORD_WE_RE, EC_WORD_USING, EC_WORD_THAT, EC_WORD_STRATEGY, EC_WORD_OKAY, EC_WORD_QUES},
-            .speechWin = {EC_WORD_YAY, EC_WORD_WE, EC_WORD_WON, EC_WORD_EXCL, EC_WORD_SORRY, EC_WORD_EXCL},
-            .speechLose = {EC_WORD_AWW, EC_WORD_EXCL, EC_WORD_THAT_WAS, EC_WORD_REALLY, EC_WORD_TERRIBLE, EC_WORD_EXCL},
-            .speechAfter = {EC_WORD_ALL, EC_WORD_I, EC_WORD_DO, EC_WORD_IS, EC_WORD_LOSE, EC_WORD_ELLIPSIS},
+            .speechBefore = KJ_TT_SPEECH(28),
+            .speechWin = KJ_TT_SPEECH(29),
+            .speechLose = KJ_TT_SPEECH(30),
+            .speechAfter = KJ_TT_SPEECH(31),
             .mons =
             {
                 {
@@ -1323,13 +1325,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_2 = {
             }
         },
         {
-            .name = _("JO & HALEY"),
+            .name = _("ジョーとヘイリー"),
             .facilityClass = FACILITY_CLASS_CRUSH_KIN_FRLG,
             .textColor = 5,
-            .speechBefore = {EC_WORD_YOU, EC_WORD_YOU, EC_WORD_YOU, EC_WORD_BETTER, EC_WORD_NOT, EC_WORD_WIN},
-            .speechWin = {EC_WORD_YOU_RE, EC_WORD_NOT, EC_WORD_JOKING, EC_WORD_QUES, EC_WORD_WE, EC_WORD_WON},
-            .speechLose = {EC_WORD_WIMPY, EC_WORD_ELLIPSIS, EC_WORD_WE, EC_WORD_WERE, EC_WORD_WEAK, EC_WORD_ELLIPSIS},
-            .speechAfter = {EC_WORD_HAHAHA, EC_WORD_ELLIPSIS, EC_WORD_WE_RE, EC_WORD_TOTALLY, EC_WORD_USELESS, EC_WORD_ELLIPSIS},
+            .speechBefore = KJ_TT_SPEECH(32),
+            .speechWin = KJ_TT_SPEECH(33),
+            .speechLose = KJ_TT_SPEECH(34),
+            .speechAfter = KJ_TT_SPEECH(35),
             .mons =
             {
                 {
@@ -1479,13 +1481,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_1 = {
     .trainers =
     {
         {
-            .name = _("JORDY"),
+            .name = _("ジョーディ"),
             .facilityClass = FACILITY_CLASS_BIKER_FRLG,
             .textColor = 3,
-            .speechBefore = {EC_WORD_DON_T, EC_WORD_MAKE, EC_WORD_ME, EC_WORD_GIGGLE, EC_WORD_YOU, EC_WORD_PUSHOVER},
-            .speechWin = {EC_WORD_WHAT, EC_WORD_A_LITTLE, EC_WORD_PUSHOVER, EC_WORD_YOU, EC_WORD_ARE, EC_WORD_EXCL},
-            .speechLose = {EC_WORD_YOU, EC_WORD_WERE, EC_WORD_READY, EC_WORD_TO, EC_WORD_ROCK, EC_WORD_EXCL},
-            .speechAfter = {EC_WORD_DARN, EC_WORD_EXCL, EC_WORD_I, EC_WORD_DON_T, EC_WORD_GET, EC_WORD_IT},
+            .speechBefore = KJ_TT_SPEECH(36),
+            .speechWin = KJ_TT_SPEECH(37),
+            .speechLose = KJ_TT_SPEECH(38),
+            .speechAfter = KJ_TT_SPEECH(39),
             .mons =
             {
                 {
@@ -1623,13 +1625,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_1 = {
             }
         },
         {
-            .name = _("ERNEST"),
+            .name = _("アーネスト"),
             .facilityClass = FACILITY_CLASS_BIKER_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_IT_S, EC_WORD_SLEEP, EC_WORD_TIME, EC_WORD_FOR, EC_WORD_CHILDREN, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_NOT, EC_WORD_GUTSY, EC_WORD_ENOUGH, 0xFFFF, 0xFFFF, 0xFFFF},
-            .speechLose = {EC_WORD_WHY, EC_WORD_DID, EC_WORD_YOU, EC_WORD_CRUSH, EC_WORD_ME, EC_WORD_QUES},
-            .speechAfter = {EC_WORD_I_AM, EC_WORD_BEAT, EC_WORD_I, EC_WORD_NEED, EC_WORD_A, EC_WORD_NAP},
+            .speechBefore = KJ_TT_SPEECH(40),
+            .speechWin = KJ_TT_SPEECH(41),
+            .speechLose = KJ_TT_SPEECH(42),
+            .speechAfter = KJ_TT_SPEECH(43),
             .mons =
             {
                 {
@@ -1767,13 +1769,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_1 = {
             }
         },
         {
-            .name = _("GABRIEL"),
+            .name = _("ガブリエル"),
             .facilityClass = FACILITY_CLASS_CUE_BALL_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_YAHOO, EC_WORD_EXCL, EC_WORD_HERE_I_COME, EC_WORD_TO, EC_WORD_SWARM, EC_WORD_YOU},
-            .speechWin = {EC_WORD_I_AM, EC_WORD_INVINCIBLE, EC_WORD_YOU, EC_WORD_GOT, EC_WORD_THAT, EC_WORD_QUES},
-            .speechLose = {EC_WORD_WHAT, EC_WORD_WAS, EC_WORD_THAT, EC_WORD_QUES, 0xFFFF, 0xFFFF},
-            .speechAfter = {EC_WORD_I_AM, EC_WORD_GOING, EC_WORD_TO, EC_WORD_WIN, EC_WORD_NEXT, EC_WORD_TIME},
+            .speechBefore = KJ_TT_SPEECH(44),
+            .speechWin = KJ_TT_SPEECH(45),
+            .speechLose = KJ_TT_SPEECH(46),
+            .speechAfter = KJ_TT_SPEECH(47),
             .mons =
             {
                 {
@@ -1922,13 +1924,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_2 = {
     .trainers =
     {
         {
-            .name = _("MIKE"),
+            .name = _("マイク"),
             .facilityClass = FACILITY_CLASS_HIKER_FRLG,
             .textColor = 5,
-            .speechBefore = {EC_WORD_MY, EC_WORD_POKEMON, EC_WORD_ARE, EC_WORD_FULL, EC_WORD_OF, EC_WORD_POWER},
-            .speechWin = {EC_WORD_WHAT_S_UP_QUES, EC_WORD_WHERE, EC_WORD_IS, EC_WORD_YOUR, EC_WORD_POWER, EC_WORD_QUES},
-            .speechLose = {EC_WORD_YOU, EC_WORD_GOT, EC_WORD_ME, EC_WORD_WITH, EC_WORD_YOUR, EC_MOVE2(FAKE_OUT)},
-            .speechAfter = {EC_WORD_OH_YEAH, EC_WORD_EXCL, EC_WORD_THAT_S, EC_WORD_PRETTY, EC_WORD_EXCELLENT, EC_WORD_EXCL},
+            .speechBefore = KJ_TT_SPEECH(48),
+            .speechWin = KJ_TT_SPEECH(49),
+            .speechLose = KJ_TT_SPEECH(50),
+            .speechAfter = KJ_TT_SPEECH(51),
             .mons =
             {
                 {
@@ -2066,13 +2068,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_2 = {
             }
         },
         {
-            .name = _("REBECCA"),
+            .name = _("レベッカ"),
             .facilityClass = FACILITY_CLASS_CRUSH_GIRL_FRLG,
             .textColor = 5,
-            .speechBefore = {EC_WORD_I, EC_WORD_WILL, EC_WORD_WIN, EC_WORD_EXCL_EXCL, 0xFFFF, 0xFFFF},
-            .speechWin = {EC_WORD_IT_S, EC_WORD_TOO, EC_WORD_BAD, EC_WORD_BUT, EC_WORD_I_AM, EC_WORD_OVERWHELMING},
-            .speechLose = {EC_WORD_ARRGH, EC_WORD_EXCL_EXCL, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF},
-            .speechAfter = {EC_WORD_YOU, EC_WORD_ANGER, EC_WORD_ME, EC_WORD_BUT, EC_WORD_YOU_RE, EC_WORD_TOUGH},
+            .speechBefore = KJ_TT_SPEECH(52),
+            .speechWin = KJ_TT_SPEECH(53),
+            .speechLose = KJ_TT_SPEECH(54),
+            .speechAfter = KJ_TT_SPEECH(55),
             .mons =
             {
                 {
@@ -2210,13 +2212,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_2 = {
             }
         },
         {
-            .name = _("NICOLAS"),
+            .name = _("ニコラス"),
             .facilityClass = FACILITY_CLASS_BLACK_BELT_FRLG,
             .textColor = 5,
-            .speechBefore = {EC_WORD_THIS, EC_WORD_IS, EC_WORD_WHERE, EC_WORD_YOU, EC_WORD_STOP, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_YOU_RE, EC_WORD_TOO_WEAK, EC_WORD_TO, EC_WORD_EVER, EC_WORD_BEAT, EC_WORD_ME},
-            .speechLose = {EC_WORD_WHY, EC_WORD_COULDN_T, EC_WORD_I, EC_WORD_BEAT, EC_WORD_YOU, EC_WORD_QUES},
-            .speechAfter = {EC_WORD_I, EC_WORD_HAVE, EC_WORD_TO, EC_WORD_TRAIN, EC_WORD_SOME, EC_WORD_MORE},
+            .speechBefore = KJ_TT_SPEECH(56),
+            .speechWin = KJ_TT_SPEECH(57),
+            .speechLose = KJ_TT_SPEECH(58),
+            .speechAfter = KJ_TT_SPEECH(59),
             .mons =
             {
                 {
@@ -2365,13 +2367,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Single_5 = {
     .trainers =
     {
         {
-            .name = _("JOEY"),
+            .name = _("ジョーイ"),
             .facilityClass = FACILITY_CLASS_CAMPER_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_MY, EC_WORD_POKEMON, EC_WORD_ARE, EC_WORD_SCARY, EC_WORD_STRONG, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_WERE, EC_WORD_MY, EC_WORD_POKEMON, EC_WORD_TOO, EC_WORD_MUCH, EC_WORD_QUES},
-            .speechLose = {EC_WORD_YOUR, EC_WORD_POKEMON, EC_WORD_ARE, EC_WORD_WAY, EC_WORD_TOO_STRONG, EC_WORD_EXCL},
-            .speechAfter = {EC_WORD_THE, EC_WORD_WAY, EC_WORD_POKEMON, EC_WORD_MATCH_UP, EC_WORD_IS, EC_WORD_IMPORTANT},
+            .speechBefore = KJ_TT_SPEECH(60),
+            .speechWin = KJ_TT_SPEECH(61),
+            .speechLose = KJ_TT_SPEECH(62),
+            .speechAfter = KJ_TT_SPEECH(63),
             .mons =
             {
                 {
@@ -2522,13 +2524,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Single_8 = {
     .trainers =
     {
         {
-            .name = _("LILY"),
+            .name = _("リリー"),
             .facilityClass = FACILITY_CLASS_PKMN_BREEDER_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_I, EC_WORD_WANT, EC_WORD_SOMETHING, EC_WORD_IN, EC_MOVE(RETURN), EC_WORD_EXCL},
-            .speechWin = {EC_WORD_I, EC_WORD_BELIEVE, EC_WORD_IN, EC_WORD_MY, EC_WORD_POKEMON, EC_WORD_EXCL},
-            .speechLose = {EC_WORD_I, EC_WORD_NEED, EC_WORD_SOMETHING, EC_WORD_IN, EC_MOVE(RETURN), EC_WORD_ELLIPSIS},
-            .speechAfter = {EC_WORD_MY, EC_WORD_POKEMON, EC_WORD_HAVE, EC_WORD_MY, EC_WORD_TRUST, EC_WORD_FOREVER},
+            .speechBefore = KJ_TT_SPEECH(64),
+            .speechWin = KJ_TT_SPEECH(65),
+            .speechLose = KJ_TT_SPEECH(66),
+            .speechAfter = KJ_TT_SPEECH(67),
             .mons =
             {
                 {
@@ -2679,13 +2681,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Single_2 = {
     .trainers =
     {
         {
-            .name = _("BRANDON"),
+            .name = _("ブランドン"),
             .facilityClass = FACILITY_CLASS_BUG_CATCHER_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_POISON, EC_WORD_IS, EC_WORD_JUST, EC_WORD_SO, EC_WORD_AWFUL, EC_WORD_ISN_T_IT_QUES},
-            .speechWin = {EC_WORD_SEE, EC_WORD_QUES, EC_WORD_ISN_T, EC_WORD_POISON, EC_WORD_TERRIBLE, EC_WORD_QUES},
-            .speechLose = {EC_WORD_HUH_QUES, EC_WORD_OUR, EC_WORD_POISON, EC_WORD_DIDN_T, EC_WORD_WORK, EC_WORD_QUES},
-            .speechAfter = {EC_WORD_POISON, EC_WORD_IS, EC_WORD_A, EC_WORD_TERRIBLE, EC_MOVE(TORMENT), EC_WORD_ISN_T_IT_QUES},
+            .speechBefore = KJ_TT_SPEECH(68),
+            .speechWin = KJ_TT_SPEECH(69),
+            .speechLose = KJ_TT_SPEECH(70),
+            .speechAfter = KJ_TT_SPEECH(71),
             .mons =
             {
                 {
@@ -2836,13 +2838,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_3 = {
     .trainers =
     {
         {
-            .name = _("RIC & RENE"),
+            .name = _("リックとルネ"),
             .facilityClass = FACILITY_CLASS_CRUSH_KIN_FRLG,
             .textColor = 5,
-            .speechBefore = {EC_WORD_MY, EC_WORD_BIG, EC_WORD_BROTHER, EC_WORD_IS, EC_WORD_REALLY, EC_WORD_AWESOME},
-            .speechWin = {EC_WORD_MY, EC_WORD_BIG, EC_WORD_BROTHER, EC_WORD_IS, EC_WORD_TOO, EC_WORD_AWESOME},
-            .speechLose = {EC_WORD_MY, EC_WORD_BIG, EC_WORD_BROTHER, EC_WORD_ISN_T, EC_WORD_AWESOME, EC_WORD_QUES},
-            .speechAfter = {EC_WORD_BIG, EC_WORD_BROTHER, EC_WORD_FIGHT, EC_WORD_EXCL, 0xFFFF, 0xFFFF},
+            .speechBefore = KJ_TT_SPEECH(72),
+            .speechWin = KJ_TT_SPEECH(73),
+            .speechLose = KJ_TT_SPEECH(74),
+            .speechAfter = KJ_TT_SPEECH(75),
             .mons =
             {
                 {
@@ -2980,13 +2982,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_3 = {
             }
         },
         {
-            .name = _("RIC & RENE"),
+            .name = _("リックとルネ"),
             .facilityClass = FACILITY_CLASS_CRUSH_KIN_FRLG,
             .textColor = 5,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_REALLY, EC_WORD_AWESOME, EC_WORD_EXCL, 0xFFFF, 0xFFFF},
-            .speechWin = {EC_WORD_I_AM, EC_WORD_TOO, EC_WORD_AWESOME, EC_WORD_EXCL, 0xFFFF, 0xFFFF},
-            .speechLose = {EC_WORD_HUH_QUES, 0xFFFF, EC_WORD_I_AM, EC_WORD_NOT_VERY, EC_WORD_AWESOME, EC_WORD_QUES},
-            .speechAfter = {EC_WORD_I, EC_WORD_WILL, EC_WORD_DO, EC_WORD_MY, EC_WORD_BEST, EC_WORD_EXCL},
+            .speechBefore = KJ_TT_SPEECH(76),
+            .speechWin = KJ_TT_SPEECH(77),
+            .speechLose = KJ_TT_SPEECH(78),
+            .speechAfter = KJ_TT_SPEECH(79),
             .mons =
             {
                 {
@@ -3136,13 +3138,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_1 = {
     .trainers =
     {
         {
-            .name = _("JEN & KIRA"),
+            .name = _("ジェンとキラ"),
             .facilityClass = FACILITY_CLASS_TWINS_FRLG,
             .textColor = 5,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_GOING, EC_WORD_TO, EC_WORD_TRY, EC_WORD_HARD, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_EHEHE, EC_WORD_YAY, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF},
-            .speechLose = {EC_WORD_WAAAH, EC_WORD_EXCL, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF},
-            .speechAfter = {EC_WORD_I, EC_WORD_WILL, EC_WORD_TRY, EC_WORD_TO, EC_WORD_GET, EC_WORD_BETTER},
+            .speechBefore = KJ_TT_SPEECH(80),
+            .speechWin = KJ_TT_SPEECH(81),
+            .speechLose = KJ_TT_SPEECH(82),
+            .speechAfter = KJ_TT_SPEECH(83),
             .mons =
             {
                 {
@@ -3280,13 +3282,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_1 = {
             }
         },
         {
-            .name = _("JEN & KIRA"),
+            .name = _("ジェンとキラ"),
             .facilityClass = FACILITY_CLASS_TWINS_FRLG,
             .textColor = 3,
-            .speechBefore = {EC_WORD_LET_S, EC_WORD_TRY, EC_WORD_HARD, EC_WORD_EXCL, 0xFFFF, 0xFFFF},
-            .speechWin = {EC_WORD_GIGGLE, EC_WORD_ELLIPSIS, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF},
-            .speechLose = {EC_WORD_WAAAH, EC_WORD_EXCL, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF},
-            .speechAfter = {EC_WORD_WE, EC_WORD_HAVE, EC_WORD_TO, EC_WORD_WORK, EC_WORD_BETTER, 0xFFFF},
+            .speechBefore = KJ_TT_SPEECH(84),
+            .speechWin = KJ_TT_SPEECH(85),
+            .speechLose = KJ_TT_SPEECH(86),
+            .speechAfter = KJ_TT_SPEECH(87),
             .mons =
             {
                 {
@@ -3436,13 +3438,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_4 = {
     .trainers =
     {
         {
-            .name = _("ISAC & MAG"),
+            .name = _("アイザックとマグ"),
             .facilityClass = FACILITY_CLASS_COOL_COUPLE_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_OUR, EC_MOVE(EARTHQUAKE), EC_WORD_WILL, EC_WORD_MAKE, EC_WORD_YOU, EC_WORD_SHAKY},
-            .speechWin = {EC_WORD_FEELING, EC_WORD_SHAKY, EC_WORD_HUH_QUES, 0xFFFF, 0xFFFF, 0xFFFF},
-            .speechLose = {EC_WORD_I_AM, EC_WORD_ALL, EC_WORD_SHAKY, EC_WORD_ELLIPSIS, 0xFFFF, 0xFFFF},
-            .speechAfter = {EC_WORD_MY, EC_WORD_GIRL, EC_WORD_ISN_T, EC_WORD_SHAKY, EC_WORD_SHE_IS, EC_WORD_LOVEY_DOVEY},
+            .speechBefore = KJ_TT_SPEECH(88),
+            .speechWin = KJ_TT_SPEECH(89),
+            .speechLose = KJ_TT_SPEECH(90),
+            .speechAfter = KJ_TT_SPEECH(91),
             .mons =
             {
                 {
@@ -3580,13 +3582,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_4 = {
             }
         },
         {
-            .name = _("ISAC & MAG"),
+            .name = _("アイザックとマグ"),
             .facilityClass = FACILITY_CLASS_COOL_COUPLE_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_MY, EC_WORD_POKEMON, EC_WORD_DOESN_T, EC_WORD_GET, EC_WORD_ALL, EC_WORD_SHAKY},
-            .speechWin = {EC_WORD_SEE, EC_WORD_QUES, EC_WORD_I, EC_WORD_DIDN_T, EC_WORD_LIE, EC_WORD_EXCL},
-            .speechLose = {EC_WORD_HUH_QUES, EC_WORD_YOU, EC_WORD_LEFT, EC_WORD_ME, EC_WORD_FEELING, EC_WORD_SHAKY},
-            .speechAfter = {EC_WORD_I_AM, EC_WORD_LOVEY_DOVEY, EC_WORD_FOR, EC_WORD_HIM, EC_WORD_NOT, EC_WORD_SHAKY},
+            .speechBefore = KJ_TT_SPEECH(92),
+            .speechWin = KJ_TT_SPEECH(93),
+            .speechLose = KJ_TT_SPEECH(94),
+            .speechAfter = KJ_TT_SPEECH(95),
             .mons =
             {
                 {
@@ -3736,13 +3738,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_8 = {
     .trainers =
     {
         {
-            .name = _("CHELSEA"),
+            .name = _("チェルシー"),
             .facilityClass = FACILITY_CLASS_PKMN_RANGER_F_FRLG,
             .textColor = 7,
-            .speechBefore = {EC_WORD_THE, EC_WORD_GREEN, EC_WORD_WORLD, EC_WORD_IS, EC_WORD_IMPORTANT, EC_WORD_ISN_T_IT_QUES},
-            .speechWin = {EC_WORD_YOU, EC_WORD_TAKE, EC_WORD_THE, EC_WORD_LOSS, 0xFFFF, 0xFFFF},
-            .speechLose = {EC_WORD_BE, EC_WORD_KIND, EC_WORD_TO, EC_WORD_THE, EC_WORD_GREEN, EC_WORD_WORLD},
-            .speechAfter = {EC_WORD_DON_T, EC_WORD_EVER, EC_WORD_POISON, EC_WORD_THE, EC_WORD_GREEN, EC_WORD_WORLD},
+            .speechBefore = KJ_TT_SPEECH(96),
+            .speechWin = KJ_TT_SPEECH(97),
+            .speechLose = KJ_TT_SPEECH(98),
+            .speechAfter = KJ_TT_SPEECH(99),
             .mons =
             {
                 {
@@ -3880,13 +3882,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_8 = {
             }
         },
         {
-            .name = _("TRENTON"),
+            .name = _("トレントン"),
             .facilityClass = FACILITY_CLASS_PKMN_RANGER_M_FRLG,
             .textColor = 7,
-            .speechBefore = {EC_WORD_I, EC_MOVE2(PROTECT), EC_WORD_THE, EC_WORD_GREAT, EC_WORD_GREEN, EC_WORD_WORLD},
-            .speechWin = {EC_WORD_TAKE_THAT, EC_WORD_EXCL, EC_WORD_THE, EC_WORD_LOSS, EC_WORD_IS, EC_WORD_YOURS},
-            .speechLose = {EC_MOVE2(PROTECT), EC_WORD_THE, EC_WORD_GREEN, EC_WORD_WORLD, 0xFFFF, 0xFFFF},
-            .speechAfter = {EC_MOVE2(PROTECT), EC_WORD_AND, EC_WORD_RESUSCITATE, EC_WORD_THE, EC_WORD_GREEN, EC_WORD_WORLD},
+            .speechBefore = KJ_TT_SPEECH(100),
+            .speechWin = KJ_TT_SPEECH(101),
+            .speechLose = KJ_TT_SPEECH(102),
+            .speechAfter = KJ_TT_SPEECH(103),
             .mons =
             {
                 {
@@ -4024,13 +4026,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_8 = {
             }
         },
         {
-            .name = _("ALBERT"),
+            .name = _("アルバート"),
             .facilityClass = FACILITY_CLASS_COOLTRAINER_M_FRLG,
             .textColor = 7,
-            .speechBefore = {EC_WORD_LET_S, EC_WORD_HAVE, EC_WORD_AN, EC_WORD_EXCITING, EC_WORD_TIME, EC_WORD_HERE},
-            .speechWin = {EC_WORD_YOU_RE, EC_WORD_TOO_WEAK, EC_WORD_TO, EC_WORD_MAKE, EC_WORD_THINGS, EC_WORD_EXCITING},
-            .speechLose = {EC_WORD_YOU_RE, EC_WORD_STRONG, EC_WORD_THAT_WAS, EC_WORD_WILD, EC_WORD_AND, EC_WORD_EXCITING},
-            .speechAfter = {EC_WORD_I_AM, EC_WORD_TIRED, EC_WORD_AFTER, EC_WORD_THAT, EC_WORD_EXCITING, EC_WORD_MATCH},
+            .speechBefore = KJ_TT_SPEECH(104),
+            .speechWin = KJ_TT_SPEECH(105),
+            .speechLose = KJ_TT_SPEECH(106),
+            .speechAfter = KJ_TT_SPEECH(107),
             .mons =
             {
                 {
@@ -4179,13 +4181,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_3 = {
     .trainers =
     {
         {
-            .name = _("CAMRYN"),
+            .name = _("カムリン"),
             .facilityClass = FACILITY_CLASS_PICNICKER_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_LET_S, EC_WORD_BATTLE, EC_WORD_I, EC_WORD_WON_T, EC_WORD_LOSE, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_I, EC_WORD_SAID, EC_WORD_THAT, EC_WORD_I, EC_WORD_WOULD, EC_WORD_WIN},
-            .speechLose = {EC_WORD_OH_QUES, EC_WORD_ELLIPSIS_ELLIPSIS_ELLIPSIS, EC_WORD_DID, EC_WORD_I, EC_WORD_LOSE, EC_WORD_QUES},
-            .speechAfter = {EC_WORD_YOU_RE, EC_WORD_TOO_STRONG, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF},
+            .speechBefore = KJ_TT_SPEECH(108),
+            .speechWin = KJ_TT_SPEECH(109),
+            .speechLose = KJ_TT_SPEECH(110),
+            .speechAfter = KJ_TT_SPEECH(111),
             .mons =
             {
                 {
@@ -4323,13 +4325,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_3 = {
             }
         },
         {
-            .name = _("NATALIA"),
+            .name = _("ナタリア"),
             .facilityClass = FACILITY_CLASS_AROMA_LADY_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_THIS, EC_MOVE(SWEET_SCENT), EC_WORD_YOU, EC_WORD_LIKE, EC_WORD_IT, EC_WORD_QUES},
-            .speechWin = {EC_WORD_WASN_T, EC_WORD_THAT, EC_WORD_NICE, EC_WORD_QUES, 0xFFFF, 0xFFFF},
-            .speechLose = {EC_WORD_THAT, EC_WORD_WASN_T, EC_WORD_GOOD, EC_WORD_QUES, 0xFFFF, 0xFFFF},
-            .speechAfter = {EC_WORD_I, EC_MOVE2(REFRESH), EC_WORD_THINGS, EC_WORD_WITH, EC_WORD_REFRESHING, EC_MOVE(AROMATHERAPY)},
+            .speechBefore = KJ_TT_SPEECH(112),
+            .speechWin = KJ_TT_SPEECH(113),
+            .speechLose = KJ_TT_SPEECH(114),
+            .speechAfter = KJ_TT_SPEECH(115),
             .mons =
             {
                 {
@@ -4467,13 +4469,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_3 = {
             }
         },
         {
-            .name = _("KATHLEEN"),
+            .name = _("キャスリーン"),
             .facilityClass = FACILITY_CLASS_COOLTRAINER_F_FRLG,
             .textColor = 7,
-            .speechBefore = {EC_WORD_TOO, EC_WORD_BAD, EC_WORD_IT_S, EC_WORD_OVER, EC_WORD_FOR, EC_WORD_YOU},
-            .speechWin = {EC_WORD_SORRY, EC_WORD_ELLIPSIS, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF},
-            .speechLose = {EC_WORD_THIS, EC_WORD_IS, EC_WORD_HARD, EC_WORD_TO, EC_WORD_BELIEVE, EC_WORD_ELLIPSIS},
-            .speechAfter = {EC_WORD_YOU, EC_WORD_HAVE, EC_WORD_PURE_POWER, EC_WORD_THAT, EC_WORD_IS, EC_WORD_NATURAL},
+            .speechBefore = KJ_TT_SPEECH(116),
+            .speechWin = KJ_TT_SPEECH(117),
+            .speechLose = KJ_TT_SPEECH(118),
+            .speechAfter = KJ_TT_SPEECH(119),
             .mons =
             {
                 {
@@ -4622,13 +4624,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Single_6 = {
     .trainers =
     {
         {
-            .name = _("BRADEN"),
+            .name = _("ブレイデン"),
             .facilityClass = FACILITY_CLASS_SWIMMER_M_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_PRETTY, EC_WORD_HAPPY, EC_WORD_WITH, EC_WORD_MY, EC_WORD_TOUGHNESS},
-            .speechWin = {EC_WORD_WROOOAAR_EXCL, 0xFFFF, EC_WORD_SERIOUSLY, EC_WORD_I, EC_WORD_WON, EC_WORD_QUES},
-            .speechLose = {EC_WORD_YOU, EC_WORD_SHOCKED, EC_WORD_ME, EC_WORD_OUT, EC_WORD_OF, EC_WORD_HAPPINESS},
-            .speechAfter = {EC_WORD_NICE, EC_WORD_WORK, EC_WORD_YOU, EC_WORD_EXCL, EC_WORD_YOU_RE, EC_WORD_FABULOUS},
+            .speechBefore = KJ_TT_SPEECH(120),
+            .speechWin = KJ_TT_SPEECH(121),
+            .speechLose = KJ_TT_SPEECH(122),
+            .speechAfter = KJ_TT_SPEECH(123),
             .mons =
             {
                 {
@@ -4779,13 +4781,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Mixed_1 = {
     .trainers =
     {
         {
-            .name = _("ALLYSON"),
+            .name = _("アリソン"),
             .facilityClass = FACILITY_CLASS_COOLTRAINER_F_FRLG,
             .textColor = 7,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_NOT, EC_WORD_ABOUT, EC_WORD_TO, EC_WORD_LOSE, EC_WORD_TODAY},
-            .speechWin = {EC_WORD_YES, EC_WORD_EXCL_EXCL, EC_WORD_I, EC_WORD_ADORE, EC_WORD_MYSELF, EC_WORD_TODAY},
-            .speechLose = {EC_WORD_I_WAS, EC_WORD_CONFUSED, EC_WORD_ABOUT, EC_WORD_THINGS, EC_WORD_I, EC_WORD_THINK},
-            .speechAfter = {EC_WORD_YOU_RE, EC_WORD_TOO, EC_WORD_STRONG, EC_WORD_TODAY, EC_WORD_THAT_S, EC_WORD_ALL},
+            .speechBefore = KJ_TT_SPEECH(124),
+            .speechWin = KJ_TT_SPEECH(125),
+            .speechLose = KJ_TT_SPEECH(126),
+            .speechAfter = KJ_TT_SPEECH(127),
             .mons =
             {
                 {
@@ -4936,13 +4938,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Single_1 = {
     .trainers =
     {
         {
-            .name = _("ALBERTO"),
+            .name = _("アルベルト"),
             .facilityClass = FACILITY_CLASS_SAILOR_FRLG,
             .textColor = 5,
-            .speechBefore = {EC_WORD_LET_S, EC_WORD_GET, EC_WORD_WITH, EC_WORD_IT, EC_WORD_RIGHT, EC_WORD_AWAY},
-            .speechWin = {EC_WORD_YO, EC_WORD_EXCL_EXCL, EC_WORD_YOU, EC_WORD_GIVE_UP, EC_WORD_NOW, EC_WORD_EH_QUES},
-            .speechLose = {EC_WORD_IT_S, EC_WORD_ALL, EC_WORD_OVER, EC_WORD_ELLIPSIS, EC_WORD_I, EC_WORD_SURRENDER},
-            .speechAfter = {EC_WORD_OKAY, EC_WORD_I, EC_WORD_CONCEDE, EC_WORD_ELLIPSIS, EC_WORD_I, EC_WORD_LOST},
+            .speechBefore = KJ_TT_SPEECH(128),
+            .speechWin = KJ_TT_SPEECH(129),
+            .speechLose = KJ_TT_SPEECH(130),
+            .speechAfter = KJ_TT_SPEECH(131),
             .mons =
             {
                 {
@@ -5093,13 +5095,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Mixed_5 = {
     .trainers =
     {
         {
-            .name = _("KAT & KIPP"),
+            .name = _("キャットとキップ"),
             .facilityClass = FACILITY_CLASS_SIS_AND_BRO_FRLG,
             .textColor = 4,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_GOING, EC_WORD_TO, EC_WORD_TRY, EC_WORD_MY, EC_WORD_BEST},
-            .speechWin = {EC_WORD_WAY, EC_WORD_TO, EC_WORD_GO, EC_WORD_MY, EC_WORD_AWESOME, EC_WORD_BROTHER},
-            .speechLose = {EC_WORD_SIGH, EC_WORD_ELLIPSIS, EC_WORD_THAT_S, EC_WORD_HOW, EC_WORD_IT, EC_WORD_GOES},
-            .speechAfter = {EC_WORD_OKAY, EC_WORD_MY, EC_WORD_AWESOME, EC_WORD_BROTHER, EC_WORD_FIGHT, EC_WORD_FIGHT},
+            .speechBefore = KJ_TT_SPEECH(132),
+            .speechWin = KJ_TT_SPEECH(133),
+            .speechLose = KJ_TT_SPEECH(134),
+            .speechAfter = KJ_TT_SPEECH(135),
             .mons =
             {
                 {
@@ -5237,13 +5239,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Mixed_5 = {
             }
         },
         {
-            .name = _("KAT & KIPP"),
+            .name = _("キャットとキップ"),
             .facilityClass = FACILITY_CLASS_SIS_AND_BRO_FRLG,
             .textColor = 4,
-            .speechBefore = {EC_WORD_FUFUFU, EC_WORD_ELLIPSIS, EC_WORD_WE, EC_WORD_NEVER, EC_WORD_LOSE, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_FUFUFU, EC_WORD_ELLIPSIS, EC_WORD_WE_RE, EC_WORD_TOO_STRONG, EC_WORD_TO, EC_WORD_LOSE},
-            .speechLose = {EC_WORD_WHAT, EC_WORD_HUH_QUES, EC_WORD_ARE, EC_WORD_YOU, EC_WORD_JOKING, EC_WORD_QUES},
-            .speechAfter = {EC_WORD_WAAAH, EC_WORD_WAAAH, EC_WORD_OH, EC_WORD_BIG, EC_WORD_SISTER, EC_WORD_EXCL},
+            .speechBefore = KJ_TT_SPEECH(136),
+            .speechWin = KJ_TT_SPEECH(137),
+            .speechLose = KJ_TT_SPEECH(138),
+            .speechAfter = KJ_TT_SPEECH(139),
             .mons =
             {
                 {
@@ -5393,13 +5395,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_8 = {
     .trainers =
     {
         {
-            .name = _("GEB&MEGAN"),
+            .name = _("ゲブとメーガン"),
             .facilityClass = FACILITY_CLASS_COOL_COUPLE_FRLG,
             .textColor = 7,
-            .speechBefore = {EC_WORD_YOU_RE, EC_WORD_OUR, EC_WORD_OPPONENT, EC_WORD_QUES, EC_WORD_PUSHOVER, EC_WORD_HAHAHA},
-            .speechWin = {EC_WORD_HAHAHA, EC_WORD_SORRY, EC_WORD_MY, EC_WORD_FRIEND, EC_WORD_TOUGH, EC_WORD_LOSS},
-            .speechLose = {EC_WORD_YOU_RE, EC_WORD_SERIOUS, EC_WORD_AREN_T, EC_WORD_YOU, EC_WORD_FRIEND, EC_WORD_QUES},
-            .speechAfter = {EC_WORD_WON_T, EC_WORD_YOU, EC_WORD_GET, EC_WORD_LOST, EC_WORD_PLEASE, EC_WORD_QUES},
+            .speechBefore = KJ_TT_SPEECH(140),
+            .speechWin = KJ_TT_SPEECH(141),
+            .speechLose = KJ_TT_SPEECH(142),
+            .speechAfter = KJ_TT_SPEECH(143),
             .mons =
             {
                 {
@@ -5537,13 +5539,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_8 = {
             }
         },
         {
-            .name = _("GEB&MEGAN"),
+            .name = _("ゲブとメーガン"),
             .facilityClass = FACILITY_CLASS_COOL_COUPLE_FRLG,
             .textColor = 7,
-            .speechBefore = {EC_WORD_YOU_RE, EC_WORD_OUR, EC_WORD_FOE, EC_WORD_QUES, EC_WORD_GIGGLE, EC_WORD_ELLIPSIS},
-            .speechWin = {EC_WORD_GIGGLE, EC_WORD_ELLIPSIS, EC_WORD_I_AM, EC_WORD_SO, EC_WORD_SORRY, 0xFFFF},
-            .speechLose = {EC_WORD_MY, EC_WORD_WORD, EC_WORD_THIS, EC_WORD_IS, EC_WORD_JUST, EC_WORD_INCREDIBLE},
-            .speechAfter = {EC_WORD_WE, EC_WORD_NEED, EC_WORD_TO, EC_WORD_TRAIN, EC_WORD_SOME, EC_WORD_MORE},
+            .speechBefore = KJ_TT_SPEECH(144),
+            .speechWin = KJ_TT_SPEECH(145),
+            .speechLose = KJ_TT_SPEECH(146),
+            .speechAfter = KJ_TT_SPEECH(147),
             .mons =
             {
                 {
@@ -5693,13 +5695,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_Unused1 = {
     .trainers =
     {
         {
-            .name = _("LISA&LEAH"),
+            .name = _("リサとリア"),
             .facilityClass = FACILITY_CLASS_TWINS_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_ABSOLUTELY, EC_WORD_WE_RE, EC_WORD_GOING, EC_WORD_TO, EC_WORD_WIN, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_YEAH_YEAH, EC_WORD_EXCL_EXCL, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF},
-            .speechLose = {EC_WORD_AWW, EC_WORD_EXCL, EC_WORD_WAAAH, EC_WORD_EXCL_EXCL, 0xFFFF, 0xFFFF},
-            .speechAfter = {EC_WORD_EXCUSE_ME, EC_WORD_BUT, EC_WORD_YOU_RE, EC_WORD_ALL, EC_WORD_TOO_STRONG, 0xFFFF},
+            .speechBefore = KJ_TT_SPEECH(148),
+            .speechWin = KJ_TT_SPEECH(149),
+            .speechLose = KJ_TT_SPEECH(150),
+            .speechAfter = KJ_TT_SPEECH(151),
             .mons =
             {
                 {
@@ -5837,13 +5839,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_Unused1 = {
             }
         },
         {
-            .name = _("LISA&LEAH"),
+            .name = _("リサとリア"),
             .facilityClass = FACILITY_CLASS_TWINS_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_CAN, EC_WORD_WE, EC_WORD_WIN, EC_WORD_QUES, EC_WORD_IT_S, EC_WORD_EXCITING},
-            .speechWin = {EC_WORD_YEAH_YEAH, EC_WORD_EXCL_EXCL, EC_WORD_YOU, EC_WORD_MAKE, EC_WORD_ME, EC_WORD_HAPPY},
-            .speechLose = {EC_WORD_AWW, EC_WORD_EXCL, EC_WORD_WAAAH, EC_WORD_EXCL_EXCL, 0xFFFF, 0xFFFF},
-            .speechAfter = {EC_WORD_YOU, EC_WORD_SHOULD, EC_WORD_NOT, EC_MOVE2(BEAT_UP), EC_WORD_ON, EC_WORD_CHILDREN},
+            .speechBefore = KJ_TT_SPEECH(152),
+            .speechWin = KJ_TT_SPEECH(153),
+            .speechLose = KJ_TT_SPEECH(154),
+            .speechAfter = KJ_TT_SPEECH(155),
             .mons =
             {
                 {
@@ -5993,13 +5995,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_7 = {
     .trainers =
     {
         {
-            .name = _("PRISCILLA"),
+            .name = _("プリシラ"),
             .facilityClass = FACILITY_CLASS_TUBER_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_A_LITTLE, EC_WORD_POKEMON, EC_WORD_GIRL, EC_WORD_HERE_I_COME, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_WAAAH, EC_WORD_EXCL, EC_WORD_DID, EC_WORD_I, EC_WORD_WIN, EC_WORD_QUES},
-            .speechLose = {EC_WORD_OH_DEAR, EC_WORD_ELLIPSIS, EC_WORD_I, EC_WORD_COULDN_T, EC_WORD_WIN, EC_WORD_ELLIPSIS},
-            .speechAfter = {EC_WORD_YOU_RE, EC_WORD_A, EC_WORD_NICE, EC_WORD_TRAINER, EC_WORD_THANK_YOU, EC_WORD_EXCL},
+            .speechBefore = KJ_TT_SPEECH(156),
+            .speechWin = KJ_TT_SPEECH(157),
+            .speechLose = KJ_TT_SPEECH(158),
+            .speechAfter = KJ_TT_SPEECH(159),
             .mons =
             {
                 {
@@ -6137,13 +6139,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_7 = {
             }
         },
         {
-            .name = _("CHARLOTTE"),
+            .name = _("シャーロット"),
             .facilityClass = FACILITY_CLASS_LADY_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_HELLO, EC_WORD_THERE, EC_WORD_I_AM, EC_WORD_A, EC_WORD_POKEMON, EC_WORD_LADY},
-            .speechWin = {EC_WORD_OH, EC_WORD_MY, EC_WORD_MY, EC_WORD_ELLIPSIS, EC_WORD_I_AM, EC_WORD_SORRY},
-            .speechLose = {EC_WORD_YOU_RE, EC_WORD_BETTER, EC_WORD_THAN, EC_WORD_A, EC_WORD_POKEMON, EC_WORD_LADY},
-            .speechAfter = {EC_WORD_HOHOHO, EC_WORD_THANK_YOU, EC_WORD_FOR, EC_WORD_AN, EC_WORD_AMUSING, EC_WORD_BATTLE},
+            .speechBefore = KJ_TT_SPEECH(160),
+            .speechWin = KJ_TT_SPEECH(161),
+            .speechLose = KJ_TT_SPEECH(162),
+            .speechAfter = KJ_TT_SPEECH(163),
             .mons =
             {
                 {
@@ -6281,13 +6283,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_7 = {
             }
         },
         {
-            .name = _("SHANIA"),
+            .name = _("シャナイア"),
             .facilityClass = FACILITY_CLASS_SWIMMER_F_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_A, EC_WORD_POKEMON, EC_WORD_HEROINE, EC_WORD_THAT_S, EC_WORD_WHAT, EC_WORD_I_AM},
-            .speechWin = {EC_WORD_AHAHA, EC_WORD_NO, EC_WORD_WAY, EC_WORD_YOU_RE, EC_WORD_TOO_WEAK, EC_WORD_SERIOUSLY},
-            .speechLose = {EC_WORD_WHY, EC_WORD_QUES_EXCL, EC_WORD_YOU, EC_WORD_SHOULD, EC_WORD_NOT, EC_WORD_LIE},
-            .speechAfter = {EC_WORD_NICE, EC_WORD_BATTLE, EC_WORD_THANKS, EC_WORD_FOR, EC_WORD_ENTERTAINING, EC_WORD_ME},
+            .speechBefore = KJ_TT_SPEECH(164),
+            .speechWin = KJ_TT_SPEECH(165),
+            .speechLose = KJ_TT_SPEECH(166),
+            .speechAfter = KJ_TT_SPEECH(167),
             .mons =
             {
                 {
@@ -6436,13 +6438,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_4 = {
     .trainers =
     {
         {
-            .name = _("BRENNAN"),
+            .name = _("ブレナン"),
             .facilityClass = FACILITY_CLASS_SAILOR_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_TAKE, EC_WORD_THINGS, EC_WORD_EASY, EC_WORD_ELLIPSIS, EC_WORD_THAT_S, EC_WORD_IMPORTANT},
-            .speechWin = {EC_WORD_YOU, EC_WORD_LOSE, EC_WORD_IF, EC_WORD_YOU, EC_WORD_GIVE_UP, EC_WORD_EXCL},
-            .speechLose = {EC_WORD_OOPS, EC_WORD_YOU, EC_WORD_GOT, EC_WORD_AN, EC_WORD_EASY, EC_WORD_WIN},
-            .speechAfter = {EC_WORD_I, EC_WORD_DON_T, EC_MOVE(GRUDGE), EC_WORD_YOU, EC_WORD_BUT, EC_WORD_ELLIPSIS},
+            .speechBefore = KJ_TT_SPEECH(168),
+            .speechWin = KJ_TT_SPEECH(169),
+            .speechLose = KJ_TT_SPEECH(170),
+            .speechAfter = KJ_TT_SPEECH(171),
             .mons =
             {
                 {
@@ -6580,13 +6582,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_4 = {
             }
         },
         {
-            .name = _("KADEN"),
+            .name = _("ケイデン"),
             .facilityClass = FACILITY_CLASS_FISHERMAN_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_MY, EC_WORD_FISHING, EC_WORD_FASHION, EC_WORD_APPEAL, EC_WORD_IS, EC_WORD_FANTASTIC},
-            .speechWin = {EC_WORD_MY, EC_WORD_FANTASTIC, EC_WORD_FASHION, EC_WORD_APPEAL, EC_WORD_WINS, EC_WORD_OUT},
-            .speechLose = {EC_WORD_UH_OH, EC_WORD_ELLIPSIS, EC_WORD_I, EC_WORD_SEE, EC_WORD_I, EC_WORD_LOST},
-            .speechAfter = {EC_WORD_FASHION, EC_WORD_APPEAL, EC_WORD_WON_T, EC_WORD_GET, EC_WORD_ME, EC_WORD_WINS},
+            .speechBefore = KJ_TT_SPEECH(172),
+            .speechWin = KJ_TT_SPEECH(173),
+            .speechLose = KJ_TT_SPEECH(174),
+            .speechAfter = KJ_TT_SPEECH(175),
             .mons =
             {
                 {
@@ -6724,13 +6726,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_4 = {
             }
         },
         {
-            .name = _("EMANUEL"),
+            .name = _("エマニュエル"),
             .facilityClass = FACILITY_CLASS_GENTLEMAN_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_HMM, EC_WORD_QUES, EC_WORD_ARE, EC_WORD_YOU, EC_WORD_SKILLED, EC_WORD_QUES},
-            .speechWin = {EC_WORD_I, EC_WORD_SEE, EC_WORD_I, EC_WORD_WASN_T, EC_WORD_RIGHT, EC_WORD_ELLIPSIS},
-            .speechLose = {EC_WORD_YOU, EC_WORD_TRULY, EC_WORD_ARE, EC_WORD_A, EC_WORD_MASTER, EC_WORD_TRAINER},
-            .speechAfter = {EC_WORD_I_AM, EC_WORD_SORRY, EC_WORD_THAT, EC_WORD_I_WAS, EC_WORD_YOUR, EC_WORD_OPPONENT},
+            .speechBefore = KJ_TT_SPEECH(176),
+            .speechWin = KJ_TT_SPEECH(177),
+            .speechLose = KJ_TT_SPEECH(178),
+            .speechAfter = KJ_TT_SPEECH(179),
             .mons =
             {
                 {
@@ -6879,13 +6881,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Single_3 = {
     .trainers =
     {
         {
-            .name = _("JARRETT"),
+            .name = _("ジャレット"),
             .facilityClass = FACILITY_CLASS_JUGGLER_FRLG,
             .textColor = 2,
-            .speechBefore = {EC_WORD_LET_S, EC_WORD_HAVE, EC_WORD_AN, EC_MOVE2(EXPLOSION), EC_WORD_PARTY, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_CONGRATS, EC_WORD_FOR, EC_WORD_YOUR, EC_WORD_LOSS, EC_WORD_PARTY, EC_WORD_KID},
-            .speechLose = {EC_WORD_NICE, EC_MOVE(SELF_DESTRUCT), EC_WORD_THERE, EC_WORD_EXCL, EC_WORD_YOU_RE, EC_WORD_PERFECT},
-            .speechAfter = {EC_WORD_WANT, EC_WORD_TO, EC_WORD_PARTY, EC_WORD_SOME, EC_WORD_MORE, EC_WORD_QUES},
+            .speechBefore = KJ_TT_SPEECH(180),
+            .speechWin = KJ_TT_SPEECH(181),
+            .speechLose = KJ_TT_SPEECH(182),
+            .speechAfter = KJ_TT_SPEECH(183),
             .mons =
             {
                 {
@@ -7036,13 +7038,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Mixed_3 = {
     .trainers =
     {
         {
-            .name = _("OWEN"),
+            .name = _("オーウェン"),
             .facilityClass = FACILITY_CLASS_SUPER_NERD_FRLG,
             .textColor = 2,
-            .speechBefore = {EC_WORD_HERE_IT_IS, EC_MOVE2(THUNDER_WAVE), EC_WORD_DON_T, EC_MOVE2(WRAP), EC_WORD_ME, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_ACCEPT, EC_WORD_MY, EC_MOVE2(PRESENT), EC_WORD_OF, EC_MOVE2(THUNDER_WAVE), EC_WORD_EXCL},
-            .speechLose = {EC_MOVE2(WRAP), EC_MOVE(BIND), EC_WORD_ELECTRIC, EC_MOVE2(WHIRLWIND), EC_WORD_SPIRALING, EC_WORD_AROUND},
-            .speechAfter = {EC_MOVE2(WHIRLWIND), EC_WORD_SPIRALING, 0xFFFF, 0xFFFF, EC_WORD_SPIRALING, EC_MOVE2(WHIRLWIND)},
+            .speechBefore = KJ_TT_SPEECH(184),
+            .speechWin = KJ_TT_SPEECH(185),
+            .speechLose = KJ_TT_SPEECH(186),
+            .speechAfter = KJ_TT_SPEECH(187),
             .mons =
             {
                 {
@@ -7193,13 +7195,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Mixed_2 = {
     .trainers =
     {
         {
-            .name = _("LORENZO"),
+            .name = _("ロレンゾ"),
             .facilityClass = FACILITY_CLASS_PSYCHIC_M_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_THIS, EC_WORD_POWER, EC_WORD_IS, EC_WORD_NOW, EC_WORD_COMPLETE, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_NO, EC_WORD_KEEN_EYE, EC_WORD_CAN, EC_WORD_STOP, EC_WORD_MY, EC_WORD_POWER},
-            .speechLose = {EC_WORD_HERE_IT_IS, EC_WORD_EXCL, EC_MOVE(KINESIS), EC_WORD_EXCL, EC_WORD_ELLIPSIS, EC_WORD_WHAT},
-            .speechAfter = {EC_WORD_I, EC_WORD_WILL, EC_WORD_MAKE, EC_WORD_THE, EC_MOVE(KINESIS), EC_WORD_HALL_OF_FAME},
+            .speechBefore = KJ_TT_SPEECH(188),
+            .speechWin = KJ_TT_SPEECH(189),
+            .speechLose = KJ_TT_SPEECH(190),
+            .speechAfter = KJ_TT_SPEECH(191),
             .mons =
             {
                 {
@@ -7350,13 +7352,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_Unused2 = {
     .trainers =
     {
         {
-            .name = _("NIA & CARL"),
+            .name = _("ニアとカール"),
             .facilityClass = FACILITY_CLASS_COOL_COUPLE_FRLG,
             .textColor = 4,
-            .speechBefore = {EC_WORD_HERE_GOES, EC_WORD_MY, EC_WORD_DIGITAL, EC_WORD_ROMANTIC, EC_WORD_HERO, EC_WORD_STRATEGY},
-            .speechWin = {EC_WORD_THAT_S, EC_WORD_THE, EC_WORD_DIGITAL, EC_WORD_HYPER, EC_WORD_MODE, EC_WORD_POWER},
-            .speechLose = {EC_WORD_MY, EC_WORD_PERFECT, EC_WORD_STRATEGY, EC_WORD_WAS, EC_MOVE2(BEAT_UP), EC_WORD_QUES},
-            .speechAfter = {EC_WORD_MY, EC_WORD_INVINCIBLE, EC_WORD_STRATEGY, EC_WORD_WAS, EC_WORD_DESTROYED, EC_WORD_ELLIPSIS},
+            .speechBefore = KJ_TT_SPEECH(192),
+            .speechWin = KJ_TT_SPEECH(193),
+            .speechLose = KJ_TT_SPEECH(194),
+            .speechAfter = KJ_TT_SPEECH(195),
             .mons =
             {
                 {
@@ -7494,13 +7496,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_Unused2 = {
             }
         },
         {
-            .name = _("NIA & CARL"),
+            .name = _("ニアとカール"),
             .facilityClass = FACILITY_CLASS_COOL_COUPLE_FRLG,
             .textColor = 4,
-            .speechBefore = {EC_WORD_MASTER, EC_WORD_COMPLETE, EC_WORD_FASHION, EC_WORD_SYSTEM, EC_WORD_START, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_THAT_S_IT_EXCL, EC_WORD_THE, EC_WORD_POWER, EC_WORD_OF, EC_WORD_OUR, EC_WORD_SYSTEM},
-            .speechLose = {EC_WORD_OKAY, EC_WORD_EXCL, EC_MOVE(THUNDERBOLT), EC_WORD_RUN_AWAY, EC_WORD_SYSTEM, EC_WORD_START},
-            .speechAfter = {EC_WORD_GO, EC_WORD_ON, EC_WORD_PLEASE, EC_WORD_EXCL, EC_WORD_TCH, EC_WORD_ELLIPSIS},
+            .speechBefore = KJ_TT_SPEECH(196),
+            .speechWin = KJ_TT_SPEECH(197),
+            .speechLose = KJ_TT_SPEECH(198),
+            .speechAfter = KJ_TT_SPEECH(199),
             .mons =
             {
                 {
@@ -7650,13 +7652,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_7 = {
     .trainers =
     {
         {
-            .name = _("AXE & REN"),
+            .name = _("アックスとレン"),
             .facilityClass = FACILITY_CLASS_SIS_AND_BRO_FRLG,
             .textColor = 2,
-            .speechBefore = {EC_WORD_IT_S, EC_WORD_GOING, EC_WORD_TO, EC_WORD_GET, EC_WORD_AWFULLY, EC_WORD_COLD},
-            .speechWin = {EC_WORD_THAT_S, EC_WORD_THAT, EC_WORD_MAN, EC_WORD_I_AM, EC_WORD_COLD, EC_WORD_EXCL},
-            .speechLose = {EC_WORD_I, EC_WORD_CAN_T_WIN, EC_WORD_IN, EC_WORD_THIS, EC_MOVE(SHEER_COLD), EC_WORD_ELLIPSIS},
-            .speechAfter = {EC_WORD_THIS, EC_MOVE(SHEER_COLD), EC_WORD_HAS, EC_WORD_ME, EC_WORD_FEELING, EC_WORD_SHAKY},
+            .speechBefore = KJ_TT_SPEECH(200),
+            .speechWin = KJ_TT_SPEECH(201),
+            .speechLose = KJ_TT_SPEECH(202),
+            .speechAfter = KJ_TT_SPEECH(203),
             .mons =
             {
                 {
@@ -7794,13 +7796,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_7 = {
             }
         },
         {
-            .name = _("AXE & REN"),
+            .name = _("アックスとレン"),
             .facilityClass = FACILITY_CLASS_SIS_AND_BRO_FRLG,
             .textColor = 2,
-            .speechBefore = {EC_WORD_OUR, EC_WORD_SWIFT_SWIM, EC_WORD_LEFT, EC_WORD_ME, EC_WORD_FEELING, EC_WORD_COLD},
-            .speechWin = {EC_WORD_I, EC_WORD_WON, EC_WORD_BUT, EC_WORD_I_AM, EC_WORD_NOT, EC_WORD_HOT},
-            .speechLose = {EC_WORD_I_AM, EC_WORD_HUNGRY, EC_WORD_FOR, EC_WORD_ANY, EC_WORD_HOT, EC_WORD_EATS},
-            .speechAfter = {EC_WORD_SISTER, EC_WORD_I, EC_WORD_NEED, EC_WORD_SOMETHING, EC_WORD_HOT, EC_WORD_PLEASE},
+            .speechBefore = KJ_TT_SPEECH(204),
+            .speechWin = KJ_TT_SPEECH(205),
+            .speechLose = KJ_TT_SPEECH(206),
+            .speechAfter = KJ_TT_SPEECH(207),
             .mons =
             {
                 {
@@ -7950,13 +7952,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_Unused3 = {
     .trainers =
     {
         {
-            .name = _("KATI & GEB"),
+            .name = _("ケイティとゲブ"),
             .facilityClass = FACILITY_CLASS_YOUNG_COUPLE_FRLG,
             .textColor = 2,
-            .speechBefore = {EC_WORD_WELCOME, EC_WORD_TO, EC_WORD_OUR, EC_WORD_LOVEY_DOVEY, EC_MOVE2(THUNDER_WAVE), EC_MOVE(SANDSTORM)},
-            .speechWin = {EC_WORD_LALALA, EC_WORD_LALALA, EC_WORD_OUR, EC_WORD_LOVEY_DOVEY, EC_WORD_LALALA, EC_WORD_LIFE},
-            .speechLose = {EC_WORD_I, EC_WORD_NEED, EC_WORD_TO, EC_WORD_LOSE, EC_WORD_MY, EC_MOVE2(FRUSTRATION)},
-            .speechAfter = {EC_WORD_YOU_RE, EC_WORD_JUST, EC_WORD_A_LITTLE, EC_WORD_KID, EC_WORD_AHAHA, EC_WORD_EXCL},
+            .speechBefore = KJ_TT_SPEECH(208),
+            .speechWin = KJ_TT_SPEECH(209),
+            .speechLose = KJ_TT_SPEECH(210),
+            .speechAfter = KJ_TT_SPEECH(211),
             .mons =
             {
                 {
@@ -8094,13 +8096,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_Unused3 = {
             }
         },
         {
-            .name = _("KATI & GEB"),
+            .name = _("ケイティとゲブ"),
             .facilityClass = FACILITY_CLASS_YOUNG_COUPLE_FRLG,
             .textColor = 2,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_PLUS, EC_WORD_YOU_RE, EC_WORD_MINUS, EC_WORD_LOVEY_DOVEY, EC_WORD_MAGNET_PULL},
-            .speechWin = {EC_WORD_DON_T, EC_WORD_STOP, EC_WORD_OUR, EC_WORD_LOVEY_DOVEY, EC_WORD_LOCOMOTIVE, EC_WORD_EXCL},
-            .speechLose = {EC_WORD_HIS, EC_WORD_CRY, EC_WORD_HAS, EC_WORD_CUTE_CHARM, EC_WORD_TOO, EC_WORD_EXCL},
-            .speechAfter = {EC_WORD_YOU, EC_WORD_HAVE, EC_WORD_TIME, EC_WORD_TO, EC_WORD_TALK, EC_WORD_QUES},
+            .speechBefore = KJ_TT_SPEECH(212),
+            .speechWin = KJ_TT_SPEECH(213),
+            .speechLose = KJ_TT_SPEECH(214),
+            .speechAfter = KJ_TT_SPEECH(215),
             .mons =
             {
                 {
@@ -8250,13 +8252,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_6 = {
     .trainers =
     {
         {
-            .name = _("BEN"),
+            .name = _("ベン"),
             .facilityClass = FACILITY_CLASS_ROCKER_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_LALALA, EC_WORD_LET_S, EC_MOVE(SING), EC_WORD_ABOUT, EC_WORD_ELECTRIC, EC_WORD_POWER},
-            .speechWin = {EC_WORD_STATIC, EC_WORD_IS, EC_WORD_ELECTRIC, EC_WORD_YES, EC_WORD_IT, EC_WORD_IS},
-            .speechLose = {EC_WORD_ELECTRIC, EC_WORD_ABOUT, EC_WORD_MY, EC_WORD_DIGITAL, EC_WORD_TELEVISION, EC_WORD_I_AM},
-            .speechAfter = {EC_WORD_ELECTRIC, EC_WORD_EXCL, EC_WORD_IT_S, EC_WORD_A, EC_WORD_NATURAL, EC_WORD_POWER},
+            .speechBefore = KJ_TT_SPEECH(216),
+            .speechWin = KJ_TT_SPEECH(217),
+            .speechLose = KJ_TT_SPEECH(218),
+            .speechAfter = KJ_TT_SPEECH(219),
             .mons =
             {
                 {
@@ -8394,13 +8396,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_6 = {
             }
         },
         {
-            .name = _("CAMDEN"),
+            .name = _("キャムデン"),
             .facilityClass = FACILITY_CLASS_ENGINEER_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_LALALA, EC_WORD_LET_S, EC_MOVE(SING), EC_WORD_ABOUT, EC_WORD_ELECTRIC, EC_WORD_POWER},
-            .speechWin = {EC_WORD_A, EC_MOVE(THUNDERBOLT), EC_WORD_IS, EC_WORD_ELECTRIC, EC_WORD_TOO, EC_WORD_EXCL},
-            .speechLose = {EC_WORD_ELECTRIC, EC_WORD_EXCL, EC_WORD_IT_S, EC_WORD_ABOUT, EC_WORD_WIRELESS, EC_WORD_LINK},
-            .speechAfter = {EC_WORD_ELECTRIC, EC_WORD_EXCL, EC_WORD_IT_S, EC_WORD_A, EC_WORD_TREASURE, EC_WORD_EXCL},
+            .speechBefore = KJ_TT_SPEECH(220),
+            .speechWin = KJ_TT_SPEECH(221),
+            .speechLose = KJ_TT_SPEECH(222),
+            .speechAfter = KJ_TT_SPEECH(223),
             .mons =
             {
                 {
@@ -8538,13 +8540,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_6 = {
             }
         },
         {
-            .name = _("ZACKERY"),
+            .name = _("ザッカリー"),
             .facilityClass = FACILITY_CLASS_SCIENTIST_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_LALALA, EC_WORD_LET_S, EC_MOVE(SING), EC_WORD_ABOUT, EC_WORD_ELECTRIC, EC_WORD_POWER},
-            .speechWin = {EC_MOVE2(THUNDER_SHOCK), EC_WORD_IS, EC_WORD_ELECTRIC, EC_WORD_YOU, EC_WORD_KNOW, EC_WORD_QUES},
-            .speechLose = {EC_WORD_ELECTRIC, EC_WORD_EXCL, EC_MOVE2(FLASH), EC_MOVE2(FLASH), EC_MOVE2(FLASH), EC_WORD_EXCL_EXCL},
-            .speechAfter = {EC_WORD_ALL, EC_WORD_TOGETHER, EC_WORD_NOW, EC_WORD_EXCL, EC_MOVE(SPARK), EC_MOVE(SPARK)},
+            .speechBefore = KJ_TT_SPEECH(224),
+            .speechWin = KJ_TT_SPEECH(225),
+            .speechLose = KJ_TT_SPEECH(226),
+            .speechAfter = KJ_TT_SPEECH(227),
             .mons =
             {
                 {
@@ -8693,13 +8695,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_5 = {
     .trainers =
     {
         {
-            .name = _("MAURA"),
+            .name = _("モーラ"),
             .facilityClass = FACILITY_CLASS_BEAUTY_FRLG,
             .textColor = 2,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_THE, EC_WORD_GROUP, EC_WORD_LEADER, EC_WORD_EXCL, 0xFFFF},
-            .speechWin = {EC_WORD_WHAT, EC_WORD_AM, EC_WORD_I, EC_WORD_LEADER, EC_WORD_OF, EC_WORD_QUES},
-            .speechLose = {EC_WORD_I_AM, EC_WORD_NO, EC_WORD_LEADER, EC_WORD_IT_S, EC_WORD_A_LITTLE, EC_WORD_LIE},
-            .speechAfter = {EC_WORD_HEY, EC_WORD_EXCL, EC_WORD_THE, EC_WORD_GROUND, EC_WORD_IS, EC_WORD_SLIMY},
+            .speechBefore = KJ_TT_SPEECH(228),
+            .speechWin = KJ_TT_SPEECH(229),
+            .speechLose = KJ_TT_SPEECH(230),
+            .speechAfter = KJ_TT_SPEECH(231),
             .mons =
             {
                 {
@@ -8837,13 +8839,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_5 = {
             }
         },
         {
-            .name = _("MIKAELA"),
+            .name = _("ミカエラ"),
             .facilityClass = FACILITY_CLASS_LASS_FRLG,
             .textColor = 1,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_REALLY, EC_WORD_THE, EC_WORD_NO_1, EC_WORD_TRAINER, EC_WORD_HERE},
-            .speechWin = {EC_WORD_NEVER, EC_WORD_SAID, EC_WORD_WHAT, EC_WORD_I_AM, EC_WORD_NO_1, EC_WORD_AT},
-            .speechLose = {EC_WORD_NEXT, EC_WORD_TIME, EC_WORD_I, EC_WORD_WILL, EC_WORD_BE, EC_WORD_OVERWHELMING},
-            .speechAfter = {EC_WORD_YOU, EC_MOVE2(SPIT_UP), EC_WORD_ME, EC_WORD_AS_IF, EC_WORD_I_AM, EC_WORD_NOTHING},
+            .speechBefore = KJ_TT_SPEECH(232),
+            .speechWin = KJ_TT_SPEECH(233),
+            .speechLose = KJ_TT_SPEECH(234),
+            .speechAfter = KJ_TT_SPEECH(235),
             .mons =
             {
                 {
@@ -8981,13 +8983,13 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_5 = {
             }
         },
         {
-            .name = _("FLINT"),
+            .name = _("フリント"),
             .facilityClass = FACILITY_CLASS_ENGINEER_FRLG,
             .textColor = 4,
-            .speechBefore = {EC_WORD_I_AM, EC_WORD_THE, EC_MOVE2(MILK_DRINK), EC_WORD_WORLD, EC_WORD_LEADER, EC_WORD_EXCL},
-            .speechWin = {EC_WORD_I_VE, EC_WORD_WON, EC_WORD_THIS, EC_MOVE2(MILK_DRINK), EC_WORD_MATCH, EC_WORD_EXCL},
-            .speechLose = {EC_WORD_I, EC_WORD_CAN_T, EC_WORD_DRINK, EC_WORD_ANY, EC_WORD_MORE, EC_WORD_DRINKS},
-            .speechAfter = {EC_WORD_WHOAH, EC_WORD_EXCL, EC_WORD_I_AM, EC_WORD_DROOLING, EC_WORD_ALL, EC_WORD_OVER},
+            .speechBefore = KJ_TT_SPEECH(236),
+            .speechWin = KJ_TT_SPEECH(237),
+            .speechLose = KJ_TT_SPEECH(238),
+            .speechAfter = KJ_TT_SPEECH(239),
             .mons =
             {
                 {

@@ -2477,4 +2477,16 @@ extern const u8 gText_GreenStone[];
 extern const u8 gText_RedStone[];
 extern const u8 gText_BlueStone[];
 
+// ソウルフレイム: ボイスチェッカー
+extern const u8 gFameCheckerText_Cancel[];
+extern const u8 gFameCheckerText_FameCheckerWillBeClosed[];
+extern const u8 gFameCheckerText_ClearTextbox[];
+extern const u8 gFameCheckerText_MainScreenUI[];
+extern const u8 gFameCheckerText_PickScreenUI[];
+extern const u8 gFameCheckerText_FlavorTextUI[];
+extern const u8 gFameCheckerOakName[];
+extern const u8 gFameCheckerDaisyName[];
+extern const u8 gFameCheckerBillName[];
+extern const u8 gFameCheckerMrFujiName[];
+
 #endif // GUARD_STRINGS_H

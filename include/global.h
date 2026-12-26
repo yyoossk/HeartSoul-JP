@@ -375,6 +375,8 @@ struct SaveBlock3
     u16 kjSeviiVars[KJ_SEVII_VARS_COUNT];
     // ソウルフレイム: トレーナータワーの　きろく（v1.2.4〜。ファイアレッドの　SaveBlock1 の　かわり）
     u32 kjTowerData[13];
+    // ソウルフレイム: ボイスチェッカー（v1.4.0〜。ファイアレッドの　SaveBlock1 の　かわり。struct FameCheckerSaveData）
+    u16 kjFameChecker[16];
 #endif
 }; /* max size 1624 bytes */
 

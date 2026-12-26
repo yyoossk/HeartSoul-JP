@@ -38,6 +38,8 @@ STATIC_ASSERT(sizeof(struct KjTowerSave) <= sizeof(gSaveBlock3Ptr->kjTowerData),
 #endif
 #define TRAINER_TOWER TOWER_RECORDS[TOWER_CHALLENGE_ID]
 
+#include "data/kj_trainer_tower_texts.h"
+
 struct TrainerTowerOpponent
 {
     /* 0x00 */ u8 name[11];
@@ -569,6 +571,14 @@ static void SetTrainerTowerNPCGraphics(void)
 static void TT_ConvertEasyChatMessageToString(u16 *ecWords, u8 *dest)
 {
     s32 i;
+    if (ecWords[0] == KJ_TT_SPEECH_MARK)
+    {
+        if (ecWords[1] < ARRAY_COUNT(sKjTrainerTowerTexts))
+            StringCopy(dest, sKjTrainerTowerTexts[ecWords[1]]);
+        else
+            dest[0] = EOS;
+        return;
+    }
     ConvertEasyChatWordsToString(dest, ecWords, 3, 2);
     if ((unsigned)GetStringWidth(FONT_NORMAL, dest, -1) > 196)
     {

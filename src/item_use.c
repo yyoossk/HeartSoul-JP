@@ -1,6 +1,7 @@
 #include "global.h"
 #include "kj.h"
 #include "item_use.h"
+#include "fame_checker.h"
 #include "battle_setup.h"
 #include "constants/battle_setup.h"
 #include "constants/script_commands.h"
@@ -798,6 +799,37 @@ static void Task_OpenRegisteredPokeblockCase(u8 taskId)
         CleanupOverworldWindowsAndTilemaps();
         OpenPokeblockCase(PBLOCK_CASE_FIELD, CB2_ReturnToField);
         DestroyTask(taskId);
+    }
+}
+
+// ソウルフレイム: ボイスチェッカー（ファイアレッドと　おなじ）
+static void CB2_OpenFameCheckerFromBag(void)
+{
+    UseFameChecker(CB2_ReturnToBagMenuPocket);
+}
+
+static void Task_OpenRegisteredFameChecker(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        UseFameChecker(CB2_ReturnToField);
+        DestroyTask(taskId);
+    }
+}
+
+void ItemUseOutOfBattle_FameChecker(u8 taskId)
+{
+    if (gTasks[taskId].tUsingRegisteredKeyItem != TRUE)
+    {
+        gBagMenu->newScreenCallback = CB2_OpenFameCheckerFromBag;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        gFieldCallback = FieldCB_ReturnToFieldNoScript;
+        FadeScreen(FADE_TO_BLACK, 0);
+        gTasks[taskId].func = Task_OpenRegisteredFameChecker;
     }
 }
 

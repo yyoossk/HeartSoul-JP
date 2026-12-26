@@ -3,6 +3,9 @@
 
 #include "constants/trainer_tower.h"
 
+// ソウルフレイム: セリフの　はじめが　これなら　つぎの　かずは　日本語の　ぶんしょうの　ばんごう
+#define KJ_TT_SPEECH_MARK 0xFFFE
+
 struct TrainerTowerTrainer
 {
     /* 0x000 */ u8 name[11];

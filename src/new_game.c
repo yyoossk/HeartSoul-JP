@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fame_checker.h"
 #include "kj_renewable_hidden_items.h"
 #include "new_game.h"
 #include "random.h"
@@ -264,6 +265,7 @@ void NewGameInitData(void)
     InitSeedotSizeRecord();
     InitLotadSizeRecord();
 #if IS_HNS
+    ResetFameChecker(); // ソウルフレイム: ボイスチェッカー
     KjSetAllRenewableItemFlags(); // ソウルフレイム: ファイアレッドと　おなじく　さいしょは　ぜんぶ　かくれて　いる
 #endif
     gPlayerPartyCount = 0;

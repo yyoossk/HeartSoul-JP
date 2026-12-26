@@ -1314,3 +1314,15 @@ const u8 gText_Both[] = _("りょうほう");
 const u8 gText_GreenStone[] = _("みどりのいし");
 const u8 gText_RedStone[] = _("あかいいし");
 const u8 gText_BlueStone[] = _("あおいいし");
+
+// ソウルフレイム: ボイスチェッカー（日本の　ファイアレッドと　おなじ）
+const u8 gFameCheckerText_Cancel[] = _("やめる");
+const u8 gFameCheckerText_FameCheckerWillBeClosed[] = _("ボイスチェッカーを　しまいます");
+const u8 gFameCheckerText_ClearTextbox[] = _("　　　　　　　　　　　　　　　　　　\n　　　　　　　　　　　　　　　　　　");
+const u8 gFameCheckerText_MainScreenUI[] = _("{START_BUTTON}きりかえ　{DPAD_UPDOWN}えらぶ　{A_BUTTON}けってい");
+const u8 gFameCheckerText_PickScreenUI[] = _("{START_BUTTON}きりかえ　{DPAD_UPDOWN}えらぶ　{B_BUTTON}もどる");
+const u8 gFameCheckerText_FlavorTextUI[] = _("{DPAD_NONE}えらぶ　{A_BUTTON}よむ　{B_BUTTON}もどる");
+const u8 gFameCheckerOakName[] = _("オーキド");
+const u8 gFameCheckerDaisyName[] = _("ナナミ");
+const u8 gFameCheckerBillName[] = _("マサキ");
+const u8 gFameCheckerMrFujiName[] = _("フジ");

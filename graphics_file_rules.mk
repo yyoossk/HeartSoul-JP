@@ -710,3 +710,10 @@ $(SPINDAGFXDIR)/spot_2.1bpp: %.1bpp: %.png
 
 $(SPINDAGFXDIR)/spot_3.1bpp: %.1bpp: %.png
 	$(GFX) $< $@ -plain -data_width 2
+
+# ソウルフレイム: ボイスチェッカー（ファイアレッドと　おなじ）
+graphics/fame_checker/spinning_pokeball.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -num_tiles 15 -Wnum_tiles
+
+graphics/fame_checker/bg.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -num_tiles 165 -Wnum_tiles
