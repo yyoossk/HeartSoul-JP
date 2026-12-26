@@ -89,6 +89,7 @@ static const struct WindowTemplate sTypeChartWindowTemplate =
 };
 
 static const u8 sTextColors_Normal[] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+static const u8 sTextColors_Guide[]  = {2, 1, TEXT_COLOR_DARK_GRAY};
 static const u8 sTextColors_Red[]    = {TEXT_COLOR_WHITE, TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED};
 static const u8 sTextColors_Blue[]   = {TEXT_COLOR_WHITE, TEXT_COLOR_BLUE, TEXT_COLOR_LIGHT_BLUE};
 static const u8 sTextColors_Gray[]   = {TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_WHITE};
@@ -364,7 +365,10 @@ static void DrawTypeChart(struct Pokenav_TypeChartGfx *gfx, struct Pokenav_TypeC
     n = CollectTypes(baseType, chart->defending, UQ_4_12(0.0), types);
     line += PrintCategory(windowId, line, COMPOUND_STRING("こうかなし"), sTextColors_Normal, types, n);
 
-    AddTextPrinterParameterized3(windowId, FONT_SMALL, 2, (TC_MAX_LINES - 1) * TC_LINE_HEIGHT + 3, sTextColors_Normal, TEXT_SKIP_DRAW,
+    // ボタンの アイコンは こい 色の 上でないと 見えないので、そうさの ぎょうだけ 地を こくする
+    FillWindowPixelRect(windowId, PIXEL_FILL(2), 0, (TC_MAX_LINES - 1) * TC_LINE_HEIGHT + 2,
+        GetWindowAttribute(windowId, WINDOW_WIDTH) * 8, GetWindowAttribute(windowId, WINDOW_HEIGHT) * 8 - (TC_MAX_LINES - 1) * TC_LINE_HEIGHT - 2);
+    AddTextPrinterParameterized3(windowId, FONT_SMALL, 2, (TC_MAX_LINES - 1) * TC_LINE_HEIGHT + 3, sTextColors_Guide, TEXT_SKIP_DRAW,
         COMPOUND_STRING("{DPAD_LEFTRIGHT}タイプを　かえる　{DPAD_UPDOWN}{A_BUTTON}こうげき／ぼうぎょ　{B_BUTTON}もどる"));
     CopyWindowToVram(windowId, COPYWIN_FULL);
 }
