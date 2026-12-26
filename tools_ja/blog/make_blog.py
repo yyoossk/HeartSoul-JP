@@ -2,8 +2,8 @@
 #   python3 tools_ja/blog/make_blog.py <画像の フォルダ> <ハート＆ソウルの機能の まとめ.html> <バグ報告の 注意.html> <出力.html>
 import sys, re, base64, os
 IMG, FEAT, BUG, OUT = sys.argv[1:5]
-CRC_PATCHED = os.environ.get('CRC_PATCHED', '96F49C4E')
-VER = os.environ.get('VER', 'v1.1.1')
+CRC_PATCHED = os.environ.get('CRC_PATCHED', '6ADC3499')
+VER = os.environ.get('VER', 'v1.1.2')
 NAME = 'ポケットモンスター トライ ' + VER
 
 # 色：色ちがいの レックウザ（くろ・きいろ・あか）
@@ -173,7 +173,15 @@ H.append(f'<div style="border:2px solid {GOLD};border-radius:6px;padding:10px 14
 H.append(h2('パッチ後のROMの確認用の値'))
 H.append(f'<table style="border-collapse:collapse;margin:0.5em 0 1em;font-size:95%;">{TH}<th style="padding:6px 4px;border:1px solid #ccc;">パッチ</th><th style="padding:6px 4px;border:1px solid #ccc;">パッチ後のROMのCRC32</th></tr><tr>{TD}{NAME}.bps</td>{TD}<code>{CRC_PATCHED}</code></td></tr></table>\n')
 H.append(h2('更新履歴'))
-H.append(ul(['<b>v1.1.1</b>（2026年12月26日）<br />'
+H.append(ul(['<b>v1.1.2</b>（2026年12月26日）<br />'
+  '・不具合修正：小数点や「No.」「Lv.」「IDNo.」の「.」が「。」になっていました（きのみブレンダー・バトル施設の記録・でんどういり・トレーナーカード・きのみタグ など）<br />'
+  '・不具合修正：きのみタグで、味をかこむ赤い丸が文字からずれていました<br />'
+  '・不具合修正：わざを思い出させる画面で、わざの説明の最後が切れていました（17個）<br />'
+  '・不具合修正：パソコンで「どうぐを　バッグに　いれますか？」の最後と「とじる」の1文字目が切れていました<br />'
+  '・不具合修正：ポロックケースに英語の「FEEL」が残っていました（「なめらか」にしました）<br />'
+  '・不具合修正：トレーナーカードの「バッジ」の字がくずれていたのと、ずかんの大きさくらべで主人公の名前がくっついていたのを直しました<br />'
+  '・不具合修正：ポケギアのタイプ表と、せっていの説明で、ボタンの絵が見えにくかったのを直しました',
+  '<b>v1.1.1</b>（2026年12月26日）<br />'
   '・不具合修正：かんたん かいわ（会話入力）の画面で、えらんでいる所を示すわくが正しく出ませんでした<br />'
   '・不具合修正：かんたん かいわの「あいうえお モード」の文字の並びを五十音順にしました<br />'
   '・不具合修正：砂の上から横向きの階段をのぼると、足あとが原因でゲームが止まることがありました（横向きの階段で回転するワープなども、同じように直しました）',
