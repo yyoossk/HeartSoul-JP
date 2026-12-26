@@ -219,22 +219,20 @@ SixIsland_DottedHole_SapphireRoom_Movement_PlayerWatchThiefExit::
 SixIsland_DottedHole_SapphireRoom_EventScript_BrailleMessage::
 	lockall
 	setvar VAR_0x8005, 130
-	braillemessage_wait Braille_Text_LetTheTwo
-	braillemessage_wait Braille_Text_Glittering
-	braillemessage_wait Braille_Text_Stones
-	braillemessage_wait Braille_Text_OneInRed
-	braillemessage_wait Braille_Text_OneInBlue
-	braillemessage_wait Braille_Text_ConnectThe
-	braillemessage_wait Braille_Text_Past
-	braillemessage_wait Braille_Text_TwoFriends
-	braillemessage_wait Braille_Text_Sharing
-	braillemessage_wait Braille_Text_PowerOpen
-	braillemessage_wait Braille_Text_AWindowTo
-	braillemessage_wait Braille_Text_ANewWorld
-	braillemessage_wait Braille_Text_ThatGlows
-	braillemessage_wait Braille_Text_TheNext
-	braillemessage_wait Braille_Text_WorldWaits
-	braillemsgbox Braille_Text_ForYou
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille1
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille2
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille3
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille4
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille5
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille6
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille7
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille8
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille9
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille10
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille11
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille12
+	braillemessage_wait KJ_SixIsland_DottedHole_SapphireRoom_Braille13
+	braillemsgbox KJ_SixIsland_DottedHole_SapphireRoom_Braille14
 	releaseall
 	end
 
@@ -264,4 +262,61 @@ SixIsland_DottedHole_SapphireRoom_Text_SellToTeamRocketTellPassword::
 	.string "とびらの　パスワードは\n"
 	.string "“カブトは　とぶか”だ\p"
 	.string "じゃ…　わるく　おもうなよ！$"
+
+@ ソウルフレイム: てんじは　日本の　ファイアレッドと　おなじ（日本の　てんじ）
+KJ_SixIsland_DottedHole_SapphireRoom_Braille1::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x35, 0x21, 0x0D, 0x00, 0x21, 0x08, 0x21, 0x12, 0x23, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille2::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x33, 0x19, 0x1B, 0x16, 0x00, 0x05, 0x2D, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille3::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x35, 0x1E, 0x1B, 0x10, 0x00, 0x01, 0x21, 0x23, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille4::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x35, 0x1E, 0x1B, 0x10, 0x00, 0x01, 0x06, 0x23, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille5::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x33, 0x19, 0x1B, 0x16, 0x00, 0x1D, 0x21, 0x09, 0x08, 0x1F, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille6::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x21, 0x26, 0x08, 0x21, 0x00, 0x1B, 0x11, 0x08, 0x21, 0x0D, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille7::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x33, 0x19, 0x0D, 0x16, 0x00, 0x1D, 0x21, 0x09, 0x08, 0x1F, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille8::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x35, 0x21, 0x0D, 0x00, 0x21, 0x08, 0x21, 0x12, 0x23, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille9::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x2E, 0x2D, 0x1F, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille10::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x01, 0x19, 0x09, 0x2D, 0x05, 0x00, 0x2F, 0x21, 0x05, 0x08, 0x21, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille11::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x3D, 0x07, 0x1F, 0x00, 0x23, 0x0B, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille12::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x1B, 0x08, 0x25, 0x16, 0x00, 0x2F, 0x21, 0x05, 0x18, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille13::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x1B, 0x23, 0x0B, 0x16, 0x10, 0x00, 0x01, 0x11, 0x19, 0x08, 0x19, 0xFF
+
+KJ_SixIsland_DottedHole_SapphireRoom_Braille14::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x3E, 0x0C, 0x00, 0x31, 0x08, 0x2D, 0x39, 0x04, 0x1F, 0x00, 0x05, 0x0B, 0xFF
 

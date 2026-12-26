@@ -27,7 +27,7 @@ SixIsland_RuinValley_EventScript_DottedHoleDoor::
 	msgbox SixIsland_RuinValley_Text_CheckDoorMoreThoroughly, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SixIsland_RuinValley_EventScript_IgnoreDottedHoleDoor
 	msgbox SixIsland_RuinValley_Text_SeveralDotsOnTheDoor
-	braillemsgbox Braille_Text_Cut
+	braillemsgbox KJ_SixIsland_RuinValley_BrailleCut
 	releaseall
 	end
 
@@ -129,3 +129,9 @@ SixIsland_RuinValley_Text_HectorPostBattle::
 	.string "ふしぎな　もようが\l"
 	.string "きざまれて　いるんだぜ\p"
 	.string "…いみは　わかんない　けど$"
+
+@ ソウルフレイム: てんじは　日本の　ファイアレッドと　おなじ（日本の　てんじ）
+KJ_SixIsland_RuinValley_BrailleCut::
+	brailleformat 3, 0, 25, 19, 6, 3
+	.byte 0x05, 0x01, 0x05, 0x08, 0x25, 0x0D, 0xFF
+
