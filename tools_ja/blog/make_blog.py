@@ -2,8 +2,8 @@
 #   python3 tools_ja/blog/make_blog.py <画像の フォルダ> <ハート＆ソウルの機能の まとめ.html> <バグ報告の 注意.html> <出力.html>
 import sys, re, base64, os
 IMG, FEAT, BUG, OUT = sys.argv[1:5]
-CRC_PATCHED = os.environ.get('CRC_PATCHED', '6ADC3499')
-VER = os.environ.get('VER', 'v1.1.2')
+CRC_PATCHED = os.environ.get('CRC_PATCHED', '698EAB31')
+VER = os.environ.get('VER', 'v1.1.3')
 NAME = 'ポケットモンスター トライ ' + VER
 
 # 色：色ちがいの レックウザ（くろ・きいろ・あか）
@@ -173,7 +173,13 @@ H.append(f'<div style="border:2px solid {GOLD};border-radius:6px;padding:10px 14
 H.append(h2('パッチ後のROMの確認用の値'))
 H.append(f'<table style="border-collapse:collapse;margin:0.5em 0 1em;font-size:95%;">{TH}<th style="padding:6px 4px;border:1px solid #ccc;">パッチ</th><th style="padding:6px 4px;border:1px solid #ccc;">パッチ後のROMのCRC32</th></tr><tr>{TD}{NAME}.bps</td>{TD}<code>{CRC_PATCHED}</code></td></tr></table>\n')
 H.append(h2('更新履歴'))
-H.append(ul(['<b>v1.1.2</b>（2026年12月26日）<br />'
+H.append(ul(['<b>v1.1.3</b>（2026年12月26日）<br />'
+  '・不具合修正：コンテストで、わざの種類（かっこいい など）・アピール・ぼうがい・エキサイト・つぎの番・結果の見出しが英語のままでした<br />'
+  '・不具合修正：コンテストで、名前が長いとポケモンの名前とトレーナーの名前が重なり、結果の画面では名前の最後がかくれていました<br />'
+  '・不具合修正：きのみブレンダーの結果で、名前の最後がきのみの名前にかくれていたのと、「レベル」「なめらかさ」と数字がくっついていたのを直しました<br />'
+  '・不具合修正：ポロックをあげる画面の「コンディション」と五角形のまわりのことばが英語のままでした。レベル100の最後の「0」と、ポロックケースの「なめらか」の数字が切れていました<br />'
+  '・不具合修正：スロットの下の操作の説明が英語のままでした',
+  '<b>v1.1.2</b>（2026年12月26日）<br />'
   '・不具合修正：小数点や「No.」「Lv.」「IDNo.」の「.」が「。」になっていました（きのみブレンダー・バトル施設の記録・でんどういり・トレーナーカード・きのみタグ など）<br />'
   '・不具合修正：きのみタグで、味をかこむ赤い丸が文字からずれていました<br />'
   '・不具合修正：わざを思い出させる画面で、わざの説明の最後が切れていました（17個）<br />'
