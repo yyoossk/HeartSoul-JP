@@ -793,7 +793,7 @@ static void DrawPokeblockInfo(s32 pkblId)
 
         // Print the Pokéblock's feel
         ConvertIntToDecimalStringN(gStringVar1, GetPokeblocksFeel(pokeblock), STR_CONV_MODE_RIGHT_ALIGN, 2);
-        PrintOnPokeblockWindow(WIN_FEEL, gStringVar1, 4);
+        PrintOnPokeblockWindow(WIN_FEEL, gStringVar1, 0);
     }
     else
     {
