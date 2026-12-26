@@ -2,8 +2,8 @@
 #   python3 tools_ja/blog/make_blog.py <画像の フォルダ> <ハート＆ソウルの機能の まとめ.html> <バグ報告の 注意.html> <出力.html>
 import sys, re, base64, os
 IMG, FEAT, BUG, OUT = sys.argv[1:5]
-CRC_PATCHED = os.environ.get('CRC_PATCHED', '2561EA9F')
-VER = os.environ.get('VER', 'v1.1.0')
+CRC_PATCHED = os.environ.get('CRC_PATCHED', '96F49C4E')
+VER = os.environ.get('VER', 'v1.1.1')
 NAME = 'ポケットモンスター トライ ' + VER
 
 # 色：色ちがいの レックウザ（くろ・きいろ・あか）
@@ -173,7 +173,11 @@ H.append(f'<div style="border:2px solid {GOLD};border-radius:6px;padding:10px 14
 H.append(h2('パッチ後のROMの確認用の値'))
 H.append(f'<table style="border-collapse:collapse;margin:0.5em 0 1em;font-size:95%;">{TH}<th style="padding:6px 4px;border:1px solid #ccc;">パッチ</th><th style="padding:6px 4px;border:1px solid #ccc;">パッチ後のROMのCRC32</th></tr><tr>{TD}{NAME}.bps</td>{TD}<code>{CRC_PATCHED}</code></td></tr></table>\n')
 H.append(h2('更新履歴'))
-H.append(ul(['<b>v1.1.0</b>（2026年12月25日）<br />・ホウエンのトレーナーも、勝ったあとにポケギアに電話番号を登録できるようにしました（電話・再戦もできます）<br />'
+H.append(ul(['<b>v1.1.1</b>（2026年12月26日）<br />'
+  '・不具合修正：かんたん かいわ（会話入力）の画面で、えらんでいる所を示すわくが正しく出ませんでした<br />'
+  '・不具合修正：かんたん かいわの「あいうえお モード」の文字の並びを五十音順にしました<br />'
+  '・不具合修正：砂の上から横向きの階段をのぼると、足あとが原因でゲームが止まることがありました（横向きの階段で回転するワープなども、同じように直しました）',
+  '<b>v1.1.0</b>（2026年12月25日）<br />・ホウエンのトレーナーも、勝ったあとにポケギアに電話番号を登録できるようにしました（電話・再戦もできます）<br />'
   '・不具合修正：ホウエンのジムバッジでは、ひでんわざ（いあいぎり など）が使えず、レポートの「バッジ」の数も 00 のままでした（カントーのバッジも同じでした）<br />'
   '・不具合修正：ホウエンとナナシマの家に入るとき、扉が開きませんでした<br />'
   '・不具合修正：ホウエンのトレーナーに電話番号を登録しても、ポケギアに入りませんでした',
