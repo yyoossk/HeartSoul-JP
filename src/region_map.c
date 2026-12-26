@@ -1240,6 +1240,11 @@ void CreateRegionMapRoamerIcons(void)
         mapSec = RegionLinkMapSec(Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId);
         if (mapSec >= MAPSEC_NONE)
             continue;
+#if IS_HNS
+        // 3ちほうばん: いま みている ちほうに いない ポケモンは ださない（ホウエンの ちずに エンテイ・ライコウが でていた）
+        if (GetRegionMapType(mapSec) != GetShownRegionMapType())
+            continue;
+#endif
         entry = &GetActiveRegionMapEntries()[mapSec];
         if (entry->width == 0 || entry->height == 0)
             continue;

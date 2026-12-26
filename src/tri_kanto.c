@@ -1,4 +1,7 @@
 #include "global.h"
+#include "constants/items.h"
+#include "constants/berry.h"
+#include "berry.h"
 #include "event_data.h"
 #include "regions.h"
 #include "constants/flags.h"
@@ -150,6 +153,18 @@ void Tri_TryKantoFirstArrival(u16 mapSecId)
     {
         memset(gSaveBlock3Ptr->triRematches, 0, sizeof(gSaveBlock3Ptr->triRematches));
         FlagSet(FLAG_TRI_REMATCH_EXT_INIT);
+    }
+    // ジョウト・カントーの きのみの きで、ホウエンの きと おなじ ばんごうを つかって いた ものを わけた。
+    // まえの セーブでは あたらしい ばんごうの きが からっぽなので、いちどだけ みの なった きを うえる
+    if (!FlagGet(FLAG_TRI_BERRY_TREE_SPLIT))
+    {
+        PlantBerryTree(BERRY_TREE_TRI_ROUTE30_ORAN, ITEM_TO_BERRY(ITEM_ORAN_BERRY), BERRY_STAGE_BERRIES, FALSE);
+        PlantBerryTree(BERRY_TREE_TRI_ROUTE26_SITRUS, ITEM_TO_BERRY(ITEM_SITRUS_BERRY), BERRY_STAGE_BERRIES, FALSE);
+        PlantBerryTree(BERRY_TREE_TRI_FUCHSIA_SITRUS, ITEM_TO_BERRY(ITEM_SITRUS_BERRY), BERRY_STAGE_BERRIES, FALSE);
+        PlantBerryTree(BERRY_TREE_TRI_ROUTE1_SITRUS, ITEM_TO_BERRY(ITEM_SITRUS_BERRY), BERRY_STAGE_BERRIES, FALSE);
+        if (GetStageByBerryTreeId(BERRY_TREE_TRI_ROUTE4_TAMATO) == BERRY_STAGE_NO_BERRY)
+            PlantBerryTree(BERRY_TREE_TRI_ROUTE4_TAMATO, ITEM_TO_BERRY(ITEM_TAMATO_BERRY), BERRY_STAGE_BERRIES, FALSE);
+        FlagSet(FLAG_TRI_BERRY_TREE_SPLIT);
     }
     // チャンピオンロードの ライバルは イベントの ときだけ だす（addobject）。まえの セーブで
     // 27ばんどうろを とおらずに きて、ライバルが かたまって たって いたのを なおす

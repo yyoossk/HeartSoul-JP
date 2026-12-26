@@ -3176,7 +3176,12 @@ static bool8 UpdateMainCursor(void)
     {
         if (*ecWord == EC_EMPTY_WORD)
         {
-            stringWidth = 72;
+            // からの ことばは「-」12こ（PrintCurrentPhrase と おなじ）。にほんごの もじの はばで はかる
+            u32 k;
+            for (k = 0; k < 12; k++)
+                str[k] = CHAR_HYPHEN;
+            str[k] = EOS;
+            stringWidth = GetStringWidth(FONT_NORMAL, str, 0);
         }
         else
         {

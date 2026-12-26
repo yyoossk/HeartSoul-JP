@@ -184,6 +184,14 @@ enum __attribute__((__packed__)) Flavor
 #define BERRY_TREE_TAMATO_2     126
 #define BERRY_TREE_TAMATO_3     127
 
+
+// 3ちほうばん（トライ）: ジョウト・カントーの きで ホウエンと おなじ ばんごうを つかって いた ものを わける
+#define BERRY_TREE_TRI_ROUTE30_ORAN      BERRY_TREE_UNUSED  // 57
+#define BERRY_TREE_TRI_ROUTE26_SITRUS    107
+#define BERRY_TREE_TRI_FUCHSIA_SITRUS    112
+#define BERRY_TREE_TRI_ROUTE1_SITRUS     115
+#define BERRY_TREE_TRI_ROUTE4_TAMATO     BERRY_TREE_TAMATO_3 // 127（8ばんどうろと おなじ ばんごうだった）
+
 #define BERRY_TREES_COUNT 128
 
 #endif // GUARD_CONSTANTS_BERRY_H

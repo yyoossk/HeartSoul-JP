@@ -893,6 +893,9 @@ static const u16 *const sObjectPaletteTagSetsHns[] = {
 #endif // IS_HNS
 
 #include "data/object_events/berry_tree_graphics_tables.h"
+#if IS_HNS
+#include "data/object_events/berry_tree_graphics_tables_em.h"
+#endif
 #include "data/field_effects/field_effect_objects.h"
 
 static const s16 sMovementDelaysMedium[] = {32, 64,  96, 128};
@@ -3436,6 +3439,9 @@ static void SetBerryTreeGraphicsById(struct ObjectEvent *objectEvent, u8 berryId
     const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     struct Sprite *sprite = &gSprites[objectEvent->spriteId];
 #if IS_HNS
+    // 3ちほうばん: ハート＆ソウルの きのみの えは みだけで、しげみは マップの え。
+    // ホウエンの マップには しげみの えが ないので、エメラルドの きの えを つかう
+    bool32 emeraldTree = (GetRegionMapType(gMapHeader.regionMapSectionId) == REGION_MAP_HOENN);
     {
         static const u16 sHnsBerryPalTags[] = {
             OBJ_EVENT_PAL_TAG_NPC_1_HNS,
@@ -3443,15 +3449,33 @@ static void SetBerryTreeGraphicsById(struct ObjectEvent *objectEvent, u8 berryId
             OBJ_EVENT_PAL_TAG_NPC_3_HNS,
             OBJ_EVENT_PAL_TAG_NPC_4_HNS,
         };
-        u8 palSlot = gBerryTreePaletteSlotTablePointers[berryId][berryStage] - 2;
-        UpdateSpritePalette(&sObjectEventSpritePalettes[FindObjectEventPaletteIndexByTag(sHnsBerryPalTags[palSlot])], sprite);
+        static const u16 sEmBerryPalTags[] = {
+            OBJ_EVENT_PAL_TAG_NPC_1,
+            OBJ_EVENT_PAL_TAG_NPC_2,
+            OBJ_EVENT_PAL_TAG_NPC_3,
+            OBJ_EVENT_PAL_TAG_NPC_4,
+        };
+        if (emeraldTree)
+        {
+            u8 palSlot = gBerryTreePaletteSlotTablePointersEm[berryId][berryStage] - 2;
+            UpdateSpritePalette(&sObjectEventSpritePalettes[FindObjectEventPaletteIndexByTag(sEmBerryPalTags[palSlot])], sprite);
+        }
+        else
+        {
+            u8 palSlot = gBerryTreePaletteSlotTablePointers[berryId][berryStage] - 2;
+            UpdateSpritePalette(&sObjectEventSpritePalettes[FindObjectEventPaletteIndexByTag(sHnsBerryPalTags[palSlot])], sprite);
+        }
     }
 #else
     UpdateSpritePalette(&sObjectEventSpritePalettes[gBerryTreePaletteSlotTablePointers[berryId][berryStage]-2], sprite);
 #endif
     sprite->oam.shape = graphicsInfo->oam->shape;
     sprite->oam.size = graphicsInfo->oam->size;
+#if IS_HNS
+    sprite->images = emeraldTree ? gBerryTreePicTablePointersEm[berryId] : gBerryTreePicTablePointers[berryId];
+#else
     sprite->images = gBerryTreePicTablePointers[berryId];
+#endif
     sprite->anims = graphicsInfo->anims;
     sprite->subspriteTables = graphicsInfo->subspriteTables;
     objectEvent->inanimate = graphicsInfo->inanimate;

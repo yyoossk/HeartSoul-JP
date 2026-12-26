@@ -517,6 +517,9 @@ void BufferMatchCallNameAndDesc(struct PokenavMatchCallEntry *matchCallEntry, u8
         u8 cut[32];
         u32 classWidth = GetStringWidth(FONT_NARROW, className, 0);
         u8 *str2;
+        // ながい せつめい（パラソルおねえさん など）は なまえと くっつかないように 1もじぶん あける
+        if (classWidth + 5 > 69)
+            classWidth += 8;
         if (classWidth < 69)
             classWidth = 69;
         if (classWidth > 96)
