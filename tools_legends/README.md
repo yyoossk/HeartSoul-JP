@@ -10,7 +10,7 @@ git clone -b legends-m9 https://github.com/yyoossk/HeartSoul-JP
 bash HeartSoul-JP/tools_legends/setup.sh 英語版.gba 日本版.gba HnS_M9_17f_release.bps
 ```
 
-コンパイラ・フォント・もとのソース2つ・mGBA の道具をそろえ、`/home/claude/w/out/jp.gba` とパッチができる（今回の版は CRC FB791E0B）。
+コンパイラ・フォント・もとのソース2つ・mGBA の道具をそろえ、`/home/claude/w/out/jp.gba` とパッチができる（今回の版は CRC DDD5991B）。
 作業場所は `/home/claude/w` に決まっている（道具の中のパスがこの場所）。
 訳や道具を直したあとは、`/home/claude/w` で `python3 tools/build.py` だけでよい。直したファイルは `tools_legends` に写してプッシュする。
 
@@ -74,3 +74,5 @@ bash HeartSoul-JP/tools_legends/setup.sh 英語版.gba 日本版.gba HnS_M9_17f_
 - メールの差出人を「○○より」の順にする処理：`hook/mail.s`
 - 画面を写す道具：`tools/run/lbt.py`・`lb3.py`（戦闘の文）、`lm2.py`（ポロック・メール）、`lgf.py`（そのほか）
 - コンテストは、レジェンズでは受付が「おこなわれていません」と答えるだけで開かれない
+- 会話を1つずつ全部画面に出す：`tools/run/pbshow.py`、賞状：`dp.py`、ダブル・タッグ：`dbl2.py`
+- タッグバトルの相手のレベルが出なかった：小さい字を描く処理（TinyA・TinyB）が、描き終わった位置を返していなかった

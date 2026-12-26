@@ -39,7 +39,7 @@ W(0) W(1) W(2) W(3) W(4) W(5) W(6) W(7) W(8) W(9) W(10) W(11) W(12)
 /* ---- 小さい字（バトルの表示） */
 #include "tiny.inc"
 #define KW(c) (tB2G[c]!=0xFF&&tB2G[c]&&tGlw[c])
-static void tinydraw(s32 x,s32 y,const u8 *s,u32 col,u32 w,u32 h,u32 *buf)
+static s32 tinydraw(s32 x,s32 y,const u8 *s,u32 col,u32 w,u32 h,u32 *buf)
 {
     for(;*s;s++)
     {
@@ -63,9 +63,10 @@ static void tinydraw(s32 x,s32 y,const u8 *s,u32 col,u32 w,u32 h,u32 *buf)
             x+=4;
         }
     }
+    return x;
 }
-__attribute__((used)) void TinyA(s32 x,s32 y,const u8 *s,u32 col){tinydraw(x,y,s,col,*(u32*)0x3002614,*(u32*)0x3002618,*(u32**)0x3002610);}
-__attribute__((used)) void TinyB(s32 x,s32 y,const u8 *s,u32 col){tinydraw(x,y,s,col,*(u32*)0x3001920,*(u32*)0x3001924,*(u32**)0x3001928);}
+__attribute__((used)) s32 TinyA(s32 x,s32 y,const u8 *s,u32 col){return tinydraw(x,y,s,col,*(u32*)0x3002614,*(u32*)0x3002618,*(u32**)0x3002610);}
+__attribute__((used)) s32 TinyB(s32 x,s32 y,const u8 *s,u32 col){return tinydraw(x,y,s,col,*(u32*)0x3001920,*(u32*)0x3001924,*(u32**)0x3001928);}
 static u32 units(const u8 *s){u32 n=0;for(;*s;s++){if(*s==0x0F&&s[1]){s++;n+=tWu[*s];}else n+=tGlw[*s]?2:1;}return n;}
 __attribute__((used)) u32 TinyLen(const u8 *s){return units(s-1)-1;}
 __attribute__((used)) void TinyEnc(u8 *d,const u8 *s,u32 n)

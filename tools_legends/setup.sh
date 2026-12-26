@@ -11,7 +11,7 @@ W=/home/claude/w; HS=/home/claude/heartsoul-jp; UP=/home/claude/up/hnsx
 HS_VER=ce9ad2dc                      # 訳をとる元（ハート＆ソウル日本版 v1.8.12）。変えると出来上がりも変わる
 UP_TAG=Release-v2.0.6                # 英語の元ソース
 MISAKI=99a3f91abef2f708eeafffc3caa9010d4ad18ee6
-WANT=FB791E0B                        # いまの版の CRC
+WANT=DDD5991B                        # いまの版の CRC
 GCCV=14.2.1-1.1; GCC=/tmp/xpack-arm-none-eabi-gcc-$GCCV
 say(){ echo "== $*"; }
 crc(){ python3 -c 'import sys,zlib;print("%08X"%zlib.crc32(open(sys.argv[1],"rb").read()))' "$1"; }

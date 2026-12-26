@@ -162,3 +162,7 @@ def apply(M,R,alloc,p16,tiny,TX):
     subprocess.check_call([hook.X+'as','-mcpu=arm7tdmi','-o','/tmp/_m.o','/home/claude/w/hook/mail.s']);subprocess.check_call([hook.X+'objcopy','-O','binary','/tmp/_m.o','/tmp/_m.bin'])
     b=open('/tmp/_m.bin','rb').read();n=0x1bdf96-0x1bdf66;assert len(b)==46 and M[0x1bdf66:0x1bdf6a]==bytes.fromhex('2b00c022'),(len(b),M[0x1bdf66:0x1bdf6a].hex())
     R[0x1bdf66:0x1bdf96]=b.ljust(n,b'\xc0\x46') if 0 else b+b'\xc0\x46'*((n-len(b))//2)
+    # タッグバトルのわざの説明：「いりょ」「めいち」と切れていたのを全部書く
+    import tiny as _ty
+    for r,a,s in((0x1520f8,0x127c090,'  いりょく'),(0x1520fc,0x127c098,'  めいちゅう')):
+        assert M[r:r+4]==struct.pack('<I',0x8000000+a);b=_ty.enc(s);assert b[0]==0x20;R[r:r+4]=struct.pack('<I',0x8000000+alloc(b+b'\0',1))
