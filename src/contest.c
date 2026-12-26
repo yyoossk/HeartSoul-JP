@@ -94,6 +94,7 @@ static void FieldCB_ContestReturnToField(void);
 static bool8 IsPlayerLinkLeader(void);
 static void PrintContestantTrainerName(u8);
 static void PrintContestantTrainerNameWithColor(u8, u8);
+static bool32 ContestNameNeedsSlash(u8);
 static void PrintContestantMonName(u8);
 static void PrintContestantMonNameWithColor(u8, u8);
 static u8 CreateJudgeSprite(void);
@@ -3069,13 +3070,23 @@ static void PrintContestantTrainerName(u8 contestant)
     PrintContestantTrainerNameWithColor(contestant, contestant + CONTESTANT_TEXT_COLOR_START);
 }
 
+static bool32 ContestNameNeedsSlash(u8 contestant)
+{
+    return GetStringWidth(FONT_NARROW, gContestMons[contestant].nickname, 0)
+         + GetStringWidth(FONT_NARROW, gText_Slash, 0)
+         + GetStringWidth(FONT_NARROW, gContestMons[contestant].trainerName, 0) <= 0x60;
+}
+
 static void PrintContestantTrainerNameWithColor(u8 contestant, u8 color)
 {
     u8 buffer[32];
     s32 offset;
 
-    StringCopy(buffer, gText_Slash);
-    StringAppend(buffer, gContestMons[contestant].trainerName);
+    // ポケモンと　「/」と　トレーナーめいが　まどに　はいりきらないときは　「/」を　はぶく
+    if (ContestNameNeedsSlash(contestant))
+        StringCopy(StringCopy(buffer, gText_Slash), gContestMons[contestant].trainerName);
+    else
+        StringCopy(buffer, gContestMons[contestant].trainerName);
     Contest_CopyStringWithColor(buffer, color);
     offset = GetStringRightAlignXOffset(FONT_NARROW, gDisplayedStringBattle, 0x60);
     if (offset > 55)
@@ -3094,6 +3105,8 @@ static void PrintContestantMonNameWithColor(u8 contestant, u8 color)
     // 「/トレーナーめい」が ながいときは、かさならないように ひだりへ つめる
     s32 x = 0x60 - 8 - GetStringWidth(FONT_NARROW, gContestMons[contestant].trainerName, 0) - GetStringWidth(FONT_NARROW, gContestMons[contestant].nickname, 0);
     x = (x > 5) ? 5 : (x < 4) ? 4 : x;
+    if (!ContestNameNeedsSlash(contestant))
+        x = 3; // まどの　ひだりの　わくに　かくれない　ぎりぎり
     Contest_PrintTextToBg0WindowAt(gContestantTurnOrder[contestant], gDisplayedStringBattle, x, 1, GetFontIdToFit(gContestMons[contestant].nickname, FONT_NARROW, 0, 50));
 }
 

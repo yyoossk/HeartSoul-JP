@@ -495,10 +495,20 @@ static void LoadContestMonName(u8 monIndex)
 
     StringCopy(str, mon->nickname);
     AddContestTextPrinterFitWidth(monIndex, gDisplayedStringBattle, 0, 49);
-    StringCopy(str, gText_Slash);
-    StringAppend(str, mon->trainerName);
-    // ながい なまえが みぎの ほしの したに かくれないようにする
-    AddContestTextPrinter(monIndex, gDisplayedStringBattle, min(50, 96 - 8 - GetStringWidth(FONT_NARROW, mon->trainerName, 0)));
+    // ポケモンと　「/」と　トレーナーめいが　はいりきらないときは　「/」を　はぶく
+    if (GetStringWidth(FONT_NARROW, mon->nickname, 0) + GetStringWidth(FONT_NARROW, gText_Slash, 0)
+        + GetStringWidth(FONT_NARROW, mon->trainerName, 0) <= 96)
+    {
+        StringCopy(str, gText_Slash);
+        StringAppend(str, mon->trainerName);
+        // ながい なまえが みぎの ほしの したに かくれないようにする
+        AddContestTextPrinter(monIndex, gDisplayedStringBattle, min(50, 96 - 8 - GetStringWidth(FONT_NARROW, mon->trainerName, 0)));
+    }
+    else
+    {
+        StringCopy(str, mon->trainerName);
+        AddContestTextPrinter(monIndex, gDisplayedStringBattle, 96 - GetStringWidth(FONT_NARROW, mon->trainerName, 0));
+    }
 }
 
 static void LoadAllContestMonNames(void)
