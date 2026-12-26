@@ -3069,13 +3069,27 @@ static void PrintContestantTrainerName(u8 contestant)
     PrintContestantTrainerNameWithColor(contestant, contestant + CONTESTANT_TEXT_COLOR_START);
 }
 
+// ポケモンの なまえ・「/」・トレーナーの なまえが まど（0x60ドット）に はいりきらないか
+static bool32 ContestNamesNeedNoSlash(u8 contestant)
+{
+    return GetStringWidth(FONT_NARROW, gContestMons[contestant].nickname, 0)
+         + GetStringWidth(FONT_NARROW, gText_Slash, 0)
+         + GetStringWidth(FONT_NARROW, gContestMons[contestant].trainerName, 0) > 0x60;
+}
+
 static void PrintContestantTrainerNameWithColor(u8 contestant, u8 color)
 {
     u8 buffer[32];
     s32 offset;
 
-    StringCopy(buffer, gText_Slash);
-    StringAppend(buffer, gContestMons[contestant].trainerName);
+    // ポケモンの なまえと あわせて まどに はいらないときは「/」を はぶく（7もじの なまえの とき）
+    if (ContestNamesNeedNoSlash(contestant))
+        StringCopy(buffer, gContestMons[contestant].trainerName);
+    else
+    {
+        StringCopy(buffer, gText_Slash);
+        StringAppend(buffer, gContestMons[contestant].trainerName);
+    }
     Contest_CopyStringWithColor(buffer, color);
     offset = GetStringRightAlignXOffset(FONT_NARROW, gDisplayedStringBattle, 0x60);
     if (offset > 55)
@@ -3090,11 +3104,29 @@ static void PrintContestantMonName(u8 contestant)
 
 static void PrintContestantMonNameWithColor(u8 contestant, u8 color)
 {
+    u8 buffer[32];
+    s32 x, trainerX, width;
+
+    // 「/トレーナーめい」の はじまる ばしょ（PrintContestantTrainerNameWithColor と おなじ けいさん）
+    if (ContestNamesNeedNoSlash(contestant))
+        StringCopy(buffer, gContestMons[contestant].trainerName);
+    else
+    {
+        StringCopy(buffer, gText_Slash);
+        StringAppend(buffer, gContestMons[contestant].trainerName);
+    }
+    trainerX = 0x60 - GetStringWidth(FONT_NARROW, buffer, 0);
+    if (trainerX > 55)
+        trainerX = 55;
+
     Contest_CopyStringWithColor(gContestMons[contestant].nickname, color);
     // 「/トレーナーめい」が ながいときは、かさならないように ひだりへ つめる
-    s32 x = 0x60 - 8 - GetStringWidth(FONT_NARROW, gContestMons[contestant].trainerName, 0) - GetStringWidth(FONT_NARROW, gContestMons[contestant].nickname, 0);
-    x = (x > 5) ? 5 : (x < 4) ? 4 : x;
-    Contest_PrintTextToBg0WindowAt(gContestantTurnOrder[contestant], gDisplayedStringBattle, x, 1, GetFontIdToFit(gContestMons[contestant].nickname, FONT_NARROW, 0, 50));
+    x = trainerX - GetStringWidth(FONT_NARROW, gContestMons[contestant].nickname, 0);
+    x = (x > 5) ? 5 : (x < 0) ? 0 : x;
+    width = trainerX - x;
+    if (width > 50)
+        width = 50;
+    Contest_PrintTextToBg0WindowAt(gContestantTurnOrder[contestant], gDisplayedStringBattle, x, 1, GetFontIdToFit(gContestMons[contestant].nickname, FONT_NARROW, 0, width));
 }
 
 static u16 CalculateContestantRound1Points(u8 who, enum ContestCategories contestCategory)
