@@ -103,6 +103,13 @@ __attribute__((used)) unsigned long long TinySplit(u8 *s)
         if(len<57){s32 k;for(k=len;k>=i;k--)s[k+1]=s[k];s[i]=' ';len++;}
         best=i;
     }
+    /* わざの説明の1行目が長いと、つかまえた印のボールに字がかくれる：最後のすきまを1つ減らす */
+    {
+        s32 g=-1,c=0;
+        for(i=0,x=0;i<best;i++){if(s[i]==' ')g=i;x+=tGlw[s[i]]?2:1;}
+        for(;i<len;i++)if(s[i]==':')c=1;
+        if(c&&x>27&&g>0){for(i=g;s[i];i++)s[i]=s[i+1];best--;len--;}
+    }
     return ((unsigned long long)(u32)best<<32)|(u32)(len<29?29:len);
 }
 
@@ -173,7 +180,7 @@ __attribute__((naked,used)) void NameMax(void)
 __attribute__((used)) void FoeStatus(const u8 *hud)
 {
     u32 t=hud[19];const u8 *s=((const u8*const*)0x8d88348)[t];
-    LABEL(120-(4*units(s)+3),15,s,((const u8*)0x8d88340)[t]);
+    LABEL(120-(4*units(s)+3),17,s,((const u8*)0x8d88340)[t]);
 }
 __attribute__((used)) void MyStatus2(s32 x,s32 y,const u8 *s,const u8 *hud)
 {

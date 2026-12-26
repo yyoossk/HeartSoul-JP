@@ -10,7 +10,7 @@ git clone -b legends-m9 https://github.com/yyoossk/HeartSoul-JP
 bash HeartSoul-JP/tools_legends/setup.sh 英語版.gba 日本版.gba HnS_M9_17f_release.bps
 ```
 
-コンパイラ・フォント・もとのソース2つ・mGBA の道具をそろえ、`/home/claude/w/out/jp.gba` とパッチができる（今回の版は CRC A3F1E44C）。
+コンパイラ・フォント・もとのソース2つ・mGBA の道具をそろえ、`/home/claude/w/out/jp.gba` とパッチができる（今回の版は CRC FB791E0B）。
 作業場所は `/home/claude/w` に決まっている（道具の中のパスがこの場所）。
 訳や道具を直したあとは、`/home/claude/w` で `python3 tools/build.py` だけでよい。直したファイルは `tools_legends` に写してプッシュする。
 
@@ -65,3 +65,12 @@ bash HeartSoul-JP/tools_legends/setup.sh 英語版.gba 日本版.gba HnS_M9_17f_
 - `tools/batst.py` 戦闘の始まりの状態を作る／`tools/rich.py` 図鑑を全部うめた状態を作る／`tools/title_t.py` 電源を入れてから新しく始めるまで
 - `tools/widths.py`・`tools/hudw.py` 説明文・戦闘の文が枠に入るかを調べる／`tools/fs.py` 文字列の場所をさがす
 - `tools/uifix.py` この調べで見つけた画面の直し（build.py から呼ばれる）
+
+## 戦闘の文・ブレンダー・ポロック・メール・メガシンカの確認で見つけて直した不具合
+- 1文字目が英語のまま残る文を、レジスタの中身を追って探す：`python3 tools/first3.py`（ブレンダーの結果など、`tools/firstch.py` では見つからなかった所）
+- 「まとめた番地＋ずれ」で読む文の番地を動かしてしまい、別の文や表を読んでいた所を探す：`python3 tools/reloc.py`（ポロックを使う画面で「はい・いいえ」とポケモンの絵が出なかった）
+- 「ポロック」の絵文字が入っていて英語と気づけなかった文を探す：`python3 tools/pbtext.py`。訳は `pbtr.txt`
+- 絵の差しかえ：`gfxjp/`（日本版ハート＆ソウルで直した絵を圧縮したもの）
+- メールの差出人を「○○より」の順にする処理：`hook/mail.s`
+- 画面を写す道具：`tools/run/lbt.py`・`lb3.py`（戦闘の文）、`lm2.py`（ポロック・メール）、`lgf.py`（そのほか）
+- コンテストは、レジェンズでは受付が「おこなわれていません」と答えるだけで開かれない

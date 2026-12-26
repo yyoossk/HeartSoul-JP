@@ -117,3 +117,48 @@ def apply(M,R,alloc,p16,tiny,TX):
     b=bytearray(px[tx*8+x,ty*8+y]|px[tx*8+x+1,ty*8+y]<<4 for ty in range(im.height//8) for tx in range(im.width//8) for y in range(8) for x in range(0,8,2))
     ref=open(HS+'graphics/pokeblock/menu.4bpp','rb').read();b=b[:len(ref)];assert sum(x!=y for x,y in zip(b,ref))<200
     assert M[0x26232c:0x262330]==struct.pack('<I',0x8dd6160);R[0x26232c:0x262330]=struct.pack('<I',0x8000000+alloc(smol(bytes(b)),4))
+    # 1文字目だけ命令の中に書かれている文の残り（調べ方：tools/first3.py）。d は「前の値からのずれ」で書かれている所
+    for o,t,d in((0x63a12,0xa5c5c4,0),(0x65bd6,0xa5c654,0),(0xf1760,0xacc490,0),(0xf1904,0xacc4a0,0),(0xf193a,0xacc4a8,0),(0xf1ebc,0xacc4b0,0),(0x1a1494,0xcc8bc8,0),(0x1c5fa0,0xce41e0,0)):
+        assert M[o]==M[t] and M[o+1]>>3==4 and R[t]!=M[t],hex(o);R[o]=R[t]
+    assert M[0x2941f0]==0xbf;R[0x2941f0]=R[0x65c580]-2&255
+    for o,t in((0xeb6a2,0xacc264),(0xeb6b6,0xacc254),(0xeb71e,0xacc254)):assert M[o]==0x39 and M[t]==0xc6;R[o]=255-R[t]
+    # きのみブレンダー：相手の名前（はずす→おねえさん）、文のすきま、きのみの名前の位置
+    b=TX('おねえさん');assert M[0xacc25c:0xacc261]==bytes.fromhex('c7c3cdcdff') and M[0xeb688]==0xc7;R[0xacc25c:0xacc25c+len(b)]=b;R[0xeb688]=b[0]
+    b=TX('レベル　');R[0xacc4bc:0xacc4bc+len(b)]=b
+    b=TX('　なめらかさ　');R[0xacc4cc:0xacc4cc+len(b)]=b;assert M[0xf1fb0]==0xb8;R[0xf1fb0]=0
+    for o in(0xf2014,0xf26b4):assert M[o]==0xad and M[o+4]==0x52;R[o]=0;R[o+4]=0xff
+    assert M[0xf177e:0xf1780]==b'\x54\x22';R[0xf177e]=0x60
+    # 戦闘の文：能力が大きく上がる・下がるの言い方（おおきくあがった→ぐーんと　あがった！）
+    for a,n,t in((0xaaf6e0,9,'がくっと　'),(0xaaf6ec,9,'ぐーんと　'),(0xaad7f8,10,'がくーんと　'),(0xaad804,13,'ぐぐーんと　')):
+        b=TX(t);assert len(b)<=n and M[a-1] in(0,255) and M[a+n-1]==255,hex(a);R[a:a+len(b)]=b
+    # 戦闘の2行の文と、天気・フィールドの札が重なっていた：枠と文を1ドット上へ（下は変えず、枠の上を1ドット広げる）
+    for o,v,n in((0x309fbc,1,0),(0x30a304,1,0),(0x309fcc,3,2),(0x30a314,3,2),(0x309fde,0x0b,0x0a)):assert R[o]==v,hex(o);R[o]=n
+    # ポロックの絵文字が入っていて、これまで見つけられなかった英語の文（pbtr.txt、調べ方：tools/pbtext.py）
+    for l in open('/home/claude/w/pbtr.txt',encoding='utf8'):
+        a,t=l.rstrip('\n').split('|',1);a=int(a,16)
+        for i in(1,2,3):t=t.replace('{STR_VAR_%d}'%i,'{STR_VAR_%d}'%i)
+        b=TX(t);n=M.index(b'\xff',a)+1-a;assert b[-1]==255
+        if len(b)<=n:R[a:a+n]=b.ljust(n,b'\xff')
+        else:
+            v=struct.pack('<I',0x8000000+alloc(b,1));p=struct.pack('<I',0x8000000+a);k=M.find(p);c=0
+            while k>=0:R[k:k+4]=v;c+=1;k=M.find(p,k+1)
+            assert c,hex(a)
+    # ポロックを使う画面：「まとめた番地＋ずれ」で読む所の番地を動かしてしまい、別の文や表を読んでいた（調べ方：tools/reloc.py）
+    for o in(0x126ff0,0x2fd46c,0x2fdd04,0x2fee34):assert R[o:o+4]!=M[o:o+4];R[o:o+4]=M[o:o+4]
+    b=TX('に　ポロックを　あげる？');assert M[0x117ad60:0x117ad67]==bytes.fromhex('00dbd9e8e700d5');R[0x117ad60:0x117ad60+len(b)]=b;assert M[0x2fda38:0x2fda3a]==b'\0\x22';R[0x2fda38]=b[0]
+    b=TX('せいかく/');assert M[0x117ae2c:0x117ae34]==bytes.fromhex('c8bbcecfccbfbaff');R[0x117ae2c:0x117ae2c+len(b)]=b;R[0x2ff962]=b[0]
+    assert R[0x126eec]==R[0xaf075c]
+    # コンテスト・ポロックの絵（日本版ハート＆ソウルで直した絵。元の絵は同じ）
+    for f in('contest/applause','contest/nextturn','contest/interface','contest/results_screen/tiles','pokeblock/use_screen/graph'):
+        o=open(HS+'graphics/%s.4bpp.smol'%f,'rb').read();n=open('/home/claude/w/gfxjp/%s.4bpp.smol'%f,'rb').read()
+        a=M.find(o);assert a>0 and M.find(o,a+1)<0,f
+        p=struct.pack('<I',0x8000000+a);v=struct.pack('<I',0x8000000+alloc(n,4));k=M.find(p);c=0
+        while k>=0:
+            if k%4==0:R[k:k+4]=v;c+=1
+            k=M.find(p,k+1)
+        assert c,f
+    # メールの差出人：「より○○」になっていたのを「○○より」に
+    import hook
+    subprocess.check_call([hook.X+'as','-mcpu=arm7tdmi','-o','/tmp/_m.o','/home/claude/w/hook/mail.s']);subprocess.check_call([hook.X+'objcopy','-O','binary','/tmp/_m.o','/tmp/_m.bin'])
+    b=open('/tmp/_m.bin','rb').read();n=0x1bdf96-0x1bdf66;assert len(b)==46 and M[0x1bdf66:0x1bdf6a]==bytes.fromhex('2b00c022'),(len(b),M[0x1bdf66:0x1bdf6a].hex())
+    R[0x1bdf66:0x1bdf96]=b.ljust(n,b'\xc0\x46') if 0 else b+b'\xc0\x46'*((n-len(b))//2)
