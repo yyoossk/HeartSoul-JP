@@ -366,6 +366,7 @@ void MakeContestantNervous(u8 p);
 s8 Contest_GetMoveExcitement(enum Move move);
 bool8 IsContestantAllowedToCombo(u8 contestant);
 void Contest_PrintTextToBg0WindowAt(u32 windowId, u8 *currChar, s32 x, s32 y, s32 fontId);
+bool8 ContestNamesNeedSlash(const u8 *monName, const u8 *trainerName);
 void ResetContestLinkResults(void);
 bool8 SaveContestWinner(u8 rank);
 u8 GetContestWinnerSaveIdx(u8 rank, bool8 shift);

@@ -3064,6 +3064,13 @@ static u8 *Contest_CopyStringWithColor(const u8 *string, u8 color)
     return ptr;
 }
 
+// ポケモンの　なまえ＋「/」＋トレーナーの　なまえが　12もじぶんの　まどに　はいるか
+bool8 ContestNamesNeedSlash(const u8 *monName, const u8 *trainerName)
+{
+    return GetStringWidth(FONT_NARROW, monName, 0) + GetStringWidth(FONT_NARROW, gText_Slash, 0)
+         + GetStringWidth(FONT_NARROW, trainerName, 0) <= 0x60;
+}
+
 static void PrintContestantTrainerName(u8 contestant)
 {
     PrintContestantTrainerNameWithColor(contestant, contestant + CONTESTANT_TEXT_COLOR_START);
@@ -3074,8 +3081,16 @@ static void PrintContestantTrainerNameWithColor(u8 contestant, u8 color)
     u8 buffer[32];
     s32 offset;
 
-    StringCopy(buffer, gText_Slash);
-    StringAppend(buffer, gContestMons[contestant].trainerName);
+    // ポケモンと　トレーナーの　なまえが　まどに　はいりきらない　ときは　「/」を　はぶく
+    if (ContestNamesNeedSlash(gContestMons[contestant].nickname, gContestMons[contestant].trainerName))
+    {
+        StringCopy(buffer, gText_Slash);
+        StringAppend(buffer, gContestMons[contestant].trainerName);
+    }
+    else
+    {
+        StringCopy(buffer, gContestMons[contestant].trainerName);
+    }
     Contest_CopyStringWithColor(buffer, color);
     offset = GetStringRightAlignXOffset(FONT_NARROW, gDisplayedStringBattle, 0x60);
     if (offset > 55)
@@ -3092,8 +3107,18 @@ static void PrintContestantMonNameWithColor(u8 contestant, u8 color)
 {
     Contest_CopyStringWithColor(gContestMons[contestant].nickname, color);
     // 「/トレーナーめい」が ながいときは、かさならないように ひだりへ つめる
-    s32 x = 0x60 - 8 - GetStringWidth(FONT_NARROW, gContestMons[contestant].trainerName, 0) - GetStringWidth(FONT_NARROW, gContestMons[contestant].nickname, 0);
-    x = (x > 5) ? 5 : (x < 4) ? 4 : x;
+    s32 x;
+    if (ContestNamesNeedSlash(gContestMons[contestant].nickname, gContestMons[contestant].trainerName))
+    {
+        x = 0x60 - GetStringWidth(FONT_NARROW, gText_Slash, 0) - GetStringWidth(FONT_NARROW, gContestMons[contestant].trainerName, 0) - GetStringWidth(FONT_NARROW, gContestMons[contestant].nickname, 0);
+        x = (x > 5) ? 5 : (x < 4) ? 4 : x;
+    }
+    else
+    {
+        // 「/」を　はぶいた　ときは　ポケモンの　なまえを　ひだりはしから　ならべる
+        x = 0x60 - GetStringWidth(FONT_NARROW, gContestMons[contestant].trainerName, 0) - GetStringWidth(FONT_NARROW, gContestMons[contestant].nickname, 0);
+        x = (x > 5) ? 5 : (x < 2) ? 2 : x;
+    }
     Contest_PrintTextToBg0WindowAt(gContestantTurnOrder[contestant], gDisplayedStringBattle, x, 1, GetFontIdToFit(gContestMons[contestant].nickname, FONT_NARROW, 0, 50));
 }
 
