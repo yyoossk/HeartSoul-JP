@@ -10,7 +10,7 @@ git clone -b legends-m9 https://github.com/yyoossk/HeartSoul-JP
 bash HeartSoul-JP/tools_legends/setup.sh 英語版.gba 日本版.gba HnS_M9_17f_release.bps
 ```
 
-コンパイラ・フォント・もとのソース2つ・mGBA の道具をそろえ、`/home/claude/w/out/jp.gba` とパッチができる（今回の版は CRC 22A6CD6E）。
+コンパイラ・フォント・もとのソース2つ・mGBA の道具をそろえ、`/home/claude/w/out/jp.gba` とパッチができる（今回の版は CRC E320A224）。
 作業場所は `/home/claude/w` に決まっている（道具の中のパスがこの場所）。
 訳や道具を直したあとは、`/home/claude/w` で `python3 tools/build.py` だけでよい。直したファイルは `tools_legends` に写してプッシュする。
 
@@ -52,6 +52,7 @@ bash HeartSoul-JP/tools_legends/setup.sh 英語版.gba 日本版.gba HnS_M9_17f_
 - `python3 tools/adv_zone.py jp 状態の名前 出力の名前 秒 マップ名...`：1つずつ入って、人・物・看板・踏む所を全部さわる。しかけで行けない所はテレポートで越える
 - `python3 tools/scene.py jp 状態の名前 出力の名前 マップ名の一部...`：踏むと始まる場面を、条件をそろえて本当に踏む
 - `python3 tools/legend.py jp 状態の名前 0|1|2`：ルギア・ホウオウ・アルセウスに歩いて近づいて戦う
+- `python3 tools/legwin.py jp 状態の名前 0|1|2 win`：よけるアリーナに勝って、そのあとの戦闘も終わらせる。`tools/legcatch.py` は戦闘の始まりから捕まえて、話の終わりまで進める
 - `tools/run/`：通しプレイのときの小さな道具（`reg.sh` は、直したあとに毎回まわす確認）
 - 状態（セーブステート）はリポジトリに入れていない。`tools/adv.py` で最初から歩かせて作る
 
