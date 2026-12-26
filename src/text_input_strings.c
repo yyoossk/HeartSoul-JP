@@ -16,7 +16,7 @@ const u8 gText_NamingScreenKeyboard_GHIJKL[] = _("{CLEAR_TO 10}か{CLEAR_TO 18}�
 const u8 gText_NamingScreenKeyboard_MNOPQRS[] = _("{CLEAR_TO 10}さ{CLEAR_TO 18}し{CLEAR_TO 26}す{CLEAR_TO 34}せ{CLEAR_TO 42}そ{CLEAR_TO 56}ま{CLEAR_TO 64}み{CLEAR_TO 72}む{CLEAR_TO 80}め{CLEAR_TO 88}も{CLEAR_TO 102}ゃ{CLEAR_TO 110}ゅ{CLEAR_TO 118}ょ{CLEAR_TO 126}っ{CLEAR_TO 134}ー");
 const u8 gText_NamingScreenKeyboard_TUVWXYZ[] = _("{CLEAR_TO 10}た{CLEAR_TO 18}ち{CLEAR_TO 26}つ{CLEAR_TO 34}て{CLEAR_TO 42}と{CLEAR_TO 56}ら{CLEAR_TO 64}り{CLEAR_TO 72}る{CLEAR_TO 80}れ{CLEAR_TO 88}ろ{CLEAR_TO 102}ぁ{CLEAR_TO 110}ぃ{CLEAR_TO 118}ぅ{CLEAR_TO 126}ぇ{CLEAR_TO 134}ぉ");
 const u8 gText_NamingScreenKeyboard_01234[] = _("{CLEAR_TO 10}A{CLEAR_TO 18}B{CLEAR_TO 26}C{CLEAR_TO 34}D{CLEAR_TO 42}E{CLEAR_TO 56}F{CLEAR_TO 64}G{CLEAR_TO 72}H{CLEAR_TO 80}I{CLEAR_TO 88}J{CLEAR_TO 102}K{CLEAR_TO 110}L{CLEAR_TO 118}M{CLEAR_TO 126}N{CLEAR_TO 134}O");
-const u8 gText_NamingScreenKeyboard_56789[] = _("{CLEAR_TO 10}P{CLEAR_TO 18}Q{CLEAR_TO 26}R{CLEAR_TO 34}S{CLEAR_TO 42}T{CLEAR_TO 56}U{CLEAR_TO 64}V{CLEAR_TO 72}W{CLEAR_TO 80}X{CLEAR_TO 88}Y{CLEAR_TO 102}Z{CLEAR_TO 110}・{CLEAR_TO 118}…{CLEAR_TO 126}ー{CLEAR_TO 134}.");
+const u8 gText_NamingScreenKeyboard_56789[] = _("{CLEAR_TO 10}P{CLEAR_TO 18}Q{CLEAR_TO 26}R{CLEAR_TO 34}S{CLEAR_TO 42}T{CLEAR_TO 56}U{CLEAR_TO 64}V{CLEAR_TO 72}W{CLEAR_TO 80}X{CLEAR_TO 88}Y{CLEAR_TO 102}Z{CLEAR_TO 110}・{CLEAR_TO 118}…{CLEAR_TO 126}ー{CLEAR_TO 134}。");
 const u8 gText_NamingScreenKeyboard_Symbols1[] = _("{CLEAR_TO 10}0{CLEAR_TO 18}1{CLEAR_TO 26}2{CLEAR_TO 34}3{CLEAR_TO 42}4{CLEAR_TO 56}5{CLEAR_TO 64}6{CLEAR_TO 72}7{CLEAR_TO 80}8{CLEAR_TO 88}9{CLEAR_TO 102}！{CLEAR_TO 110}？{CLEAR_TO 118}♂{CLEAR_TO 126}♀{CLEAR_TO 134}/");
 const u8 gText_NamingScreenKeyboard_Symbols2[] = _("{CLEAR_TO 10}「{CLEAR_TO 18}」{CLEAR_TO 26}『{CLEAR_TO 34}』{CLEAR_TO 42}×{CLEAR_TO 56}:");
 
@@ -29,7 +29,7 @@ const u8 gText_UnionRoomChatKeyboard_UVWXY[] = _("UVWXY");
 const u8 gText_UnionRoomChatKeyboard_Z[] = _("Z    ");
 const u8 gText_UnionRoomChatKeyboard_01234Upper[] = _("01234");
 const u8 gText_UnionRoomChatKeyboard_56789Upper[] = _("56789");
-const u8 gText_UnionRoomChatKeyboard_PunctuationUpper[] = _(".,!? ");
+const u8 gText_UnionRoomChatKeyboard_PunctuationUpper[] = _("。,!? ");
 const u8 gText_UnionRoomChatKeyboard_SymbolsUpper[] = _("-/&… ");
 const u8 gText_UnionRoomChatKeyboard_abcde[] = _("abcde");
 const u8 gText_UnionRoomChatKeyboard_fghij[] = _("fghij");
@@ -39,7 +39,7 @@ const u8 gText_UnionRoomChatKeyboard_uvwxy[] = _("uvwxy");
 const u8 gText_UnionRoomChatKeyboard_z[] = _("z    ");
 const u8 gText_UnionRoomChatKeyboard_01234Lower[] = _("01234");
 const u8 gText_UnionRoomChatKeyboard_56789Lower[] = _("56789");
-const u8 gText_UnionRoomChatKeyboard_PunctuationLower[] = _(".,!? ");
+const u8 gText_UnionRoomChatKeyboard_PunctuationLower[] = _("。,!? ");
 const u8 gText_UnionRoomChatKeyboard_SymbolsLower[] = _("-/&… ");
 
 const u8 gText_EmptyTextInput1[] = _("");
