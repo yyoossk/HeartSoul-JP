@@ -2,8 +2,8 @@
 #   python3 tools_ja/blog/make_blog.py <画像の フォルダ> <ハート＆ソウルの機能の まとめ.html> <バグ報告の 注意.html> <出力.html>
 import sys, re, base64, os
 IMG, FEAT, BUG, OUT = sys.argv[1:5]
-CRC_PATCHED = os.environ.get('CRC_PATCHED', 'C6A0992E')
-VER = os.environ.get('VER', 'v1.1.6')
+CRC_PATCHED = os.environ.get('CRC_PATCHED', '19ADC367')
+VER = os.environ.get('VER', 'v1.1.7')
 NAME = 'ポケットモンスター トライ ' + VER
 
 # 色：色ちがいの レックウザ（くろ・きいろ・あか）
@@ -174,7 +174,10 @@ H.append(f'<div style="border:2px solid {GOLD};border-radius:6px;padding:10px 14
 H.append(h2('パッチ後のROMの確認用の値'))
 H.append(f'<table style="border-collapse:collapse;margin:0.5em 0 1em;font-size:95%;">{TH}<th style="padding:6px 4px;border:1px solid #ccc;">パッチ</th><th style="padding:6px 4px;border:1px solid #ccc;">パッチ後のROMのCRC32</th></tr><tr>{TD}{NAME}.bps</td>{TD}<code>{CRC_PATCHED}</code></td></tr></table>\n')
 H.append(h2('更新履歴'))
-H.append(ul(['<b>v1.1.6</b>（2026年12月27日）<br />'
+H.append(ul(['<b>v1.1.7</b>（2026年12月28日）<br />'
+  '・不具合修正：ホウオウ・ルギアなど伝説のポケモンと戦うときの文が「とびだしてきた！」になっていました（「あらわれた！」にしました）<br />'
+  '・不具合修正：コガネシティのちかつうろ（スイッチの部屋）の、地下2階への階段の近くのロケット団が、女の人の言葉づかいなのに男の人の見た目でした（女の人の団員にしました）',
+  '<b>v1.1.6</b>（2026年12月27日）<br />'
   '・不具合修正：ポケギアのマップで、ホウエンの地図にジョウトを飛び回るエンテイ・ライコウが出ていました<br />'
   '・不具合修正：インタビューやメールなどの文字入力で、右側の言葉を選んでいるときの▷が左の言葉の上に出ていました<br />'
   '・不具合修正：うきわボーイ・うきわガールの肩書きが、戦闘やポケギアで「ビキニのおねえさん」になっていました<br />'
