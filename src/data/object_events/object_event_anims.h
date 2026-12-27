@@ -1657,6 +1657,14 @@ static const struct StepAnimTable sStepAnimTables[] = {
         .anims = sAnimTable_BrendanMayNormal,
         .animPos = {1, 3, 0, 2},
     },
+#if IS_HNS
+    // ソウルフレイム: サトシ（レッドの　え）の　ひょうも　いれる。ないと　ふりむく　ときに　えが　かわらず
+    // まえの　むきの　ままに　なっていた（トレーナーに　みつかった　とき・はなしかけた　ときなど）
+    {
+        .anims = sAnimTable_RedGreenNormalKj,
+        .animPos = {1, 3, 0, 2},
+    },
+#endif
     {
         .anims = sAnimTable_AcroBike,
         .animPos = {1, 3, 0, 2},

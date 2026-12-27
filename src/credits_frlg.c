@@ -445,6 +445,26 @@ static const u16 sCreditsMonCircle_Pal[] = INCBIN_U16("graphics/credits_frlg/whi
 static const u32 sCreditsMonCircle_Tiles[] = INCBIN_U32("graphics/credits_frlg/white_circle.8bpp.smol");
 static const u32 sCreditsMonCircle_Tilemap[] = INCBIN_U32("graphics/credits_frlg/white_circle.bin.smolTM");
 
+#if IS_HNS
+// ソウルフレイム: 日本版ファイアレッドの　エンディングの　ポケモンの　え（ちいさい・まんなか・おおきい）と　いろ
+static const u32 sKjCharizard0_Tiles[] = INCBIN_U32("graphics/credits_frlg/kj_charizard_0.4bpp");
+static const u32 sKjCharizard1_Tiles[] = INCBIN_U32("graphics/credits_frlg/kj_charizard_1.4bpp.smol");
+static const u32 sKjCharizard2_Tiles[] = INCBIN_U32("graphics/credits_frlg/kj_charizard_2.4bpp.smol");
+static const u16 sKjCharizard_Pal[] = INCBIN_U16("graphics/credits_frlg/kj_charizard.gbapal");
+static const u32 sKjVenusaur0_Tiles[] = INCBIN_U32("graphics/credits_frlg/kj_venusaur_0.4bpp");
+static const u32 sKjVenusaur1_Tiles[] = INCBIN_U32("graphics/credits_frlg/kj_venusaur_1.4bpp.smol");
+static const u32 sKjVenusaur2_Tiles[] = INCBIN_U32("graphics/credits_frlg/kj_venusaur_2.4bpp.smol");
+static const u16 sKjVenusaur_Pal[] = INCBIN_U16("graphics/credits_frlg/kj_venusaur.gbapal");
+static const u32 sKjBlastoise0_Tiles[] = INCBIN_U32("graphics/credits_frlg/kj_blastoise_0.4bpp");
+static const u32 sKjBlastoise1_Tiles[] = INCBIN_U32("graphics/credits_frlg/kj_blastoise_1.4bpp.smol");
+static const u32 sKjBlastoise2_Tiles[] = INCBIN_U32("graphics/credits_frlg/kj_blastoise_2.4bpp.smol");
+static const u16 sKjBlastoise_Pal[] = INCBIN_U16("graphics/credits_frlg/kj_blastoise.gbapal");
+static const u32 sKjPikachu0_Tiles[] = INCBIN_U32("graphics/credits_frlg/kj_pikachu_0.4bpp");
+static const u32 sKjPikachu1_Tiles[] = INCBIN_U32("graphics/credits_frlg/kj_pikachu_1.4bpp.smol");
+static const u32 sKjPikachu2_Tiles[] = INCBIN_U32("graphics/credits_frlg/kj_pikachu_2.4bpp.smol");
+static const u16 sKjPikachu_Pal[] = INCBIN_U16("graphics/credits_frlg/kj_pikachu.gbapal");
+#endif
+
 static const u32 sCharizard1_Tiles[] = INCBIN_U32("graphics/credits_frlg/charizard_1.4bpp.smol");
 static const u32 sCharizard2_Tiles[] = INCBIN_U32("graphics/credits_frlg/charizard_2.4bpp.smol");
 
@@ -1170,6 +1190,30 @@ static void VBlankCB(void)
 
 static void LoadCreditsMonPic(u8 whichMon)
 {
+#if IS_HNS
+    // ソウルフレイム: ポケモンの　えは　GBAふうの　ものなので　エンディング用の　えと　いろが　あわず　くずれていた。
+    // 日本版ファイアレッドと　おなじ　え・いろを　つかう
+    static const struct WindowTemplate *const sKjTemplates[] = {sWindowTemplates_Charizard, sWindowTemplates_Venusaur, sWindowTemplates_Blastoise, sWindowTemplates_Pikachu};
+    static const u32 *const sKjTiles[][3] = {
+        {sKjCharizard0_Tiles, sKjCharizard1_Tiles, sKjCharizard2_Tiles},
+        {sKjVenusaur0_Tiles, sKjVenusaur1_Tiles, sKjVenusaur2_Tiles},
+        {sKjBlastoise0_Tiles, sKjBlastoise1_Tiles, sKjBlastoise2_Tiles},
+        {sKjPikachu0_Tiles, sKjPikachu1_Tiles, sKjPikachu2_Tiles},
+    };
+    static const u16 *const sKjPals[] = {sKjCharizard_Pal, sKjVenusaur_Pal, sKjBlastoise_Pal, sKjPikachu_Pal};
+    if (whichMon <= CREDITSMON_PIKACHU)
+    {
+        InitWindows(sKjTemplates[whichMon]);
+        CopyToWindowPixelBuffer(0, (const void *)sKjTiles[whichMon][0], 64 * TILE_SIZE_4BPP, 0); // ちいさい　えは　あっしゅく　しない
+        CopyToWindowPixelBuffer(1, (const void *)sKjTiles[whichMon][1], 0, 0);
+        CopyToWindowPixelBuffer(2, (const void *)sKjTiles[whichMon][2], 0, 0);
+        LoadPalette(sKjPals[whichMon], BG_PLTT_ID(10), PLTT_SIZE_4BPP);
+        CopyWindowToVram(0, COPYWIN_GFX);
+        CopyWindowToVram(1, COPYWIN_GFX);
+        CopyWindowToVram(2, COPYWIN_GFX);
+        return;
+    }
+#endif
     switch (whichMon)
     {
     case CREDITSMON_CHARIZARD:

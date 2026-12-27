@@ -464,6 +464,12 @@ u16 GetStarterPokemon(u16 chosenStarterId)
     return sStarterMon[chosenStarterId];
 }
 
+// スクリプト用：えらんだ　さいしょの　ポケモン（VAR_STARTER_MON）の　しゅるい
+u16 GetPlayerStarterSpecies(void)
+{
+    return GetStarterPokemon(VarGet(VAR_STARTER_MON));
+}
+
 static void VblankCB_StarterChoose(void)
 {
     LoadOam();
