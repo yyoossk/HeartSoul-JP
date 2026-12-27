@@ -1,6 +1,6 @@
 # 記事の HTML を作る：トライの記事の形・リンクをもとに、本文と色だけレジェンズ用に
 import re,base64,sys
-R=open('/tmp/blog/ref.html').read()
+R=open('ref.html').read()
 N='ポケットモンスター ハート＆ソウル レジェンズ';V='v1.0.0';C='DDD5991B'
 p=lambda s:'<p style="line-height:1.9;">%s</p>\n'%s.replace('\n','<br />')
 ul=lambda *a:'<ul style="line-height:1.9;">'+''.join('<li>%s</li>'%x for x in a)+'</ul>\n'
