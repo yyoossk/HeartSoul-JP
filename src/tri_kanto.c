@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokedex.h"
 #include "constants/items.h"
 #include "constants/berry.h"
 #include "berry.h"
@@ -153,6 +154,12 @@ void Tri_TryKantoFirstArrival(u16 mapSecId)
     {
         memset(gSaveBlock3Ptr->triRematches, 0, sizeof(gSaveBlock3Ptr->triRematches));
         FlagSet(FLAG_TRI_REMATCH_EXT_INIT);
+    }
+    // オダマキから ずかんを もらって いるのに ぜんこくずかんに なって いない まえの セーブを なおす
+    if (FlagGet(FLAG_RECEIVED_POKEDEX_FROM_BIRCH) && !IsNationalPokedexEnabled())
+    {
+        FlagSet(FLAG_SYS_NATIONAL_DEX);
+        EnableNationalPokedex();
     }
     // ジョウト・カントーの きのみの きで、ホウエンの きと おなじ ばんごうを つかって いた ものを わけた。
     // まえの セーブでは あたらしい ばんごうの きが からっぽなので、いちどだけ みの なった きを うえる
