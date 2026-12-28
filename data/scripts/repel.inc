@@ -8,16 +8,9 @@ EventScript_BufferSprayName::
 	bufferitemname STR_VAR_1, VAR_LAST_REPEL_LURE_USED
 	return
 .endif
-	specialvar LOCAL_VAR_SPRAY_TYPE, GetLastUsedSprayType
-	compare LOCAL_VAR_SPRAY_TYPE, ITEM_REPEL
-	goto_if_eq EventScript_BufferSprayName_2
-	bufferitemname STR_VAR_1, ITEM_LURE
-EventScript_BufferSprayName_1:
+	specialvar LOCAL_VAR_SPRAY_TYPE, GetLastUsedSpray
+	bufferitemname STR_VAR_1, LOCAL_VAR_SPRAY_TYPE
 	return
-
-EventScript_BufferSprayName_2:
-	bufferitemname STR_VAR_1, ITEM_REPEL
-	goto EventScript_BufferSprayName_1
 
 
 EventScript_SprayWoreOff::

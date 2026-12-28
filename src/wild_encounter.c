@@ -1180,7 +1180,7 @@ bool8 UpdateRepelCounter(void)
         steps--;
         if (!isLure)
         {
-            VarSet(VAR_REPEL_STEP_COUNT, steps);
+            VarSet(VAR_REPEL_STEP_COUNT, steps | (repelLureVar & REPEL_LURE_STRENGTH_MASK));
             if (steps == 0)
             {
                 ScriptContext_SetupScript(EventScript_SprayWoreOff);
@@ -1189,7 +1189,7 @@ bool8 UpdateRepelCounter(void)
         }
         else
         {
-            VarSet(VAR_REPEL_STEP_COUNT, steps | REPEL_LURE_MASK);
+            VarSet(VAR_REPEL_STEP_COUNT, steps | (repelLureVar & (REPEL_LURE_STRENGTH_MASK | REPEL_LURE_MASK)));
             if (steps == 0)
             {
                 ScriptContext_SetupScript(EventScript_SprayWoreOff);
