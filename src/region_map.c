@@ -196,7 +196,8 @@ static const u8 sRegionMapPlayerIcon_KrisGfx[] = INCBIN_U8("graphics/pokenav/reg
 #if IS_HNS
 // Johto-only map coordinates (before FLAG_VISITED_KANTO is set).
 // The auto-generated gRegionMapEntries has JK combined coordinates.
-static const struct RegionMapLocation sRegionMapEntries_Johto[] = {
+// 3ちほうばん: ホウエンなど ほかの ちほうの ばしょで ひかれても ひょうの そとを よまないように、ぜんぶの ばしょの おおきさに する
+static const struct RegionMapLocation sRegionMapEntries_Johto[MAPSEC_COUNT] = {
     [MAPSEC_VIOLET_CITY]       = { 7,  5,  1, 1, COMPOUND_STRING("キキョウシティ") },
     [MAPSEC_AZALEA_TOWN]       = { 6,  12, 1, 1, COMPOUND_STRING("ヒワダタウン") },
     [MAPSEC_GOLDENROD_CITY]    = { 5,  7,  1, 2, COMPOUND_STRING("コガネシティ") },
@@ -318,6 +319,16 @@ static const struct RegionMapLocation sRegionMapEntries_Johto[] = {
     [MAPSEC_ULAULA_CAVE_2]   = { 26, 12, 1, 1, COMPOUND_STRING("ウラウラのどうくつ") },
 };
 #endif
+
+const u8 *GetRegionMapSectionName(mapsec_u16_t mapSecId)
+{
+#if IS_HNS
+    const struct RegionMapLocation *entries = GetActiveRegionMapEntries();
+    if (mapSecId < MAPSEC_COUNT && entries[mapSecId].name != NULL)
+        return entries[mapSecId].name;
+#endif
+    return gRegionMapEntries[mapSecId].name;
+}
 
 const struct RegionMapLocation *GetActiveRegionMapEntries(void)
 {
@@ -2636,7 +2647,9 @@ u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
     }
     else if (regionMapId < MAPSEC_NONE)
     {
-        str = StringCopy(dest, GetActiveRegionMapEntries()[regionMapId].name);
+        // 3ちほうばん: なまえは いつも ぜんぶの ばしょが はいった ひょうから ひく
+        // （ジョウトだけの ひょうには ホウエンの ばしょが ないので、ポケモンの「であった ばしょ」が ばけて とまっていた）
+        str = StringCopy(dest, GetRegionMapSectionName(regionMapId));
     }
     else
     {
