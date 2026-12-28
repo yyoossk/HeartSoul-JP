@@ -1977,6 +1977,28 @@ static inline bool32 ShouldRelyOnTwoFoesMessage(u32 moveResult)
         && !(gBattleStruct->moveResultFlags[oppositeTarget] & MOVE_RESULT_AVOIDED_ATTACK);
 }
 
+// One-hit KO moves never work on a higher-level target. A type immunity keeps its usual message.
+static bool32 IsOneHitKOBlockedByLevel(void)
+{
+    struct BattleContext ctx = {0};
+
+    if (GetMoveEffect(gCurrentMove) != EFFECT_OHKO
+     || gBattleMons[gBattlerTarget].level <= gBattleMons[gBattlerAttacker].level)
+        return FALSE;
+
+    ctx.battlerAtk = gBattlerAttacker;
+    ctx.battlerDef = gBattlerTarget;
+    ctx.move = gCurrentMove;
+    ctx.chosenMove = gChosenMove;
+    ctx.moveType = GetBattleMoveType(gCurrentMove);
+    ctx.updateFlags = FALSE;
+    ctx.abilityAtk = GetBattlerAbility(gBattlerAttacker);
+    ctx.abilityDef = GetBattlerAbility(gBattlerTarget);
+    ctx.holdEffectAtk = GetBattlerHoldEffect(gBattlerAttacker);
+    ctx.holdEffectDef = GetBattlerHoldEffect(gBattlerTarget);
+    return CalcTypeEffectivenessMultiplier(&ctx) != UQ_4_12(0.0);
+}
+
 static void Cmd_resultmessage(void)
 {
     CMD_ARGS();
@@ -2068,6 +2090,11 @@ static void Cmd_resultmessage(void)
                     TryInitializeTrainerSlideEnemyMonUnaffected(gBattlerTarget);
                     stringId = STRINGID_ITDOESNTAFFECT;
                 }
+            }
+            else if (IsOneHitKOBlockedByLevel())
+            {
+                TryInitializeTrainerSlideEnemyMonUnaffected(gBattlerTarget);
+                stringId = STRINGID_PKMNUNAFFECTED;
             }
             else
             {

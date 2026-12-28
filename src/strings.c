@@ -179,7 +179,7 @@ const u8 gText_ConfirmTossItems[] = _("{STR_VAR_1}を　{STR_VAR_2}こ\nすて�
 #endif
 const u8 gText_PlayerUsedVar2[] = _("{PLAYER}は\n{STR_VAR_2}を　つかった！{PAUSE_UNTIL_PRESS}");
 const u8 gText_RepelEffectsLingered[] = _("しかし　まえに　つかった\nスプレーの　ききめが　のこっていた！{PAUSE_UNTIL_PRESS}");
-const u8 gText_LureEffectsLingered[] = _("しかし　まえに　つかった\nスプレーの　ききめが　のこっていた！{PAUSE_UNTIL_PRESS}");
+const u8 gText_LureEffectsLingered[] = _("しかし　まえに　つかった\nコロンの　ききめが　のこっていた！{PAUSE_UNTIL_PRESS}");
 const u8 gText_BoxFull[] = _("ボックスが　いっぱいです{PAUSE_UNTIL_PRESS}");
 const u8 gText_TheField[] = _("フィールド");
 const u8 gText_TheBattle[] = _("バトル");

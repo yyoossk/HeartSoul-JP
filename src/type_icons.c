@@ -464,7 +464,8 @@ static void CreateSpriteAndSetTypeSpriteAttributes(enum Type type, u32 x, u32 y,
     template->affineAnims = gDummySpriteAffineAnimTable;
     template->callback = SpriteCB_TypeIcon;
 
-    spriteId = CreateSpriteAtEnd(template, x, y, UCHAR_MAX);
+    // drawn in front of the healthbox, whose slanted tail would cut the lower label
+    spriteId = CreateSprite(template, x, y, 0);
     if (spriteId == MAX_SPRITES)
         return;
 

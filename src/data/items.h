@@ -1970,7 +1970,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_LURE] =
     {
-        .name = ITEM_NAME("ゴールドスプレー"),
+        .name = ITEM_NAME("むしよせコロン"),
         .price = 400,
         .holdEffectParam = 100,
         .description = COMPOUND_STRING("100ほ　あるく　あいだ\nやせいの　ポケモンが\nでやすく　なる"),
@@ -1986,7 +1986,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_SUPER_LURE] =
     {
-        .name = ITEM_NAME("シルバースプレー"),
+        .name = ITEM_NAME("シルバーコロン"),
         .price = 700,
         .holdEffectParam = 200,
         .description = COMPOUND_STRING("200ほ　あるく　あいだ\nやせいの　ポケモンが\nでやすく　なる"),
@@ -2002,7 +2002,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_MAX_LURE] =
     {
-        .name = ITEM_NAME("マックススプレー"),
+        .name = ITEM_NAME("ゴールドコロン"),
         .price = 900,
         .holdEffectParam = 250,
         .description = COMPOUND_STRING("250ほ　あるく　あいだ\nやせいの　ポケモンが\nでやすく　なる"),
@@ -2384,7 +2384,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_PEARL_STRING] =
     {
-        .name = ITEM_NAME("おおきなしんじゅ"),
+        .name = ITEM_NAME("おだんごしんじゅ"),
     #if I_PRICE >= GEN_8
         .price = 20000 * TREASURE_FACTOR,
     #elif I_PRICE == GEN_7
