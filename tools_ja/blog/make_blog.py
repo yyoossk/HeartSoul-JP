@@ -2,8 +2,8 @@
 #   python3 tools_ja/blog/make_blog.py <画像の フォルダ> <ハート＆ソウルの機能の まとめ.html> <バグ報告の 注意.html> <出力.html>
 import sys, re, base64, os
 IMG, FEAT, BUG, OUT = sys.argv[1:5]
-CRC_PATCHED = os.environ.get('CRC_PATCHED', '810E0FCA')
-VER = os.environ.get('VER', 'v1.1.8')
+CRC_PATCHED = os.environ.get('CRC_PATCHED', '99E49401')
+VER = os.environ.get('VER', 'v1.1.9')
 NAME = 'ポケットモンスター トライ ' + VER
 
 # 色：色ちがいの レックウザ（くろ・きいろ・あか）
@@ -174,7 +174,10 @@ H.append(f'<div style="border:2px solid {GOLD};border-radius:6px;padding:10px 14
 H.append(h2('パッチ後のROMの確認用の値'))
 H.append(f'<table style="border-collapse:collapse;margin:0.5em 0 1em;font-size:95%;">{TH}<th style="padding:6px 4px;border:1px solid #ccc;">パッチ</th><th style="padding:6px 4px;border:1px solid #ccc;">パッチ後のROMのCRC32</th></tr><tr>{TD}{NAME}.bps</td>{TD}<code>{CRC_PATCHED}</code></td></tr></table>\n')
 H.append(h2('更新履歴'))
-H.append(ul(['<b>v1.1.8</b>（2026年12月29日）<br />'
+H.append(ul(['<b>v1.1.9</b>（2026年12月29日）<br />'
+  '・不具合修正：カントーに行ったあと、ジョウトかカントーでホウエンで出会ったポケモン（ホウエンの御三家など）の「つよさをみる」を開くと、画面が暗くなって止まったり、BGMがおかしくなって固まったりしていました<br />'
+  '・不具合修正：ホウエンで御三家やオダマキ博士の図鑑をもらっても図鑑に登録されず、レポートの「ずかん」の数も増えませんでした（オダマキ博士の図鑑で全国図鑑になるようにしました。すでに図鑑をもらっているセーブも、マップを移ると全国図鑑になります）',
+  '<b>v1.1.8</b>（2026年12月29日）<br />'
   '・不具合修正：シルバースプレー・ゴールドスプレーの効果が切れたとき「むしよけスプレーの　こうかが　きれた」と出ていました（使ったスプレーの名前が出るようにしました。次のスプレーを選ぶときも、さっき使ったものにカーソルが合います）<br />'
   '・不具合修正：野生のポケモンが出やすくなる道具の名前がまちがっていて、「ゴールドスプレー」が2つありました（むしよせコロン・シルバーコロン・ゴールドコロンにしました）。「おおきなしんじゅ」も2つあったので、片方を「おだんごしんじゅ」にしました<br />'
   '・不具合修正：戦闘で、相手のタイプの下の段がHPバーの影にかくれて欠けていました<br />'
