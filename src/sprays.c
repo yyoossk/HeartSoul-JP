@@ -6,6 +6,7 @@
 #include "item.h"
 #include "script_menu.h"
 #include "menu.h"
+#include "sprays.h"
 
 #define SPRAY_COUNT 0
 #define SPRAY_GET 1
@@ -20,7 +21,7 @@ u32 CountOrGetSprays(u32);
 u32 GetNumberSprayStrength(void);
 u32 GetSprayId(void);
 u32 GetLastUsedSprayType(void);
-u32 SetSprayMenuCursorPosition(int, int);
+u32 GetLastUsedSpray(void);
 #if I_REPEL_LURE_MENU == TRUE
 void DrawSprayMenu(void);
 #endif
@@ -64,12 +65,26 @@ u32 GetLastUsedSprayType(void)
         return ITEM_REPEL;
 }
 
-u32 SetSprayMenuCursorPosition(int currentSpray, int count)
+// The very item that was used last (type and strength)
+u32 GetLastUsedSpray(void)
 {
-    if (VarGet(VAR_LAST_REPEL_LURE_USED) == currentSpray)
-        return count;
+    u32 strength = REPEL_LURE_STRENGTH(VarGet(VAR_REPEL_STEP_COUNT));
 
-    return 0;
+    if (strength >= NUM_SPRAY_STRENGTH)
+        strength = 0;
+    return GetLastUsedSprayType() + strength;
+}
+
+void SetSprayStepCount(u32 itemId)
+{
+    u32 lureMask = 0, strength = itemId - ITEM_REPEL;
+
+    if (itemId >= ITEM_LURE)
+    {
+        lureMask = REPEL_LURE_MASK;
+        strength = itemId - ITEM_LURE;
+    }
+    VarSet(VAR_REPEL_STEP_COUNT, GetItemHoldEffectParam(itemId) | (strength << REPEL_LURE_STRENGTH_SHIFT) | lureMask);
 }
 
 #if I_REPEL_LURE_MENU == TRUE
@@ -89,8 +104,8 @@ void DrawSprayMenu(void)
         menuItems[count].text = GetItemName(currentSpray);
         VarSet(LOCAL_VAR_SPRAY_CONST + count, currentSpray);
 
-        if (VAR_LAST_REPEL_LURE_USED != 0)
-            menuPos = SetSprayMenuCursorPosition(currentSpray, count);
+        if (currentSpray == GetLastUsedSpray())
+            menuPos = count;
 
         yCoord = SPRAY_MENU_Y_COORD - (2 * count);
         count++;
@@ -105,11 +120,9 @@ void DrawSprayMenu(void)
 
 void HandleSprayMenuChoice(void)
 {
-    u32 lureMask = (GetLastUsedSprayType() == ITEM_LURE) ? REPEL_LURE_MASK : 0;
-
     LOCAL_VAR_SPRAY = VarGet(LOCAL_VAR_SPRAY_CONST + gSpecialVar_Result);
 
-    VarSet(VAR_REPEL_STEP_COUNT, GetItemHoldEffectParam(LOCAL_VAR_SPRAY) | lureMask);
+    SetSprayStepCount(LOCAL_VAR_SPRAY);
 
     if (VAR_LAST_REPEL_LURE_USED != 0)
         VarSet(VAR_LAST_REPEL_LURE_USED, LOCAL_VAR_SPRAY);

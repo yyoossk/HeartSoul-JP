@@ -35,7 +35,11 @@ enum Pocket
 
 #define REPEL_LURE_MASK         (1 << 15)
 #define IS_LAST_USED_LURE(var)  (var & REPEL_LURE_MASK)
-#define REPEL_LURE_STEPS(var)   (var & (REPEL_LURE_MASK - 1))
+// HnS JP: bits 13-14 of VAR_REPEL_STEP_COUNT keep which strength was used (0 = Repel/Lure, 1 = Super, 2 = Max)
+#define REPEL_LURE_STRENGTH_SHIFT   13
+#define REPEL_LURE_STRENGTH_MASK    (3 << REPEL_LURE_STRENGTH_SHIFT)
+#define REPEL_LURE_STRENGTH(var)    (((var) & REPEL_LURE_STRENGTH_MASK) >> REPEL_LURE_STRENGTH_SHIFT)
+#define REPEL_LURE_STEPS(var)   (var & ((1 << REPEL_LURE_STRENGTH_SHIFT) - 1))
 #define LURE_STEP_COUNT         (IS_LAST_USED_LURE(VarGet(VAR_REPEL_STEP_COUNT)) ? REPEL_LURE_STEPS(VarGet(VAR_REPEL_STEP_COUNT)) : 0)
 #define REPEL_STEP_COUNT        (!IS_LAST_USED_LURE(VarGet(VAR_REPEL_STEP_COUNT)) ? REPEL_LURE_STEPS(VarGet(VAR_REPEL_STEP_COUNT)) : 0)
 
