@@ -11,7 +11,7 @@ ROM・セーブデータ・ステートセーブは入れていない（元の R
 | このフォルダ | 作業していた場所 | 中身 |
 | --- | --- | --- |
 | `harness/` | `/home/claude/harness` | mGBA を使って画面なしで ROM を動かすプログラム（`srv.c` など） |
-| `test/` | `/home/claude/kjtest` | `bot.py`（歩く・話す・戦う）、`play.py`（`story_*.py` の手順を順に進める）、`savchk.py` など |
+| `test/` | `/home/claude/kjtest` | `bot.py`（歩く・話す・戦う）、`play.py`（`story_*.py` の手順を順に進める）、`savchk.py`、`rs.py`（イベントの命令を RAM に置いて動かす。ポケモンや道具を渡す・野生と戦う）など |
 | `test_scripts/` | `/tmp/t7`、`/tmp/t8` | 新しいゲームを始める（`ng2.py`）、ワープして確かめる（`warp.py`・`heal.py` など）、画面写真をならべる（`shots.sh`）など |
 | `release/` | `/tmp/rel/tool` | `bps.py`（BPS パッチを作る・当てる） |
 | `blog/` | `/tmp/blog` | `make.py`（ブログ用 HTML を作る）と、HTML に入れる画像 |
@@ -26,7 +26,7 @@ cd /home/claude/mgba && git checkout 431935616c0e216d650b25b2ea0c0acccd359038
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED=OFF -DBUILD_STATIC=ON -DBUILD_QT=OFF -DBUILD_SDL=OFF -DUSE_FFMPEG=OFF -DUSE_PNG=OFF -DUSE_ZLIB=OFF -DUSE_LIBZIP=OFF -DUSE_SQLITE3=OFF -DUSE_LUA=OFF
 ninja -C build
 cd /home/claude/harness
-gcc -O2 -o srv srv.c -I/home/claude/mgba/include -I/home/claude/mgba/build/include /home/claude/mgba/build/libmgba.a -lm -lz -lpthread
+gcc -O2 $(cat defs.txt) -o srv srv.c -I/home/claude/mgba/include -I/home/claude/mgba/build/include /home/claude/mgba/build/libmgba.a -lm -lz -lpthread
 ```
 
 ## ROM の組み方
