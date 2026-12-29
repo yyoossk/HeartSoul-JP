@@ -2209,6 +2209,21 @@ static void FieldCB_FadeTryShowMapPopup(void)
     FieldCB_WarpExitFadeFromBlack();
 }
 
+#if !IS_FRLG
+// HnS JP: イブキの　さいせんの　ふぐあいで　バッジの　かずが　ふえすぎた　セーブを　なおす
+static void HnsFixBadgeCount(void)
+{
+    u32 i, count = 0;
+    for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE16_GET; i++)
+    {
+        if (FlagGet(i))
+            count++;
+    }
+    if (VarGet(VAR_NUM_BADGES) > count)
+        VarSet(VAR_NUM_BADGES, count);
+}
+#endif
+
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
@@ -2221,6 +2236,9 @@ void CB2_ContinueSavedGame(void)
 
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();
+#if !IS_FRLG
+    HnsFixBadgeCount();
+#endif
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if ((gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR || gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR_HNS))
         LoadBattlePyramidFloorObjectEventScripts();
