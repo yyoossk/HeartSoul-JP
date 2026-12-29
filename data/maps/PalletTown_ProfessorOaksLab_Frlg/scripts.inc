@@ -568,6 +568,8 @@ PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	lock
 	faceplayer
 	goto_if_set FLAG_KJ_KANTO_CHAMPION, KJ_EventScript_OakJohtoTicket
+@ KJ: チケットの　はなしの　あとも　ここへ　もどって、ずかんの　ひょうか・ぜんこくずかんの　ばめんへ　すすむ
+PalletTown_ProfessorOaksLab_EventScript_ProfOakAfterTicket::
 	goto_if_set SHOWED_OAK_COMPLETE_DEX, PalletTown_ProfessorOaksLab_EventScript_OakJustShownCompleteDex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 9, PalletTown_ProfessorOaksLab_EventScript_RatePokedex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8, PalletTown_ProfessorOaksLab_EventScript_MonsAroundWorldWait

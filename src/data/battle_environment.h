@@ -836,6 +836,7 @@ static const struct ModernBattleGfx sModernBattleGfx[BATTLE_ENVIRONMENT_COUNT] =
     {
         .background = MODERN_BACKGROUND(BuildingModern),
         .entry = MODERN_ENTRY(BuildingModern),
+        .palette = gBattleEnvironmentPalette_BuildingModern, // KJ: ないと 前の絵の色が使われて 足元の円が 黒くなる
     },
     [BATTLE_ENVIRONMENT_LEADER] =
     {

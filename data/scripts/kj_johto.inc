@@ -6,12 +6,12 @@ KJ_EventScript_OakJohtoTicket::
 	giveitem ITEM_SS_TICKET
 	setflag FLAG_KJ_GOT_JOHTO_TICKET
 	msgbox KJ_Text_OakExplainTicket
-	release
+	goto PalletTown_ProfessorOaksLab_EventScript_ProfOakAfterTicket
 	end
 
 KJ_EventScript_OakGoToVermilion::
 	msgbox KJ_Text_OakExplainTicket
-	release
+	goto PalletTown_ProfessorOaksLab_EventScript_ProfOakAfterTicket
 	end
 
 KJ_EventScript_ShipToJohtoTrigger::

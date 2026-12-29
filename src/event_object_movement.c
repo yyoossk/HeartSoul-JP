@@ -1,4 +1,5 @@
 #include "global.h"
+#include "kj.h"
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
@@ -6797,8 +6798,14 @@ u8 GetCollisionInDirection(struct ObjectEvent *objectEvent, enum Direction direc
     s16 y = objectEvent->currentCoords.y;
     MoveCoords(direction, &x, &y);
     u8 collision = GetCollisionAtCoords(objectEvent, x, y, direction);
-    if (collision && GetLedgeJumpDirection(x, y, direction) != DIR_NONE)
+    // 行動範囲の外へは 段差を飛び越えて 行かない（出てしまうと 戻れず、WalkSequence が 行き先の表を はみ出して フリーズする）
+    if (collision && collision != COLLISION_OUTSIDE_RANGE && GetLedgeJumpDirection(x, y, direction) != DIR_NONE)
+    {
+        MoveCoords(direction, &x, &y);
+        if (IsCoordOutsideObjectEventMovementRange(objectEvent, x, y))
+            return collision;
         return COLLISION_LEDGE_JUMP;
+    }
     return collision;
 }
 
@@ -7168,6 +7175,10 @@ static u8 TryUpdateMovementActionOnStairs(struct ObjectEvent *objectEvent, u8 mo
 {
     if (objectEvent->isPlayer || objectEvent->localId == OBJ_EVENT_ID_FOLLOWER || objectEvent->localId == OBJ_EVENT_ID_NPC_FOLLOWER)
         return movementActionId;    // handled separately
+
+    // KJ: 1周目カントーの イベントは 主人公と 並んで歩く 作り。相手だけ 階段で 遅くなると 重なるので 遅くしない（元の ファイアレッドと 同じ）
+    if (KJ_IsFirstKanto())
+        return movementActionId;
 
     if (!ObjectMovingOnRockStairs(objectEvent, objectEvent->movementDirection))
         return movementActionId;

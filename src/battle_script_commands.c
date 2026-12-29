@@ -5137,7 +5137,8 @@ static void PlayAnimation(enum BattlerId battler, u8 animId, const u16 *argPtr, 
      || animId == B_ANIM_ULTRA_BURST
      || animId == B_ANIM_TERA_CHARGE
      || animId == B_ANIM_TERA_ACTIVATE
-     || animId == B_ANIM_FORM_CHANGE_INSTANT)
+     || animId == B_ANIM_FORM_CHANGE_INSTANT
+     || animId == B_ANIM_SILPH_SCOPED) // KJ: せんとうアニメ「みない」でも ゴーストの 絵と 名前を 正体に 変える
     {
         BtlController_EmitBattleAnimation(battler, B_COMM_TO_CONTROLLER, animId, *argPtr);
         MarkBattlerForControllerExec(battler);

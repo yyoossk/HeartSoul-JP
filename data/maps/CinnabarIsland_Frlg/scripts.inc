@@ -12,6 +12,7 @@ CinnabarIsland_OnTransition_Kj::
 	end
 
 CinnabarIsland_EventScript_ReadyObjectsSailToOneIslandFromPokeCenter::
+	clearflag FLAG_KJ_HIDE_CINNABAR_BILL
 	savebgm MUS_RG_FOLLOW_ME
 	setflag FLAG_TEMP_2
 	setobjectxyperm LOCALID_CINNABAR_BILL, 15, 12
@@ -20,6 +21,7 @@ CinnabarIsland_EventScript_ReadyObjectsSailToOneIslandFromPokeCenter::
 	return
 
 CinnabarIsland_EventScript_ReadyObjectsSailToOneIsland::
+	clearflag FLAG_KJ_HIDE_CINNABAR_BILL
 	getplayerxy VAR_0x8004, VAR_0x8005
 	goto_if_ge VAR_0x8004, 18, CinnabarIsland_EventScript_MoveSeagallopDown
 	setflag FLAG_TEMP_2
@@ -33,6 +35,7 @@ CinnabarIsland_EventScript_MoveSeagallopDown::
 	return
 
 CinnabarIsland_EventScript_ReadyObjectsReturnFromSeviiIslands::
+	clearflag FLAG_KJ_HIDE_CINNABAR_BILL
 	setobjectxyperm LOCALID_CINNABAR_BILL, 21, 8
 	setobjectmovementtype LOCALID_CINNABAR_BILL, MOVEMENT_TYPE_FACE_UP
 	return
