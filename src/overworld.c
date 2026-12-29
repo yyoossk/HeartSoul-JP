@@ -2211,12 +2211,25 @@ static void FieldCB_FadeTryShowMapPopup(void)
 
 #if !IS_FRLG
 // HnS JP: イブキの　さいせんの　ふぐあいで　バッジの　かずが　ふえすぎた　セーブを　なおす
+// ソウルフレイムは　3ねんまえの　カントーの　バッジ（FLAG_BADGE09〜16）を　もった　まま　なので、
+// 3ねんごの　カントーは　ジムに　かった　フラグで　かぞえる
 static void HnsFixBadgeCount(void)
 {
+    static const u16 sKantoGymFlags[] =
+    {
+        FLAG_DEFEATED_PEWTER_GYM, FLAG_DEFEATED_CERULEAN_GYM, FLAG_DEFEATED_VERMILION_GYM, FLAG_DEFEATED_CELADON_GYM,
+        FLAG_DEFEATED_SAFFRON_GYM, FLAG_DEFEATED_FUCHSIA_GYM, FLAG_DEFEATED_CINNABAR_ISLAND_GYM, FLAG_DEFEATED_VIRIDIAN_GYM,
+    };
     u32 i, count = 0;
-    for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE16_GET; i++)
+
+    for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE08_GET; i++)
     {
         if (FlagGet(i))
+            count++;
+    }
+    for (i = 0; i < ARRAY_COUNT(sKantoGymFlags); i++)
+    {
+        if (FlagGet(sKantoGymFlags[i]))
             count++;
     }
     if (VarGet(VAR_NUM_BADGES) > count)
