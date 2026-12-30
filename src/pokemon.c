@@ -4650,6 +4650,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
             break;
         case MON_DATA_POKEBALL:
             retVal = GetSubstruct0(boxMon)->pokeball;
+            // KJ: ありえない 番号の ボールは 絵の 表を はみ出して、つよさをみる などで タイトルに 戻る
+            if (retVal >= POKEBALL_COUNT)
+                retVal = BALL_POKE;
             break;
         case MON_DATA_OT_GENDER:
             retVal = GetSubstruct3(boxMon)->otGender;
@@ -4929,6 +4932,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         {
             u32 nature = GetNatureFromPersonality(boxMon->personality);
             retVal = nature ^ boxMon->hiddenNatureModifier;
+            // KJ: ありえない せいかくは 名前の 表を はみ出して、つよさをみる で 固まる
+            if (retVal >= NUM_NATURES)
+                retVal = nature;
             break;
         }
         case MON_DATA_DAYS_SINCE_FORM_CHANGE:
