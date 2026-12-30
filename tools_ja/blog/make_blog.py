@@ -3,7 +3,7 @@
 import sys, re, base64, os
 IMG, FEAT, BUG, OUT = sys.argv[1:5]
 CRC_PATCHED = os.environ.get('CRC_PATCHED', '99E49401')
-VER = os.environ.get('VER', 'v1.1.10')
+VER = os.environ.get('VER', 'v1.1.11')
 NAME = 'ポケットモンスター トライ ' + VER
 
 # 色：色ちがいの レックウザ（くろ・きいろ・あか）
@@ -174,7 +174,11 @@ H.append(f'<div style="border:2px solid {GOLD};border-radius:6px;padding:10px 14
 H.append(h2('パッチ後のROMの確認用の値'))
 H.append(f'<table style="border-collapse:collapse;margin:0.5em 0 1em;font-size:95%;">{TH}<th style="padding:6px 4px;border:1px solid #ccc;">パッチ</th><th style="padding:6px 4px;border:1px solid #ccc;">パッチ後のROMのCRC32</th></tr><tr>{TD}{NAME}.bps</td>{TD}<code>{CRC_PATCHED}</code></td></tr></table>\n')
 H.append(h2('更新履歴'))
-H.append(ul(['<b>v1.1.10</b>（2026年12月29日）<br />'
+H.append(ul(['<b>v1.1.11</b>（2026年12月30日）<br />'
+  '・不具合修正：データがおかしくなったポケモン（ありえないボールやせいかくの値）の「つよさをみる」を開くと、フリーズしたりタイトルに戻ったりすることがありました<br />'
+  '・不具合修正：地方の図鑑にいないポケモンの番号が、図鑑の「データ」と「つよさ」のページで「000」と出ていました（「つよさをみる」と同じ「???」にしました）<br />'
+  '・不具合修正：「であった場所」などの地名で、名前のない場所を読んだときに止まらないようにしました',
+  '<b>v1.1.10</b>（2026年12月29日）<br />'
   '・不具合修正：りゅうのあなでイブキからライジングバッジをもらったあと、「あなをほる」「あなぬけのヒモ」「そらをとぶ」などで出ると、ジムでイブキに話しかけたとき、はじめてと同じ戦いがもう一度始まっていました。勝つたびにバッジの数も増えていました（もう戦わないようにしました。バッジの数が増えすぎたセーブも、つづきから始めると正しい数に戻ります）',
   '<b>v1.1.9</b>（2026年12月29日）<br />'
   '・不具合修正：カントーに行ったあと、ジョウトかカントーでホウエンで出会ったポケモン（ホウエンの御三家など）の「つよさをみる」を開くと、画面が暗くなって止まったり、BGMがおかしくなって固まったりしていました<br />'
