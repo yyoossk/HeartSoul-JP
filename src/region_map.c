@@ -2547,6 +2547,27 @@ void TrySetPlayerIconBlink(void)
 #undef sVisible
 #undef sTimer
 
+// ばしょの なまえ。いまの ちずの ひょうに ない ばしょ（ほかの ちほうで であった ポケモンの「であった ばしょ」など）は、
+// ぜんぶの ばしょが はいっている gRegionMapEntries の なまえを つかう。ひょうを はみ出すと「つよさをみる」で とまる
+const u8 *GetRegionMapSecName(mapsec_u16_t mapSecId)
+{
+    const struct RegionMapLocation *entries = GetActiveRegionMapEntries();
+    const u8 *name = NULL;
+    u32 count = ARRAY_COUNT(gRegionMapEntries);
+
+#if IS_HNS
+    if (entries == sRegionMapEntries_Johto)
+        count = ARRAY_COUNT(sRegionMapEntries_Johto);
+#endif
+    if (mapSecId < count)
+        name = entries[mapSecId].name;
+    if (name == NULL && mapSecId < ARRAY_COUNT(gRegionMapEntries))
+        name = gRegionMapEntries[mapSecId].name;
+    if (name == NULL)
+        name = gText_EmptyString2;
+    return name;
+}
+
 u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
 {
     u8 *str;
@@ -2558,7 +2579,7 @@ u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
     }
     else if (regionMapId < MAPSEC_NONE)
     {
-        str = StringCopy(dest, GetActiveRegionMapEntries()[regionMapId].name);
+        str = StringCopy(dest, GetRegionMapSecName(regionMapId));
     }
     else
     {
