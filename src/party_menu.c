@@ -2979,6 +2979,7 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     u8 i, j;
     bool32 hasFlyAlready = FALSE;
     bool32 hasFlashAlready = FALSE;
+    bool32 hasCutAlready = FALSE;
     u8 numFieldMoves = 0;
     u8 maxFieldMoves = MAX_MON_MOVES;
 
@@ -3010,12 +3011,27 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             maxFieldMoves = room;
     }
 
+    // てんのあなの とびらの 前では「いあいぎり」を いちばん先に 出す（入る数が かぎられていて、
+    // そらをとぶ が 先に 入ると 出なくなり、とびらを 開けられない）。使えるのは そらをとぶ と同じ 決まり
+    if (numFieldMoves < maxFieldMoves && CutMoveRuinValleyCheck() && IsFieldMoveUnlocked(FIELD_MOVE_CUT)
+     && !GetMonData(&mons[slotId], MON_DATA_IS_EGG)
+     && (MonKnowsMove(&mons[slotId], MOVE_CUT)
+      || (CheckBagHasItem(ITEM_HM01, 1)
+       && (slotId == 0 || CanLearnTeachableMove(GetMonData(&mons[slotId], MON_DATA_SPECIES), MOVE_CUT)))))
+    {
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, FIELD_MOVE_CUT + MENU_FIELD_MOVES);
+        numFieldMoves++;
+        hasCutAlready = TRUE;
+    }
+
     if (HMsOverwriteOptionActive() && slotId == 0)
     {
         for (i = 0; i < MAX_MON_MOVES; i++)
         {
             for (j = 0; j != FIELD_MOVES_COUNT; j++)
             {
+                if (j == FIELD_MOVE_CUT && hasCutAlready)
+                    continue;
                 if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == FieldMove_GetMoveId(j) && numFieldMoves < maxFieldMoves)
                 {
                     if (FieldMove_GetMoveId(j) == MOVE_FLY)
@@ -3060,6 +3076,8 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
         {
             for (j = 0; j != FIELD_MOVES_COUNT; j++)
             {
+                if (j == FIELD_MOVE_CUT && hasCutAlready)
+                    continue;
                 if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == FieldMove_GetMoveId(j))
                 {
                     if (FieldMove_GetMoveId(j) != MOVE_FLY && FieldMove_GetMoveId(j) != MOVE_FLASH && numFieldMoves < maxFieldMoves)
