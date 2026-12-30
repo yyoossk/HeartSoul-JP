@@ -4591,7 +4591,11 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
         value = NationalToRegionalOrder(num);
     else
         value = NationalToObtainableOrder(num);
-    ConvertIntToDecimalStringN(StringCopy(str, gText_NumberClear01), value, STR_CONV_MODE_LEADING_ZEROS, digitCount);
+    // ちほうの ずかんに いない ポケモンは「000」ではなく「???」（つよさをみる と おなじ）
+    if (value == 0)
+        StringCopy(StringCopy(str, gText_NumberClear01), digitCount == 4 ? gText_FourQuestionMarks : gText_ThreeQuestionMarks);
+    else
+        ConvertIntToDecimalStringN(StringCopy(str, gText_NumberClear01), value, STR_CONV_MODE_LEADING_ZEROS, digitCount);
     PrintInfoScreenTextWhite(str, 123, 17);
     species = NationalPokedexNumToSpeciesHGSS(num);
     if (species)
@@ -5498,7 +5502,11 @@ static void PrintStatsScreen_NameGender(u8 taskId, u32 num, u32 value)
         value = NationalToRegionalOrder(num);
     else
         value = NationalToObtainableOrder(num);
-    ConvertIntToDecimalStringN(StringCopy(str, gText_NumberClear01), value, STR_CONV_MODE_LEADING_ZEROS, 4);
+    // ちほうの ずかんに いない ポケモンは「000」ではなく「???」（つよさをみる と おなじ）
+    if (value == 0)
+        StringCopy(StringCopy(str, gText_NumberClear01), gText_FourQuestionMarks);
+    else
+        ConvertIntToDecimalStringN(StringCopy(str, gText_NumberClear01), value, STR_CONV_MODE_LEADING_ZEROS, 4);
     PrintStatsScreenTextSmall(WIN_STATS_NAME_GENDER, str, base_x, base_y + 10);
 
     //Gender ratio //MON_GENDERLESS == 0xFF
