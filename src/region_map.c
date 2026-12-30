@@ -327,7 +327,10 @@ const u8 *GetRegionMapSectionName(mapsec_u16_t mapSecId)
     if (mapSecId < MAPSEC_COUNT && entries[mapSecId].name != NULL)
         return entries[mapSecId].name;
 #endif
-    return gRegionMapEntries[mapSecId].name;
+    // ひょうの そとや なまえの ない ばしょは から の もじに する（はみ出して とまらないように）
+    if (mapSecId < MAPSEC_COUNT && gRegionMapEntries[mapSecId].name != NULL)
+        return gRegionMapEntries[mapSecId].name;
+    return gText_EmptyString2;
 }
 
 const struct RegionMapLocation *GetActiveRegionMapEntries(void)
