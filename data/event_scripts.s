@@ -1068,6 +1068,7 @@ gStdScripts_End::
 EventScript_WhiteOut::
 	call EverGrandeCity_HallOfFame_EventScript_ResetEliteFour
 .if IS_HNS
+	call EventScript_ResetEliteFour @ KJ: カントーの してんのうに まけたら さいしょから（ファイアレッドと おなじ）
 	clearflag FLAG_NO_WILD_CATCHING
 	clearflag FLAG_NO_WILD_RUNNING
 	clearflag FLAG_SMART_WILD_AI

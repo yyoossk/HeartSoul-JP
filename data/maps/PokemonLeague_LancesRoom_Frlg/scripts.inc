@@ -16,7 +16,17 @@ PokemonLeague_LancesRoom_OnLoad::
 	end
 
 PokemonLeague_LancesRoom_EventScript_CloseEntry::
+	@ KJ: まえの バージョンの セーブで へやの 外に しめだされて いたら 直す
+	getplayerxy VAR_0x8008, VAR_0x8009
+	goto_if_ge VAR_0x8008, 23, PokemonLeague_LancesRoom_EventScript_FixStuckAtEntry
+	goto_if_ge VAR_0x8008, 12, Common_EventScript_NopReturn
+	goto_if_ge VAR_0x8009, 14, Common_EventScript_NopReturn
 	call PokemonLeague_LancesRoom_EventScript_SetEntryClosed
+	return
+
+PokemonLeague_LancesRoom_EventScript_FixStuckAtEntry::
+	goto_if_ne VAR_0x8009, 13, Common_EventScript_NopReturn
+	setvar VAR_MAP_SCENE_POKEMON_LEAGUE, 3
 	return
 
 PokemonLeague_LancesRoom_EventScript_SetDoorOpen::

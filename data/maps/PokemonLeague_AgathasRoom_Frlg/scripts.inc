@@ -16,7 +16,14 @@ PokemonLeague_AgathasRoom_OnLoad::
 	end
 
 PokemonLeague_AgathasRoom_EventScript_CloseEntry::
+	@ KJ: まえの バージョンの セーブで 入り口に とじこめられて いたら、入って くる ところから やりなおす
+	getplayerxy VAR_0x8008, VAR_0x8009
+	goto_if_ge VAR_0x8009, 11, PokemonLeague_AgathasRoom_EventScript_FixStuckAtEntry
 	call PokemonLeague_EventScript_CloseEntry
+	return
+
+PokemonLeague_AgathasRoom_EventScript_FixStuckAtEntry::
+	setvar VAR_MAP_SCENE_POKEMON_LEAGUE, 2
 	return
 
 PokemonLeague_AgathasRoom_EventScript_SetDoorOpen::

@@ -16,7 +16,14 @@ PokemonLeague_BrunosRoom_OnLoad::
 	end
 
 PokemonLeague_BrunosRoom_EventScript_CloseEntry::
+	@ KJ: まえの バージョンの セーブで 入り口に とじこめられて いたら、入って くる ところから やりなおす
+	getplayerxy VAR_0x8008, VAR_0x8009
+	goto_if_ge VAR_0x8009, 11, PokemonLeague_BrunosRoom_EventScript_FixStuckAtEntry
 	call PokemonLeague_EventScript_CloseEntry
+	return
+
+PokemonLeague_BrunosRoom_EventScript_FixStuckAtEntry::
+	setvar VAR_MAP_SCENE_POKEMON_LEAGUE, 1
 	return
 
 PokemonLeague_BrunosRoom_EventScript_SetDoorOpen::
