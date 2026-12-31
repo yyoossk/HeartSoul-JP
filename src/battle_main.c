@@ -2092,6 +2092,8 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
             // しんかを かえたときは わざを レベルどおりに する
             if (!devolved)
                 CustomTrainerPartyAssignMoves(&party[i], &partyData[monIndex]);
+            else
+                GiveMonInitialMoveset(&party[i]); // CreateMon は わざを おぼえないので、わざなしで「わるあがき」だけに なっていた
             SetMonData(&party[i], MON_DATA_IVS, &(partyData[monIndex].iv));
             if (partyData[monIndex].ev != NULL)
             {
