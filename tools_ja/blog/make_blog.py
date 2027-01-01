@@ -3,7 +3,7 @@
 import sys, re, base64, os
 IMG, FEAT, BUG, OUT = sys.argv[1:5]
 CRC_PATCHED = os.environ.get('CRC_PATCHED', '99E49401')
-VER = os.environ.get('VER', 'v1.1.13')
+VER = os.environ.get('VER', 'v1.1.14')
 NAME = 'ポケットモンスター トライ ' + VER
 
 # 色：色ちがいの レックウザ（くろ・きいろ・あか）
@@ -174,7 +174,11 @@ H.append(f'<div style="border:2px solid {GOLD};border-radius:6px;padding:10px 14
 H.append(h2('パッチ後のROMの確認用の値'))
 H.append(f'<table style="border-collapse:collapse;margin:0.5em 0 1em;font-size:95%;">{TH}<th style="padding:6px 4px;border:1px solid #ccc;">パッチ</th><th style="padding:6px 4px;border:1px solid #ccc;">パッチ後のROMのCRC32</th></tr><tr>{TD}{NAME}.bps</td>{TD}<code>{CRC_PATCHED}</code></td></tr></table>\n')
 H.append(h2('更新履歴'))
-H.append(ul(['<b>v1.1.13</b>（2027年1月1日）<br />'
+H.append(ul(['<b>v1.1.14</b>（2027年1月1日）<br />'
+  '・不具合修正：「そらをとぶ」でミナモシティに飛べませんでした<br />'
+  '・不具合修正：トクサネシティのダイゴからもらう「ひでんマシン ダイビング」が、ひでんマシン08（うずしお）になっていて、ダイビングが使えませんでした（ひでんマシン09 ダイビングを入れました。もうもらったセーブも、次にマップを移ったときにバッグに入り、2つになっていたうずしおは1つにもどります）<br />'
+  '・不具合修正：ダイビングを使ったときに「うずしおを　つかった！」と出ていました',
+  '<b>v1.1.13</b>（2027年1月1日）<br />'
   '・不具合修正：32ばんどうろのトレーナーと、ヒワダジムのアドバイスのおじさんのセリフで、「じゃくてん」が「よわてん」になっていました',
   '<b>v1.1.12</b>（2026年12月31日）<br />'
   '・不具合修正：バッジが少ないうちにカントーなどへ行くと、レベルを下げたときに進化前に戻ったトレーナーのポケモン（ルージュラ→ムチュール など）が技を1つも覚えておらず、「わるあがき」しか使いませんでした（レベルを上げて進化させたジムリーダーなどのポケモンも同じでした）<br />'
