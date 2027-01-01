@@ -1,4 +1,5 @@
 #include "global.h"
+#include "item.h"
 #include "pokedex.h"
 #include "constants/items.h"
 #include "constants/berry.h"
@@ -160,6 +161,13 @@ void Tri_TryKantoFirstArrival(u16 mapSecId)
     {
         FlagSet(FLAG_SYS_NATIONAL_DEX);
         EnableNationalPokedex();
+    }
+    // ダイゴの ひでんマシン ダイビングが うずしお（ひでんマシン08）に なって いた まえの セーブを なおす
+    if (FlagGet(FLAG_RECEIVED_HM_DIVE) && !CheckBagHasItem(ITEM_HM_DIVE, 1))
+    {
+        if (CheckBagHasItem(ITEM_HM_WHIRLPOOL, 2))
+            RemoveBagItem(ITEM_HM_WHIRLPOOL, 1);
+        AddBagItem(ITEM_HM_DIVE, 1);
     }
     // ジョウト・カントーの きのみの きで、ホウエンの きと おなじ ばんごうを つかって いた ものを わけた。
     // まえの セーブでは あたらしい ばんごうの きが からっぽなので、いちどだけ みの なった きを うえる

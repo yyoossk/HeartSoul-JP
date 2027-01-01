@@ -820,6 +820,9 @@ enum __attribute__((packed)) Item
     ITEM_HM06 = 687,
     ITEM_HM07 = 688,
     ITEM_HM08 = 689,
+#if defined(POKEMON_HNS)
+    ITEM_HM09 = ITEM_TM100, // 3ちほうばん: ひでんマシン09 ダイビング（つかって いない わざマシン100の ばんごう。セーブの どうぐの ばんごうを ずらさない ため）
+#endif
 
 
     /* Expands to:

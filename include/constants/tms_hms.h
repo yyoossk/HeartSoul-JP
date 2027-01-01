@@ -1,7 +1,7 @@
 #ifndef GUARD_CONSTANTS_TMS_HMS_H
 #define GUARD_CONSTANTS_TMS_HMS_H
 
-#if IS_HNS
+#if defined(POKEMON_HNS) // 3ちほうばん: IS_HNS を よまない アセンブラの ファイルでも おなじ リストに する
 
 #define FOREACH_TM(F) \
     F(FOCUS_PUNCH) \
@@ -105,7 +105,8 @@
     F(FLASH) \
     F(ROCK_SMASH) \
     F(WATERFALL) \
-    F(WHIRLPOOL)
+    F(WHIRLPOOL) \
+    F(DIVE) // 3ちほうばん: ホウエンの ダイゴが くれる ひでんマシン09（わざマシン100の ばんごうを つかう）
 
 #else
 

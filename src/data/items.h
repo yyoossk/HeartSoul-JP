@@ -11526,6 +11526,7 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
+#if !IS_HNS // 3ちほうばん: この ばんごうは ひでんマシン09（ダイビング）に つかう
     [ITEM_TM100] =
     {
         .name = ITEM_NAME("わざマシン100"),
@@ -11536,6 +11537,7 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
+#endif
 
     [ITEM_HM_CUT] =
     {
@@ -11620,6 +11622,17 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("ひでんマシン08"),
         .price = 0,
         .description = COMPOUND_STRING("はげしい　うずしおに\nあいてを\nとじこめる"),
+        .importance = 1,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_HM_DIVE] = // 3ちほうばん
+    {
+        .name = ITEM_NAME("ひでんマシン09"),
+        .price = 0,
+        .description = COMPOUND_STRING("1ターンめに　もぐり\n2ターンめに\nこうげき"),
         .importance = 1,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
