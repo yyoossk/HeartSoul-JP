@@ -27,10 +27,10 @@ KJ_Text_JJ_MTMOON_Intro::
 	.string "おまち！！\pかせきは　あたしたち\nロケットだんの　ものよ！$"
 
 KJ_Text_JJ_MTMOON_Defeat::
-	.string "やなかんじィー！$"
+	.string "まさか\nこんな　こどもに　まけるなんて$"
 
 KJ_Text_JJ_MTMOON_Post::
-	.string "まさか\nこんな　こどもに　まけるなんて$"
+	.string "やなかんじぃー！$"
 
 KJ_EventScript_JJ_HIDEOUT::
 	trainerbattle_single TRAINER_KJ_JJ_2, KJ_Text_JJ_HIDEOUT_Intro, KJ_Text_JJ_HIDEOUT_Defeat, KJ_EventScript_JJ_HIDEOUT_After
@@ -59,10 +59,10 @@ KJ_Text_JJ_HIDEOUT_Intro::
 	.string "ちょっと　まったー！！\pよくも　オツキミヤマでは\nじゃまを　してくれたな！\pこのまえの　かりを　かえすぜ！$"
 
 KJ_Text_JJ_HIDEOUT_Defeat::
-	.string "やなかんじィー！$"
+	.string "ほんとに\nにくたらしい　ぢゃりボーイね$"
 
 KJ_Text_JJ_HIDEOUT_Post::
-	.string "ほんとに\nにくたらしい　ぢゃりボーイね$"
+	.string "やなかんじぃー！$"
 
 KJ_EventScript_JJ_TOWER::
 	trainerbattle_single TRAINER_KJ_JJ_3, KJ_Text_JJ_TOWER_Intro, KJ_Text_JJ_TOWER_Defeat, KJ_EventScript_JJ_TOWER_After
@@ -94,7 +94,7 @@ KJ_Text_JJ_TOWER_Defeat::
 	.string "おぼえてろよー$"
 
 KJ_Text_JJ_TOWER_Post::
-	.string "やなかんじィー！$"
+	.string "やなかんじぃー！$"
 
 KJ_EventScript_JJ_SILPH::
 	trainerbattle_single TRAINER_KJ_JJ_4, KJ_Text_JJ_SILPH_Intro, KJ_Text_JJ_SILPH_Defeat, KJ_EventScript_JJ_SILPH_After
@@ -123,10 +123,10 @@ KJ_Text_JJ_SILPH_Intro::
 	.string "ちょっと　まったー！！\pボスは　だいじな　はなしちゅうだ！\nじゃまは　させないからな！$"
 
 KJ_Text_JJ_SILPH_Defeat::
-	.string "それでは　いつもの\nまいりましょうか……\pやなかんじィー！$"
+	.string "やっぱり\nいつもどおり……なのね$"
 
 KJ_Text_JJ_SILPH_Post::
-	.string "やっぱり\nいつもどおり……なのね$"
+	.string "それでは　いつもの\nまいりましょうか……\pやなかんじぃー！$"
 
 KJ_EventScript_JJ_Sync_WELL::
 	goto_if_set FLAG_HIDE_AZALEA_TOWN_ROCKETS, KJ_EventScript_JJ_Hide_WELL
