@@ -474,7 +474,7 @@ Route32_Text_BirdKeeperPeter_Seen:
 	.string "その　バッジ！　キキョウシティの\nだな！　ハヤトに　かったのか？$"
 
 Route32_Text_BirdKeeperPeter_Beaten:
-	.string "じぶんの　よわてんは\nわかってるんだ$"
+	.string "じぶんの　じゃくてんは\nわかってるんだ$"
 
 Route32_Text_BirdKeeperPeter_After:
 	.string "キキョウシティの　ジムで\nまた　しゅぎょう　しなきゃ$"
