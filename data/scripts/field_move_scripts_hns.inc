@@ -543,7 +543,7 @@ Text_WantToDive:
 	.string "ここは　うみが　ふかい\nダイビングを　つかいますか？$"
 
 Text_MonUsedDive:
-	.string "{STR_VAR_1}は\nうずしおを　つかった！$"
+	.string "{STR_VAR_1}は\nダイビングを　つかった！$"
 
 Text_CantSurface:
 	.string "うえから　ひかりが　さしこむ\nポケモンの　わざで　うかべるかも$"
